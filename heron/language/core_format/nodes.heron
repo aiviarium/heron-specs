@@ -123,15 +123,33 @@ nodes: section {
       arguments are ordinary arguments, as in `List(Payment)`.
     }}
 
-    known_flags: rule(system.checker) {
-      if {{ a flag names no flag declared in scope }}
-      must {{ report unknown flag with the closest flag in scope }}
-      while {{ the flag is outside the core set the prelude `std/core` declares everywhere, `variadic` and `export` }}
+    flag_namespace: term {{
+      The flags a flag in `< >` can name on a node: those in scope whose `on` lists the
+      node's kind, one of its categories, or the annotation the flag stands on. They're a
+      namespace of their own for each kind, apart from the names of nodes and bodies, so
+      `<system>` on an actor never meets a node named `system`, and one name can be a flag
+      of two kinds.
+    }}
+
+    flags_by_kind: rule(system.checker) {
+      must {{ resolve a flag that stands on a node, or on an annotation, among the flags of the [flag namespace](#language.core_format.nodes.flags.flag_namespace) of that node's kind or that annotation, and a flag declared without `on`, as the prelude's `variadic` and `export`, among the flags in scope }}
+      example {{ `actor<system>` and `usecase<user>` name `std/spec`'s flags of those kinds, and `error<warning>` names `std/types`'s }}
     }
 
-    flag_placement: rule(system.linter) {
-      if {{ a flag declared with `on = […]` stands on a kind or annotation it doesn't attach to }}
-      should {{ report flag placement }}
+    known_flags: rule(system.checker) {
+      if {{ a flag names no flag of its [flag namespace](#language.core_format.nodes.flags.flag_namespace) and no flag in scope declared without `on` }}
+      must {{ report unknown flag, with the kinds a flag of that name attaches to, or else the closest flag of the namespace }}
+      then {{ a flag on a kind it doesn't attach to is reported where it's written }}
+    }
+
+    ambiguous_flags: rule(system.checker) {
+      if {{ a flag's name is unqualified and more than one package the file imports declares a flag of that name that attaches to the node's kind }}
+      must {{ report ambiguous flag, naming each package's qualified form }}
+      then {{ a flag written qualified, as `<tests.slow>`, names the flag of that package }}
+    }
+
+    qualified_flags: rule(system.checker) {
+      must {{ resolve a qualified flag, `<pkg.name>`, to the flag `name` of the package `pkg`, and report unknown flag when it doesn't attach to the node's kind }}
     }
   }
 
@@ -156,7 +174,7 @@ nodes: section {
 
     core_annotations_win: rule(system.checker) {
       must {{ read an unqualified annotation name that the core, `std/core` or `std/spec`, declares as the core's annotation, even where an imported package declares one of that name }}
-      then {{ `@status` is the core's error status, and `std/proto`'s is written `@proto.status` }}
+      then {{ `@exit` is the core's exit status, and an imported package's annotation named `exit` is written qualified, as `@shell.exit` }}
     }
 
     annotation_placement: rule(system.linter) {
@@ -192,29 +210,25 @@ nodes: section {
   }
 
   errors: section {
-    @status(422)
-    unknown_kind: error("unresolved") {
+    unknown_kind: error(422, id = "unresolved") {
       title = "unknown kind or type {name}"
       name: String
       | Reported as [language.core_format.nodes.declaring.declared_kinds] says.
     }
 
-    @status(422)
-    not_a_kind: error("not-a-kind") {
+    not_a_kind: error(422, id = "not-a-kind") {
       title = "{name} is not a kind or a type"
       name: String
       | Reported as [language.core_format.nodes.declaring.declared_kinds] says.
     }
 
-    @status(422)
-    entered_missing: error("unresolved") {
+    entered_missing: error(422, id = "unresolved") {
       title = "{path} doesn't exist, and entering never creates a node"
       path: String
       | Reported as [language.core_format.nodes.entering.enter_never_creates] says.
     }
 
-    @status(422)
-    too_many_arguments: error("too-many-arguments") {
+    too_many_arguments: error(422, id = "too-many-arguments") {
       title = "{callee} takes {n} positional arguments"
       callee: String
       n: String
@@ -223,54 +237,54 @@ nodes: section {
       | Reported as [language.core_format.nodes.creating.argument_errors] says.
     }
 
-    @status(422)
-    unknown_argument: error("unknown-argument") {
+    unknown_argument: error(422, id = "unknown-argument") {
       title = "{callee} takes no argument {name}"
       callee: String
       name: String
       | Reported as [language.core_format.nodes.creating.argument_errors] says.
     }
 
-    @status(422)
-    missing_argument: error("missing-argument") {
+    missing_argument: error(422, id = "missing-argument") {
       title = "{callee} needs the argument {name}"
       callee: String
       name: String
       | Reported as [language.core_format.nodes.creating.argument_errors] says.
     }
 
-    @status(422)
-    unknown_flag: error("unresolved") {
+    unknown_flag: error(422, id = "unresolved") {
       title = "unknown flag {name}"
       name: String
-      | Reported as [language.core_format.nodes.flags.known_flags] says.
+      | Reported as [language.core_format.nodes.flags.known_flags] and [language.core_format.nodes.flags.qualified_flags] say.
     }
 
-    @status(422)
-    unknown_annotation: error("unresolved") {
+    ambiguous_flag: error(422, id = "ambiguous") {
+      title = "<{name}> is declared for {kind} by more than one imported package: write {forms}"
+      name: String
+      kind: String
+      forms: String
+      | Reported as [language.core_format.nodes.flags.ambiguous_flags] says.
+    }
+
+    unknown_annotation: error(422, id = "unresolved") {
       title = "unknown annotation @{name}"
       name: String
       | Reported as [language.core_format.nodes.annotations.annotations_resolve] says.
     }
 
-    @status(422)
-    not_an_annotation: error("not-an-annotation") {
+    not_an_annotation: error(422, id = "not-an-annotation") {
       title = "{name} is not an annotation"
       name: String
       | Reported as [language.core_format.nodes.annotations.annotations_resolve] says.
     }
 
-    @status(422)
-    ambiguous_annotation: error("ambiguous") {
+    ambiguous_annotation: error(422, id = "ambiguous") {
       title = "@{name} is declared by more than one imported package: write {forms}"
       name: String
       forms: String
       | Reported as [language.core_format.nodes.annotations.ambiguous_annotations] says.
     }
 
-    @status(422)
-    @severity(warning)
-    unused_let: error("unused-let") {
+    unused_let: error<warning>(422, id = "unused-let") {
       title = "let {name} is never used"
       name: String
       | Reported as [language.core_format.nodes.locals.unused_locals] says.

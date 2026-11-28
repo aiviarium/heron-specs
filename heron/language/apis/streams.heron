@@ -34,9 +34,8 @@ streams: section {
   }
 
   errors: section {
-    @status(422)
     @display("Streamed parameter over HTTP")
-    streamed_http_param: error("stream") {
+    streamed_http_param: error(422, id = "stream") {
       title = "{op} is bound only to HTTP, which can't stream {param} from the client"
       op: String
       param: String

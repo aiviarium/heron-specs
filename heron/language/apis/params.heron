@@ -73,9 +73,8 @@ params: section {
   }
 
   errors: section {
-    @status(422)
     @display("Unplaced parameter")
-    unplaced_parameter: error("binding") {
+    unplaced_parameter: error(422, id = "binding") {
       title = "{op} binds {param} nowhere: annotate it with @path, @query, @header or @body"
       op: String
       param: String
@@ -83,9 +82,8 @@ params: section {
       | Reported as [language.apis.params.no_guessed_location] says.
     }
 
-    @status(422)
     @display("Route and parameters disagree")
-    route_mismatch: error("binding") {
+    route_mismatch: error(422, id = "binding") {
       title = "the route of {op} names :{name}, which isn't a parameter of the op"
       related = "the op's parameters"
       op: String

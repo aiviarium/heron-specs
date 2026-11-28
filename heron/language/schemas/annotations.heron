@@ -8,7 +8,7 @@ annotations: section {
 
   declaring_annotations: rule(system.checker) {
     must {{ check an annotation's arguments against its declaration's parameters, as a call's are }}
-    example {{ the core declares `status(code: Int): annotation(on = [error, types.type])`, which takes `@status(404)` }}
+    example {{ the core declares `exit(code: Int): annotation(on = [types.error])`, which takes `@exit(3)` }}
   }
 
   annotation_on: rule(system.linter) {
@@ -28,9 +28,7 @@ annotations: section {
   }
 
   errors: section {
-    @status(422)
-    @severity(warning)
-    annotation_misplaced: error("annotation-placement") {
+    annotation_misplaced: error<warning>(422, id = "annotation-placement") {
       title = "@{annotation} doesn't attach to {kind}; it attaches to {kinds}"
       annotation: String
       kind: String
@@ -39,18 +37,14 @@ annotations: section {
       | Reported as [language.apis.params.location_placement], [language.core_format.nodes.annotations.annotation_placement] and [language.schemas.annotations.annotation_on] say.
     }
 
-    @status(422)
-    @severity(warning)
-    annotation_on_param: error("annotation-placement") {
+    annotation_on_param: error<warning>(422, id = "annotation-placement") {
       title = "@{annotation} doesn't attach to a parameter; it attaches to {kinds}"
       annotation: String
       kinds: String
       | Reported as [language.schemas.annotations.annotation_on_params] says.
     }
 
-    @status(422)
-    @severity(warning)
-    annotation_repeated: error("annotation-placement") {
+    annotation_repeated: error<warning>(422, id = "annotation-placement") {
       title = "@{annotation} stands twice on one node, and it isn't <repeatable>"
       annotation: String
       | Reported as [language.schemas.annotations.repeatable] says.

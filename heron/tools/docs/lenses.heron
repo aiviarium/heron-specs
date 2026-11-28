@@ -79,13 +79,13 @@ lenses: section {
     @display("Declaring a lens")
     declaring_a_lens: example {
       | ```heron
-      | import = ["std/doc@1", "std/docs@1"]
+      | import = ["std/doc@1", "std/types@1", "std/docs@1"]
       |
       | /// For the support team: the commands they run and the errors customers meet.
       | support: lens {
       |   title = "Support"
       |   nav = LensNav.TASK
-      |   show = [docs.authored, spec.command, spec.error]
+      |   show = [docs.authored, spec.command, types.error]
       |   prefix = "support"
       | }
       |
@@ -263,26 +263,23 @@ lenses: section {
   }
 
   errors: section {
-    @status(422)
     @display("Bad budget")
-    bad_budget: error("lens") {
+    bad_budget: error(422, id = "lens") {
       title = "{lens}: a budget is at least 500 tokens, not {budget}"
       lens: String
       budget: String
       | Reported as [tools.docs.lenses.declaring.budget_form] says.
     }
 
-    @status(422)
     @display("Not a site lens")
-    markdown_lens_listed: error("lens") {
+    markdown_lens_listed: error(422, id = "lens") {
       title = "{lens} is written as Markdown; a site's lenses are written as HTML, and heron generate agents writes the agent lens"
       lens: String
       | Reported as [tools.docs.lenses.choosing.html_lenses_only] says.
     }
 
-    @status(422)
     @display("Unknown lens")
-    unknown_lens: error("unresolved") {
+    unknown_lens: error(422, id = "unresolved") {
       title = "unknown lens {name}; the lenses in scope are {names}"
       name: String
       names: String
@@ -290,9 +287,8 @@ lenses: section {
       | Reported as [tools.docs.lenses.declaring.lens_names_resolve] says.
     }
 
-    @status(422)
     @display("Not a lens")
-    not_a_lens: error("lens") {
+    not_a_lens: error(422, id = "lens") {
       title = "{name} is a {kind}, not a lens"
       name: String
       kind: String
@@ -300,9 +296,8 @@ lenses: section {
       | Reported as [tools.docs.lenses.declaring.lens_names_resolve] says.
     }
 
-    @status(422)
     @display("Not a kind")
-    lens_not_a_kind: error("lens") {
+    lens_not_a_kind: error(422, id = "lens") {
       title = "{name} is a {kind}; a lens's {field} lists kinds and categories"
       name: String
       kind: String
@@ -310,25 +305,22 @@ lenses: section {
       | Reported as [tools.docs.lenses.declaring.lists_name_kinds] says.
     }
 
-    @status(422)
     @display("Not an authored page")
-    entry_not_a_page: error("lens") {
+    entry_not_a_page: error(422, id = "lens") {
       title = "{name} is a {kind}; a lens's entry lists guides, how-tos, concepts and tutorials"
       name: String
       kind: String
       | Reported as [tools.docs.lenses.declaring.entry_names_pages] says.
     }
 
-    @status(422)
     @display("No lens")
-    no_lens: error("lens") {
+    no_lens: error(422, id = "lens") {
       title = "the site builds no lens: name at least one in lenses"
       | Reported as [tools.docs.lenses.choosing.no_lens] says.
     }
 
-    @status(422)
     @display("One default lens")
-    one_default_lens: error("lens") {
+    one_default_lens: error(422, id = "lens") {
       title = "a site has exactly one default lens; {count} of {names} set default = true"
       count: String
       names: String
@@ -336,9 +328,8 @@ lenses: section {
       | Reported as [tools.docs.lenses.choosing.one_default] says.
     }
 
-    @status(422)
     @display("Bad prefix")
-    bad_prefix: error("lens") {
+    bad_prefix: error(422, id = "lens") {
       title = "{lens}: {reason}"
       lens: String
       reason: String
@@ -346,9 +337,8 @@ lenses: section {
       | Reported as [tools.docs.lenses.choosing.empty_prefix_only_default] and [tools.docs.lenses.declaring.prefix_form] say.
     }
 
-    @status(422)
     @display("Prefix taken")
-    prefix_taken: error("lens") {
+    prefix_taken: error(422, id = "lens") {
       title = "{lens} and {other} are both served under {prefix}/"
       lens: String
       other: String

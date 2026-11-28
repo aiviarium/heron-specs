@@ -102,9 +102,9 @@ structure: section {
     }
 
     flag_lists: rule(system.parser) {
-      must {{ read `<` directly after a name or a kind as a flag list only when names separated by commas, then `>`, follow it }}
+      must {{ read `<` directly after a name or a kind as a flag list only when names separated by commas, then `>`, follow it, each name plain or qualified by its package as `pkg.name`, and a qualified name as one `Ident`, its dots included }}
       then {{ a `<` followed by anything else is the comparison operator }}
-      example {{ `a<b` and `a < b` compare, while `task<confirm>` flags }}
+      example {{ `a<b` and `a < b` compare, while `task<confirm>` and `case<tests.slow>` flag }}
     }
 
     optional_marker: rule(system.parser) {

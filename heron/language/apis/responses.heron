@@ -15,38 +15,37 @@ responses: section {
     number of errors and may be written more than once.
   }}
 
-  status_annotation: term {{
-    The core's annotation for the status code an error is answered with over HTTP, and its
-    text, `@status(422)` above a spec error or a type that implements `Error`: the one
+  error_status: term {{
+    The status code an error is answered with over HTTP, the first argument of
+    `error(422)`, with its `status_text`: the one
     [projection](#language.specifications.contract.error_projection) every error has, which
     its codes on the other [surfaces](#heron.tools.docs.design_system.surfaces) [derive](#language.specifications.contract.codes.derived_code)
-    from. An unqualified `@status` is always the core's; a binding's override of its own name is
-    written qualified, as `@proto.status`.
+    from. A binding's override is an annotation of its package, as `@proto.status`.
   }}
 
   api_errors_add: rule(system.docs_generator) {
     must {{ add the errors of an api's `@throws` to each of its ops' own, the op's first }}
   }
 
-  interface_errors: rule(system.docs_generator) {
-    while {{ `@throws` names an interface }}
-    must {{ read it as every type that implements the interface }}
-    example {{ `@throws(StoreError)` lists `NotFound` with 404 and `Conflict` with 409 when both implement `StoreError` }}
+  extended_errors: rule(system.docs_generator) {
+    while {{ `@throws` names an error that others extend }}
+    must {{ read it as that error and every error that extends it, each after the one it extends }}
+    example {{ `@throws(StoreError)` lists `StoreError` with 400, `NotFound` with 404 and `Conflict` with 409 when both extend `StoreError` }}
   }
 
   responses_shown: rule(system.docs_generator) {
-    must {{ show an op's responses as its success, with status 200 when it's bound to HTTP, and then each error it declares, with its `@status` }}
+    must {{ show an op's responses as its success, with status 200 when it's bound to HTTP, and then each error it declares, with its status }}
     then {{ an op with no [result type](#language.apis.responses.result_type) shows no success body }}
   }
 
   thrown_types_are_errors: rule(system.checker) {
-    if {{ `@throws` names a type that doesn't implement `Error` }}
+    if {{ `@throws` names a type that isn't an `error` }}
     must {{ report not an error at the name }}
   }
 
   status_on_errors: rule(system.linter) {
-    if {{ `@status` stands on a type that doesn't implement `Error`, or gives a code outside 400 to 599 }}
-    should {{ report status outside an error at the annotation }}
+    if {{ an error's status is a code outside 400 to 599 }}
+    should {{ report status outside an error at the status }}
   }
 
   transport_errors: rule(system.interpreter) {
@@ -56,14 +55,12 @@ responses: section {
   }
 
   errors: section {
-    @status(422)
     @display("Status outside an error")
-    @severity(warning)
-    status_misplaced: error("status") {
-      title = "@status({code}) stands on {type}, which isn't an error with a 4xx or 5xx code"
+    status_misplaced: error<warning>(422, id = "status") {
+      title = "{type} has the status {code}, which isn't a 4xx or 5xx code"
       code: String
       type: String
-      | A status code on a type no op can throw, or one that doesn't signal an error.
+      | A status code that doesn't signal an error.
       | Reported as [language.apis.responses.status_on_errors] says.
     }
   }

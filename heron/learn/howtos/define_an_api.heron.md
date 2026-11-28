@@ -5,7 +5,8 @@ one as a request and its response.
 
 <step id="declare_types">
 Declare the types the op takes and returns with `type`, and each error it can
-return as a type of its own with `@status` for its HTTP status.
+return with `error`, its HTTP status first, as `error(404)`, and its message as its
+`title`.
 </step>
 
 <step id="declare_the_op">
@@ -26,8 +27,8 @@ Pet: type {
   name: String
 }
 
-@status(404)
-PetNotFound: type {
+PetNotFound: error(404) {
+  title = "No pet has the id {id}."
   id: String
 }
 

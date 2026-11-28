@@ -8,13 +8,13 @@ declaring a lens of the same name.
 
 <example id="standard_lens_declarations" @display="The standard lenses">
 ```heron
-import = ["std/doc@1", "std/grammar@1", "std/docs@1"]
+import = ["std/doc@1", "std/types@1", "std/grammar@1", "std/docs@1"]
 
 user: lens {
   title = "User"
   default = true
   nav = LensNav.TASK
-  show = [docs.authored, docs.step, spec.goal, spec.nongoal, spec.example, spec.term, spec.command, spec.error]
+  show = [docs.authored, docs.step, spec.goal, spec.nongoal, spec.example, spec.term, spec.command, types.error]
   hide = [spec.rule, spec.condition, production]
   depth = 2
   prefix = ""

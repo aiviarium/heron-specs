@@ -74,9 +74,8 @@ links: section {
   }
 
   errors: section {
-    @status(422)
     @display("Unresolved short link")
-    unresolved_short_link: error("unresolved") {
+    unresolved_short_link: error(422, id = "unresolved") {
       title = "[{path}] names no node"
       path: String
       | A [short_link] whose name matches no node; the message ends with the closest name when one is close.

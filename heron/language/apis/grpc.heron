@@ -206,25 +206,19 @@ grpc: feature {
     grpc_code: term {{
       The [error code](#language.apis.rpc.rpc_code) of an error over gRPC and Connect: one of
       gRPC's canonical status codes but `OK`, from `std/proto`'s `Code` enum, the one its
-      `@status` [derives](#language.specifications.contract.codes.grpc_derived) or the one
+      status [derives](#language.specifications.contract.codes.grpc_derived) or the one
       `@status(NOT_FOUND)` of `std/proto` sets.
     }}
 
     error_status: rule {
       when {{ a method fails with an error it declares }}
-      must {{ answer with a gRPC status of the error's [code](#language.apis.grpc.status_codes.grpc_code), its message, and one detail: for a type, the type's own message, and for an `error` node, a `google.rpc.ErrorInfo` with the error's id as `reason`, the service's package as `domain` and its fields as `metadata` }}
+      must {{ answer with a gRPC status of the error's [code](#language.apis.grpc.status_codes.grpc_code), its message, and one detail: the error's own message, of its members, the inherited ones included }}
       then {{ a client reads which error it got from the detail, never from the message }}
     }
 
     connect_errors: rule {
       while {{ a service is served over Connect }}
       must {{ answer an error with the HTTP status of the [table](#heron.language.markup.components.table) and a JSON body of its Connect `code`, its `message` and its `details`, each with its `type`, its `value` and its fields as `debug` }}
-    }
-
-    uncoded_errors: rule(system.linter) {
-      if {{ an op bound to a [service](#language.apis.grpc.proto_service) throws a type that implements `Error` with neither `@status` nor a `@status` of `std/proto` }}
-      should {{ report uncoded gRPC error at the error }}
-      then {{ the docs show the error as `UNKNOWN`, the code a server sends for a failure it doesn't name }}
     }
   }
 
@@ -257,53 +251,47 @@ grpc: feature {
   }
 
   errors: section {
-    @status(422)
     @display("Proto outside a service")
-    proto_outside_service: error("proto") {
+    proto_outside_service: error(422, id = "proto") {
       title = "{op} carries @proto, but its api names no protobuf package"
       op: String
       | An op's `@proto` sets its method's options, which need the service its api's `@proto(package)` declares.
       | Reported as [language.apis.grpc.service.proto_ops] says.
     }
 
-    @status(422)
     @display("Proto argument misplaced")
-    proto_argument_misplaced: error("proto") {
+    proto_argument_misplaced: error(422, id = "proto") {
       title = "@proto on {kind} doesn't take {argument}"
       kind: String
       argument: String
       | Reported as [language.apis.grpc.service.proto_arguments] says.
     }
 
-    @status(422)
     @display("Invalid proto package")
-    invalid_proto_package: error("proto") {
+    invalid_proto_package: error(422, id = "proto") {
       title = "{package} isn't a protobuf package: write lower-case words joined by dots, as acme.parcels.v1"
       package: String
       | Reported as [language.apis.grpc.service.package_names] says.
     }
 
-    @status(422)
     @display("Stream with fields")
-    stream_with_fields: error("proto") {
+    stream_with_fields: error(422, id = "proto") {
       title = "{op} streams from the client, so {param} can only travel as @metadata"
       op: String
       param: String
       | Reported as [language.apis.grpc.messages.client_stream_alone] says.
     }
 
-    @status(422)
     @display("Mixed numbering")
-    mixed_numbering: error("field-number") {
+    mixed_numbering: error(422, id = "field-number") {
       title = "{message} numbers some fields with @field and not {field}: number all of them or none"
       message: String
       field: String
       | Reported as [language.apis.grpc.numbering.all_or_none] says.
     }
 
-    @status(422)
     @display("Number used twice")
-    duplicate_field_number: error("field-number") {
+    duplicate_field_number: error(422, id = "field-number") {
       title = "{field} has number {number}, which {other} already has in {message}"
       related = "the field that has it first"
       message: String
@@ -313,18 +301,16 @@ grpc: feature {
       | Reported as [language.apis.grpc.numbering.unique_numbers] says.
     }
 
-    @status(422)
     @display("Number out of range")
-    field_number_out_of_range: error("field-number") {
+    field_number_out_of_range: error(422, id = "field-number") {
       title = "{number} can't number {field}: use 1 to 536870911, outside 19000 to 19999"
       field: String
       number: String
       | Reported as [language.apis.grpc.numbering.number_range] says.
     }
 
-    @status(422)
     @display("Reserved number")
-    reserved_field_number: error("field-number") {
+    reserved_field_number: error(422, id = "field-number") {
       title = "{field} has number {number}, which {message} reserves"
       message: String
       field: String
@@ -332,23 +318,12 @@ grpc: feature {
       | Reported as [language.apis.grpc.numbering.reserved_numbers] says.
     }
 
-    @status(422)
     @display("No protobuf mapping")
-    no_proto_mapping: error("proto") {
+    no_proto_mapping: error(422, id = "proto") {
       title = "{type} has no protobuf form: {reason}"
       type: String
       reason: String
       | Reported as [language.apis.grpc.types.unmappable_types] says.
-    }
-
-    @status(422)
-    @display("Uncoded gRPC error")
-    @severity(warning)
-    uncoded_grpc_error: error("rpc-code") {
-      title = "{error} is thrown by {op}, a gRPC method, and has neither @status nor @proto.status: it's answered as UNKNOWN"
-      error: String
-      op: String
-      | Reported as [language.apis.grpc.status_codes.uncoded_errors] says.
     }
   }
 }

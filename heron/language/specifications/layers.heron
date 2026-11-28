@@ -103,7 +103,7 @@ layers: section {
     | glossary, the term's "used in" and the unlinked-term lint, never for the reference
     | graph. A rule is a leaf: it states one fact about its subject, the goals and qualities
     | it serves and the assumptions it relies on, and never references another rule, in its
-    | signature or its prose. An error takes no reference: it's a result, not a surface, so
+    | signature or its prose. An error takes no reference, only the error it extends as its parent: it's a result, not a surface, so
     | its prose links the rule that says when it's reported, and it never names who reports
     | it. `proves`, the reference from a test, lives in the implementation's project. The
     | annotations are core, with no import.
@@ -113,13 +113,14 @@ layers: section {
     | | `feature(…)`                                  | goals and qualities; actors                                            | what it serves; who it's for                     |
     | | `rule(subject?, …)`                           | at most one actor or part; goals and qualities; assumptions; features | its subject; what it serves; what it relies on; the features it joins |
     | | `constraint(…)`                               | goals and qualities; assumptions; actors and personas                 | what it serves; what it relies on; who asked     |
-    | | `usecase(actor, …)`                           | goals and qualities; assumptions                                       | what it serves; what it relies on                |
+    | | `usecase(…)`                                  | actors; goals and qualities; assumptions                               | its [primary actor](#heron.language.specifications.usecases.primary_actor), the first, and its secondary actors; what it serves; what it relies on |
     | | `goal(…)`                                     | actors and personas                                                    | who asked for it                                 |
+    | | `persona(…)`                                  | actors                                                                 | the actors it plays                              |
     | | `scenario(…)`, an outcome scenario            | one rule, use case, step or extension                                  | the case it describes                            |
     | | `scenario(…)`, a quality scenario             | the quality                                                            | what it measures                                 |
     | | `example(…)`                                  | one outcome scenario                                                   | the case it pins down                            |
     | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, constraints, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |
-    | | `@touch(…)` on a type, an enum, a union or an interface | the kinds in `spec.touchable`                                | what it carries out                              |
+    | | `@touch(…)` on a type, an enum, a union, an interface or an error | the kinds in `spec.touchable`                      | what it carries out                              |
     | | `@see(…)` on any node                         | any node but a term                                                    | what it's about                                  |
     | | `proves(…)`, in a project                     | any requirement, at a [revision](#heron.language.specifications.layers.revisions.revision) | what it proves                                   |
 
@@ -247,9 +248,8 @@ layers: section {
   }
 
   errors: section {
-    @status(422)
     @display("Reference points down")
-    points_down: error("layer") {
+    points_down: error(422, id = "layer") {
       title = "{name} is a {kind} in the {to} layer, and a {from} node can't reference a lower layer; link it from the lower node instead"
       name: String
       kind: String
@@ -259,9 +259,8 @@ layers: section {
       | Reported as [layers.references_point_up] says.
     }
 
-    @status(422)
     @display("Reference to a kind not taken")
-    wrong_reference: error("reference") {
+    wrong_reference: error(422, id = "reference") {
       title = "{name} is a {kind}, and a {from} references only {kinds}"
       name: String
       kind: String
@@ -270,9 +269,8 @@ layers: section {
       | Reported as [layers.references.reference_kinds] says, and on a kind with no list as "{name} is a {kind}, and @touch on a {from} takes only a rule, a constraint, a use case or its step, a part, a [lifecycle](#heron.language.specifications.lifecycles.lifecycle) or a transition", as [layers.references.touch_annotation] says. A term gets its own message, "{name} is a term, which is vocabulary: a {from} doesn't reference it; mention it in the prose", or "@see doesn't reference it" for a [soft reference](#heron.language.specifications.layers.references.soft_reference), as [layers.references.term_not_referenced] says.
     }
 
-    @status(422)
     @display("Two subjects")
-    two_subjects: error("subject") {
+    two_subjects: error(422, id = "subject") {
       title = "rule {name} binds {first} and {second}; a rule references at most one actor or part, its subject"
       name: String
       first: String
@@ -280,35 +278,31 @@ layers: section {
       | Reported as [layers.references.one_subject] says.
     }
 
-    @status(422)
     @display("Rule linking a rule")
-    rule_links_rule: error("rule-link") {
+    rule_links_rule: error(422, id = "rule-link") {
       title = "rule {name} links the rule {target}; a rule references no other rule, so link the term, part or section they share, or state the fact in the rule itself"
       name: String
       target: String
       | Reported as [layers.references.no_rule_to_rule] says.
     }
 
-    @status(422)
     @display("Reference listed twice")
-    listed_twice: error("reference") {
+    listed_twice: error(422, id = "reference") {
       title = "{name} is listed twice, in the constructor and in @touch; list it once"
       name: String
       | Reported as [layers.references.listed_twice] says.
     }
 
-    @status(422)
     @display("Reference cycle")
-    reference_cycle: error("cycle") {
+    reference_cycle: error(422, id = "cycle") {
       title = "{name} references itself through {path}"
       name: String
       path: String
       | Reported as [layers.references.references_acyclic] says.
     }
 
-    @status(422)
     @display("Revision below 1")
-    revision_below_one: error("type") {
+    revision_below_one: error(422, id = "type") {
       title = "a revision is a whole number from 1, not {value}"
       value: String
       | Reported as [layers.revisions.revision_positive] says.

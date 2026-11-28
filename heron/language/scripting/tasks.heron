@@ -193,17 +193,15 @@ tasks: section {
   errors: section {
     | `heron run` prints each of these on standard error after `heron run: `.
 
-    @status(400)
     @display("No task")
-    no_task: error("run") {
+    no_task: error(400, id = "run") {
       title = "no task {path}"
       path: String
       | Reported as [language.scripting.tasks.finding.no_such_task] says.
     }
 
-    @status(400)
     @display("Bad parameter")
-    bad_param: error("run") {
+    bad_param: error(400, id = "run") {
       title = "--{param} takes an Int, not \"{text}\""
       param: String
       text: String
@@ -213,9 +211,8 @@ tasks: section {
       | Reported as [language.scripting.tasks.params.bad_params] says.
     }
 
-    @status(400)
     @display("Needs a parameter")
-    needs_param: error("run") {
+    needs_param: error(400, id = "run") {
       title = "{task} needs --{param} ({type})"
       task: String
       param: String
@@ -223,34 +220,30 @@ tasks: section {
       | Reported as [language.scripting.tasks.params.missing_params_fail] says.
     }
 
-    @status(400)
     @display("Needs a cycle")
-    needs_cycle: error("run") {
+    needs_cycle: error(400, id = "run") {
       title = "@needs forms a cycle: {task} → … → {task}"
       task: String
       | Reported as [language.scripting.tasks.ordering.needs_cycle] says.
     }
 
-    @status(400)
     @display("Needs no task")
-    needs_non_task: error("run") {
+    needs_non_task: error(400, id = "run") {
       title = "{task} needs {path}, which is no task"
       task: String
       path: String
       | Reported as [language.scripting.tasks.ordering.needs_non_task] says.
     }
 
-    @status(409)
     @display("Not confirmed")
-    not_confirmed: error("run") {
+    not_confirmed: error(409, id = "run") {
       title = "{task} was not confirmed"
       task: String
       | Reported as [language.scripting.tasks.confirming.declined] says.
     }
 
-    @status(400)
     @display("Asks before it runs")
-    needs_yes: error("run") {
+    needs_yes: error(400, id = "run") {
       title = "{task} asks before it runs; pass --yes to run it without a terminal"
       task: String
       | Reported as [language.scripting.tasks.confirming.confirm_without_terminal] says.

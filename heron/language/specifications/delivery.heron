@@ -60,19 +60,16 @@ delivery: section {
   }
 
   errors: section {
-    @status(422)
     @display("Behaviour in a story")
-    behaviour_in_story: error("story") {
+    behaviour_in_story: error(422, id = "story") {
       title = "story {story} holds a {kind}; a story lists the spec items it adds or changes, which state the behaviour"
       story: String
       kind: String
       | Reported as [story_lists_items] says.
     }
 
-    @status(422)
     @display("Import outside uses")
-    @severity(warning)
-    import_outside_uses: error("component-uses") {
+    import_outside_uses: error<warning>(422, id = "component-uses") {
       title = "{component} imports {other}, which its uses doesn't list"
       component: String
       other: String

@@ -96,40 +96,34 @@ imports: section {
   }
 
   errors: section {
-    @status(422)
-    @severity(warning)
-    repeated_import: error("repeated-import") {
+    repeated_import: error<warning>(422, id = "repeated-import") {
       title = "{package} is already imported where this file is included, so it needs no import here"
       package: String
       | Reported as [language.core_format.imports.packages.repeated_import] says.
     }
 
-    @status(422)
-    unknown_package: error("import") {
+    unknown_package: error(422, id = "import") {
       title = "unknown package {name}"
       name: String
       | `std/nosuch@1`: no package of that name is built in or installed.
       | Reported as [language.core_format.imports.packages.package_versions] says.
     }
 
-    @status(422)
-    no_major: error("import") {
+    no_major: error(422, id = "import") {
       title = "{entry}: a package import names a major version, as in {entry}@1"
       entry: String
       | `std/doc`: the entry has no `@`.
       | Reported as [language.core_format.imports.packages.package_versions] says.
     }
 
-    @status(422)
-    bad_major: error("import") {
+    bad_major: error(422, id = "import") {
       title = "{entry}: the version after @ is a major version number"
       entry: String
       | `std/doc@x`: what follows `@` isn't a whole number.
       | Reported as [language.core_format.imports.packages.package_versions] says.
     }
 
-    @status(422)
-    wrong_major: error("import") {
+    wrong_major: error(422, id = "import") {
       title = "{name}@{major}: the package is version {version}"
       name: String
       major: String
@@ -138,8 +132,7 @@ imports: section {
       | Reported as [language.core_format.imports.packages.package_versions] says.
     }
 
-    @status(422)
-    not_installed: error("import") {
+    not_installed: error(422, id = "import") {
       title = "{entry}: packages from {source} are installed by `heron run setup`, and this one isn't installed yet"
       entry: String
       source: String
@@ -147,24 +140,21 @@ imports: section {
       | Reported as [language.core_format.imports.packages.lock_pins] says.
     }
 
-    @status(422)
-    no_such_import: error("import") {
+    no_such_import: error(422, id = "import") {
       title = "cannot import {path}: no such file"
       path: String
       | `./nofile.heron`: a file import whose file doesn't exist.
       | Reported as [language.core_format.imports.packages.file_imports] says.
     }
 
-    @status(422)
-    no_such_include: error("include") {
+    no_such_include: error(422, id = "include") {
       title = "cannot include {path}: no such file"
       path: String
       | An include entry whose file or folder doesn't exist.
       | Reported as [language.core_format.imports.includes.missing_include] says.
     }
 
-    @status(422)
-    import_cycle: error("import-cycle") {
+    import_cycle: error(422, id = "import-cycle") {
       title = "import cycle: {a} → {b} → {a}"
       a: String
       b: String

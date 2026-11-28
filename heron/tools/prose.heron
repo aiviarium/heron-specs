@@ -114,9 +114,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     errors: section {
-      @status(422)
-      @severity(warning)
-      vale_alert: error("Vale.‹check›") {
+      vale_alert: error<warning>(422, id = "Vale.‹check›") {
         title = "{vale_s_message}"
         vale_s_message: String
         | One alert, coded after its check, as `Vale.Vale.Spelling`, so `@lint(allow)` takes the code
@@ -124,10 +122,8 @@ prose: feature(tools.tools_agree, actors.author) {
         | Reported as [tools.prose.vale.alert_mapping] says.
       }
 
-      @status(422)
       @display("Vale failed")
-      @severity(warning)
-      vale_failed: error("Vale.Error") {
+      vale_failed: error<warning>(422, id = "Vale.Error") {
         title = "vale failed: {reason}"
         reason: String
         | Reported as [tools.prose.vale.vale_failure] says.

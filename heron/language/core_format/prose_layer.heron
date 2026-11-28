@@ -65,30 +65,26 @@ prose_layer: section {
   }
 
   errors: section {
-    @status(422)
-    broken_link: error("unresolved") {
+    broken_link: error(422, id = "unresolved") {
       title = "the link to #{path} doesn't resolve"
       path: String
       | Reported as [language.core_format.prose_layer.links_resolve], [language.markup.authored_pages.links.links_checked] and [language.markup.links.node_links_resolve] say.
     }
 
-    @status(422)
-    unknown_tag: error("unresolved") {
+    unknown_tag: error(422, id = "unresolved") {
       title = "unknown tag <{name}>: a tag names a kind in scope"
       name: String
       | Reported as [language.core_format.prose_layer.tags_name_kinds] and [language.markup.tags.tags_are_kinds] say.
     }
 
-    @status(422)
-    unknown_attribute: error("unknown-argument") {
+    unknown_attribute: error(422, id = "unknown-argument") {
       title = "<{kind}> takes no attribute {name}"
       kind: String
       name: String
       | Reported as [language.core_format.prose_layer.tags_name_kinds] and [language.markup.tags.attributes_are_arguments] say.
     }
 
-    @status(422)
-    heading_needs_kind: error("unresolved") {
+    heading_needs_kind: error(422, id = "unresolved") {
       title = "a heading needs a kind with heading = true in scope, such as section from std/doc"
       | Reported as [language.core_format.prose_layer.headings_need_a_kind] says.
     }

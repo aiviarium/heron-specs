@@ -30,12 +30,10 @@ generate(
   | come before the targets.
 
   | Exits 0 when: every target ran; unchanged files aren't rewritten.
-  @status(500)
-  exit_1: error("heron generate exit 1") {
+  exit_1: error(500, id = "heron generate exit 1") {
     title = "the tree doesn't check, a target has no adapter, or an adapter failed or returned a path outside the working folder"
   }
-  @status(400)
-  exit_2: error("heron generate exit 2") {
+  exit_2: error(400, id = "heron generate exit 2") {
     title = "an unknown option, an entry point whose path can't be resolved, or `--pack` with a target other than `agents`"
   }
 

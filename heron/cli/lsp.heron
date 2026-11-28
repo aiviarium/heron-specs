@@ -12,12 +12,10 @@ lsp(
   | them, and logs to standard error. What it serves is [the language server](#system.language_server).
 
   | Exits 0 when: the editor shut the server down.
-  @status(500)
-  exit_1: error("heron lsp exit 1") {
+  exit_1: error(500, id = "heron lsp exit 1") {
     title = "the connection failed"
   }
-  @status(400)
-  exit_2: error("heron lsp exit 2") {
+  exit_2: error(400, id = "heron lsp exit 2") {
     title = "an unknown option"
   }
 

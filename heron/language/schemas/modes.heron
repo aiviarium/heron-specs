@@ -50,9 +50,7 @@ modes: section {
   }
 
   errors: section {
-    @status(422)
-    @severity(warning)
-    wrong_mode_name: error("wrong-mode") {
+    wrong_mode_name: error<warning>(422, id = "wrong-mode") {
       title = "{name} isn't declared in {here}; it's declared in {mode}"
       name: String
       here: String
@@ -61,17 +59,13 @@ modes: section {
       | Reported as [language.schemas.modes.wrong_mode] says.
     }
 
-    @status(422)
-    @severity(warning)
-    structure_only_tag: error("tag-kind") {
+    structure_only_tag: error<warning>(422, id = "tag-kind") {
       title = "<{kind}> is a kind that stands only in structure, not as a tag"
       kind: String
       | Reported as [language.markup.tags.tag_names_a_kind] and [language.schemas.modes.structure_only] say.
     }
 
-    @status(422)
-    @severity(warning)
-    tag_not_a_kind: error("tag-kind") {
+    tag_not_a_kind: error<warning>(422, id = "tag-kind") {
       title = "<{path}> names {name}, which isn't a kind; a tag must name a kind in scope"
       path: String
       name: String

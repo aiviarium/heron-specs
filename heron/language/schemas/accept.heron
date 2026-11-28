@@ -49,9 +49,8 @@ accept: section {
   }
 
   errors: section {
-    @status(422)
     @display("Doesn't accept")
-    doesnt_accept: error("accept") {
+    doesnt_accept: error(422, id = "accept") {
       title = "{kind} doesn't accept {child_kind}; it accepts {kinds}"
       kind: String
       child_kind: String
@@ -60,8 +59,7 @@ accept: section {
       | Reported as [language.schemas.accept.unaccepted_child] and [language.specifications.lifecycles.transition_body] say.
     }
 
-    @status(422)
-    accepts_at_most: error("accept") {
+    accepts_at_most: error(422, id = "accept") {
       title = "{kind} accepts at most {n} {child_kind}"
       kind: String
       n: String
@@ -71,15 +69,13 @@ accept: section {
       | Reported as [language.schemas.accept.max_bound] says.
     }
 
-    @status(422)
-    takes_no_prose: error("accept") {
+    takes_no_prose: error(422, id = "accept") {
       title = "{kind} takes no prose"
       kind: String
       | Reported as [language.core_format.prose_layer.prose_needs_a_kind] and [language.schemas.accept.prose_and_code] say.
     }
 
-    @status(422)
-    takes_no_do_block: error("accept") {
+    takes_no_do_block: error(422, id = "accept") {
       title = "{kind} takes no do block"
       kind: String
       | Reported as [language.schemas.accept.prose_and_code] says.

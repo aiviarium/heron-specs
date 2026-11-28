@@ -4,8 +4,7 @@ http: feature {
   |
   | Its surface is declared in `std/http/package.heron`, whose types the API
   | reference renders; each export is specified where its behaviour is. The status an error is
-  | answered with, `@status`, is the core's, on a spec error and on a type that implements `Error`
-  | alike, as [Responses](#language.apis.responses.status_annotation) says.
+  | answered with is the error's own, its first argument, as [Responses](#language.apis.responses.error_status) says.
   |
   | | Export                                                | Specified in                                            |
   | | ----------------------------------------------------- | ------------------------------------------------------- |

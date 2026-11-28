@@ -65,8 +65,8 @@ point at when the wording itself must be covered.
 <must>give each feature a page of its own with its text, the goals, qualities and actors it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario, an example or a proof covers out of all of them, and the list of those none covers</must>
 </rule>
 
-<rule id="flags_on_features" refs="system.linter">
-<should>report flag placement at `<security>`, `<privacy>` or `<operations>` on anything but a feature</should>
+<rule id="flags_on_features" refs="system.checker">
+<must>report unknown flag at `<security>`, `<privacy>` or `<operations>` on anything but a feature</must>
 </rule>
 
 <rule id="terms_linked" refs="system.prose_linter">

@@ -26,17 +26,15 @@ conflicts: section {
   }
 
   errors: section {
-    @status(422)
-    declared_twice: error("conflict") {
+    declared_twice: error(422, id = "conflict") {
       title = "{name} is declared twice"
       related = "first declared here"
       name: String
       | A name declared twice in one scope.
-      | Reported as [language.core_format.nodes.declaring.declared_once] and [language.schemas.overloads.overloads_together] say.
+      | Reported as [language.core_format.nodes.declaring.declared_once] says.
     }
 
-    @status(422)
-    set_twice: error("conflict") {
+    set_twice: error(422, id = "conflict") {
       title = "{path} is set twice in one body"
       related = "set here first"
       path: String
@@ -44,8 +42,7 @@ conflicts: section {
       | Reported as [language.apis.examples.one_outcome_each] and [language.core_format.conflicts.set_once] say.
     }
 
-    @status(422)
-    set_in_two_files: error("conflict") {
+    set_in_two_files: error(422, id = "conflict") {
       title = "{path} is set in two files, and neither includes the other"
       related = "also set here"
       path: String
@@ -53,16 +50,14 @@ conflicts: section {
       | Reported as [language.core_format.conflicts.unordered_conflict] says.
     }
 
-    @status(422)
-    exported_twice: error("conflict") {
+    exported_twice: error(422, id = "conflict") {
       title = "two packages export {name}"
       name: String
       | A name exported by two packages.
       | Reported as [language.core_format.conflicts.set_once] says.
     }
 
-    @status(422)
-    exported_and_declared: error("conflict") {
+    exported_and_declared: error(422, id = "conflict") {
       title = "{name} is exported by {package} and also declared in this tree"
       related = "declared here"
       name: String

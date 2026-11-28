@@ -157,9 +157,8 @@ long_form: section {
   }
 
   errors: section {
-    @status(422)
     @display("Heading needs a name")
-    heading_needs_name: error("unnamed") {
+    heading_needs_name: error(422, id = "unnamed") {
       title = "the heading {text} declares a section and needs a {#name}"
       text: String
       | A heading in a [prose_file] without `{#name}`; its text is shown, never turned into a name.

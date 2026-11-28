@@ -26,9 +26,3 @@ One of several signatures of a kind, each a declaration of the same name marked
 <must>report the first signature's errors, as for a kind without [overloads](#language.schemas.overloads.overload)</must>
 <example>`badge(href = "x")` reports "badge takes no argument href"</example>
 </rule>
-
-<rule id="overloads_together" refs="actors.author">
-<must>flag every signature of an overloaded kind `<overload>`, and declare them in one package</must>
-A declaration without the flag is declared twice, which is a
-conflict.
-</rule>

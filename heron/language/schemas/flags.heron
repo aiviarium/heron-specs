@@ -1,21 +1,22 @@
 flags: section {
   | A package declares a flag with `flag(on, group)`. Where a flag may stand is the
   | declaring package's choice, made from its own side: `on` can name another package's
-  | kinds, valid wherever both are imported.
+  | kinds, valid wherever both are imported. A flag's `on` also places it in the [flag namespace](#language.core_format.nodes.flags.flag_namespace)
+  | of each kind it names, so flags of one name on different kinds never clash, and a
+  | flag keeps its plain name.
 
   declaring_flags: rule(system.checker) {
     must {{ make a flag known where it's declared or imported, by its name, as `slow: flag(on = [case])` makes `<slow>` }}
   }
 
-  flag_on: rule(system.linter) {
+  flag_on: rule(system.checker) {
     while {{ a flag is declared with `on`, a list of kinds and categories }}
-    should {{ report flag placement where it stands on a node whose kind is none of them and in none of the categories }}
-    while {{ the flag's `on` lists kinds or categories }}
+    must {{ resolve it only on a node whose kind is one of them or in one of the categories, so that on any other node its name is reported as an unknown flag }}
   }
 
-  flag_on_annotation: rule(system.linter) {
+  flag_on_annotation: rule(system.checker) {
     while {{ a flag's `on` names an annotation, as `raw: flag(on = [insert])` }}
-    should {{ report flag on annotation where it stands on any other annotation }}
+    must {{ resolve it only on that annotation, so that on any other annotation its name is reported as an unknown flag }}
   }
 
   flag_groups: rule(system.linter) {
@@ -24,9 +25,7 @@ flags: section {
   }
 
   errors: section {
-    @status(422)
-    @severity(warning)
-    flag_group_twice: error("flag-group") {
+    flag_group_twice: error<warning>(422, id = "flag-group") {
       title = "<{flag}> and <{other}> are both in the group {group}; a node carries one of them"
       flag: String
       other: String
@@ -34,28 +33,7 @@ flags: section {
       | Reported as [language.schemas.flags.flag_groups] says.
     }
 
-    @status(422)
-    @severity(warning)
-    flag_misplaced: error("flag-placement") {
-      title = "<{flag}> doesn't attach to {kind}; it attaches to {kinds}"
-      flag: String
-      kind: String
-      kinds: String
-      | Reported as [language.core_format.nodes.flags.flag_placement], [language.schemas.flags.flag_on] and [language.specifications.traceability.status_placement] say.
-    }
-
-    @status(422)
-    @severity(warning)
-    flag_misplaced_on_annotation: error("flag-placement") {
-      title = "<{flag}> doesn't attach to @{annotation}; it attaches to {kinds}"
-      flag: String
-      annotation: String
-      kinds: String
-      | Reported as [language.schemas.flags.flag_on_annotation] says.
-    }
-
-    @status(422)
-    not_a_flag: error("not-a-flag") {
+    not_a_flag: error(422, id = "not-a-flag") {
       title = "{name} is not a flag"
       name: String
       | A flag names something in scope that isn't a flag.

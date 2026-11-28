@@ -144,7 +144,7 @@ op_page: screen(route = "/<api>.<op>.html") {
 
     responses: region(tools.docs.screens.op_page.body.responses.responses_by_outcome, tools.docs.screens.op_page.body.responses.error_rule_once, tools.docs.screens.op_page.body.responses.streams_shown, tools.docs.screens.op_page.body.responses.errors_by_code) {
       responses_by_outcome: rule(system.docs_generator) {
-        must {{ list the success response first with status 200, then each error the op or its api throws, an interface by each type that implements it, with its `@status` and the rule or condition behind it }}
+        must {{ list the success response first with status 200, then each error the op or its api throws, followed by each error that extends it, with its status and the rule or condition behind it }}
       }
 
       error_rule_once: rule(system.docs_generator) {
@@ -222,7 +222,7 @@ op_page: screen(route = "/<api>.<op>.html") {
 
     error_bodies: rule(system.docs_generator) {
       while {{ an example's response is a [thrown error](#language.scripting.code.thrown_error) }}
-      must {{ answer it with the error's `@status` and a body of the error type's defaults }}
+      must {{ answer it with the error's status and a body of the error type's defaults }}
     }
   }
 }

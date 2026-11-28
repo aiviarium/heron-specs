@@ -39,9 +39,7 @@ from_markdown: section {
   }
 
   errors: section {
-    @status(422)
-    @severity(warning)
-    markdown_form: error("markdown-form") {
+    markdown_form: error<warning>(422, id = "markdown-form") {
       title = "{form} isn't markup here; use {instead}"
       form: String
       instead: String

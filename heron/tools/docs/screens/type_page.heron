@@ -15,7 +15,7 @@ type_page: screen(route = "/<type>.html", tools.docs.screens.type_page.type_card
     }
   }
 
-  fields: region(tools.docs.screens.type_page.fields.field_table, tools.docs.screens.type_page.fields.variants_listed) {
+  fields: region(tools.docs.screens.type_page.fields.field_table, tools.docs.screens.type_page.fields.variants_listed, tools.docs.screens.type_page.fields.error_facts) {
     | A bordered [table](#heron.language.markup.components.table) of the fields.
 
     field_table: rule(system.docs_generator) {
@@ -23,7 +23,12 @@ type_page: screen(route = "/<type>.html", tools.docs.screens.type_page.type_card
     }
 
     variants_listed: rule(system.docs_generator) {
-      must {{ list each variant of a union or value of an enum with its own docs, and the parameters of a [generic type](#language.data.types.generic_type) }}
+      must {{ list each variant of a union or value of an enum with its own docs, its tag the one the union's encoding uses, and the parameters of a [generic type](#language.data.types.generic_type) }}
+    }
+
+    error_facts: rule(system.docs_generator) {
+      while {{ the type is an [error type](#language.data.types.error_type) of a data model, one that stands in no kind's body }}
+      must {{ show its id, its status with its text, the error it extends, linked, and its title as facts, and its members with the inherited ones, each marked with the error it comes from }}
     }
   }
 

@@ -68,16 +68,14 @@ values: section {
   }
 
   errors: section {
-    @status(422)
-    missing_member: error("missing-argument") {
+    missing_member: error(422, id = "missing-argument") {
       title = "{type} needs the member {name}"
       type: String
       name: String
       | Reported as [language.data.values.required_members] says.
     }
 
-    @status(422)
-    out_of_range: error("type") {
+    out_of_range: error(422, id = "type") {
       title = "{value} doesn't fit {type}, which holds {min} to {max}"
       value: String
       type: String

@@ -29,7 +29,7 @@ values: section {
   enum_values: rule(system.checker) {
     while {{ an enum is expected }}
     must {{ accept the variant's path, its bare name, or a string naming it in any case, and report not a variant with the closest variant for a name or string that names none }}
-    example {{ `actor(role = AGENT)`, `actor(role = "agent")` and `<actor role="agent">`: the same variant }}
+    example {{ `@keys(case = Case.camel)`, `@keys(camel)` and `@keys("Camel")`: the same variant }}
   }
 
   strings_parsed_by_type: rule(system.checker) {
@@ -48,8 +48,7 @@ values: section {
   }
 
   errors: section {
-    @status(422)
-    wrong_type: error("type") {
+    wrong_type: error(422, id = "type") {
       title = "expected {type}, got {what}"
       type: String
       what: String
@@ -57,12 +56,11 @@ values: section {
       | Reported as [language.core_format.values.literal_types] and [language.data.typed_strings.other_literals] say.
     }
 
-    @status(422)
-    not_a_variant: error("type") {
+    not_a_variant: error(422, id = "type") {
       title = "{value} is not a value of {enum}"
       value: String
       enum: String
-      | ‹value› is written as the source has it, a string in quotes: `"robot" is not a value of ActorRole`.
+      | ‹value› is written as the source has it, a string in quotes: `"snake" is not a value of Case`.
       | Reported as [language.core_format.values.enum_values] says.
     }
   }

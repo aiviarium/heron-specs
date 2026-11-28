@@ -74,7 +74,7 @@ code: section {
 
     type_tests: rule(system.interpreter) {
       must {{ read `v is T` as true when `v`'s type is `T` or implements the interface `T`, when `T` is `Float` and `v` an `Int`, and when `T` is `Any` and `v` isn't null }}
-      example {{ `result.error is ProcessError` and `result.error is Error` are both true for a failed process }}
+      example {{ `result.error is ProcessError` is true for a failed process, and `result.error is RefundError` for an error that extends `RefundError` }}
     }
 
     enum_values: rule(system.interpreter) {
@@ -249,7 +249,7 @@ code: section {
     }
 
     declared_errors: rule(system.interpreter) {
-      must {{ throw only values of [error types](#language.data.types.error_type) a package declares, each implementing `Error` and named by the `@throws` of the func that throws it }}
+      must {{ throw only values of [error types](#language.data.types.error_type) a package declares, each named by the `@throws` of the func that throws it, itself or through an error it extends }}
       then {{ `result.error is FileError` checks where the package is imported, and is true at run time for the error `read` threw }}
       example {{ `std/process` declares `ProcessError`, `std/files` declares `FileError`, `std/json` declares `DecodeError` and `EncodeError`, and the prelude declares `ParseError` for conversions }}
     }
@@ -302,51 +302,45 @@ code: section {
     | A [code fault](#language.scripting.code.code_fault) ends the run with its message after `heron run: ‹task› failed: ` and the
     | position, and the run record keeps it as the run's error.
 
-    @status(500)
-    division_by_zero: error("fault") {
+    division_by_zero: error(500, id = "fault") {
       title = "division by zero"
       | Reported as [language.scripting.code.values.division_by_zero] says.
     }
 
-    @status(500)
     @display("Int overflow")
-    int_overflow: error("fault") {
+    int_overflow: error(500, id = "fault") {
       title = "{expression} overflows Int, a 64-bit integer"
       expression: String
       | `9223372036854775807 + 1`, `-(-9223372036854775808)` or a literal such as `99999999999999999999`: the expression or literal is named as written.
       | Reported as [language.scripting.code.values.int_overflow] says.
     }
 
-    @status(500)
     @display("Needs a Bool")
-    needs_bool: error("fault") {
+    needs_bool: error(500, id = "fault") {
       title = "{if_and_or_not} needs a Bool, got {type}"
       if_and_or_not: String
       type: String
       | Reported as [language.scripting.code.values.bools_only] says.
     }
 
-    @status(500)
     @display("Operator not defined")
-    operator_undefined: error("fault") {
+    operator_undefined: error(500, id = "fault") {
       title = "{type} {operator} {type} isn't defined"
       type: String
       operator: String
       | Reported as [language.scripting.code.values.operands] says.
     }
 
-    @status(500)
     @display("No capability")
-    no_capability: error("fault") {
+    no_capability: error(500, id = "fault") {
       title = "no processes can run here"
       | Or `no files can be read here`, `no files can be written here`, `no temporary files
       | can be made here` or `no clock is available to this run`.
       | Reported as [language.scripting.code.values.missing_capability] says.
     }
 
-    @status(500)
     @display("No member")
-    no_member: error("fault") {
+    no_member: error(500, id = "fault") {
       title = "{type} has no member {name}"
       type: String
       name: String
@@ -354,48 +348,42 @@ code: section {
       | Reported as [language.scripting.code.members.no_member] says.
     }
 
-    @status(500)
     @display("Already bound")
-    already_bound: error("fault") {
+    already_bound: error(500, id = "fault") {
       title = "{name} is already bound in this block; locals never change"
       name: String
       | Reported as [language.scripting.code.bindings.bound_once] says.
     }
 
-    @status(500)
     @display("Locals never change")
-    locals_never_change: error("fault") {
+    locals_never_change: error(500, id = "fault") {
       title = "{name} is a local, and locals never change; only a node's field can be set"
       name: String
       | Reported as [language.scripting.code.bindings.fields_not_locals] says.
     }
 
-    @status(500)
     @display("Not iterable")
-    not_iterable: error("fault") {
+    not_iterable: error(500, id = "fault") {
       title = "for iterates a list, a set or a map, not {type}"
       type: String
       | Reported as [language.scripting.code.control_flow.for_collections] says.
     }
 
-    @status(500)
     @display("Return inside an expression")
-    return_in_expression: error("fault") {
+    return_in_expression: error(500, id = "fault") {
       title = "return can't stand inside an expression"
       | Reported as [language.scripting.code.control_flow.return_in_expression] says.
     }
 
-    @status(500)
     @display("Calls itself")
-    calls_itself: error("fault") {
+    calls_itself: error(500, id = "fault") {
       title = "{name} calls itself; code has no recursion"
       name: String
       | Reported as [language.scripting.code.control_flow.no_recursion] says.
     }
 
-    @status(500)
     @display("Wrong arguments")
-    wrong_arguments: error("fault") {
+    wrong_arguments: error(500, id = "fault") {
       title = "{name} needs the argument {param}"
       name: String
       param: String
@@ -403,27 +391,24 @@ code: section {
       | Reported as [language.scripting.code.calls.argument_mismatch] and [language.scripting.tasks.ordering.needed_without_args] say.
     }
 
-    @status(500)
     @display("No implementation")
-    no_implementation: error("fault") {
+    no_implementation: error(500, id = "fault") {
       title = "{name} has no body and no implementation is registered for {path}"
       name: String
       path: String
       | Reported as [language.scripting.code.calls.bodiless_funcs] says.
     }
 
-    @status(500)
     @display("Can't be called")
-    not_callable: error("fault") {
+    not_callable: error(500, id = "fault") {
       title = "{path} can't be called: it is no func, task or type"
       path: String
       | Or `macro ‹name› is invoked in structure, not called from code`.
       | Reported as [language.scripting.code.calls.uncallable] says.
     }
 
-    @status(500)
     @display("Attempt takes one call")
-    attempt_arity: error("fault") {
+    attempt_arity: error(500, id = "fault") {
       title = "attempt takes one call"
       | Reported as [language.scripting.code.failures.attempt_one_call] says.
     }

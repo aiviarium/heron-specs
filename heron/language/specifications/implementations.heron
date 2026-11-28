@@ -72,18 +72,16 @@ implementations: section {
   }
 
   errors: section {
-    @status(422)
     @display("Sealed")
-    sealed_node: error("sealed") {
+    sealed_node: error(422, id = "sealed") {
       title = "{path} is in the sealed package {package}: nothing outside it may amend, scope or set into its nodes; import it and refer to them instead"
       path: String
       package: String
       | Reported as [language.specifications.implementations.sealed.sealed_locked] says.
     }
 
-    @status(422)
     @display("Spec content")
-    spec_content: error("project-mode") {
+    spec_content: error(422, id = "project-mode") {
       title = "{name} is a {kind}, which is spec content: this tree implements {spec}, so the spec's kinds belong in the spec package, and the project only refers to them"
       name: String
       kind: String
@@ -91,9 +89,8 @@ implementations: section {
       | Reported as [language.specifications.implementations.sealed.spec_kinds_in_spec] says.
     }
 
-    @status(422)
     @display("Spec version")
-    spec_version: error("version") {
+    spec_version: error(422, id = "version") {
       title = "implements {spec} at {at}, but the spec package is version {version}: at copies the spec version exactly"
       spec: String
       at: String
@@ -101,9 +98,8 @@ implementations: section {
       | Reported as [language.specifications.implementations.versions.spec_version_form] says.
     }
 
-    @status(422)
     @display("Project version")
-    project_version: error("version") {
+    project_version: error(422, id = "version") {
       title = "the project version {version} {reason}"
       version: String
       reason: String

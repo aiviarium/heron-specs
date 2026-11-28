@@ -33,12 +33,10 @@ run(
   | dashes, come before the task, and everything after the task is the task's parameters.
 
   | Exits 0 when: the task and everything it needs succeeded.
-  @status(500)
-  exit_1: error("heron run exit 1") {
+  exit_1: error(500, id = "heron run exit 1") {
     title = "the tree doesn't check, a task failed, or a confirmation was declined"
   }
-  @status(400)
-  exit_2: error("heron run exit 2") {
+  exit_2: error(400, id = "heron run exit 2") {
     title = "an unknown option, no task named, no such task, a parameter that's unknown, missing without a terminal or not of its type, an @needs cycle or a need that isn't a task, or a <confirm> task without a terminal or --yes"
   }
 

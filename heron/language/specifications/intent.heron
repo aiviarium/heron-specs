@@ -9,8 +9,8 @@ intent: section {
   | | Kind                   | Holds                                                                  |
   | | ---------------------- | ---------------------------------------------------------------------- |
   | | `goal(refs…, measure)` | what the product is for, with an optional measure of success; its references name the actors or personas who asked for it |
-  | | `actor(role)`          | a role that crosses the boundary: `PERSON`, the default, `SYSTEM` or `AGENT` |
-  | | `persona(plays)`       | an archetype of a person who plays an actor, with `goals` and `pains`   |
+  | | `actor<role>`          | a role that crosses the boundary, its role flag `<person>`, the default, `<system>` or `<agent>` |
+  | | `persona(refs…)`       | an archetype of a person, its references the actors it plays, with `goals` and `pains` |
   | | `nongoal`              | something the product could plausibly do and deliberately doesn't       |
   | | `assumption`           | what the spec relies on an actor or the environment to do               |
   | | `quality(measure)`     | a quality that matters most, measured by its quality scenarios          |
@@ -22,14 +22,15 @@ intent: section {
   }}
 
   actor_kind: term {{
-    `name: actor(role = ActorRole.SYSTEM) {{ … }}`, a role that crosses the system's
-    boundary: a person, another program or an agent. It's the one "who" of a spec: rules bind
-    actors and parts, use cases start from an actor, and personas play one.
+    `name: actor<system> {{ … }}`, a role that crosses the system's boundary: a person,
+    another program or an agent, as its role flag of the group `"role"` says. It's the one
+    "who" of a spec: rules bind actors and parts, use cases start from an actor, and personas
+    play one.
   }}
 
   persona_kind: term {{
-    `name: persona(plays = actor) {{ … }}`, an archetype of a person behind an actor, with
-    what they want and what gets in their way. It never adds a second list of who.
+    `name: persona(actor) {{ … }}`, an archetype of a person behind the actors it references,
+    with what they want and what gets in their way. It never adds a second list of who.
   }}
 
   nongoal_kind: term {{
@@ -52,13 +53,8 @@ intent: section {
     must {{ give `goal`, `actor`, `persona`, `nongoal`, `assumption` and `quality` the `INTENT` [layer](#language.specifications.layers.layer) }}
   }
 
-  persona_plays_actor: rule(system.checker) {
-    if {{ a persona's `plays` is missing or names a node that isn't an actor }}
-    must {{ report it as an error at the persona or at the reference }}
-  }
-
   actor_kinds: rule(system.checker) {
-    must {{ read an actor's `role` as `ActorRole.PERSON` when it's left out }}
+    must {{ read an actor's role from its role flag, `<person>`, `<system>` or `<agent>`, and an actor without one as a person }}
   }
 
   references_named_kind: rule(system.checker) {
@@ -98,9 +94,9 @@ intent: section {
     |
     | customer: actor {{ Someone who paid with the shop. }}
     |
-    | bank: actor(role = ActorRole.SYSTEM) {{ The card network that settles payments. }}
+    | bank: actor<system> {{ The card network that settles payments. }}
     |
-    | priya: persona(plays = customer) {{ Buys weekly, on her phone, between meetings. }}
+    | priya: persona(customer) {{ Buys weekly, on her phone, between meetings. }}
     |
     | no_cash_refunds: nongoal {{ Refunds in cash at a store. }}
     |
@@ -108,17 +104,5 @@ intent: section {
     |
     | responsive: quality(measure = "Pages answer within a second.") {{ The shop feels instant. }}
     | ```
-  }
-
-  errors: section {
-    @status(422)
-    @display("Not an actor")
-    not_an_actor: error("type") {
-      title = "{name} is a {kind}, not an actor"
-      name: String
-      kind: String
-      | A reference that must name an actor naming another kind of node; any `Ref(kind)` is checked the same way.
-      | Reported as [persona_plays_actor] and [references_named_kind] say.
-    }
   }
 }

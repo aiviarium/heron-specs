@@ -57,7 +57,7 @@ with the kind's own arguments, then a body of `accept` entries and typed members
 <rule id="required_params_first" refs="system.checker">
 <if>a kind's or an annotation's declaration lists a required parameter after an optional or a variadic one</if>
 <must>report "required parameter ‹name› follows ‹earlier›; declare required parameters first" at the parameter, coded `param-order`, so every node can give its required arguments positionally</must>
-<example>`usecase(actor: Ref(actor), level?: UseCaseLevel): kind` takes `usecase(customer, level = USER)`, and `usecase(level?: UseCaseLevel, actor: Ref(actor)): kind` is reported</example>
+<example>`persona(plays: Ref(actor), since?: String): kind` takes `persona(customer, since = "2024")`, and `persona(since?: String, plays: Ref(actor)): kind` is reported</example>
 </rule>
 
 <rule id="kind_fields" refs="system.checker">

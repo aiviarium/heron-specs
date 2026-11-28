@@ -194,34 +194,30 @@ requirements: section {
   }
 
   errors: section {
-    @status(422)
     @display("Instead under a positive strength")
-    instead_positive: error("instead") {
+    instead_positive: error(422, id = "instead") {
       title = "instead stands only under a negative strength, and {strength} is positive"
       strength: String
       | An `instead` in a rule whose strength is `must`, `should` or `may`; with no strength, the title ends "`must_not` or `should_not`".
       | Reported as [instead_only_negative] says.
     }
 
-    @status(422)
     @display("Constraint without a rationale")
-    constraint_without_reason: error("missing-rationale") {
+    constraint_without_reason: error(422, id = "missing-rationale") {
       title = "constraint {name} needs a rationale, its reason from outside the solution"
       name: String
       | Reported as [constraint_reason] says.
     }
 
-    @status(422)
     @display("Where without an optional feature")
-    where_without_feature: error("where") {
+    where_without_feature: error(422, id = "where") {
       title = "where in {name} links no optional feature; it names the optional feature the requirement applies with, and a state is written with while"
       name: String
       | Reported as [where_links_feature] says.
     }
 
-    @status(422)
     @display("Scenario of no form")
-    scenario_form: error("scenario") {
+    scenario_form: error(422, id = "scenario") {
       title = "scenario {name} {problem}"
       name: String
       problem: String

@@ -87,10 +87,8 @@ projects: section {
   }
 
   errors: section {
-    @status(422)
     @display("Undeclared dependency")
-    @severity(warning)
-    undeclared_dependency: error("project-dependency") {
+    undeclared_dependency: error<warning>(422, id = "project-dependency") {
       title = "{project} uses {other} without naming it in depends_on"
       project: String
       other: String
@@ -98,10 +96,8 @@ projects: section {
       | Reported as [language.specifications.projects.undeclared_dependency] says.
     }
 
-    @status(422)
     @display("Unversioned change")
-    @severity(warning)
-    unversioned_change: error("project-version") {
+    unversioned_change: error<warning>(422, id = "project-version") {
       title = "the public surface of {project} changed without a version change"
       project: String
       | A change to what callers rely on that no release records.

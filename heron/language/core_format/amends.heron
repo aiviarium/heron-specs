@@ -38,8 +38,7 @@ amends: section {
   }
 
   errors: section {
-    @status(422)
-    no_field: error("unknown-field") {
+    no_field: error(422, id = "unknown-field") {
       title = "{node} (a {kind}) has no field {name}"
       node: String
       kind: String

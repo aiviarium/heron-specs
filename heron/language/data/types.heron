@@ -1,7 +1,7 @@
 @display("Types, enums and unions")
 types: section {
-  | `std/types` declares the kinds data is modelled with: `type`, `enum`, `union` and
-  | `interface`, with errors as types that implement `Error`. [The refunds model](#language.data.types.data_types) shows
+  | `std/types` declares the kinds data is modelled with: `type`, `enum`, `union`,
+  | `interface` and `error`. [The refunds model](#language.data.types.data_types) shows
   | each of them. How a package declares kinds of its own is under [schemas](#language.schemas.extending_types).
 
   type_kind: term {{
@@ -18,10 +18,18 @@ types: section {
   }}
 
   error_type: term {{
-    An ordinary type that implements `Error`, the interface from `std/types` that brings
-    `message: String`. Groups of errors are interfaces that implement `Error`, such as
-    `RefundError: interface(Error)`, and a concrete error implements one or more of them:
-    `RefundWindowExpired: type(RefundError)`.
+    A type declared with `error`, the kind of `std/types` for one problem a product
+    reports: `RefundError: error(422) { … }`, its HTTP status first, with its message as
+    its `title` and the values it carries as members. It's a type like any other, valid
+    wherever a type is, as a member's type, a parameter's, in `List(…)`, in a union, as a
+    result or as an example's `throws`. The [contract](#language.specifications.contract.error_kind) gives its identity and
+    codes.
+  }}
+
+  error_extension: term {{
+    An error that extends another, its parent, with `error(RefundError, 404)`, or
+    `error(extends = RefundError)`: it's a case of the parent, its subtype. An error has
+    one parent at most, and a parent is an error a node may raise itself, as any other.
   }}
 
   generic_type: term {{
@@ -32,9 +40,23 @@ types: section {
   }}
 
   union_kind: term {{
-    A tagged union with named variants. Each variant name is the stable tag a format
-    encodes: the `oneof` field, the JSON discriminator value or the XML element. A bare
-    `A | B` stays untagged, for members a value already tells apart, like `String | Int`.
+    A union of types, each value one of its variants. A variant is written positionally,
+    `union(Card, BankTransfer)`, its [tag](#language.data.types.variant_tag) derived from the type's name, or in the body
+    as `name: Type`, its tag the name; the two forms mix in one union. A union is tagged
+    unless it's `<untagged>`.
+  }}
+
+  variant_tag: term {{
+    The name a format encodes a union's variant by: the `oneof` field, the JSON
+    discriminator value or the XML element. A positional variant's tag is its type's name
+    in snake case, `bank_transfer` for `BankTransfer`, and a body variant's tag is its
+    name, which stays when the type is renamed.
+  }}
+
+  untagged_union: term {{
+    A union whose values carry no [tag](#language.data.types.variant_tag), told apart by their shape alone:
+    `union<untagged>(String, Int)`, which `String | Int` is short for. Its body names are
+    labels for the docs only, never on the wire.
   }}
 
   interface_kind: term {{
@@ -65,15 +87,50 @@ types: section {
     must {{ check a type argument against its parameter's guard, and the members of `Page(Refund)` with `T` read as `Refund` }}
   }
 
-  only_errors_thrown: rule(system.checker) {
-    if {{ a type that doesn't implement `Error` is thrown or named in `@throws` }}
-    must {{ report not an error }}
-    then {{ `@throws(RefundError)` covers every type that implements it, and a caught error is matched by type, `result.error.is(RefundWindowExpired)` }}
-  }
-
   errors_never_enums: rule(system.checker) {
     must_not {{ accept an enum as an error, in `@throws` or a `throw` }}
     instead {{ report not an error, since an error carries a message and an enum variant doesn't }}
+  }
+
+  error_inheritance: rule(system.checker) {
+    must {{ give an error that extends another its parent's status, override annotations, severity flag, `title`, `related` message and members, each where it doesn't set its own, and its own `id` and `status_text`, its name and its id when it leaves them out }}
+    example {{ `RefundWindowExpired: error(RefundError) { captured_at: Timestamp }` keeps the status 422 of `RefundError`, its member `payment_id` and its severity, and adds a member }}
+  }
+
+  throws_covers_extensions: rule(system.checker) {
+    must {{ read an error named in `@throws`, or held by a command, as that error and every error that extends it, directly or through others }}
+    then {{ `@throws(RefundError)` covers `RefundWindowExpired` and `PaymentNotFound`, and a caught error is matched by its type or a parent's, as `result.error is RefundError` }}
+  }
+
+  extends_acyclic: rule(system.checker) {
+    if {{ an error extends itself, directly or through the errors it extends }}
+    must {{ report extends cycle at the error }}
+  }
+
+  members_kept: rule(system.checker) {
+    if {{ an error declares a member it inherits with another type }}
+    must {{ report retyped member at the member }}
+    then {{ an error restates an inherited member only with its type, to give it a default or docs of its own, and never removes one }}
+  }
+
+  errors_flattened: rule(system.generator) {
+    must {{ generate an error as a record of its members, the inherited ones included after its own, with its id, status and message as the error's own data beside them }}
+    then {{ a format without inheritance sees an ordinary type }}
+  }
+
+  derived_tags: rule(system.checker) {
+    while {{ a union is tagged }}
+    if {{ a positional variant's type has no plain name to derive a [tag](#language.data.types.variant_tag) from, as `List(String)`, or two variants have one tag }}
+    must {{ report tag not derivable or duplicate tag at the variant }}
+  }
+
+  distinct_variants: rule(system.checker) {
+    if {{ a union lists one type twice positionally }}
+    must {{ report duplicate variant at the second }}
+  }
+
+  stable_tags: rule(actors.author) {
+    should {{ write a variant in a union's body, `name: Type`, where its [tag](#language.data.types.variant_tag) must stay the same when its type is renamed }}
   }
 
   structural_satisfaction: rule(system.checker) {
@@ -88,7 +145,7 @@ types: section {
   }
 
   interfaces_for_all_variants: rule(system.checker) {
-    while {{ an enum or a union implements an interface }}
+    while {{ an enum implements an interface }}
     must {{ check the interface against every variant }}
   }
 
@@ -103,15 +160,55 @@ types: section {
   }
 
   errors: section {
-    @status(422)
-    not_an_error: error("type") {
-      title = "{type} can't be thrown: it doesn't implement Error"
+    not_an_error: error(422, id = "type") {
+      title = "{type} can't be thrown: it isn't an error"
       type: String
-      | Reported as [language.apis.responses.thrown_types_are_errors], [language.data.types.errors_never_enums] and [language.data.types.only_errors_thrown] say.
+      | Reported as [language.apis.responses.thrown_types_are_errors] and [language.data.types.errors_never_enums] say.
     }
 
-    @status(422)
-    restate_member: error("conflict") {
+    @display("Extends cycle")
+    extends_cycle: error(422, id = "extends") {
+      title = "error {error} extends itself: {cycle}"
+      error: String
+      cycle: String
+      | Reported as [language.data.types.extends_acyclic] says.
+    }
+
+    @display("Retyped member")
+    retyped_member: error(422, id = "retyped-member") {
+      title = "{error}.{member} is {type}, but {parent} declares it {inherited}; an error keeps the type of a member it inherits"
+      error: String
+      member: String
+      type: String
+      parent: String
+      inherited: String
+      | Reported as [language.data.types.members_kept] says.
+    }
+
+    @display("Tag not derivable")
+    tag_not_derivable: error(422, id = "union") {
+      title = "{variant} has no name to derive its tag from; give it one in the body, as name: {variant}"
+      variant: String
+      | Reported as [language.data.types.derived_tags] says.
+    }
+
+    @display("Duplicate tag")
+    duplicate_tag: error(422, id = "union") {
+      title = "two variants of {union} have the tag {tag}"
+      union: String
+      tag: String
+      | Reported as [language.data.types.derived_tags] says.
+    }
+
+    @display("Duplicate variant")
+    duplicate_variant: error(422, id = "union") {
+      title = "{variant} is a variant of {union} twice"
+      variant: String
+      union: String
+      | Reported as [language.data.types.distinct_variants] says.
+    }
+
+    restate_member: error(422, id = "conflict") {
       title = "{type} gets {member} from both {a} and {b}; restate it"
       type: String
       member: String
@@ -143,24 +240,23 @@ types: section {
     | }
     |
     | /// Everything a refund request can be refused with.
-    | RefundError: interface(Error)
-    |
-    | // One error, with one status: its gRPC code, FAILED_PRECONDITION, derives from it.
-    | @status(422)
-    | RefundWindowExpired: type(RefundError) {
-    |   message: String = "The 30-day refund window has passed."
-    |   captured_at: Timestamp
-    | }
-    |
-    | @status(404)
-    | PaymentNotFound: type(RefundError) {
-    |   message: String = "No payment exists with this id."
+    | RefundError: error(422) {
+    |   title = "The refund of payment {payment_id} was refused."
     |   payment_id: String
     | }
     |
-    | PaymentMethod: union {
-    |   card: Card
-    |   bank: BankTransfer
+    | // One error, with one status: its gRPC code, FAILED_PRECONDITION, derives from it.
+    | RefundWindowExpired: error(RefundError) {
+    |   title = "The 30-day refund window of payment {payment_id} closed on {captured_at}."
+    |   captured_at: Timestamp
+    | }
+    |
+    | PaymentNotFound: error(RefundError, 404) {
+    |   title = "No payment exists with the id {payment_id}."
+    | }
+    |
+    | // Tagged card, bank_transfer and wallet; the wallet's tag stays if Wallet is renamed.
+    | PaymentMethod: union(Card, BankTransfer) {
     |   /// Paid out of the customer's balance.
     |   wallet: Wallet
     | }

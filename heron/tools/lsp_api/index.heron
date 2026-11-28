@@ -1,6 +1,6 @@
 // The language server's own methods, beyond the language server protocol's,
 // described as JSON-RPC with std/jsonrpc: the api, its types and its errors.
-import = ["std/types@1", "std/jsonrpc@1"]
+import = ["std/jsonrpc@1"]
 
 | The requests [the language server](#system.language_server) answers beyond the language
 | server protocol's own, described as the JSON-RPC methods they are, with the protocol's
@@ -83,9 +83,8 @@ SourceText: type {
 }
 
 errors: section {
-  @status(404)
   @code(-32602)
-  no_file: error("lsp.NO_FILE") {
+  no_file: error(404, id = "lsp.NO_FILE") {
     title = "no file {uri}"
     uri: String
     | An invalid-parameters error: the URI names no open document, loaded file or file on disk.

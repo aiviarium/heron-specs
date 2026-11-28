@@ -66,10 +66,6 @@ A file that holds one concern of its folder, as one section, one feature or one 
 <then>the tools are marked `@lens(developer)`, and the guide, a file, carries `@lens(explore)` on its section</then>
 </rule>
 
-<rule id="page_depth" refs="actors.author">
-<must>set `docs { depth = 3 }` in the spec's [entry point](#language.core_format.files.entry_point), so the third level of sections gets pages of its own</must>
-</rule>
-
 <rule id="folder_names" refs="actors.author">
 <must>name a folder with lower-case words joined by underscores</must>
 <then>the folder's name is a valid scope name, the start of every path below it</then>
@@ -100,7 +96,7 @@ renderer can read it. Prose carries context and reasons, never a behaviour on it
 | A measured quality                | a `quality` and a quality `scenario(quality)` with its `measure`     |
 | A subcommand                      | a `command`, its parameters its arguments and `@option`s, with its errors |
 | Syntax                            | a `grammar` of `production` and `token` nodes, from `std/grammar`   |
-| A problem the product reports     | an `error` with its id, title, members, `@status` and a link to its rule |
+| A problem the product reports     | an `error` with its status, id, title, members and a link to its rule |
 | A screen                          | a `screen` of nested `region` nodes                                 |
 | An example a reader can run       | an `example` with a complete code block                             |
 
@@ -138,7 +134,7 @@ run up or across the [layers](#heron.language.specifications.layers.layer) and n
 
 <rule id="required_is_parameter" refs="actors.author">
 <must>declare a required property as a parameter and never as an annotation, with the required parameters first, so a node can give them positionally</must>
-<example>`usecase(customer, level = USER)` gives the required `actor` first, and `error("refund.WINDOW_EXPIRED")` its id</example>
+<example>`error(409, id = "refund.WINDOW_EXPIRED")` gives the required status first, positionally, and the optional id by name</example>
 </rule>
 
 <rule id="diagnostics_section" refs="actors.author">

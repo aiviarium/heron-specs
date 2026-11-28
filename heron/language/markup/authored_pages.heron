@@ -117,9 +117,8 @@ authored_pages: section {
   }
 
   errors: section {
-    @status(422)
     @display("Example doesn't check")
-    example_fails: error("example") {
+    example_fails: error(422, id = "example") {
       title = "the example {path} doesn't check: {message} (line {line})"
       path: String
       message: String

@@ -90,9 +90,8 @@ icons: section {
   }
 
   errors: section {
-    @status(422)
     @display("Unknown icon")
-    unknown_icon: error("icon") {
+    unknown_icon: error(422, id = "icon") {
       title = "no icon {name}{hint}"
       name: String
       hint: String
@@ -100,9 +99,8 @@ icons: section {
       | Reported as [tools.docs.icons.declaring.names_resolve] says.
     }
 
-    @status(422)
     @display("Unreadable icon")
-    bad_icon_svg: error("icon") {
+    bad_icon_svg: error(422, id = "icon") {
       title = "{name}: {reason}"
       name: String
       reason: String

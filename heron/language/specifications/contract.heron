@@ -17,7 +17,7 @@ contract: section {
   |
   | | Kind                                                   | Holds                                                         |
   | | ------------------------------------------------------ | ------------------------------------------------------------- |
-  | | `error(id)`, with `@status`, and `@severity` as a diagnostic | its `title`, with a `{name}` for each member, its members, `related`, a link to its rule, examples |
+  | | `error<severity>(status, id)`, or `error(parent, …)` | its `title`, with a `{name}` for each member, its members, `related`, a link to its rule, examples |
   | | `example(scenario)`                                     | one concrete case, exact inputs and outputs                    |
   | | `name(params): command(name)`                           | its errors, examples and subcommands                           |
   | | `screen(route)`                                        | regions, nested as the layout nests                            |
@@ -30,24 +30,27 @@ contract: section {
   }}
 
   error_kind: term {{
-    `@status(404) name: error("id") { title = "…" }`, one problem the product reports, with
-    one identity wherever it's reported: its id. Its `title` is the message, with a `{name}`
-    for each value it carries filled in where it happens, each a member of the error typed as
-    a record's is, as `payment: String`. Its prose links the rule that says when it's
-    reported, as `Reported as [late_rejected] says.`; it never names who reports it, which
-    comes from the rule's subject, the command holding it or a `@throws`. Its `@status` is its
-    one required [projection](#language.specifications.contract.error_projection), and
-    `@severity` says how serious it is as a diagnostic. These are core annotations, with no
-    import.
+    `name: error<warning>(409, id = "refund.WINDOW_EXPIRED") { title = "…" }`, one problem
+    the product reports, an [error type](#language.data.types.error_type) of `std/types`, with one identity wherever it's
+    reported: its id, the node's name when `id` is left out. Its status, the first argument,
+    is its one required [projection](#language.specifications.contract.error_projection). Its `title` is the message, with a
+    `{name}` for each value it carries filled in where it happens, each a member of the error
+    typed as a record's is, as `payment: String`. Its severity flag of the group
+    `"severity"`, `<warning>`, `<info>` or `<hint>`, says how serious it is as a diagnostic,
+    an error without one. Its prose links the rule that says when it's reported, as
+    `Reported as [late_rejected] says.`; it never names who reports it, which comes from the
+    rule's subject, the command holding it or a `@throws`. An error that [extends](#language.data.types.error_extension) another,
+    `name: error(parent) { … }`, takes what it doesn't set from its parent.
   }}
 
   error_projection: term {{
-    How one surface reports an error. Its `@status(code, text)`, the HTTP status, is the
-    one every error has: the [derived codes](#language.specifications.contract.codes.derived_code)
+    How one surface reports an error. Its status, the HTTP status, with its `status_text`, is
+    the one every error has: the [derived codes](#language.specifications.contract.codes.derived_code)
     of the other [surfaces](#heron.tools.docs.design_system.surfaces) follow from it, its gRPC and [Sparrow code](#heron.language.apis.sparrow.status_codes.sparrow_code), its JSON-RPC code and its
     exit status, and an override annotation sets one where the [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit:
-    `@proto.status`, `@sparrow.status`, `@jsonrpc.code` or `@exit`. As a diagnostic it's
-    reported with its `@severity` at its site, and on a screen at the field it's shown at.
+    `@proto.status`, `@sparrow.status`, `@jsonrpc.code` or `@exit`, which stand on errors
+    alone. As a diagnostic it's reported with its severity at its site, and on a screen at the
+    field it's shown at.
   }}
 
   example_kind: term {{
@@ -76,14 +79,19 @@ contract: section {
   }
 
   placeholders_declared: rule(system.checker) {
-    if {{ an error's `title` or `related` holds a `{name}` that no member of the error declares, or a member appears in neither }}
+    if {{ an error's `title` or `related` holds a `{name}` that no member of the error declares, its own or inherited, or a member it declares appears in neither }}
     must {{ report it as an error at the [placeholder](#heron.language.core_format.expressions.placeholder), or as a warning at the member }}
     then {{ every value a message carries is also given as data, so nobody parses the message }}
   }
 
   error_title_required: rule(system.checker) {
-    if {{ an error sets no `title` }}
+    if {{ a root error, one that extends no other, leaves out `title` }}
     must {{ report the missing field, as for any member declared without a default }}
+    then {{ an error that extends another inherits its parent's title when it sets none }}
+  }
+
+  error_severity: rule(system.checker) {
+    must {{ read an error's severity as a diagnostic from its severity flag, `<warning>`, `<info>` or `<hint>`, or else its parent's, and an error with neither as an error }}
   }
 
   one_identity: rule(system.checker) {
@@ -135,7 +143,7 @@ contract: section {
   }
 
   codes: section {
-    | An error's `@status` is its HTTP status, and the code it's reported with on every other
+    | An error's status is its HTTP status, and the code it's reported with on every other
     | surface is derived from it by the rules below, so an error states one code and every
     | binding agrees. Where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit, an override annotation of the surface
     | sets one: `@proto.status` for gRPC and Connect, `@sparrow.status` for Sparrow,
@@ -143,22 +151,23 @@ contract: section {
 
     derived_code: term {{
       The code an error is reported with on a surface that doesn't speak HTTP, derived from
-      its `@status`: its [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code), its Sparrow core status code, its JSON-RPC code or its exit
+      its status: its [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code), its Sparrow core status code, its JSON-RPC code or its exit
       status. Its effective code on a surface is the derived one, or the one an override
       annotation sets.
     }}
 
     status_text: rule {
-      must {{ read an error's `@status(code, text)` as its HTTP status and the text shown beside it, the error's id where `text` is left out }}
-      example {{ `@status(404) no_such_file: error("server.NO_SUCH_FILE")` is shown as `404 server.NO_SUCH_FILE` }}
+      must {{ read an error's status and `status_text` as its HTTP status and the text shown beside it, the error's id where `status_text` is left out }}
+      example {{ `no_such_file: error(404, id = "server.NO_SUCH_FILE")` is shown as `404 server.NO_SUCH_FILE` }}
     }
 
     status_required: rule(system.checker) {
-      if {{ an error has no `@status` }}
-      must {{ report it as an error at the error }}
+      if {{ a root error, one that extends no other, leaves out its status }}
+      must {{ report the missing argument, as for any required parameter }}
+      then {{ an error that extends another inherits its parent's status when it gives none }}
     }
 
-    | | `@status`     | gRPC and Connect      | Sparrow               |
+    | | Status        | gRPC and Connect      | Sparrow               |
     | | ------------- | --------------------- | --------------------- |
     | | 400           | `INVALID_ARGUMENT`    | `invalid_argument`    |
     | | 401           | `UNAUTHENTICATED`     | `unauthenticated`     |
@@ -176,11 +185,11 @@ contract: section {
     | | anything else | `UNKNOWN`             | `unknown`             |
 
     grpc_derived: rule {
-      must {{ report an error over gRPC and Connect with the [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code) the [table](#heron.language.markup.components.table) gives its `@status`, and over Sparrow with the core status code of the same row, unless its `@proto.status` or `@sparrow.status` sets one }}
-      example {{ `@status(404)` is `NOT_FOUND` over gRPC and `not_found` over Sparrow, and `@status(422)` is `FAILED_PRECONDITION` and `failed_precondition` }}
+      must {{ report an error over gRPC and Connect with the [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code) the [table](#heron.language.markup.components.table) gives its status, and over Sparrow with the core status code of the same row, unless its `@proto.status` or `@sparrow.status` sets one }}
+      example {{ `error(404)` is `NOT_FOUND` over gRPC and `not_found` over Sparrow, and `error(422)` is `FAILED_PRECONDITION` and `failed_precondition` }}
     }
 
-    | | `@status`     | JSON-RPC code                        |
+    | | Status        | JSON-RPC code                        |
     | | ------------- | ------------------------------------ |
     | | 400 to 499    | -32000 − (status − 400), as -32004 for 404 |
     | | 501           | -32601, method not found             |
@@ -188,75 +197,61 @@ contract: section {
     | | anything else | -32603, internal error               |
 
     jsonrpc_derived: rule {
-      must {{ report an error over JSON-RPC with the code the [table](#heron.language.markup.components.table) gives its `@status`, unless its `@jsonrpc.code` sets one }}
-      example {{ `@status(404)` is -32004, `@status(429)` is -32029 and `@status(500)` is -32603 }}
+      must {{ report an error over JSON-RPC with the code the [table](#heron.language.markup.components.table) gives its status, unless its `@jsonrpc.code` sets one }}
+      example {{ `error(404)` is -32004, `error(429)` is -32029 and `error(500)` is -32603 }}
       then {{ a client error lands in the server range, -32000 to -32099, which JSON-RPC leaves to the server }}
     }
 
-    | | `@status`     | Exit status |
+    | | Status        | Exit status |
     | | ------------- | ----------- |
     | | 400           | 2, a usage error |
     | | anything else | 1, a failure     |
 
     exit_derived: rule {
-      must {{ end a command-line run that reports an error with the exit status the [table](#heron.language.markup.components.table) gives its `@status`, unless its `@exit` sets one }}
-      example {{ `@status(400)` exits 2 and `@status(422)` exits 1 }}
+      must {{ end a command-line run that reports an error with the exit status the [table](#heron.language.markup.components.table) gives its status, unless its `@exit` sets one }}
+      example {{ `error(400)` exits 2 and `error(422)` exits 1 }}
     }
 
     redundant_override: rule(system.linter) {
-      if {{ an override annotation, `@proto.status`, `@sparrow.status`, `@jsonrpc.code` or `@exit`, sets the code its error's `@status` derives }}
+      if {{ an override annotation, `@proto.status`, `@sparrow.status`, `@jsonrpc.code` or `@exit`, sets the code its error's status derives }}
       should {{ report redundant code at the annotation }}
       then {{ a fix offered with it removes the annotation }}
     }
 
     effective_codes_shown: rule(system.docs_generator) {
       must {{ show an error's status with its text, and its effective code on each surface that reports it, as a fact marked derived or explicit }}
-      example {{ an error with `@status(404)` thrown by an op bound to gRPC shows "gRPC `NOT_FOUND`, derived" }}
+      example {{ an error with the status 404 thrown by an op bound to gRPC shows "gRPC `NOT_FOUND`, derived" }}
     }
   }
 
   errors: section {
-    @status(422)
     @display("Placeholder not a member")
-    placeholder_not_field: error("placeholder") {
+    placeholder_not_field: error(422, id = "placeholder") {
       title = "{placeholder} in the title of {error} is no member of it; declare {placeholder} with its type, as {placeholder}: String"
       placeholder: String
       error: String
       | Reported as [placeholders_declared] says.
     }
 
-    @status(422)
     @display("Member not in the message")
-    @severity(warning)
-    member_unused: error("placeholder") {
+    member_unused: error<warning>(422, id = "placeholder") {
       title = "member {member} of {error} appears in neither its title nor its related message"
       member: String
       error: String
       | Reported as [placeholders_declared] says.
     }
 
-    @status(422)
-    @display("Error without a status")
-    missing_status: error("status") {
-      title = "error {error} has no @status; every error has one, which the codes of its other surfaces derive from"
-      error: String
-      | Reported as [codes.status_required] says.
-    }
-
-    @status(422)
     @display("Redundant code")
-    @severity(warning)
-    redundant_code: error("redundant-code") {
-      title = "{annotation} sets {code}, the code {error}'s @status derives; leave it out"
+    redundant_code: error<warning>(422, id = "redundant-code") {
+      title = "{annotation} sets {code}, the code {error}'s status derives; leave it out"
       annotation: String
       code: String
       error: String
       | Reported as [codes.redundant_override] says.
     }
 
-    @status(422)
     @display("Refines no outcome scenario")
-    refines_not_scenario: error("reference") {
+    refines_not_scenario: error(422, id = "reference") {
       title = "{name} is a quality scenario; an example pins down an outcome scenario"
       name: String
       | A reference to a node that's no scenario at all is reported as [layers.references.reference_kinds] says.
@@ -276,9 +271,8 @@ contract: section {
     |   must {{ reject the request }}
     | }
     |
-    | @status(422)
     | @exit(3)
-    | window_expired: error("refund.WINDOW_EXPIRED") {
+    | window_expired: error(422, id = "refund.WINDOW_EXPIRED") {
     |   title = "the refund window of payment {payment} closed on {closed}"
     |   payment: String
     |   closed: String

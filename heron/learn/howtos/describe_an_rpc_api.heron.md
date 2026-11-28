@@ -31,7 +31,7 @@ never changes the wire. Each method's [request](#language.apis.grpc.request_mess
 </step>
 
 <step id="give_errors_codes">
-Give each error its HTTP status, `@status(404)`: the code it travels with on every other
+Give each error its HTTP status, as `error(404)`: the code it travels with on every other
 binding is [derived](#language.specifications.contract.codes.derived_code) from it, as
 `NOT_FOUND` for gRPC and Connect and -32004 for JSON-RPC. Only where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't
 fit, override it with `@proto.status(…)` or `@jsonrpc.code(…)`. ${cli.lint.name} warns about
@@ -82,9 +82,8 @@ Parcel: type {
   status: String
 }
 
-@status(404)
-ParcelNotFound: type(Error) {
-  message: String = "No parcel has this id."
+ParcelNotFound: error(404) {
+  title = "No parcel has this id."
 }
 ```
 </example>

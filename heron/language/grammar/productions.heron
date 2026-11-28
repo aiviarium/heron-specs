@@ -72,7 +72,8 @@ productions: section {
     | call       = (expr ".")? name flags? args?
     | args       = "(" (arg ("," arg)* ","?)? ")"
     | arg        = expr | name "=" expr
-    | flags      = "<" name ("," name)* ">"                       // directly after a name or kind, no space
+    | flags      = "<" flag ("," flag)* ">"                       // directly after a name or kind, no space
+    | flag       = name ("." name)*                               // a plain or a qualified flag
     | params     = "(" param ("," param)* ","? ")"                // param: (doc | annotation)* value-or-declare
     | array      = "[" (expr ("," expr)* ","?)? "]"
     | map        = "{" (name "=" expr ("," | newline))* "}"       // in value position

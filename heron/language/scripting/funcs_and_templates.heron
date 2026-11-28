@@ -84,9 +84,8 @@ funcs_and_templates: section {
   }
 
   errors: section {
-    @status(500)
     @display("Emit outside a macro")
-    emit_outside: error("fault") {
+    emit_outside: error(500, id = "fault") {
       title = "emit(…) adds source only inside a macro"
       | Reported as [language.scripting.funcs_and_templates.macros.emit_outside_macro] says.
     }

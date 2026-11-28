@@ -1,6 +1,6 @@
 # Fixing a problem {#fixing}
 
-<usecase id="fix_a_diagnostic" actor="actors.author" success="A file of the tree with no problem left, and the Problems view no longer lists it." minimal="The file is unchanged, or changed only by the author's edits.">
+<usecase id="fix_a_diagnostic" refs="actors.author">
 The extension is installed and a folder of the tree is open.
 
 1. [system.editor_extension] underlines the problem the language server reported and lists it in the Problems view.
@@ -14,4 +14,8 @@ The extension is installed and a folder of the tree is open.
   [actors.author] edits the text by hand. Back to 4.
 - 3a. The problem is a Vale alert on a word:
   [actors.author] accepts the word in the vocabulary. Back to 4.
+
+<success>A file of the tree with no problem left, and the Problems view no longer lists it.</success>
+
+<minimal>The file is unchanged, or changed only by the author's edits.</minimal>
 </usecase>

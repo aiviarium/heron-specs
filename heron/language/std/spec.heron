@@ -11,12 +11,12 @@ spec: feature {
   | | ----------------------------------------------------------------------------- | --------------------------------------------------------- |
   | | `project`, `<external>`, `<shared>`, `Source`, `git`                          | [Projects](#language.specifications.projects)             |
   | | `Versioning`, `Bumps`, `FromSpec`, `Releases`                                 | [Projects](#language.specifications.projects)             |
-  | | `goal`, `ActorRole`, `actor`, `persona`, `nongoal`, `assumption`, `quality`   | [Intent](#language.specifications.intent)                 |
+  | | `goal`, `actor`, `<person>`, `<system>`, `<agent>`, `persona`, `nongoal`, `assumption`, `quality` | [Intent](#language.specifications.intent) |
   | | `feature`, `term`, `guidance`, `<security>`, `<privacy>`, `<operations>`      | [Features and context](#language.specifications.context)  |
   | | `rule`, `strength`, `condition`, `must` … `instead`, `rationale`, `constraint`, `part`, `touchable` | [Requirements](#language.specifications.requirements) |
   | | `scenario`, `given`                                                           | [Requirements](#language.specifications.requirements.scenario_kind) |
-  | | `usecase`, `UseCaseLevel`                                                     | [Use cases](#language.specifications.usecases)            |
-  | | `error`, `Severity`, `@status`, `@exit`, `@severity`, `example`, `command`, `@option`, `screen`, `region`, `<deprecated>` | [Contract](#language.specifications.contract) |
+  | | `usecase`, `<summary>`, `<user>`, `<subfunction>`, `success`, `minimal`       | [Use cases](#language.specifications.usecases)            |
+  | | `@exit`, `example`, `command`, `@option`, `screen`, `region`, `<deprecated>`  | [Contract](#language.specifications.contract)             |
   | | `@touch`, `@see`, `@rev`, `revised`                                           | [References](#language.specifications.layers.references)  |
   | | `states`, `transition`                                                        | [Lifecycles](#language.specifications.lifecycles)         |
   | | `open`                                                                        | [Open questions](#language.specifications.planning)       |
