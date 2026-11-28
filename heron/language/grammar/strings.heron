@@ -65,6 +65,12 @@ strings: section {
       must_not {{ read a field access or a further call after an insert's argument list }}
       instead {{ write anything longer as an expression insert, as `${f(x).name}` }}
     }
+
+    template_inserts: rule(system.parser) {
+      while {{ the file is a [template file](#language.core_format.files.template_file) }}
+      must {{ read an insert where a name, a segment of a path or a value stands as part of that path, with no arguments of its own, and the names and inserts of a segment with nothing between them as one segment }}
+      then {{ `rule($author)`, `${name}_count: Int` and `get_$name(@path id: Int): op(${name.pascal})` parse as the source they fill in, with no errors; in any other file they're errors }}
+    }
   }
 
   embedded: section {

@@ -2,7 +2,8 @@
 funcs_and_templates: section {
   | A func computes a value, a macro writes source, and a template is the string a macro
   | writes it from. [A func and a macro](#language.scripting.funcs_and_templates.scripting_example)
-  | shows one of each.
+  | shows one of each, and [a macro from a template file](#language.scripting.funcs_and_templates.source_example) a macro whose template is
+  | a file of its own.
 
   func_kind: term {{
     A logical function, the prelude's `func`, with the same signature shape as an op:
@@ -14,13 +15,15 @@ funcs_and_templates: section {
 
   macro_kind: term {{
     The prelude's `macro`: source produced from a [template](#language.scripting.funcs_and_templates.macro_template),
-    `= (heron)"""…"""`. A macro that branches or loops takes a `do` body and calls
-    `emit(…)` for each piece.
+    `= (heron)"""…"""`, or from the [template file](#language.core_format.files.template_file) its `source` names,
+    `macro(source = "./kinds.macro.heron")`, for a template too large to write inline.
+    A macro that branches or loops takes a `do` body and calls `emit(…)` for each piece.
   }}
 
   macro_template: term {{
     A quoted string, usually a `heron` [embedded string](#language.grammar.strings.embedded.embedded_string),
-    whose `$name` and `${expr}` inserts are filled from a macro's arguments.
+    or the whole of a [template file](#language.core_format.files.template_file), whose `$name` and `${expr}` inserts
+    are filled from a macro's arguments.
   }}
 
   evaluation: term {{
@@ -52,6 +55,26 @@ funcs_and_templates: section {
     template_expansion: rule(system.interpreter) {
       must {{ produce a template macro's source by filling its template from the arguments, with the template's shared indentation removed as any multi-line string's is }}
       example {{ `resource_ops(name = "pet_category", path = "/categories")` writes `list_pet_categorys(@query cursor?: String): op(Page(PetCategory))` from `list_${name}s(…): op(Page(${name.pascal}))` }}
+    }
+
+    macro_forms: rule(system.checker) {
+      if {{ a macro has more than one of a `source`, an `=` template and a `do` body, or none of them }}
+      must {{ report macro forms at the macro's declaration }}
+    }
+
+    source_template: rule(system.interpreter) {
+      must {{ produce a macro's source from the [template file](#language.core_format.files.template_file) its `source` names as from a template written inline: the whole file is what the string would hold between its quotes, filled and trimmed the same way }}
+      example {{ `rule($author)` in `kinds.macro.heron` writes `rule(actors.author)` for `authoring.kinds(author = actors.author)`, as it would inside `(heron)"""…"""` }}
+    }
+
+    source_at_load: rule(system.checker) {
+      must {{ read a macro's [template file](#language.core_format.files.template_file) with the tree's other files, at the path its `source` gives relative to the file that declares the macro, so expanding it reads no file }}
+      then {{ a [template file](#language.core_format.files.template_file) that two macros name is read once and serves both }}
+    }
+
+    source_errors: rule(system.checker) {
+      if {{ a macro's `source` isn't a plain string, names a file that isn't a [template file](#language.core_format.files.template_file), or names one that can't be read }}
+      must {{ report source not plain, source not a [template file](#language.core_format.files.template_file) or no source file at the `source` argument }}
     }
 
     reference_arguments: rule(system.interpreter) {
@@ -95,6 +118,31 @@ funcs_and_templates: section {
       title = "emit(…) adds source only inside a macro"
       | Reported as [language.scripting.funcs_and_templates.macros.emit_outside_macro] says.
     }
+
+    macro_forms: error(422, id = "macro") {
+      title = "macro {name} takes exactly one of a source, a template and a do body"
+      name: String
+      | Reported as [language.scripting.funcs_and_templates.macros.macro_forms] says.
+    }
+
+    source_not_plain: error(422, id = "macro-source") {
+      title = "the source of macro {name} is a plain string"
+      name: String
+      | Reported as [language.scripting.funcs_and_templates.macros.source_errors] says.
+    }
+
+    source_not_template: error(422, id = "macro-source") {
+      title = "the source of macro {name} is a template file, whose name ends in .macro.heron"
+      name: String
+      | Reported as [language.scripting.funcs_and_templates.macros.source_errors] says.
+    }
+
+    no_source_file: error(422, id = "macro-source") {
+      title = "cannot read {path}, the source of macro {name}: no such file"
+      path: String
+      name: String
+      | Reported as [language.scripting.funcs_and_templates.macros.source_errors] says.
+    }
   }
 
   @display("A func and a macro")
@@ -117,6 +165,29 @@ funcs_and_templates: section {
     | store: api {
     |   resource_ops(name = "category", path = "/categories")
     | }
+    | ```
+  }
+
+  @display("A macro from a template file")
+  source_example: example {
+    | ```heron
+    | import = ["std/types@1", "std/http@1"]
+    |
+    | // The template is the whole of resource_ops.macro.heron, beside this file.
+    | resource_ops(name: String, path: String): macro(source = "./resource_ops.macro.heron")
+    |
+    | store: api {
+    |   resource_ops(name = "category", path = "/categories")
+    | }
+    | ```
+    |
+    | ```macro.heron
+    | // resource_ops.macro.heron
+    | @http<get>("$path")
+    | list_${name}s(@query cursor?: String): op(Page(${name.pascal}))
+    |
+    | @http<get>("$path/:id")
+    | get_$name(@path id: Int): op(${name.pascal})
     | ```
   }
 }

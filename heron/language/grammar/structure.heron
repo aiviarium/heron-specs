@@ -180,7 +180,7 @@ structure: section {
     Doc: production(language.grammar.structure.lines.doc_lines_attach) {{ DocLine* }}
     DocLine: production {{ DocPrefix Inline* }}
     Annotation: production(language.grammar.structure.lines.annotation_lines) {{ At Path Flags? Args? }}
-    Path: production(language.grammar.structure.member_shapes.paths) {{ Ident* StringLit* }}
+    Path: production(language.grammar.structure.member_shapes.paths, language.grammar.strings.inserts.template_inserts) {{ Ident* StringLit* Insert* }}
     Flags: production(language.grammar.structure.member_shapes.flag_lists) {{ FlagOpen Ident* Comma* FlagClose }}
     /// Inputs that callers and cases supply.
     Params: production(language.grammar.structure.member_shapes.params_or_args) {{ LParen Param* Comma* RParen }}

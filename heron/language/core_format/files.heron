@@ -1,11 +1,18 @@
 files: section {
   | A tree is read from one file, its [entry point](#language.core_format.files.entry_point), and the files it reaches through
   | `include`. Packages and helper files reached through `import` are seen but aren't part
-  | of the tree.
+  | of the tree, and a [template file](#language.core_format.files.template_file) belongs to the macro that names it.
 
   heron_file: term {{
     A file in the core format, ending in `.heron`, whose root is structure. A file ending
-    in `.heron.md` is a [prose file](#language.core_format.prose_layer.prose_file) instead.
+    in `.heron.md` is a [prose file](#language.core_format.prose_layer.prose_file) instead, and one ending in `.macro.heron` a
+    [template file](#language.core_format.files.template_file).
+  }}
+
+  template_file: term {{
+    A file ending in `.macro.heron` that a macro names as its `source`: the whole file is the
+    macro's [template](#language.scripting.funcs_and_templates.macro_template), as `kinds.macro.heron` for `kinds(author: Ref(actor)): macro(source = "./kinds.macro.heron")`.
+    It isn't a file of the tree on its own: its nodes join a tree only where the macro is invoked.
   }}
 
   entry_point: term {{
@@ -25,7 +32,14 @@ files: section {
   }
 
   file_kinds: rule(system.checker) {
-    must {{ read a file ending in `.heron.md` as a [prose file](#language.core_format.prose_layer.prose_file) and any other file as structure }}
+    must {{ read a file ending in `.heron.md` as a [prose file](#language.core_format.prose_layer.prose_file), a file ending in `.macro.heron` as a [template file](#language.core_format.files.template_file) and any other file as structure }}
+    then {{ an editor tells a [template file](#language.core_format.files.template_file) from a tree file by its name alone, since a template's inserts stand where a tree file can't hold them }}
+  }
+
+  template_files_apart: rule(system.checker) {
+    if {{ `include` names a [template file](#language.core_format.files.template_file), or one is given as the [entry point](#language.core_format.files.entry_point) }}
+    must {{ report not a tree file, and read nothing from it into the tree }}
+    then {{ a pattern in `include` matches no [template file](#language.core_format.files.template_file), so `./*.heron` takes a folder's tree files and leaves the rest to their macros }}
   }
 
   entry_from_folder: rule(system.checker) {
@@ -44,7 +58,7 @@ files: section {
   }
 
   unreachable_file: rule(system.linter) {
-    if {{ a `.heron` file in the project is reached by no [entry point](#language.core_format.files.entry_point) }}
+    if {{ a `.heron` file in the project is reached by no [entry point](#language.core_format.files.entry_point), through `include` or a macro's `source` }}
     should {{ report unreachable file, since nothing checks it }}
   }
 
@@ -87,6 +101,14 @@ files: section {
       title = "{directive} entries are plain strings"
       directive: String
       | Reported as [language.core_format.files.directives] says.
+    }
+
+    not_a_tree_file: error(422, id = "template-file") {
+      title = "{file} is a template file: only a macro's source names it, and it's never {use}"
+      file: String
+      use: String
+      | ‹use› is `included` for an `include` entry, or `a tree's entry point`.
+      | Reported as [language.core_format.files.template_files_apart] says.
     }
 
     unreachable_file: error<warning>(422, id = "unreachable-file") {
