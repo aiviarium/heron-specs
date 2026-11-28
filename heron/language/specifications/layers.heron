@@ -9,7 +9,7 @@ layers: section {
   | | [Layer](#heron.language.specifications.layers.layer)           | Says                                           | Core kinds                                                     |
   | | --------------- | ---------------------------------------------- | -------------------------------------------------------------- |
   | | `INTENT`        | why the product exists, who it's for, what for | `goal`, `actor`, `persona`, `nongoal`, `assumption`, `quality`  |
-  | | `SPECIFICATION` | what must hold, from outside, in domain words  | `rule`, `constraint`, `part`, `term`, `scenario`, `usecase`     |
+  | | `SPECIFICATION` | what must hold, from outside, in domain words  | `rule`, `part`, `term`, `scenario`, `usecase`                   |
   | | `CONTRACT`      | the exact technical contract                   | `op` and `api`, `command`, `screen`, `error`, `example`, types  |
   |
   | References run up or across: a lower node names the higher node it exists for, and the docs
@@ -112,7 +112,6 @@ layers: section {
     | | --------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------ |
     | | `feature(…)`                                  | `motivation`: goals and qualities; actors; assumptions                 | what it serves; who it's for; what it relies on  |
     | | `rule(subject?, …)`                           | at most one actor or part; `motivation`; assumptions; features         | its subject; what it serves; what it relies on; the features it joins |
-    | | `constraint(…)`                               | `motivation`; assumptions; actors                                      | what it serves; what it relies on; who asked     |
     | | `usecase(…)`                                  | actors; `motivation`; assumptions                                      | its [primary actor](#heron.language.specifications.usecases.primary_actor), the first, and its secondary actors; what it serves; what it relies on |
     | | `goal(…)`                                     | actors and personas                                                    | who asked for it                                 |
     | | `persona(…)`                                  | actors                                                                 | the actors it plays                              |
@@ -120,7 +119,7 @@ layers: section {
     | | `scenario(…)`, a quality scenario             | the quality                                                            | what it measures                                 |
     | | `story(…)`, in a project                      | `motivation`                                                           | what it advances                                 |
     | | `example(…)`                                  | one outcome scenario                                                   | the case it pins down                            |
-    | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, constraints, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |
+    | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |
     | | `@touch(…)` on a type, an enum, a union, an interface or an error | the kinds in `spec.touchable`                      | what it carries out                              |
     | | `@see(…)` on any node                         | any node but a term                                                    | what it's about                                  |
     | | `proves(…)`, in a project                     | any requirement, at a [revision](#heron.language.specifications.layers.revisions.revision) | what it proves                                   |
@@ -142,10 +141,10 @@ layers: section {
       may name. A kind that extends another takes its list unless it declares its own, so a
       custom kind can widen or narrow what its nodes reference. `std/spec` declares
       `touchable`, the category of the spec kinds a contract surface carries out, which its
-      `rule`, `constraint`, `usecase`, `part`, `states` and `transition` join, and which
+      `rule`, `usecase`, `part`, `states` and `transition` join, and which
       `std/types`'s ops and apis and `std/grammar`'s kinds reference; and
       [motivation](#language.specifications.intent.motivation), the category `goal` and
-      `quality` join, which its feature, rule, constraint and use case and `std/project`'s
+      `quality` join, which its feature, rule and use case and `std/project`'s
       story reference. The docs and the language server show a category on a list by its
       name, linked to it, never as the kinds in it.
     }}
@@ -199,7 +198,7 @@ layers: section {
     }
 
     area_goals: rule(system.checker) {
-      while {{ a rule, a constraint or a use case references no goal or quality }}
+      while {{ a rule or a use case references no goal or quality }}
       must {{ read it as serving the goals declared in the nearest section above it that declares any, the package's own included }}
       then {{ an area that opens with its goals motivates the requirements in it, and a requirement references a goal of its own only where it serves another }}
     }
@@ -211,7 +210,7 @@ layers: section {
     | of its proofs need a second look.
 
     revision: term {{
-      A requirement's `@rev(n)`, a whole number from 1, the default: on a rule, a constraint,
+      A requirement's `@rev(n)`, a whole number from 1, the default: on a rule,
       a scenario, a use case, a contract entry or an error.
     }}
 
@@ -271,7 +270,7 @@ layers: section {
       kind: String
       from: String
       kinds: String
-      | Reported as [layers.references.reference_kinds] says, and on a kind with no list as "{name} is a {kind}, and @touch on a {from} takes only a rule, a constraint, a use case or its step, a part, a [lifecycle](#heron.language.specifications.lifecycles.lifecycle) or a transition", as [layers.references.touch_annotation] says. A term gets its own message, "{name} is a term, which is vocabulary: a {from} doesn't reference it; mention it in the prose", or "@see doesn't reference it" for a [soft reference](#heron.language.specifications.layers.references.soft_reference), as [layers.references.term_not_referenced] says.
+      | Reported as [layers.references.reference_kinds] says, and on a kind with no list as "{name} is a {kind}, and @touch on a {from} takes only a rule, a use case or its step, a part, a [lifecycle](#heron.language.specifications.lifecycles.lifecycle) or a transition", as [layers.references.touch_annotation] says. A term gets its own message, "{name} is a term, which is vocabulary: a {from} doesn't reference it; mention it in the prose", or "@see doesn't reference it" for a [soft reference](#heron.language.specifications.layers.references.soft_reference), as [layers.references.term_not_referenced] says.
     }
 
     @display("Two subjects")

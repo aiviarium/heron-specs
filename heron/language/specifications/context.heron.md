@@ -46,7 +46,7 @@ point at when the wording itself must be covered.
 </term>
 
 <rule id="feature_members" refs="system.checker">
-<must>count among a feature's requirements the rules, constraints, use cases, scenarios and [lifecycles](#language.specifications.lifecycles.lifecycle) it holds, at any depth outside a nested feature, and the rules anywhere that reference it</must>
+<must>count among a feature's requirements the rules, use cases, scenarios and [lifecycles](#language.specifications.lifecycles.lifecycle) it holds, at any depth outside a nested feature, and the rules anywhere that reference it</must>
 <then>a rule of the checker in the docs feature that references the security feature counts in both</then>
 </rule>
 

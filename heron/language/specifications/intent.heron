@@ -16,18 +16,18 @@ intent: section {
   | | `quality(measure)`     | a quality that matters most, measured by its quality scenarios          |
   |
   | Goals and qualities are the [motivation](#language.specifications.intent.motivation) of the
-  | requirements: a feature, a rule, a constraint, a use case or a story references the goals and
+  | requirements: a feature, a rule, a use case or a story references the goals and
   | qualities it serves through the category they join.
 
   goal_kind: term {{
     `name: goal(refs…, measure = "…") {{ … }}`, an outcome the product is for, in the words of
     the people it's for, with no solution in it. A reference to an actor or a persona names who
-    asked for it. Rules, use cases and constraints reference the goals they serve.
+    asked for it. Rules and use cases reference the goals they serve.
   }}
 
   motivation: term {{
     `motivation`, the category of `std/spec` that `goal` and `quality` join: why a requirement
-    exists. A feature, a rule, a constraint, a use case and a story list it among the kinds
+    exists. A feature, a rule, a use case and a story list it among the kinds
     they reference, so each takes a goal or a quality, and a kind of another package that joins
     it, wherever it takes one.
   }}
@@ -51,7 +51,7 @@ intent: section {
 
   assumption_kind: term {{
     `name: assumption {{ … }}`, what the spec relies on an actor or the environment to do,
-    such as an operator keeping a clock in sync. A rule, a constraint or a use case that depends on it
+    such as an operator keeping a clock in sync. A rule or a use case that depends on it
     references it.
   }}
 
@@ -79,7 +79,7 @@ intent: section {
   }
 
   goal_measure_shown: rule(system.docs_generator) {
-    must {{ show a goal's measure and the actors or personas who asked for it under its text, and below them the [derived lists](#heron.language.specifications.layers.derived_list) of the rules, use cases, constraints and scenarios that serve it }}
+    must {{ show a goal's measure and the actors or personas who asked for it under its text, and below them the [derived lists](#heron.language.specifications.layers.derived_list) of the rules, use cases and scenarios that serve it }}
   }
 
   actor_view: rule(system.docs_generator) {
@@ -87,7 +87,7 @@ intent: section {
   }
 
   stakeholders_as_source: rule(actors.author) {
-    must {{ name who asked for a goal by referencing its actor or persona, and who asked for a constraint by referencing its actor, or, where none is declared for them, in its prose, and declare no node only to name them }}
+    must {{ name who asked for a goal by referencing its actor or persona, or, where none is declared for them, in its prose, and declare no node only to name them }}
   }
 
   product_intent_on_top: rule(actors.author) {

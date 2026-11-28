@@ -174,7 +174,7 @@ quality_checks: section {
 
     @display("Design word")
     design_word: error<warning>(422, id = "Spec.DesignWord") {
-      title = "\"{word}\" is a design word in the {layer} layer; say what's observable, or write a constraint with its reason"
+      title = "\"{word}\" is a design word in the {layer} layer; say what's observable, or declare it as a term"
       word: String
       layer: String
       | Reported as [language.specifications.quality_checks.design_words] says.

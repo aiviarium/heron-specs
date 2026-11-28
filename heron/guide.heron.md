@@ -92,7 +92,7 @@ renderer can read it. Prose carries context and reasons, never a behaviour on it
 | Who crosses the boundary          | an `actor`, once, at the package top                                |
 | What's deliberately left out      | a `nongoal`                                                         |
 | A behaviour                       | a `rule(subject, goal)` with one strength and its conditions        |
-| A limit with an outside reason    | a `constraint` with its `rationale`                                 |
+| A limit with an outside reason    | a `rule` with its `rationale`                                       |
 | A party inside that rules bind    | a `part`, at the package top                                        |
 | A [lifecycle](#language.specifications.lifecycles.lifecycle)                       | `states` and `transition`                                           |
 | A word                            | a `term`, once, where its domain is                                 |

@@ -23,7 +23,7 @@ user: lens {
 developer: lens {
   title = "Developer"
   nav = LensNav.TOPIC
-  summarize = [spec.rule, spec.constraint, spec.guidance]
+  summarize = [spec.rule, spec.guidance]
   prefix = "dev"
 }
 

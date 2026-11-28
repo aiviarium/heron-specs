@@ -120,7 +120,7 @@ goals and actors, then what the product guarantees, then the exact surface.
 </rule>
 
 <rule id="requirement_form" refs="system.docs_generator">
-<must>write a rule, a constraint or a quality as its strength's keyword first, then its sentence with its conditions in the order `where`, `while`, `when` and `if`, its subject and its behaviour, as the docs' sentence reads; then each `then`, `instead` and example as a line of its own after its kind's name; then a line of its references, each a link after the word its kind gives it: `by` its subject, `serves` its goals and qualities, `relies on` its assumptions, `asked by` its actors and `joins` the features it references</must>
+<must>write a rule or a quality as its strength's keyword first, then its sentence with its conditions in the order `where`, `while`, `when` and `if`, its subject and its behaviour, as the docs' sentence reads; then each `then`, `instead` and example as a line of its own after its kind's name; then a line of its references, each a link after the word its kind gives it: `by` its subject, `serves` its goals and qualities, `relies on` its assumptions and `joins` the features it references</must>
 <example>`must: If two fields of a message, or two values of an enum, have one number, the checker must report number used twice at the second.`</example>
 </rule>
 

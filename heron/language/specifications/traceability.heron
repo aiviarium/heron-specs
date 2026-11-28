@@ -84,7 +84,7 @@ traceability: section {
     | | Gap                                                        | Reported by          | As        |
     | | ---------------------------------------------------------- | -------------------- | --------- |
     | | a goal or quality nothing serves                           | `heron lint`         | warning   |
-    | | a rule or use case that references no goal or quality, in no area with goals, other than a constraint | `heron lint` | warning |
+    | | a rule or use case that references no goal or quality, in no area with goals, and a rule with no rationale either | `heron lint` | warning |
     | | an entry that implements nothing, or an error whose prose links no rule and that no command or op holds or throws | `heron lint` | warning |
     | | a `Fails.` extension that no error's prose links           | `heron lint`         | warning   |
     | | a rule or step about the boundary that no entry implements and no error links | the [gap report](#heron.language.specifications.traceability.gap_report) | listed |
@@ -93,12 +93,12 @@ traceability: section {
     | | a reference that points down                               | `heron check`        | error     |
 
     unserved_goal: rule(system.linter) {
-      if {{ no rule, constraint, use case or scenario serves a goal or a quality, directly or through a rule derived from one that does }}
+      if {{ no rule, use case or scenario serves a goal or a quality, directly or through a rule derived from one that does }}
       should {{ report the goal as served by nothing }}
     }
 
     unmotivated_requirement: rule(system.linter) {
-      if {{ a rule or a use case references no goal or quality, the [features](#language.specifications.context.feature_kind) it belongs to reference none, none is declared in the sections above it, and it isn't a constraint }}
+      if {{ a rule or a use case references no goal or quality, the [features](#language.specifications.context.feature_kind) it belongs to reference none, none is declared in the sections above it, and, for a rule, it has no [rationale](#language.specifications.requirements.rationale_kind) }}
       should {{ report unmotivated requirement at it }}
     }
 
@@ -151,7 +151,7 @@ traceability: section {
 
     @display("Unmotivated requirement")
     unmotivated: error<warning>(422, id = "Spec.Unmotivated") {
-      title = "{name} serves no goal; reference a goal or a quality in its signature, or make it a constraint with its reason"
+      title = "{name} serves no goal; reference a goal or a quality, or give it a rationale"
       name: String
       | Reported as [language.specifications.traceability.gaps.unmotivated_requirement] says.
     }

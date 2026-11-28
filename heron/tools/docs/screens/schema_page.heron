@@ -8,7 +8,7 @@ schema_page: screen(route = "/_schema.html", tools.docs.screens.schema_page.one_
 
     tree_shown: rule(system.docs_generator) {
       must {{ show the [containment tree](#tools.docs.reference.containment_tree) as nested lists that open in place, its top two levels open, each kind and category with what it holds where the tree first meets it, and wherever it's met again by its name alone, without what it holds: a kind linked to its page, a category to that first place; the kinds a kind accepts by name that join a category it accepts, or that are more than half of one category's kinds and two or more, stand under that category's name }}
-      example {{ a file's `section` holds `block`, whose `feature` holds `block` again by its name alone and whose `rule` holds `strength`, `condition`, `rationale` and `example`; `constraint`, met after `rule`, holds `strength` and `condition` by their names alone, each linking the place under `rule` that lists `must` … `should_not` and `where` … `instead` }}
+      example {{ a file's `section` holds `block`, whose `feature` holds `block` again by its name alone and whose `rule` holds `strength`, `condition`, `rationale` and `example`; `transition`, met after `rule`, holds `condition` by its name alone, linking the place under `rule` that lists `where` … `instead` }}
     }
 
     tree_entries: rule(system.docs_generator) {

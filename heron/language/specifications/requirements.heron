@@ -1,7 +1,7 @@
 requirements: section {
   | The specification [layer](#heron.language.specifications.layers.layer) says what must hold of the product, from outside, in its own
-  | words, [feature](#language.specifications.context.feature_kind) by feature. A rule states one behaviour of one subject, a constraint limits the solution for a
-  | stated reason, a part names a party inside the boundary that rules bind, and a scenario
+  | words, [feature](#language.specifications.context.feature_kind) by feature. A rule states one behaviour of one subject, or a limit on the solution with
+  | its reason, a part names a party inside the boundary that rules bind, and a scenario
   | illustrates a rule with a case or measures a quality. Use cases, with their own notation,
   | are [the next section](#language.specifications.usecases). Every one is a node,
   | `name: kind(refs…)`, and references up to what it serves.
@@ -26,8 +26,8 @@ requirements: section {
   | | `instead` | under a negative strength only, the intended alternative | at most one     |
   |
   | A rule with no condition always holds. An exception is a state: `while` with the state in
-  | which the rule applies, or a rule of its own for the exceptional case. A rule or a
-  | constraint may say why it holds in one `rationale`.
+  | which the rule applies, or a rule of its own for the exceptional case. A rule may say
+  | why it holds in one `rationale`.
 
   rule_kind: term {{
     `name: rule(refs…) { … }`, one behaviour in one strength node and the conditions that say
@@ -36,6 +36,8 @@ requirements: section {
     beyond the one it stands in, each by the kind it names; the terms it uses are linked in its
     prose. A `rationale {{ … }}` says in one line why it
     holds, and `@rev` is its [revision](#heron.language.specifications.layers.revisions.revision).
+    A limit on the solution with a reason from outside it, such as a regulation or a platform
+    the product must run on, is a rule too, with that reason as its rationale.
   }}
 
   rule_strength: term {{
@@ -60,15 +62,6 @@ requirements: section {
     it with `@touch`.
   }}
 
-  constraint_kind: term {{
-    `name: constraint(refs…) { must {{ … }} rationale {{ … }} }`, a limit on the solution with
-    a reason from outside it, its rationale, such as a regulation or a platform the product
-    must run on: the one requirement that needs no goal to serve. Its references name the goals
-    and qualities it serves, its [motivation](#language.specifications.intent.motivation), the
-    assumptions it relies on and the actors who asked for it; a persona who asked for it is
-    named in its prose.
-  }}
-
   part_kind: term {{
     `name: part {{ … }}`, a party inside the boundary that rules bind, named by the role it
     plays as seen from outside: what it reads, answers and reports. It's no architecture: how a
@@ -84,13 +77,13 @@ requirements: section {
   }}
 
   rationale_kind: term {{
-    `rationale {{ … }}` in a rule or a constraint, `<rationale>…</rationale>` in an element: in
-    one line, why it holds, at most one. It's the one way a requirement says why; a
-    constraint has one always.
+    `rationale {{ … }}` in a rule, `<rationale>…</rationale>` in an element: in
+    one line, why it holds, at most one. It's the one way a requirement says why, and it
+    motivates a rule that references no goal or quality.
   }}
 
   spec_layer: rule(system.checker) {
-    must {{ give `feature`, `rule`, `constraint`, `part`, `term`, `scenario`, `usecase`, `states` and `transition` the `SPECIFICATION` [layer](#language.specifications.layers.layer) }}
+    must {{ give `feature`, `rule`, `part`, `term`, `scenario`, `usecase`, `states` and `transition` the `SPECIFICATION` [layer](#language.specifications.layers.layer) }}
   }
 
   one_strength: rule(system.checker) {
@@ -115,13 +108,8 @@ requirements: section {
     then {{ it checks clean and renders as its text, with no sentence built from nodes }}
   }
 
-  constraint_reason: rule(system.checker) {
-    if {{ a [constraint](#spec.constraint) has no `rationale`, or an empty one }}
-    must {{ report it as an error at the constraint }}
-  }
-
   where_links_feature: rule(system.checker) {
-    if {{ the text of a [rule](#spec.rule)'s or a [constraint](#spec.constraint)'s `where` links no [optional feature](#language.specifications.context.optional_feature) }}
+    if {{ the text of a [rule](#spec.rule)'s `where` links no [optional feature](#language.specifications.context.optional_feature) }}
     must {{ report it as an error at the `where` }}
     then {{ a state the rule applies in is written with `while` }}
   }
@@ -157,7 +145,7 @@ requirements: section {
   }
 
   rationale_shown: rule(system.docs_generator) {
-    must {{ show a rule's or a constraint's [rationale](#language.specifications.requirements.rationale_kind) after its sentence, and the goals and qualities it serves, the assumptions it relies on, the actors who asked for it and the features it's referenced into as links in its facts }}
+    must {{ show a rule's [rationale](#language.specifications.requirements.rationale_kind) after its sentence, and the goals and qualities it serves, the assumptions it relies on and the features it's referenced into as links in its facts }}
   }
 
   examples_after_sentence: rule(system.docs_generator) {
@@ -201,13 +189,6 @@ requirements: section {
       strength: String
       | An `instead` in a rule whose strength is `must`, `should` or `may`; with no strength, the title ends "`must_not` or `should_not`".
       | Reported as [instead_only_negative] says.
-    }
-
-    @display("Constraint without a rationale")
-    constraint_without_reason: error(422, id = "missing-rationale") {
-      title = "constraint {name} needs a rationale, its reason from outside the solution"
-      name: String
-      | Reported as [constraint_reason] says.
     }
 
     @display("Where without an optional feature")
@@ -278,7 +259,7 @@ requirements: section {
     |     measure =| within 200 ms at the 99th percentile
     |   }
     |
-    |   card_rules: constraint {
+    |   card_rules: rule {
     |     must {{ refund to the card the payment was captured from }}
     |     rationale {{ The card networks' rules for refunds. }}
     |   }
