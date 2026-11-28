@@ -1,8 +1,9 @@
 @display("Gaps")
 traceability: section {
   | The links between the [layers](#heron.language.specifications.layers.layer) say what each node exists for and what carries it out.
-  | `heron lint` and the [gap report](#heron.language.specifications.traceability.gap_report)
-  | turn them into lists of gaps, never matrices.
+  | `heron lint` turns them into the gaps of the intent, which the [gaps page](#heron.language.specifications.traceability.gaps_page)
+  | gathers, and the docs show how much of the specification a contract entry carries out as
+  | a figure, the [contract coverage](#heron.language.specifications.traceability.contract_coverage), never as a list or a matrix.
 
   coverage: term {{
     What a requirement, a section, a [passage](#language.specifications.context.passage)
@@ -10,11 +11,18 @@ traceability: section {
     and measurements, through `@covers`.
   }}
 
-  gap_report: term {{
-    The lists of what the links leave open: intent nothing serves, requirements that serve
-    nothing, behaviour no contract entry implements and no error links, entries that implement
-    nothing, errors that link no rule and that nothing holds or throws, and failing extensions no
-    error links.
+  gaps_page: term {{
+    The page of the docs that gathers what the links leave open in the intent, as `heron lint`
+    reports it: goals and qualities nothing serves, requirements that serve nothing, entries
+    that implement nothing, errors that link no rule and that nothing holds or throws, and
+    failing extensions no error links.
+  }}
+
+  contract_coverage: term {{
+    Of a feature's rules whose subject is a part or the system, how many a [surface entry](#heron.language.specifications.contract.surface_entry)
+    implements or an error's prose links, out of all of them, as "12 of 40". The rules are
+    already the formal statement of what the system does, so the figure is read in that light:
+    a contract entry is needed only where a consumer relies on an exact surface.
   }}
 
   uncovered_shown: rule(system.linter) {
@@ -30,8 +38,10 @@ traceability: section {
     | | a rule or use case that references no goal or quality, in no area with goals, and a rule with no rationale either | `heron lint` | warning |
     | | an entry that implements nothing, or an error whose prose links no rule and that no command or op holds or throws | `heron lint` | warning |
     | | a `Fails.` extension that no error's prose links           | `heron lint`         | warning   |
-    | | a rule or step about the boundary that no entry implements and no error links | the [gap report](#heron.language.specifications.traceability.gap_report) | listed |
     | | a reference that points down                               | `heron check`        | error     |
+    |
+    | A rule about the boundary that no entry implements is no gap: the rule states the
+    | behaviour, and the [contract coverage](#heron.language.specifications.traceability.contract_coverage) counts it.
 
     unserved_goal: rule(system.linter) {
       if {{ no rule, use case or scenario serves a goal or a quality, directly or through a rule derived from one that does }}
@@ -53,15 +63,40 @@ traceability: section {
       should {{ report unhandled failure at the extension }}
     }
 
-    unrealized_listed: rule(system.interpreter) {
-      must {{ list in the [gap report](#language.specifications.traceability.gap_report) the rules and use case steps no [surface entry](#heron.language.specifications.contract.surface_entry) implements and no error's prose links, among the rules whose subject is a part or the system and the steps a part takes }}
-      then {{ the list is for reading, and never fails a build }}
+    gaps_gathered: rule(system.docs_generator) {
+      while {{ `heron lint` reports a gap of the four above for the tree }}
+      must {{ render the gaps on the [gaps page](#language.specifications.traceability.gaps_page), grouped by the innermost [feature](#language.specifications.context.feature_kind) each stands in, or, for one in no feature, by the area it's in, the first two names of its path, with the count of each group and the groups folded, each gap its node, linked, and its message }}
+      then {{ the gaps are in one place, and the page never fails a build }}
     }
 
-    gap_report_shown: rule(system.docs_generator) {
-      while {{ a lens shows an entry of the [gap report](#language.specifications.traceability.gap_report) }}
-      must {{ render the report on a gaps page of that lens, one list per gap, grouped by the innermost [feature](#language.specifications.context.feature_kind) each entry stands in, or, for an entry in no feature, by the area it's in, the first two names of its path, with the count of each group and the groups folded, each entry linked, and leave out a gap with nothing in it, and the page where every gap is }}
-      then {{ the `developer` and `explore` lenses show the gaps, the `user` lens, which shows no rule, has no gaps page, and the page never fails a build }}
+    no_gaps_no_page: rule(system.docs_generator) {
+      while {{ `heron lint` reports no gap of the four above for the tree }}
+      must_not {{ write a [gaps page](#language.specifications.traceability.gaps_page) or list one in the navigation }}
+    }
+
+    gaps_for_building: rule(system.docs_generator) {
+      while {{ a lens leaves out the kind `part` by its lists, as `user` does }}
+      must_not {{ write a [gaps page](#language.specifications.traceability.gaps_page) in that lens or show [contract coverage](#language.specifications.traceability.contract_coverage) in it }}
+      then {{ what's about building the product is in the lenses for the people who build it }}
+    }
+  }
+
+  coverage_figure: section {
+    | [Contract coverage](#heron.language.specifications.traceability.contract_coverage) is a figure for reading: it never fails anything, and no page
+    | lists the rules it leaves out.
+
+    coverage_counted: rule(system.docs_generator) {
+      must {{ count a feature's [contract coverage](#language.specifications.traceability.contract_coverage) over the rules it holds, at any depth outside a nested feature, and the rules anywhere that reference it }}
+    }
+
+    coverage_on_feature: rule(system.docs_generator) {
+      while {{ a feature has a rule whose subject is a part or the system }}
+      must {{ show on its page, under its requirements, one line with its [contract coverage](#language.specifications.traceability.contract_coverage) as "N of M" and the one sentence of the [string catalogue](#tools.docs.writing.string_catalogue) that puts it in perspective }}
+    }
+
+    coverage_column: rule(system.docs_generator) {
+      while {{ a feature of the Features page has a rule whose subject is a part or the system }}
+      must {{ end each feature's line on the page with its [contract coverage](#language.specifications.traceability.contract_coverage) as "N of M", the figures aligned one under another below one heading, left empty for a feature with no such rule, with the sentence that puts the figure in perspective above the list }}
     }
   }
 

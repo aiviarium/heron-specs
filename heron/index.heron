@@ -32,9 +32,6 @@ heron: package(version = "0.6.0", sealed = true) {
   @icon("terminal")
   cli: feature(cli.scriptable, actors.author) {}
 
-  // The lenses a folder is for are said where the folder is included, as
-  // the conventions say: the tools are for people who write trees of their own.
-  @lens(developer)
   @icon("wrench")
   tools: feature(tools.tools_agree, actors.author) {}
 
@@ -61,8 +58,8 @@ heron: package(version = "0.6.0", sealed = true) {
   }}
 
   readers_served: goal(measure = "Each audience finds what it needs in its own lens.") {{
-    Everyone who reads a tree's docs, its users, its authors and its implementers, gets pages
-    written for them from the same tree.
+    Everyone who reads a tree's docs, the developers who use what it describes, the people who
+    work on it and its implementers, gets pages written for them from the same tree.
   }}
 
   no_runtime: nongoal {{ Running the system a spec describes: Heron checks, runs tasks and documents, and leaves serving production traffic to the product. }}
@@ -85,7 +82,7 @@ heron: package(version = "0.6.0", sealed = true) {
 docs {
   depth = 3
   theme = "./theme"
-  lenses = [user, developer, explore]
+  lenses = [user, contributor, explore]
   area(heron.learn)
   area(heron.language)
   area(heron.tools)

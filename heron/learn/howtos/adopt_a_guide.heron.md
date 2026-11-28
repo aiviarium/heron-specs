@@ -1,4 +1,4 @@
-<howto id="adopt_a_guide" @lens="user" @display="Adopt or write a guide">
+<howto id="adopt_a_guide" @display="Adopt or write a guide">
 A guide is a set of rules for whoever writes a spec and whoever builds from it, shipped as a
 package that exports a macro. Importing the package adds nothing to your tree; invoking the
 macro where the rules go adopts them, bound to your own actors.

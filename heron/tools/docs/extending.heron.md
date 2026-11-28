@@ -43,7 +43,7 @@ docs {
     sections = [store_api]
   }
 
-  lenses = [user, developer, explore]
+  lenses = [user, contributor, explore]
 }
 ```
 </example>

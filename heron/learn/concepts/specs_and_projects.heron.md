@@ -1,4 +1,4 @@
-<concept id="specs_and_projects" @lens="user, developer" @display="Specs and projects">
+<concept id="specs_and_projects" @display="Specs and projects">
 A spec says what a system does, as seen from outside: its actors, rules, terms, APIs,
 commands and screens. It never says how the code is built, so it can be read, reviewed
 and versioned on its own.

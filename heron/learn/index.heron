@@ -15,5 +15,4 @@ howtos {}
 @icon("lightbulb")
 concepts {}
 
-@lens(user)
 | Pages for people who use Heron to write, check and publish their own trees.

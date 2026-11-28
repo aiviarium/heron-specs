@@ -1,3 +1,4 @@
+@lens(contributor)
 @icon("blocks")
 system: section {
   | The parts of the system this spec talks about, each named by the role it plays as seen from

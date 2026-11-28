@@ -10,5 +10,4 @@ include = [
   "./adopt_a_guide.heron.md",
 ]
 
-@lens(user)
 | One task each, from writing rules to giving agents the spec.

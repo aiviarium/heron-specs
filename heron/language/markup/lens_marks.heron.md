@@ -2,9 +2,9 @@
 
 A [lens mark](#tools.docs.lenses.lens_mark), `@lens(names…)`, says which [lenses](#tools.docs.lenses.lens_kind) of the docs a node or a piece of prose
 is for. On a node it's an annotation like any other; on prose it marks one [prose run](#language.markup.lens_marks.prose_run),
-so a section can say one thing to its users and another to its implementers. Every
+so a section can say one thing to the developers who use the product and another to the people who build it. Every
 element accepts it as an attribute, so in a [prose file](#language.core_format.prose_layer.prose_file) a marked paragraph is
-`<p @lens="user, developer">…</p>`, or the same mark on any element that wraps it.
+`<p @lens="user, explore">…</p>`, or the same mark on any element that wraps it.
 [A marked prose run](#language.markup.lens_marks.marked_prose_example) shows both.
 
 <term id="prose_run">
@@ -32,9 +32,9 @@ its paragraphs included.
 </rule>
 
 <rule id="element_marks" refs="system.checker">
-<while>an element that declares no node has an `@lens` attribute, as `<p @lens="user, developer">…</p>`</while>
+<while>an element that declares no node has an `@lens` attribute, as `<p @lens="user, explore">…</p>`</while>
 <must>read it as a [lens mark](#tools.docs.lenses.lens_mark) on the element's content, checked as one on a [prose run](#language.markup.lens_marks.prose_run)</must>
-<then>a prose file's block that is such an element is a marked [prose run](#language.markup.lens_marks.prose_run), as `|` lines under `@lens(user, developer)` are</then>
+<then>a prose file's block that is such an element is a marked [prose run](#language.markup.lens_marks.prose_run), as `|` lines under `@lens(user, explore)` are</then>
 </rule>
 
 <rule id="element_marks_shown" refs="system.docs_generator">
@@ -55,13 +55,13 @@ refunds: section {
   @lens(user)
   | Open the payment and press **Refund**. A refund can't be undone.
 
-  @lens(developer, explore)
+  @lens(contributor)
   | A refund moves the payment from `captured` to `refunded`, and the ledger records
   | it once the provider confirms.
 }
 
 docs {
-  lenses = [user, developer, explore]
+  lenses = [user, contributor, explore]
 }
 ```
 </example>

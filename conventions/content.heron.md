@@ -7,7 +7,8 @@ Where the content of a package goes, beside the layout of its folders.
 </rule>
 
 <rule id="user_pages" refs="heron.actors.author">
-<must>write what a person who uses Heron reads as [authored pages](#heron.language.markup.authored_pages.authored_page) under `learn/`, each marked `@lens(user)`</must>
+<must>write what a developer who uses Heron reads first as [authored pages](#heron.language.markup.authored_pages.authored_page) under `learn/`, with no [lens mark](#heron.tools.docs.lenses.lens_mark)</must>
+<then>the tutorials, how-tos and concepts are in every lens, for the people who work on Heron too</then>
 </rule>
 
 <rule id="grammar_per_concern" refs="heron.actors.author">

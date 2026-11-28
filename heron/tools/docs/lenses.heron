@@ -1,7 +1,8 @@
 lenses: section {
-  | One tree has readers who want different things from it: a person who uses the product
-  | wants tasks and the commands they type, a person who writes a spec in the language wants
-  | its forms and examples, and an implementer wants every rule. A lens is one of these ways
+  | One tree has readers who want different things from it: a developer who uses the product
+  | wants its pages and its reference, with each rule a line to open when they need it; a
+  | person who works on the product itself wants every rule in full, with its parts and its
+  | gaps; and an agent or a reviewer wants the whole tree. A lens is one of these ways
   | through the tree. Every lens of a site is rendered from the same checked tree in the same
   | run, so no lens can drift from another, and lenses are declared in Heron, so a package
   | adds its own beside the [standard lenses](#tools.docs.standard_lenses).
@@ -51,7 +52,7 @@ lenses: section {
     prefix_form: rule(system.checker) {
       if {{ a lens's `prefix` is anything but `""` or one path segment of lower-case letters, digits and `-` }}
       must {{ report bad prefix at the prefix }}
-      example {{ `"dev"` and `"explore"` are prefixes; `"/dev/"`, `"Dev"` and `"docs/dev"` aren't }}
+      example {{ `"contributor"` and `"explore"` are prefixes; `"/contributor/"`, `"Contributor"` and `"docs/contributor"` aren't }}
     }
 
     budget_form: rule(system.checker) {
@@ -92,7 +93,7 @@ lenses: section {
 
   choosing: section {
     | The [docs block](#tools.docs.extending.docs_block) chooses which lenses a site builds and in what order the lens switcher
-    | lists them, as `docs { lenses = [user, developer, explore] }`.
+    | lists them, as `docs { lenses = [user, contributor, explore] }`.
 
     lenses_built: rule(system.docs_generator) {
       must {{ build one set of pages for each lens the docs block's `lenses` lists, in one run, from the one checked tree }}
@@ -158,13 +159,13 @@ lenses: section {
     unlisted_kinds: rule(system.docs_generator) {
       while {{ a node's kind and its categories are in none of the lens's three lists }}
       must {{ treat the node as its parent is treated, and treat a child of the tree's root as rendered in full when the lens sets no `show` and as left out when it does }}
-      then {{ `show` lists what a lens keeps: in the `user` lens a guide's own sections show with it, and the tree's sections don't }}
+      then {{ `show` lists what a lens keeps: in a lens whose `show` names `docs.authored` alone, a guide's own sections show with it, and the tree's sections don't }}
     }
 
     lens_depth: rule(system.docs_generator) {
       while {{ a lens sets `depth` }}
       must {{ give pages of their own, in that lens, to the sections and [folder scopes](#language.core_format.mounts.folder_scope) less than its `depth` levels down, in place of the [docs block](#tools.docs.extending.docs_block)'s `depth`, and show a deeper section on its nearest ancestor's page, under its heading }}
-      then {{ the `user` lens's language reference is a page per part of the language, while `developer` and `explore` keep a page per concern }}
+      then {{ a lens can give its reader fewer, longer pages than the [docs block](#tools.docs.extending.docs_block) gives the others }}
     }
 
     examples_follow_rule: rule(system.docs_generator) {
@@ -187,12 +188,19 @@ lenses: section {
         |   a_link: example {{ `[Orders](#naming)` }}
         | }
         |
+        | brief: lens {
+        |   title = "Brief"
+        |   default = true
+        |   hide = [spec.rule]
+        |   prefix = ""
+        | }
+        |
         | docs {
-        |   lenses = [user, explore]
+        |   lenses = [brief, explore]
         | }
         | ```
         |
-        | The `user` lens shows `a_link` on the page of `naming`, and neither `link_lookup` nor its example.
+        | The `brief` lens shows `a_link` on the page of `naming`, and neither `link_lookup` nor its example.
       }
     }
 
@@ -204,7 +212,7 @@ lenses: section {
     empty_containers_dropped: rule(system.docs_generator) {
       while {{ a lens shows nothing of a section's or a [folder scope](#language.core_format.mounts.folder_scope)'s subtree, neither a node below it nor a [prose run](#language.markup.lens_marks.prose_run) of its own }}
       must_not {{ give the section or the scope a heading, a page or a place in the navigation in that lens }}
-      then {{ a folder whose pages and prose are all marked for `user` has no empty page in `developer` }}
+      then {{ a folder whose pages and prose are all marked for `contributor` has no empty page in `user` }}
     }
 
     marked_nodes: rule(system.docs_generator) {
@@ -221,7 +229,7 @@ lenses: section {
     mark_keeps_node: rule(system.docs_generator) {
       while {{ a [lens mark](#tools.docs.lenses.lens_mark) names a lens whose lists would leave the marked node out }}
       must {{ render the node in full in that lens }}
-      then {{ `@lens(user)` on a section shows the section and its prose in the `user` lens, which doesn't show the tree's sections by their kind }}
+      then {{ `@lens(support)` on a section shows the section and its prose in the `support` lens declared above, which doesn't show the tree's sections by their kind }}
     }
 
     marks_inherit: rule(system.docs_generator) {
@@ -237,8 +245,8 @@ lenses: section {
 
     links_across_lenses: rule(system.docs_generator) {
       while {{ a link on a page of one lens leads to a node that lens leaves out }}
-      must {{ link the node's anchor on its page in the first lens of the site's `lenses` that shows it, with that lens named only in the link's tooltip, as "Opens in the Developer docs" }}
-      then {{ a user's page can link a rule, which opens in `explore`, and every link reads as its words alone }}
+      must {{ link the node's anchor on its page in the first lens of the site's `lenses` that shows it, with that lens named only in the link's tooltip, as "Opens in the Contributor docs" }}
+      then {{ a user's page can link a part, which opens in `contributor`, and every link reads as its words alone }}
     }
   }
 
@@ -268,7 +276,7 @@ lenses: section {
     }
 
     site_pages_last: rule(system.docs_generator) {
-      must {{ list, at the bottom of the navigation of every [site area](#tools.docs.site.site_area), the lens's [site pages](#tools.docs.site.site_page) it has, as one group set apart from the area's own entries: the features, the errors, the glossary and the gaps, in that order, each once }}
+      must {{ list, at the bottom of the navigation of every [site area](#tools.docs.site.site_area), the lens's [site pages](#tools.docs.site.site_page) it has, as one group set apart from the area's own entries: the features, the errors, the glossary and the [gaps page](#language.specifications.traceability.gaps_page), in that order, each once }}
       then {{ the features, the errors and the glossary are a link away from every page, and none is listed twice }}
     }
   }

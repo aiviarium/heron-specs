@@ -1,4 +1,4 @@
-<howto id="run_a_task" @lens="user" @display="Run a task">
+<howto id="run_a_task" @display="Run a task">
 A task is code the tree runs by its path: setting up a repository, seeding a
 database, releasing. Its parameters become the command's options.
 

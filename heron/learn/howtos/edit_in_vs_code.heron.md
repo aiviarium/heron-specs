@@ -1,4 +1,4 @@
-<howto id="edit_in_vs_code" @lens="user" @display="Edit in VS Code">
+<howto id="edit_in_vs_code" @display="Edit in VS Code">
 The [Heron extension](#tools.vscode) for VS Code, and the editors built on it such as Cursor
 and VSCodium, colours Heron, reports the checker's diagnostics where they are in the code and
 shows a live preview rendered as the docs are.

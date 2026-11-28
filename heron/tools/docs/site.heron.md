@@ -34,11 +34,11 @@ its node's prose, and shows the one the page is in.
 
 <term id="site_page">
 A page of the whole site rather than of one part of the tree: the features page, the
-diagnostics page, titled as the errors, the glossary and the gaps page.
+diagnostics page, titled as the errors, the glossary and the [gaps page](#language.specifications.traceability.gaps_page).
 </term>
 
 <rule id="page_files" refs="system.docs_generator">
-<must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_features.html`, `_diagnostics.html`, `_glossary.html`, `_gaps.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `dev/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
+<must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_features.html`, `_diagnostics.html`, `_glossary.html`, `_gaps.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `contributor/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
 <then>every link is relative and the site opens from disk</then>
 </rule>
 
@@ -70,7 +70,7 @@ diagnostics page, titled as the errors, the glossary and the gaps page.
 </rule>
 
 <rule id="gathered_pages" refs="system.docs_generator">
-<must>gather, in each lens, the terms it keeps on a glossary page, the diagnostics it keeps by code on a diagnostics page and the features it keeps on a features page, each only when the lens keeps one, and the [gap report](#language.specifications.traceability.gap_report) on a gaps page in each lens that shows an entry of it</must>
+<must>gather, in each lens, the terms it keeps on a glossary page, the diagnostics it keeps by code on a diagnostics page and the features it keeps on a features page, each only when the lens keeps one, and the gaps `heron lint` reports on a [gaps page](#language.specifications.traceability.gaps_page), as [the gaps](#language.specifications.traceability.gaps) say</must>
 </rule>
 
 <rule id="areas_declared" refs="system.docs_generator">

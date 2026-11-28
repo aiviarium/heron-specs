@@ -32,5 +32,4 @@ scripting: feature(scripting.tasks_in_tree) {}
 @display("Standard packages")
 std: feature(std.batteries) {}
 
-@lens(user, developer)
 | The Heron language: the core format and its grammar, the packages that give it kinds, and the standard packages.

@@ -1,4 +1,4 @@
-<concept id="writing_prose" @lens="user, developer" @display="Writing prose">
+<concept id="writing_prose" @display="Writing prose">
 Prose in Heron is Markdown with kind elements: `*emphasis*`, lists, [tables](#heron.language.markup.components.table) and code
 fences where Markdown has a form, and an element in HTML's form where a node needs its
 kind, as `<warning>…</warning>` or `<step id="install">…</step>`. Both build the same

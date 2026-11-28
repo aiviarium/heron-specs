@@ -1,3 +1,4 @@
+@lens(contributor)
 @icon("users")
 actors: section {
   | The people, programs and agents that use Heron or that Heron calls, and the personas behind
@@ -15,8 +16,8 @@ actors: section {
   }}
 
   reader: actor {{
-    Someone who reads a tree's docs to use what the tree describes: to install it, run it
-    and fix what goes wrong, without building it or reading its rules.
+    A developer who reads a tree's docs to use what the tree describes: to install it, write
+    against it, run it and fix what goes wrong, without working on the product itself.
   }}
 
   reviewer: actor {{

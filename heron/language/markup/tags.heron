@@ -47,7 +47,7 @@ tags: section {
 
   annotation_attributes: rule(system.checker) {
     must {{ read an attribute `@name="args"` or `@name={args}` as the annotation `@name(args)` on the element's node, and a bare `@name` as `@name` with no arguments; a quoted value is one string where the annotation's first parameter takes one, and its arguments as written otherwise, each reference reaching what a [short link](#language.markup.links.short_link) of the same text reaches }}
-    example {{ `<concept id="lenses" @lens="user, developer" @display="Lenses">` is `@lens(user, developer) @display("Lenses") lenses: concept`, and `<screen id="refunds" @touch="refunds.window">` is `@touch(refunds.window) refunds: screen` }}
+    example {{ `<concept id="lenses" @lens="user, contributor" @display="Lenses">` is `@lens(user, contributor) @display("Lenses") lenses: concept`, and `<screen id="refunds" @touch="refunds.window">` is `@touch(refunds.window) refunds: screen` }}
   }
 
   code_stays_in_heron: rule(system.checker) {

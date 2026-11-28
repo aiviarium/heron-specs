@@ -1,4 +1,4 @@
-<concept id="trees_files_and_packages" @lens="user, developer" @display="Trees, files and packages">
+<concept id="trees_files_and_packages" @display="Trees, files and packages">
 Everything Heron reads is one tree of named nodes. A node has a kind, such as `section`,
 `rule` or `command`, and its path, as `checkout.total`, is how prose links to it and
 how commands name it.

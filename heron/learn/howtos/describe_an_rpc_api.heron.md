@@ -1,4 +1,4 @@
-<howto id="describe_an_rpc_api" @lens="user" @display="Describe an RPC API">
+<howto id="describe_an_rpc_api" @display="Describe an RPC API">
 An api in Heron describes operations, never a protocol, so the same api can be a gRPC
 service, a Connect API that browsers call with JSON, a set of JSON-RPC methods and an
 HTTP API at once. You write each op once, with its parameters, its result and its

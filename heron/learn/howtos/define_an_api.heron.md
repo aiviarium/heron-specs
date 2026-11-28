@@ -1,4 +1,4 @@
-<howto id="define_an_api" @lens="user" @display="Define an API with an example">
+<howto id="define_an_api" @display="Define an API with an example">
 An `api` declares the operations a service offers, each an `op` with typed parameters
 and a result. Examples on an op are checked against its types, and the docs show each
 one as a request and its response.

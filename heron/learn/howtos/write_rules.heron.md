@@ -1,4 +1,4 @@
-<howto id="write_rules" @lens="user" @display="Write a feature with rules">
+<howto id="write_rules" @display="Write a feature with rules">
 A feature holds one capability of a system: the goals it serves, the words it uses and the
 rules it follows. Each rule states one behaviour, with the part of the system that's bound
 by it.

@@ -1,7 +1,7 @@
 # Standard lenses {#standard_lenses}
 
-`std/docs` ships four lenses, declared in Heron like any other: `user`, for the people
-who use what a tree describes; `developer`, for the people who write trees of their own;
+`std/docs` ships four lenses, declared in Heron like any other: `user`, for the developers
+who use what a tree describes; `contributor`, for the people who work on the product itself;
 `explore`, the whole tree; and `agent`, the whole spec in Markdown for agents. [The standard lenses](#tools.docs.standard_lenses.standard_lens_declarations)
 are written out below as a file that declares them; a site chooses among them, and a package overrides one by
 declaring a lens of the same name.
@@ -13,16 +13,14 @@ import = ["std/doc@1", "std/types@1", "std/grammar@1", "std/docs@1"]
 user: lens {
   title = "User"
   default = true
-  show = [docs.authored, docs.step, spec.goal, spec.nongoal, spec.example, spec.term, spec.command, types.error]
-  hide = [spec.rule, spec.condition, production]
-  depth = 2
+  summarize = [spec.rule]
+  hide = [spec.actor, spec.part]
   prefix = ""
 }
 
-developer: lens {
-  title = "Developer"
-  summarize = [spec.rule, spec.guidance]
-  prefix = "dev"
+contributor: lens {
+  title = "Contributor"
+  prefix = "contributor"
 }
 
 explore: lens {
@@ -42,32 +40,31 @@ agent: lens {
 </example>
 
 <rule id="declared_in_heron" refs="system.docs_generator">
-<must>read `user`, `developer`, `explore` and `agent` from their declarations in `std/docs`, with the fields the standard lenses give them, and render them by the same rules as any lens</must>
-<then>no lens is built into the generator, and an override of `user`, `developer` or `agent` changes what it shows</then>
+<must>read `user`, `contributor`, `explore` and `agent` from their declarations in `std/docs`, with the fields the standard lenses give them, and render them by the same rules as any lens</must>
+<then>no lens is built into the generator, and an override of `user`, `contributor` or `agent` changes what it shows</then>
 </rule>
 
 ## User lens {#user_lens}
 
-For a person who wants to use the product: compact, with the pages written for them first. It shows the pages
-written for them and the facts they act on, and none of the rules that bind an
-implementation. Its reference is shallow: a page per part of the tree, with the
-terms, examples and errors of the concerns below it.
+For a developer who uses the product: the full reference, with the pages written for them
+first. Its user is technical: they write against the product, run its commands and use its
+tools, so it shows every section, production, example, term, command, error and guidance
+in full, and each rule as one line they open when they need it. It leaves out only what's
+about building the product: its actors, its parts, the [gaps page](#language.specifications.traceability.gaps_page) and the
+[contract coverage](#language.specifications.traceability.contract_coverage).
 
 <rule id="user_shows" refs="system.docs_generator">
-<must>render in full, in the `user` lens, the [authored pages](#language.markup.authored_pages.authored_page) with their steps, the goals and what they leave out, the examples, the terms, the commands with their arguments, options and the errors they exit with, and the errors</must>
+<must>render in full, in the `user` lens, every node of the tree but its rules, actors and parts, with the sections their pages as the [docs block](#tools.docs.extending.docs_block)'s `depth` says, and each diagnostic with its full text</must>
+<then>a developer who uses the product finds the form they need by the section that specifies it, with its productions, examples and errors</then>
 </rule>
 
-<rule id="user_hides" refs="system.docs_generator">
-<must_not>render, in the `user` lens, a rule, a rule's conditions, a production, or the prose of a section of the tree that no [lens mark](#tools.docs.lenses.lens_mark) keeps for `user`</must_not>
+<rule id="user_summarizes" refs="system.docs_generator">
+<must>render, in the `user` lens, each rule as a [summary line](#tools.docs.lenses.what_a_lens_shows.summary_line), in the place [rendering](#tools.docs.rendering) gives rules</must>
 </rule>
 
-<rule id="diagnostics_as_errors" refs="system.docs_generator">
-<must>show a diagnostic, in the `user` lens, as the error a person meets: its code and its message on one line, and the first sentence of its prose under it as the fix, without its severity, its related message or the part that reports it</must>
-</rule>
-
-<rule id="errors_gathered" refs="system.docs_generator">
-<must>show each diagnostic, in the `user` lens, on its diagnostics page alone, at its anchor there, and leave it and a section holding only diagnostics off the page of the section that holds it</must>
-<then>a page of the user's reference reads as its prose, terms and examples, with no Diagnostics heading under each section, and its errors are on one page</then>
+<rule id="user_leaves_out_building" refs="system.docs_generator">
+<must_not>render, in the `user` lens, an actor, a part, a [gaps page](#language.specifications.traceability.gaps_page) or a [contract coverage](#language.specifications.traceability.contract_coverage) figure</must_not>
+<then>the user's pages hold what a developer who uses the product needs, and what's about building it is in `contributor`</then>
 </rule>
 
 <rule id="user_first" refs="system.docs_generator">
@@ -75,25 +72,26 @@ terms, examples and errors of the concerns below it.
 <must>serve `user` at the site's root, as its `default` says</must>
 </rule>
 
-## Developer lens {#developer_lens}
+## Contributor lens {#contributor_lens}
 
-For a person writing a tree of their own in the language: concise and navigable. It
-shows the whole tree, a page per concern, with the examples, APIs and diagrams first and
-each rule on one line a reader opens when they need it.
+For a person who works on the product itself: every requirement in full, with the actors and
+parts the rules name, the [gaps page](#language.specifications.traceability.gaps_page) and each feature's [contract coverage](#language.specifications.traceability.contract_coverage). It reads [lens marks](#tools.docs.lenses.lens_mark),
+as `explore` doesn't.
 
-<rule id="developer_summarizes" refs="system.docs_generator">
-<must>render, in the `developer` lens, each rule, quality and guidance as a [summary line](#tools.docs.lenses.what_a_lens_shows.summary_line), in the place [rendering](#tools.docs.rendering) gives rules, and every other node in full</must>
+<rule id="contributor_shows_all" refs="system.docs_generator">
+<must>render every node in full in the `contributor` lens, whatever its kind, with the actors, the parts, the [gaps page](#language.specifications.traceability.gaps_page) and the [contract coverage](#language.specifications.traceability.contract_coverage)</must>
+<then>no rule is summed up in one line, and a node the lens leaves out is left out by a [lens mark](#tools.docs.lenses.lens_mark) alone</then>
 </rule>
 
-<rule id="developer_sections" refs="system.docs_generator">
-<must>give, in the `developer` lens, the tree's sections their pages and their places in the navigation as the [docs block](#tools.docs.extending.docs_block)'s `depth` says, with the prose they hold</must>
-<then>an author finds the form they need by the section that specifies it</then>
+<rule id="contributor_sections" refs="system.docs_generator">
+<must>give, in the `contributor` lens, the tree's sections their pages and their places in the navigation as the [docs block](#tools.docs.extending.docs_block)'s `depth` says, with the prose they hold</must>
 </rule>
 
 ## Explore lens {#explore_lens}
 
-The whole tree, every node in its place: what an implementer or a reviewer reads, and
-where a link to something another lens leaves out opens. [The explore view](#tools.docs.explore)
+The whole tree, every node in its place, whatever the [lens marks](#tools.docs.lenses.lens_mark) say: the complete detail,
+for agents and for anyone who wants it, and where a link to something every other lens leaves
+out opens. [The explore view](#tools.docs.explore)
 says how it's rendered.
 
 <rule id="explore_shows_all" refs="system.docs_generator">

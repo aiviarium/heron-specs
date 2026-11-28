@@ -54,11 +54,11 @@ point at when the wording itself must be covered.
 </rule>
 
 <rule id="features_index" refs="system.docs_generator">
-<must>render a Features page that lists every feature, nested as they nest, with its goals, its flags and the number of its requirements, each linked to its page</must>
+<must>render a Features page that lists every feature, nested as they nest, with its goals, its flags and the number of its requirements, each linked to its page, and its [contract coverage](#language.specifications.traceability.contract_coverage) at the end of its line, as [the coverage figure](#language.specifications.traceability.coverage_figure) says</must>
 </rule>
 
 <rule id="feature_page" refs="system.docs_generator">
-<must>give each feature a page of its own with its text, the goals, qualities, actors and assumptions it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario or an example covers out of all of them, and the list of those none covers</must>
+<must>give each feature a page of its own with its text, the goals, qualities, actors and assumptions it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario or an example covers out of all of them, and the list of those none covers; then its [contract coverage](#language.specifications.traceability.contract_coverage), as [the coverage figure](#language.specifications.traceability.coverage_figure) says</must>
 </rule>
 
 <rule id="flags_on_features" refs="system.checker">

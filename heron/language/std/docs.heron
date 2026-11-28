@@ -15,11 +15,11 @@ docs: feature {
   | | -------------------------------------------- | -------------------------------------------------- |
   | | `LensFormat`, `KindMarks`                    | [lenses](#tools.docs.lenses)                       |
   | | `area`, `tab`, `menu`                        | [the site](#tools.docs.site)                       |
-  | | `user`, `developer`, `explore`, `agent`      | [the standard lenses](#tools.docs.standard_lenses) |
+  | | `user`, `contributor`, `explore`, `agent`    | [the standard lenses](#tools.docs.standard_lenses) |
   | | `docs`                                       | [the docs generator](#tools.docs.extending)        |
 
   standard_lenses_in_std: rule(system.checker) {
-    must {{ resolve `user`, `developer`, `explore` and `agent` in a tree that imports `std/docs` as the lens nodes `std/docs` declares, unless the tree declares its own of that name }}
+    must {{ resolve `user`, `contributor`, `explore` and `agent` in a tree that imports `std/docs` as the lens nodes `std/docs` declares, unless the tree declares its own of that name }}
   }
 
   area_in_docs: rule(system.checker) {

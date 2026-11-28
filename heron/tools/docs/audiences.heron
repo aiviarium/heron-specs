@@ -1,28 +1,35 @@
 @display("Audiences")
 audiences: section {
-  | Publishing a tree as a documentation site that each of its readers can use: the people
-  | who use what it describes, the people who write trees of their own, and the implementers
-  | who build from it. Every reader's view is a [lens](#tools.docs.lenses.lens_kind) of the same tree, so the views can't
+  | Publishing a tree as a documentation site that each of its readers can use: the developers
+  | who use what it describes, the people who work on the product itself, and the agents and
+  | reviewers who read it whole. Every reader's view is a [lens](#tools.docs.lenses.lens_kind) of the same tree, so the views can't
   | disagree. The scenarios below illustrate the rules that serve each of its goals.
 
   opens_on_written_pages: scenario(tools.docs.lenses.navigation.one_home) {
-    given {{ a site whose [docs block](#tools.docs.extending.docs_block) lists `user`, `developer` and `explore`, and a tree whose first section holds a guide and whose second holds two how-tos }}
+    given {{ a site whose [docs block](#tools.docs.extending.docs_block) lists `user`, `contributor` and `explore`, and a tree whose first section holds a guide and whose second holds two how-tos }}
     when {{ the reader opens the site's `index.html` }}
     then {{ the page is the `user` lens's home, with the guide as its primary link and a card for each section }}
     then {{ the navigation lists the two sections, the guide under the first and the how-tos under the second }}
   }
 
-  no_rules_shown: scenario(tools.docs.standard_lenses.user_lens.user_hides) {
+  rules_on_one_line: scenario(tools.docs.standard_lenses.user_lens.user_summarizes) {
     given {{ a section that holds a rule, a term and a command }}
-    when {{ the reader opens the command's page in the `user` lens }}
-    then {{ the page shows the command with its options and exit codes, and no rule }}
+    when {{ the reader opens the section's page in the `user` lens }}
+    then {{ the page shows the command with its options and exit codes, and the rule as one line that opens in place }}
     then {{ the glossary lists the term }}
   }
 
-  errors_as_fixes: scenario(tools.docs.standard_lenses.user_lens.diagnostics_as_errors) {
-    given {{ a diagnostic with a code, a message and prose }}
-    when {{ the reader opens the `user` lens's diagnostics page }}
-    then {{ the diagnostic is one entry with its code, its message and the first sentence of its prose, without its severity or the part that reports it }}
+  errors_in_full: scenario(tools.docs.standard_lenses.user_lens.user_shows) {
+    given {{ a diagnostic with a code, a message and prose, in a section of its concern }}
+    when {{ the reader opens the section's page in the `user` lens }}
+    then {{ the diagnostic shows with its code, its severity, its message and its prose in full }}
+  }
+
+  building_left_out: scenario(tools.docs.standard_lenses.user_lens.user_leaves_out_building) {
+    given {{ a part, a feature with a rule about it, and a goal nothing serves }}
+    when {{ the docs are generated with the three standard lenses }}
+    then {{ the `user` lens shows the rule, and neither the part, a [gaps page](#language.specifications.traceability.gaps_page) nor the feature's [contract coverage](#language.specifications.traceability.contract_coverage) }}
+    then {{ the `contributor` lens shows the part, the [gaps page](#language.specifications.traceability.gaps_page) listing the goal and the feature's [contract coverage](#language.specifications.traceability.contract_coverage) as "0 of 1" }}
   }
 
   broken_example_fails: scenario(language.markup.authored_pages.checked_examples.examples_checked) {
@@ -50,28 +57,35 @@ audiences: section {
   }
 
   marked_for_users: scenario(tools.docs.lenses.what_a_lens_shows.marked_nodes) {
-    given {{ a section with one [prose run](#language.markup.lens_marks.prose_run) marked `@lens(user)` and one marked `@lens(developer)` }}
+    given {{ a section with one [prose run](#language.markup.lens_marks.prose_run) marked `@lens(user)` and one marked `@lens(contributor)` }}
     when {{ the docs are generated with the three standard lenses }}
-    then {{ the `user` page shows only the first run, the `developer` page only the second, and the `explore` page both, each beside the title of its lens }}
+    then {{ the `user` page shows only the first run, the `contributor` page only the second, and the `explore` page both, each beside the title of its lens }}
   }
 
   unknown_lens_reported: scenario(tools.docs.lenses.declaring.lens_names_resolve) {
     given {{ a node marked `@lens(users)` in a tree that declares no lens `users` }}
     when {{ the author runs `heron check` }}
-    then {{ it fails with unknown lens, listing `user`, `developer` and `explore` }}
+    then {{ it fails with unknown lens, listing `user`, `contributor` and `explore` }}
   }
 
-  examples_and_lines: scenario(tools.docs.standard_lenses.developer_lens.developer_summarizes) {
+  examples_and_lines: scenario(tools.docs.standard_lenses.user_lens.user_summarizes) {
     given {{ a section with two rules and an example }}
-    when {{ the author opens the section's page in the `developer` lens }}
+    when {{ the reader opens the section's page in the `user` lens }}
     then {{ the example comes first, rendered in full, and each rule follows as one line that opens in place }}
     then {{ the navigation lists sections, and no rule }}
   }
 
-  readable_rule: scenario(tools.docs.standard_lenses.developer_lens.developer_summarizes) {
+  readable_rule: scenario(tools.docs.standard_lenses.user_lens.user_summarizes) {
     given {{ a rule with a `when`, a `must` and a `then`, targeting the section it stands in }}
     when {{ the page renders }}
     then {{ the rule is one sentence in the body text, with no label [column](#heron.language.grammar.lexical.column), no target chip and no border to the next rule }}
+  }
+
+  rules_in_full: scenario(tools.docs.standard_lenses.contributor_lens.contributor_shows_all) {
+    given {{ a section with two rules and a part they name }}
+    when {{ a contributor opens the section's page in the `contributor` lens }}
+    then {{ each rule shows in full, its conditions under its sentence, with no disclosure to open }}
+    then {{ the part's link opens its entry in the `contributor` lens }}
   }
 
   declared_lens_built: scenario(tools.docs.lenses.choosing.lenses_built) {
@@ -99,8 +113,8 @@ audiences: section {
   }
 
   hidden_target_opens: scenario(tools.docs.lenses.what_a_lens_shows.links_across_lenses) {
-    given {{ a how-to in the `user` lens that links a rule }}
+    given {{ a how-to in the `user` lens that links a part }}
     when {{ a reader follows the link }}
-    then {{ the rule's anchor opens in the `explore` lens }}
+    then {{ the part's anchor opens in the `contributor` lens }}
   }
 }

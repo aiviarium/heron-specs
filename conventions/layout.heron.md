@@ -50,8 +50,8 @@ A file that holds one concern of its folder, as one section, one feature or one 
 
 <rule id="folder_lenses" refs="heron.actors.author">
 <while>a folder is for some [lenses](#heron.tools.docs.lenses.lens_kind) of the docs alone</while>
-<must>mark its scope with `@lens` in the index that includes the folder, right after the include list, as `@lens(developer) tools {}`</must>
-<then>the tools are marked `@lens(developer)`, and the guide, a file, carries `@lens(explore)` on its section</then>
+<must>mark its scope with `@lens` in the index that includes the folder, right after the include list, as `@lens(contributor) internals {}`</must>
+<then>a file that's for some lenses alone carries the mark on its section instead, as the guide, the actors and the system carry `@lens(contributor)`</then>
 </rule>
 
 <rule id="site_theme" refs="heron.actors.author">

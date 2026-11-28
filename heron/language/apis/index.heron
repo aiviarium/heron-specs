@@ -14,7 +14,6 @@ include = [
   "./examples.heron",
 ]
 
-@lens(user, developer)
 | APIs and their ops, where their parameters travel, what they answer, how they stream, the annotations that cut across them, the transports that carry them, their gRPC, Connect, JSON-RPC and Sparrow bindings, and their examples.
 
 apis_described: goal(measure = "An API is described once, for every transport.") {{
