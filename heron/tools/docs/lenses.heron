@@ -163,7 +163,7 @@ lenses: section {
 
     lens_depth: rule(system.docs_generator) {
       while {{ a lens sets `depth` }}
-      must {{ give pages of their own, in that lens, to the sections and [folder scopes](#guide.layout.folder_scope) less than its `depth` levels down, in place of the [docs block](#tools.docs.extending.docs_block)'s `depth`, and show a deeper section on its nearest ancestor's page, under its heading }}
+      must {{ give pages of their own, in that lens, to the sections and [folder scopes](#language.core_format.mounts.folder_scope) less than its `depth` levels down, in place of the [docs block](#tools.docs.extending.docs_block)'s `depth`, and show a deeper section on its nearest ancestor's page, under its heading }}
       then {{ the `user` lens's language reference is a page per part of the language, while `developer` and `explore` keep a page per concern }}
     }
 
@@ -202,7 +202,7 @@ lenses: section {
     }
 
     empty_containers_dropped: rule(system.docs_generator) {
-      while {{ a lens shows nothing of a section's or a [folder scope](#guide.layout.folder_scope)'s subtree, neither a node below it nor a [prose run](#language.markup.lens_marks.prose_run) of its own }}
+      while {{ a lens shows nothing of a section's or a [folder scope](#language.core_format.mounts.folder_scope)'s subtree, neither a node below it nor a [prose run](#language.markup.lens_marks.prose_run) of its own }}
       must_not {{ give the section or the scope a heading, a page or a place in the navigation in that lens }}
       then {{ a folder whose pages and prose are all marked for `user` has no empty page in `developer` }}
     }
@@ -258,7 +258,7 @@ lenses: section {
     }
 
     api_scopes_in_reference: rule(system.docs_generator) {
-      while {{ a section or a [folder scope](#guide.layout.folder_scope) holds an api and no [page node](#tools.docs.site.page_node) of its own but the api's and those of the sections that hold its errors alone, as a folder that describes one API does }}
+      while {{ a section or a [folder scope](#language.core_format.mounts.folder_scope) holds an api and no [page node](#tools.docs.site.page_node) of its own but the api's and those of the sections that hold its errors alone, as a folder that describes one API does }}
       must {{ put its page in the Reference [site area](#tools.docs.site.site_area), which lists the api, and leave it out of the navigation of every other area }}
       then {{ an API is listed once, in the reference, and never as a page of the docs beside the pages a reader reads through }}
     }

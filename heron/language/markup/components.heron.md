@@ -53,8 +53,3 @@ condition, and `<for each={changes} as="change">…</for>` repeats it, with `ind
 <must>build the same node from a component written as a tag and in structure</must>
 <example>`<tip>Text</tip>` and `tip { | Text }` are one node</example>
 </rule>
-
-<rule id="terms_are_nodes" refs="actors.author">
-<must>declare a term as a node, `dispute: term =| …`, never as a tag</must>
-<then>a link to it, `[dispute](#dispute)`, shows as a defined term, and the glossary finds it</then>
-</rule>

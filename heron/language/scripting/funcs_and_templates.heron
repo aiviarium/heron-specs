@@ -46,10 +46,6 @@ funcs_and_templates: section {
       must_not {{ start a process, write a file or make a temporary one during [evaluation](#language.scripting.funcs_and_templates.evaluation) }}
       then {{ a value of the tree never depends on a side effect }}
     }
-
-    func_macro_process: rule(actors.author) {
-      should {{ use a func for a value, a macro for repeated source, and a program that [`std/process`](#language.scripting.processes_and_files) runs for anything that needs a real language }}
-    }
   }
 
   macros: section {
@@ -75,6 +71,11 @@ funcs_and_templates: section {
       when {{ a macro is invoked in a body, as `resource_ops(name = "category", path = "/categories")` inside an api }}
       must {{ add what it produces to that body, parsed as if it had been written there, before the body is checked }}
       then {{ a macro can add ops, cases or any other members, and a reference to one of them resolves }}
+    }
+
+    expansion_is_the_callers: rule(system.checker) {
+      must {{ give what a macro produces the paths of the body that invokes it, and resolve its names where the invocation stands, wherever the macro is declared, a [sealed package](#language.core_format.imports.packages.sealed_package) included }}
+      then {{ the nodes are the invoking tree's own: its docs render them, and its checks and lints count them }}
     }
 
     expansion_errors: rule(system.checker) {

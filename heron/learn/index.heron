@@ -6,9 +6,14 @@ include = [
   "./concepts/",
 ]
 
-// A folder's scope is named after the folder; the how-tos' title is said here.
+// A folder's scope is named after the folder; the how-tos' title is said
+// here, and the icons of the folders are their pages' type's.
 @display("How-to guides")
+@icon("signpost")
 howtos {}
+
+@icon("lightbulb")
+concepts {}
 
 @lens(user)
 | Pages for people who use Heron to write, check and publish their own trees.

@@ -24,11 +24,6 @@ a sentence. `std/spec` adds `strength` and `condition`, and `touchable`, the spe
 surface's references may name. `std/schema` declares `flow` and
 `phrasing`, the sketch's names for the same two sets, which no standard kind joins.
 
-<rule id="builtin_categories" refs="actors.author">
-<should_not>put a kind in `schema.flow` or `schema.phrasing`</should_not>
-<instead>put block kinds in `doc.block` and inline kinds in `doc.inline`, which every documentation body accepts</instead>
-</rule>
-
 An excerpt of `std/doc`: the categories, a heading kind, a kind that's a block and inline at
 once, a callout and an inline kind.
 

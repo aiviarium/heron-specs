@@ -18,11 +18,6 @@ productions: section {
     then {{ a node kind is added in the spec and the grammar file in one change, and the kinds and views are regenerated from the file }}
   }
 
-  grammar_per_concern: rule(actors.author) {
-    must {{ hold each concern's tree productions in a `tech.grammar` of its own in that concern's file, every one naming `grammar/heron.ungram` as its `source` }}
-    then {{ the grammars with that source are together the file, and a production written in two of them fails the test that keeps them equal }}
-  }
-
   surface_is_the_design: rule(system.parser) {
     must {{ accept the text the surface grammar describes, and build for it the nodes the tree productions name }}
   }

@@ -1,9 +1,11 @@
 // The spec workspace: every spec package authored here, one folder each,
-// versioned and released on its own. heron/ is the Heron system's spec;
-// more products' specs and org-level packages they share sit beside it as
-// sibling folders, and each is listed here so the workspace checks as one.
+// versioned and released on its own. heron/ is the Heron system's spec and
+// authoring/ the guide it's written by; more products' specs and org-level
+// packages they share sit beside them as sibling folders, and each is listed
+// here so the workspace checks as one.
 // Nothing here refers to implementation code: an implementation imports a
 // package at a version.
 import = [
   "./heron/",
+  "./authoring/",
 ]

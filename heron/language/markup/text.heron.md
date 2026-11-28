@@ -31,7 +31,3 @@ the prose view keeps the words and masks the code.
 <must>render a fenced block as a code block titled by its info string, holding its lines with their common indentation, and the space after a `|` prefix, removed</must>
 <then>`$`, `<`, `[` and `}}` inside a fence are text, so a fence shows Heron, JSON or shell exactly as written</then>
 </rule>
-
-<rule id="heron_fence_title" refs="actors.author">
-<should>fence code with three backticks, and use `~~~` only for a fence inside a fenced example whose own fence uses backticks</should>
-</rule>

@@ -105,6 +105,11 @@ imports: section {
       then {{ a tree that imports the package can't change what it states, and a change to it is made in the package first }}
     }
 
+    imports_add_nothing: rule {
+      must_not {{ render, count or lint the nodes of an imported package as the importing tree's own }}
+      then {{ importing a package changes nothing in a tree until the tree links its nodes or invokes a macro it exports }}
+    }
+
     @display("A sealed package")
     sealed_package_example: example {
       | ```heron

@@ -130,18 +130,6 @@ contract: section {
     must {{ show on each [surface entry](#heron.language.specifications.contract.surface_entry) the errors it reports with their projection there: an op's with their status and their codes on its RPC bindings, a command's with their exit status, each code the effective one, derived or set by an override }}
   }
 
-  error_granularity: rule(actors.author) {
-    must {{ write two problems as one error when the same fix resolves both, and as two errors when their fixes differ }}
-  }
-
-  error_ids: rule(actors.author) {
-    should {{ name a new error's id after its domain and its reason, as `refund.WINDOW_EXPIRED`, and keep an id once it's published }}
-  }
-
-  contract_minimal: rule(actors.author) {
-    should {{ pin in an example only what a consumer may rely on, and leave out values the contract doesn't guarantee }}
-  }
-
   codes: section {
     | An error's status is its HTTP status, and the code it's reported with on every other
     | surface is derived from it by the rules below, so an error states one code and every

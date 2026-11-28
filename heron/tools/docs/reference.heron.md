@@ -29,7 +29,7 @@ category's name.
 </rule>
 
 <rule id="commands_in_reference" refs="system.docs_generator">
-<must>list a command's page, its subcommands below it, in the `CLI` part, in the order the tree writes them, and keep the page of the section, feature or [folder scope](#guide.layout.folder_scope) that holds the commands in the Docs [site area](#tools.docs.site.site_area), linking each of them</must>
+<must>list a command's page, its subcommands below it, in the `CLI` part, in the order the tree writes them, and keep the page of the section, feature or [folder scope](#language.core_format.mounts.folder_scope) that holds the commands in the Docs [site area](#tools.docs.site.site_area), linking each of them</must>
 </rule>
 
 <rule id="schema_packages_listed" refs="system.docs_generator">

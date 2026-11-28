@@ -18,7 +18,7 @@ the [context packs](#tools.docs.agents.context_pack) asked for.
 </term>
 
 <term id="area_file" aliases={["area file"]}>
-One Markdown file of the [agent export](#tools.docs.agents.agent_export): the nodes of one feature, section, [folder scope](#guide.layout.folder_scope), command or api, or one part
+One Markdown file of the [agent export](#tools.docs.agents.agent_export): the nodes of one feature, section, [folder scope](#language.core_format.mounts.folder_scope), command or api, or one part
 of them, ordered by [layer](#language.specifications.layers.layer).
 </term>
 
@@ -56,7 +56,7 @@ in full and the surface of what it links, for a task that needs that part alone.
 </rule>
 
 <rule id="export_files" refs="system.docs_generator">
-<must>write the [agent index](#tools.docs.agents.agent_index), an `llms.txt` and an [area file](#tools.docs.agents.area_file) for each section and [folder scope](#guide.layout.folder_scope) less than the lens's `depth` levels down, the docs block's `depth` where the lens sets none, and for each feature, command and api at any depth, that the lens keeps something of, named by its [stable id](#tools.docs.agents.stable_id) and `.md`, as `language.apis.grpc.md`, all in one folder; and write the nodes at the top of the tree, outside every such section, in `_root.md`</must>
+<must>write the [agent index](#tools.docs.agents.agent_index), an `llms.txt` and an [area file](#tools.docs.agents.area_file) for each section and [folder scope](#language.core_format.mounts.folder_scope) less than the lens's `depth` levels down, the docs block's `depth` where the lens sets none, and for each feature, command and api at any depth, that the lens keeps something of, named by its [stable id](#tools.docs.agents.stable_id) and `.md`, as `language.apis.grpc.md`, all in one folder; and write the nodes at the top of the tree, outside every such section, in `_root.md`</must>
 <then>a file's path is its node's id, so an agent and a link can rely on it from one version to the next</then>
 </rule>
 
@@ -68,7 +68,7 @@ in full and the surface of what it links, for a task that needs that part alone.
 
 <rule id="budget_split" refs="system.docs_generator">
 <while>an [area file](#tools.docs.agents.area_file) would hold more [approximate tokens](#tools.docs.agents.approximate_tokens) than the lens's [size budget](#tools.docs.agents.size_budget)</while>
-<must>give each section and [folder scope](#guide.layout.folder_scope) it holds a file of its own; and where it's still over the budget and holds no section, split it into parts at the boundaries between its nodes, in order, each within the budget, the first named by the id and the others by the id, a dot and the part's number from 2, as `language.apis.grpc.2.md`</must>
+<must>give each section and [folder scope](#language.core_format.mounts.folder_scope) it holds a file of its own; and where it's still over the budget and holds no section, split it into parts at the boundaries between its nodes, in order, each within the budget, the first named by the id and the others by the id, a dot and the part's number from 2, as `language.apis.grpc.2.md`</must>
 <then>only a file of one node larger than the budget is over it, and the same tree always splits the same way</then>
 </rule>
 

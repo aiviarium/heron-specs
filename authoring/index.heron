@@ -1,0 +1,47 @@
+// A guide to writing Heron specs and building from them, as a sealed
+// package. Importing it adds nothing to a tree: a spec adopts the guide by
+// invoking `authoring.rules` where the guide's rules go, binding them to its
+// own actors. Each file holds the macro of one section of the guide.
+import = [
+  "std/schema@1",
+  "std/types@1",
+]
+
+authoring: package(version = "0.6.0", sealed = true) {
+  include = [
+    "./kinds.heron",
+    "./specifications.heron",
+    "./language.heron",
+    "./reading.heron",
+    "./changing.heron",
+  ]
+
+  /// Adopts the guide where it's invoked: its sections, with their rules
+  /// bound to the actor who writes the spec and the one who builds from it.
+  rules(author: Ref(actor), implementer: Ref(actor)): macro = (heron)"""
+    kinds: section {
+      authoring.kinds(author = $author)
+    }
+
+    specifications: section {
+      authoring.specifications(author = $author, implementer = $implementer)
+    }
+
+    language: section {
+      authoring.language(author = $author)
+    }
+
+    reading: section {
+      authoring.reading(author = $author, implementer = $implementer)
+    }
+
+    changing: section {
+      authoring.changing(author = $author, implementer = $implementer)
+    }
+    """
+
+  | A guide to writing a Heron spec: which kind states what, how rules, references and
+  | layers are written, and how a spec is read, changed and built from. Its rules bind
+  | whoever writes the spec and whoever builds from it, the actors a spec passes when it
+  | adopts the guide, as `authoring.rules(author = actors.author, implementer = actors.implementer)`.
+}

@@ -19,10 +19,6 @@ An annotation on an op or its api that isn't the op's binding, errors or referen
 `@doc` and `@lint` are the op's own, and every other annotation is cross-cutting.
 </term>
 
-<rule id="declared_in_packages" refs="actors.author">
-<should>declare a cross-cutting concern as an annotation `on = [types.api, types.op]` in a package of the system, and put it on the api when it holds for every op</should>
-</rule>
-
 <rule id="api_annotations_apply" refs="system.docs_generator">
 <must>apply a cross-cutting annotation on an api to each of its ops, after the op's own</must>
 </rule>

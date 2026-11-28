@@ -137,10 +137,6 @@ usecases: section {
     must {{ write a use case into the [agent export](#tools.docs.agents.agent_export) as one typed line per step and extension: its number, the actor or part that takes it, the rules it uses, the use case it includes and, for an extension, its condition and outcome }}
   }
 
-  usecase_carries_sequence: rule(actors.author) {
-    must {{ keep in a use case its sequence, actors and conditions, put what must hold at a step in a rule the step links to, and illustrate a path with a scenario rather than retell it }}
-  }
-
   @display("A use case in a Heron file")
   usecase_example: example {
     | ```heron

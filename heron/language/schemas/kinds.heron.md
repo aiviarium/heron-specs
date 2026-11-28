@@ -35,11 +35,6 @@ the package's last path segment, as `doc: package(version = "1.0")` in `std/doc`
 <must>read a package's major version from its `version` argument, a dotted version such as `"1.0"`, and resolve an import `std/doc@1` only to a package whose major version is 1</must>
 </rule>
 
-<rule id="package_requires" refs="actors.author">
-<must>list in `requires` every package whose kinds or types the package's declarations use, by name and major version, and import the same packages in the file</must>
-<example>`tech: package(version = "1.0", requires = ["std/doc@1"])`</example>
-</rule>
-
 <rule id="package_body" refs="system.checker">
 <must>accept any member in a package's body, as a file's root does</must>
 </rule>
@@ -191,8 +186,3 @@ scenarios: package(version = "1.0", requires = ["std/doc@1", "std/types@1"]) {
 }
 ```
 </example>
-
-<rule id="schema_kinds_by_example" refs="actors.author">
-<must_not>import `std/schema` into Heron's own spec, which would make `kind`, `flag` and the other [schema](#language.schemas.kinds.schema) kinds part of the spec tree</must_not>
-<instead>show a standard package's declarations in examples, and link to one only from a file that imports its package, as [links](#language.markup.links) into imported packages allow</instead>
-</rule>

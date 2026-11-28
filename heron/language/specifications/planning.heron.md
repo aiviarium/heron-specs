@@ -20,22 +20,6 @@ what it's about, with `owner` naming who answers it.
 <must>show an open question as a callout labelled "Open question", with its owner</must>
 </rule>
 
-<rule id="open_beside_flag" refs="actors.author">
-<while>a file imports `std/types`, beside the core's `std/spec`</while>
-<must>write an open question as `spec.open {{ … }}`</must>
-<then>the name `open` can't resolve to the `<open>` flag `std/types` gives records, which "open is not a kind or a type" reports</then>
-</rule>
-
-<rule id="spec_never_imports_planning" refs="actors.author">
-<must_not>import the [planning tree](#language.specifications.planning.planning_tree) from the spec tree</must_not>
-<instead>let the [planning tree](#language.specifications.planning.planning_tree) import the spec, so the spec never loads its questions</instead>
-</rule>
-
-<rule id="resolving_translates" refs="actors.author">
-<when>an open question is answered</when>
-<must>write the requirement or the `nongoal` it was about, and delete the question</must>
-</rule>
-
 <rule id="planning_checks" refs="system.linter">
 <should>report open questions whose prose links a node about to ship</should>
 </rule>

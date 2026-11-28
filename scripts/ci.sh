@@ -55,4 +55,12 @@ for p in "${packages[@]}"; do
   (cd "$p" && "$heron" generate docs)
 done
 
+# The house rules: a tree of their own that no package ships.
+step "conventions: check"
+"$heron" check conventions
+step "conventions: lint"
+"$heron" lint conventions
+step "conventions: fmt --check"
+"$heron" fmt --check conventions
+
 step "ok"

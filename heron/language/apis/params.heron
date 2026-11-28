@@ -29,10 +29,6 @@ params: section {
     interpolation, so a route is never read as an interpolated string.
   }}
 
-  colon_path_params: rule(actors.author) {
-    must {{ write a [path parameter](#language.apis.params.path_parameter) in a route as `:name`, with the parameter's name }}
-  }
-
   location_annotations: rule(system.checker) {
     must {{ check a location annotation as an ordinary annotation of its package, with its arguments against its parameters }}
     example {{ `@header(name = 1)` reports "expected String, got a number" }}

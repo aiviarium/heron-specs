@@ -10,6 +10,12 @@ node named after a folder included as `"./name/"`. Names declared in the subtree
 the mount's path as their prefix.
 </term>
 
+<term id="folder_scope" aliases={["folder scope"]}>
+The scope a folder becomes when it's included as `./name/`: its nodes' paths start with
+the folder's name, so `language/grammar/lexical.heron` declares nodes under
+`language.grammar`.
+</term>
+
 <term id="scope_term">
 `name.{ … }`: a body that amends the node at a path, creating every node of the path
 that's missing. A path-less `.{ … }` is a group, whose members are flattened into the

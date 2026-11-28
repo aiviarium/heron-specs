@@ -1,6 +1,6 @@
 icons: section {
   | A node can carry an icon, a small monochrome mark the docs show beside its name where a
-  | reader scans: the navigation's top-level entries, a page's title, the cards of a home page. Icons are
+  | reader scans: the navigation, a page's title, the cards of a home page. Icons are
   | information about a node, declared in Heron like any other: a package declares the icons it
   | offers, a node names one, and a kind can name the one its nodes show. Prose has no
   | shortcode or emoji syntax: what a sentence says is said in words.
@@ -52,12 +52,31 @@ icons: section {
     | reader looks for a node among others, small and in the text's colour.
 
     where_shown: rule(system.docs_generator) {
-      must {{ show the icon a node shows, its own or its kind's, before its name in its page's title and on the cards of a landing page; and the icon its own [icon mark](#tools.docs.icons.icon_mark) names before its name in a top-level entry of the navigation, in the navigation's group headings, on the cards of a home page and in the [area switcher](#tools.docs.site.area_switcher) }}
+      must {{ show the icon a node shows, its own or its kind's, before its name in its page's title and on the cards of a landing page; and the icon its own [icon mark](#tools.docs.icons.icon_mark) names before its name in the navigation's group headings, on the cards of a home page and in the [area switcher](#tools.docs.site.area_switcher) }}
     }
 
-    nav_icons_top_level: rule(system.docs_generator) {
-      must_not {{ show an icon in an entry of the navigation below its top level, or the icon of a node's kind in the navigation }}
-      then {{ the navigation's icons are the ones its authors chose, and a deep tree reads as its names }}
+    nav_marked_icons: rule(system.docs_generator) {
+      must {{ show before the name of an entry of the navigation, at any depth, the icon its node's own [icon mark](#tools.docs.icons.icon_mark) names }}
+    }
+
+    nav_page_type_icons: rule(system.docs_generator) {
+      while {{ an entry of the navigation is an [authored page](#language.markup.authored_pages.authored_page) whose node has no [icon mark](#tools.docs.icons.icon_mark) of its own }}
+      must {{ show before its name the icon of its page type, a tutorial's, a how-to's, a concept's or a guide's, which its page's title shows }}
+    }
+
+    nav_site_page_icons: rule(system.docs_generator) {
+      must {{ show before the names of the site's own pages in the navigation the icons `puzzle` for Features, `circle-alert` for Errors, `book-a` for Glossary and `circle-dashed` for Gaps }}
+    }
+
+    nav_no_kind_icons: rule(system.docs_generator) {
+      must_not {{ show the icon of a node's kind in an entry of the navigation but an authored page's }}
+      then {{ a feature, a section and the like show an icon in the navigation only where `@icon` sets one, and a deep tree reads as its names }}
+    }
+
+    nav_icons_aligned: rule(system.docs_generator) {
+      while {{ an entry of a list of the navigation shows an icon }}
+      must {{ leave the space of an icon, of the same size, before the name of each entry of that list that shows none }}
+      then {{ the names of one list line up }}
     }
 
     kinds_as_icons: rule(system.docs_generator) {

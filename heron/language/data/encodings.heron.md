@@ -41,8 +41,3 @@ back as the type.
 <must>apply the rest of `std/json`'s annotations when a value is written or read: a union's discriminator field, and 64-bit integers as strings</must>
 </rule>
 </section>
-
-<rule id="encodings_keep_types" refs="actors.author">
-<must_not>let an encoding package's annotations change the types they annotate</must_not>
-<then>one model encodes to every format</then>
-</rule>

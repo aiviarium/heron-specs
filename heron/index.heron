@@ -1,7 +1,8 @@
 // The Heron system's spec, as a sealed package: the language, the product,
 // the command line and the tools' behaviour. A tree that imports it refers
 // to its nodes and can't amend them. Every folder is mounted as the scope of
-// its name, as the guide says.
+// its name, as the repository's conventions say. The guide it's written by
+// is the authoring package's, adopted in its guide section.
 import = [
   "std/schema@1",
   "std/types@1",
@@ -9,6 +10,7 @@ import = [
   "std/grammar@1",
   "std/lint@1",
   "std/docs@1",
+  "../authoring/",
 ]
 
 heron: package(version = "0.6.0", sealed = true) {
@@ -31,7 +33,7 @@ heron: package(version = "0.6.0", sealed = true) {
   cli: feature(cli.scriptable, actors.author) {}
 
   // The lenses a folder is for are said where the folder is included, as
-  // the guide says: the tools are for people who write trees of their own.
+  // the conventions say: the tools are for people who write trees of their own.
   @lens(developer)
   @icon("wrench")
   tools: feature(tools.tools_agree, actors.author) {}
@@ -41,6 +43,12 @@ heron: package(version = "0.6.0", sealed = true) {
 
   @icon("graduation-cap")
   learn {}
+
+  // The authoring guide, adopted where the guide's section is: its rules
+  // bind this package's own actors.
+  guide {
+    authoring.rules(author = actors.author, implementer = actors.implementer)
+  }
 
   one_source: goal(measure = "Spec, tests and docs of a tree never disagree in CI.") {{
     A team writes down what its system does once, as plain text it reviews like code, and

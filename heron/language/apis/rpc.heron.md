@@ -50,11 +50,6 @@ written once for every binding, and more than once for more than one server.
 <example>`returns = [ParcelEvent(…), ParcelEvent(…)]` in an example of `watch_parcel` is two messages the server sends</example>
 </rule>
 
-<rule id="qualified_codes" refs="actors.author">
-<while>a file imports more than one of `std/proto`, `std/jsonrpc` and `std/sparrow`</while>
-<must>write each override of an [RPC code](#language.apis.rpc.rpc_code) qualified by its package, as `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` and `@sparrow.status(not_found)`, and likewise `@proto.reserved` and `@sparrow.reserved`, since an unqualified `@status` or `@reserved` is ambiguous between the [annotations](#language.core_format.nodes.annotations.annotation_term) of those packages</must>
-</rule>
-
 <rule id="servers_shown" refs="system.docs_generator">
 <must>show an api's [server URLs](#language.apis.rpc.server_url) on its page, and write the first in its request examples and fill it into Try it in place of `$BASE_URL`</must>
 </rule>

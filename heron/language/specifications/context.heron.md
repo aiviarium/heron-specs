@@ -45,12 +45,12 @@ point at when the wording itself must be covered.
 <then>a rule of the checker in the docs feature that references the security feature counts in both</then>
 </rule>
 
-<rule id="out_of_scope_not_built" refs="actors.implementer">
-<must_not>build what a feature puts [leaves out](#language.specifications.intent.nongoal_kind)</must_not>
+<rule id="out_of_scope_shown" refs="system.docs_generator">
+<must>show a `nongoal` as a goal is shown, in its card, with the goal's icon struck through and the title "Non-goal" where a goal shows its name, then its text</must>
 </rule>
 
-<rule id="out_of_scope_shown" refs="system.docs_generator">
-<must>show a `nongoal` and a `guidance` as callouts labelled "Not a goal" and "Guidance", with their text</must>
+<rule id="guidance_shown" refs="system.docs_generator">
+<must>show a `guidance` as a callout labelled "Guidance", with its text</must>
 </rule>
 
 <rule id="features_index" refs="system.docs_generator">
@@ -85,16 +85,6 @@ point at when the wording itself must be covered.
 <rule id="stale_guidance" refs="system.linter">
 <if>guidance names a symbol of the code that no longer exists</if>
 <should>report the name as a dead link</should>
-</rule>
-
-<rule id="values_in_surface" refs="actors.author">
-<should>keep the values code depends on in the surface or the data, as a type, a [value binding](#language.data.configuration.value_binding) or a quality, rather than in a rule's text</should>
-<example>a rule mentions "30 days", and the value an implementation reads comes from a type</example>
-</rule>
-
-<rule id="capabilities_as_features" refs="actors.author">
-<should>write each capability of the product as a feature, and a section only to title a part of a page</should>
-<then>a section that holds requirements groups them for reading alone, and the docs, the gaps and the [agent export](#heron.tools.docs.agents.agent_export) count them by the feature it stands in</then>
 </rule>
 
 <rule id="out_of_scope_hint" refs="system.linter">

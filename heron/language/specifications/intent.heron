@@ -81,14 +81,6 @@ intent: section {
     must {{ show an actor with its role, the personas that play it, and the use cases and rules that name it }}
   }
 
-  stakeholders_as_source: rule(actors.author) {
-    must {{ name who asked for a goal by referencing its actor or persona, or, where none is declared for them, in its prose, and declare no node only to name them }}
-  }
-
-  product_intent_on_top: rule(actors.author) {
-    must {{ put a product's vision, actors, personas and top goals at the top of its package, and open each area with its own goals }}
-  }
-
   @display("A product's intent")
   intent_example: example {
     | ```heron

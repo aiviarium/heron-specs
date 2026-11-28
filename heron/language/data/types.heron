@@ -129,10 +129,6 @@ types: section {
     must {{ report duplicate variant at the second }}
   }
 
-  stable_tags: rule(actors.author) {
-    should {{ write a variant in a union's body, `name: Type`, where its [tag](#language.data.types.variant_tag) must stay the same when its type is renamed }}
-  }
-
   structural_satisfaction: rule(system.checker) {
     must {{ let any type with an interface's members satisfy it where it's expected, while only `implements` brings its members, defaults and funcs in }}
     then {{ satisfying an interface never changes what's encoded }}

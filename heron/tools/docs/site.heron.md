@@ -6,7 +6,7 @@ nearest ancestor that has one, at its own anchor, and a page and an anchor have 
 name in every lens, so a link can switch lens and land on the same node.
 
 <term id="page_node">
-A node that gets a page of its own: a section or a documented [folder scope](#guide.layout.folder_scope) less than
+A node that gets a page of its own: a section or a documented [folder scope](#language.core_format.mounts.folder_scope) less than
 `depth` levels down, `2` unless the [docs block](#tools.docs.extending.docs_block) sets it; at any depth, an api, an op, a type
 declaration of the tree, a part, a command, a use case, a screen, an
 [authored page](#language.markup.authored_pages.authored_page), and a kind or an annotation of a [schema package](#tools.docs.reference.schema_package).

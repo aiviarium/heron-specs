@@ -7,9 +7,11 @@
 
 The specs of the Heron system, authored and versioned apart from any implementation. Each
 top-level folder is one spec package (`heron/` is the Heron language, product and command
-line); more products' specs and packages shared across an organization sit beside it. A
-package is sealed: an implementation such as `aiviarium/heron` imports it at a version and
-can't amend the spec. Nothing here refers to implementation code.
+line, and `authoring/` the guide to writing a spec that `heron/` adopts); more products'
+specs and packages shared across an organization sit beside them. A package is sealed: an
+implementation such as `aiviarium/heron` imports it at a version and can't amend the spec.
+Nothing here refers to implementation code. `conventions/` is no package: it holds the house
+rules for writing the packages here, and ships with none of them.
 
 ## CI
 
@@ -19,8 +21,8 @@ HERON_BIN=/path/to/heron scripts/ci.sh
 ```
 
 It checks, lints (with the prose lints and Vale, configured by each package's `.vale.ini`)
-and format-checks the workspace and each package, and renders each package's docs under
-`<package>/.heron/docs/`, its agent export (the package as Markdown files for agents, see
+and format-checks the workspace, each package and the house rules in `conventions/`, and
+renders each package's docs under `<package>/.heron/docs/`, its agent export (the package as Markdown files for agents, see
 `heron/tools/docs/agents.heron.md`) under `<package>/.heron/docs/agents/` with `llms.txt`
 at the site's root. Vale is installed from the Go proxy when it isn't on `PATH`.
 

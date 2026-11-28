@@ -42,8 +42,3 @@ it. Its prefixes and the common indentation of a `{{ }}` body are not part of it
 <must>end a run of `///` lines at the first line that doesn't start with `///` after its indentation, an empty line included</must>
 <then>a `///` comment separated from a member by a blank line documents nothing</then>
 </rule>
-
-<rule id="requirements_not_markup" refs="actors.author">
-<must_not>write a rule's conditions, outcome and examples as markup in its text</must_not>
-<instead>write them as the rule's child nodes, which the docs render as one sentence</instead>
-</rule>

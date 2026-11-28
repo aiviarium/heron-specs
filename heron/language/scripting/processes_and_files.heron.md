@@ -103,10 +103,6 @@ says how a value is made safe there.
 </rule>
 </section>
 
-<rule id="short_code" refs="actors.author">
-<should>keep a block to calls, with parsing, data processing, real control flow and long pipelines in a program or script that `run` calls, and system behaviour in an op</should>
-</rule>
-
 <example id="scripting_processes" @display="Seeding and exporting">
 ```heron
 import = ["std/process@1", "std/files@1", "std/json@1"]

@@ -153,24 +153,6 @@ requirements: section {
     must {{ show a part with its prose and the [derived list](#heron.language.specifications.layers.derived_list) of the rules that bind it }}
   }
 
-  conditions_used_for_their_sense: rule(actors.author) {
-    must {{ write a consequence as `then`; an exception as a positive state the rule applies in, as `while {{ the file is unsaved }}`, or, where the exception is a behaviour of its own, as a rule of its own with its own `when` or `while`; and a clarification as an `example` or prose }}
-  }
-
-  one_behaviour: rule(actors.author) {
-    should {{ state one behaviour in a rule, and two obligations as two rules }}
-  }
-
-  rationale_in_place: rule(actors.author) {
-    should {{ give a rule whose reason isn't plain from the goal it serves a [rationale](#language.specifications.requirements.rationale_kind) of one line, and edit it in place when the reason changes }}
-    then {{ the spec keeps why a rule holds next to the rule, and no separate log of decisions is needed }}
-  }
-
-  part_not_architecture: rule(actors.author) {
-    must {{ name a part only where it's observable from outside or meaningful to an actor, such as something an operator configures, and bind every other rule to the system }}
-    then {{ a part says whose behaviour a rule states and never how the product is divided into code }}
-  }
-
   structural_strength: rule(system.generator) {
     must {{ list positive rules as what an implementer builds, ask negative rules of deciders as questions with `instead` as the expected answer, and turn examples into cases when verification is generated }}
   }
