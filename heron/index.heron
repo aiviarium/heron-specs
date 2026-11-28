@@ -72,5 +72,6 @@ heron: package(version = "0.6.0", sealed = true) {
 
 docs {
   depth = 3
+  theme = "./theme"
   lenses = [user, developer, explore]
 }

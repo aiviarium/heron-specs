@@ -11,6 +11,7 @@ include = [
   "./page_layout.heron.md",
   "./rendering.heron.md",
   "./renderers.heron.md",
+  "./reference.heron.md",
   "./extending.heron.md",
   "./islands.heron.md",
   "./search.heron.md",

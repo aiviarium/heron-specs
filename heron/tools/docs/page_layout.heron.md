@@ -7,6 +7,11 @@ and a right [column](#heron.language.grammar.lexical.column).
 <must>lay out a page as a top bar with the logo, the [site areas](#tools.docs.site.site_area), the lens switcher, search with its shortcut, the version switch and the theme switch; the navigation tree of its [site area](#tools.docs.site.site_area) on the left; a breadcrumb and the page in the middle; and on the right the page's outline, or an op's examples, sticky as the page scrolls</must>
 </rule>
 
+<rule id="default_mark" refs="system.docs_generator">
+<must>show Heron's icon as the top bar's mark beside the site's title, its version for light backgrounds in the light theme, where no [theme package](#tools.docs.extending.theme_package) gives a logo; and link Heron's 16 px icon as every page's icon, its version for light backgrounds where the reader's system prefers light</must>
+<then>a site with no theme reads as made with Heron, and a theme's logo replaces the mark alone</then>
+</rule>
+
 <rule id="nav_pages_only" refs="system.docs_generator">
 <must>list in the navigation only pages, the nodes with a page of their own at the lens's depth, and never a node that's an anchor on a page, in every lens and on the project's site</must>
 </rule>

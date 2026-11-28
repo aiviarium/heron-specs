@@ -70,6 +70,11 @@ A file that holds one concern of its folder, as one section, one feature or one 
 <must>set `docs { depth = 3 }` in the spec's [entry point](#language.core_format.files.entry_point), so the third level of sections gets pages of its own</must>
 </rule>
 
+<rule id="site_theme" refs="actors.author">
+<must>set the docs block's `theme` to `./theme`, the [theme package](#tools.docs.extending.theme_package) beside the spec's [entry point](#language.core_format.files.entry_point) that holds Heron's lockup as its logo, in both of its versions</must>
+<then>the spec's site is titled with the lockup, and a user's site keeps the generator's own mark</then>
+</rule>
+
 <rule id="folder_names" refs="actors.author">
 <must>name a folder with lower-case words joined by underscores</must>
 <then>the folder's name is a valid scope name, the start of every path below it</then>

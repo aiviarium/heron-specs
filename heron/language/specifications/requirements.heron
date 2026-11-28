@@ -93,19 +93,19 @@ requirements: section {
   }
 
   one_strength: rule(system.checker) {
-    if {{ a rule holds a second strength node }}
+    if {{ a [rule](#spec.rule) holds a second strength node }}
     must {{ report that it accepts at most one, at the second }}
     example {{ a rule with `must` and `should` reports "rule accepts at most 1 strength node" }}
   }
 
   conditions_once: rule(system.checker) {
-    if {{ a rule holds a second `where`, `then`, `instead` or `rationale`, or a second trigger, `when` or `if` }}
+    if {{ a [rule](#spec.rule) holds a second `where`, `then`, `instead` or `rationale`, or a second trigger, `when` or `if` }}
     must {{ report that it accepts at most one, at the second }}
     then {{ `while` and the conditions of another package repeat freely, and a rule with no condition always holds }}
   }
 
   instead_only_negative: rule(system.checker) {
-    if {{ `instead` stands in a rule whose strength is positive, or that has no strength }}
+    if {{ `instead` stands in a [rule](#spec.rule) whose strength is positive, or that has no strength }}
     must {{ report it as an error at the `instead` }}
   }
 
@@ -115,12 +115,12 @@ requirements: section {
   }
 
   constraint_reason: rule(system.checker) {
-    if {{ a constraint has no `rationale`, or an empty one }}
+    if {{ a [constraint](#spec.constraint) has no `rationale`, or an empty one }}
     must {{ report it as an error at the constraint }}
   }
 
   where_links_feature: rule(system.checker) {
-    if {{ the text of a rule's or a constraint's `where` links no [optional feature](#language.specifications.context.optional_feature) }}
+    if {{ the text of a [rule](#spec.rule)'s or a [constraint](#spec.constraint)'s `where` links no [optional feature](#language.specifications.context.optional_feature) }}
     must {{ report it as an error at the `where` }}
     then {{ a state the rule applies in is written with `while` }}
   }

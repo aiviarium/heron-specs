@@ -1,0 +1,53 @@
+# Reference {#reference}
+
+The Reference [site area](#tools.docs.site.site_area) holds what a reader looks up rather than reads through: the API
+reference, the [schema reference](#tools.docs.reference.schema_reference) and the command-line reference, each written from the
+declarations alone, so it can't drift from them.
+
+<term id="schema_package" aliases={["schema package", "schema packages"]}>
+A package that declares a kind, an annotation or a flag, in a tree that imports `std/schema`:
+the tree's own, a package it imports and the core packages its [prelude](#language.core_format.imports.packages.prelude) gives it, as `std/spec`.
+</term>
+
+<term id="schema_reference" aliases={["schema reference"]}>
+The part of the Reference [site area](#tools.docs.site.site_area) written from the [schema packages](#tools.docs.reference.schema_package): a landing page,
+a page for each kind and a page for each annotation.
+</term>
+
+<term id="containment_tree" aliases={["containment tree"]}>
+What goes inside what, worked out from the kinds' `accept`: at its top what stands at a file's
+top, the categories that the nodes at the top of the tree's files join and some kind accepts, or
+where there's no such node each category one of its own kinds accepts, then the kinds no kind holds; and below each kind the kinds it accepts, those of a category under the
+category's name.
+</term>
+
+## Parts {#parts}
+
+<rule id="reference_parts" refs="system.docs_generator">
+<must>gather the Reference [site area](#tools.docs.site.site_area)'s navigation in three parts, each under a heading of its own and only where it has a page: `API`, the pages of the api, op and type nodes; `Schema`, the pages of the [schema reference](#tools.docs.reference.schema_reference); and `CLI`, the pages of the tree's commands</must>
+<then>the pages of the API reference keep their look and their place in its part, and the tab of the [site area](#tools.docs.site.site_area) is titled Reference</then>
+</rule>
+
+<rule id="commands_in_reference" refs="system.docs_generator">
+<must>list a command's page, its subcommands below it, in the `CLI` part, in the order the tree writes them, and keep the page of the section, feature or [folder scope](#guide.layout.folder_scope) that holds the commands in the Docs [site area](#tools.docs.site.site_area), linking each of them</must>
+</rule>
+
+<rule id="schema_packages_listed" refs="system.docs_generator">
+<while>a tree imports `std/schema`</while>
+<must>write the [schema reference](#tools.docs.reference.schema_reference) for every [schema package](#tools.docs.reference.schema_package) it sees, in the `Schema` part: its landing page first, then each package as a group titled with its import name, as `std/spec`, closed unless the page shown is one of its pages, listing its kinds and then its annotations</must>
+<then>a tree that declares kinds of its own, as a package of interface elements does, gets the same reference as the standard packages</then>
+</rule>
+
+<rule id="schema_files" refs="system.docs_generator">
+<must>write the landing page of the [schema reference](#tools.docs.reference.schema_reference) as `_schema.html` and each kind's and annotation's page as `_schema.` and its declaration's path, as `_schema.spec.rule.html` and `_schema.spec.touch.html`, in every lens, and give each flag and category its anchor, its declaration's path, on that landing page</must>
+<then>a [node link](#language.markup.links.node_link) to a kind, an annotation, a flag or a category of a [schema package](#tools.docs.reference.schema_package), as `[rule](#spec.rule)`, leads to its page or its anchor</then>
+</rule>
+
+<rule id="schema_searched" refs="system.docs_generator">
+<must>list in the search index every kind, annotation, flag and category of the [schema reference](#tools.docs.reference.schema_reference), each by its name and the first sentence of its docs, as their kind is written: `rule`, `@touch`, `<external>`</must>
+</rule>
+
+<rule id="generated_examples" refs="system.docs_generator">
+<must>write a kind's example from its declaration alone: a node of the kind with a value for each required parameter and field and a child of each kind it accepts, the first kind of each category it accepts standing for the category, held in the first kind that accepts it where it stands at no file's top, and each text the first sentence of the docs of the kind it's in; leaving out each child the checker reports, and the example where it doesn't check clean then</must>
+<then>an example on a kind page always checks clean, and changes when the declaration does</then>
+</rule>

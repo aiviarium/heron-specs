@@ -13,11 +13,11 @@ nodes.
 A package of design tokens, fonts, logo and CSS, `npm:<name>@<major>` found in a
 `node_modules` folder at or above the file naming it, or a folder. Its
 `heron-theme.json` lists a token file in the format of the design system's `tokens.json`, its font faces, its
-logo and its stylesheets.
+logo, the logo's version for the light theme, whether the logo holds the site's name, as a lockup does, and its stylesheets.
 </term>
 
 <rule id="theme_layer" refs="system.docs_generator">
-<must>compose a [theme package](#tools.docs.extending.theme_package) into `_assets/theme/theme.css` in `@layer theme`, after the built-in theme in `@layer heron`, copy its fonts and logo beside it, and show its logo in place of the top bar's mark</must>
+<must>compose a [theme package](#tools.docs.extending.theme_package) into `_assets/theme/theme.css` in `@layer theme`, after the built-in theme in `@layer heron`, copy its fonts and logos beside it, and show its logo in place of the top bar's mark, its light version in the light theme where it has one, with the site's title beside it, or for screen readers alone where the logo holds the name</must>
 <then>a theme changes the look without touching structure</then>
 </rule>
 

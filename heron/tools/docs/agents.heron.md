@@ -60,6 +60,12 @@ in full and the surface of what it links, for a task that needs that part alone.
 <then>a file's path is its node's id, so an agent and a link can rely on it from one version to the next</then>
 </rule>
 
+<rule id="schema_files_md" refs="system.docs_generator">
+<while>the tree has a [schema package](#tools.docs.reference.schema_package)</while>
+<must>write an [area file](#tools.docs.agents.area_file) for each [schema package](#tools.docs.reference.schema_package), named `_schema.` and its package node's name and `.md`, as `_schema.spec.md`, and list the files in the [agent index](#tools.docs.agents.agent_index) under `Schema`; in each, every kind as a heading of its signature, as `### rule(refs<variadic>?: Ref(Any))`, followed by the rows of its kind page's summary as `key: value` lines, as `goes inside: any kind that accepts block`, then every annotation and flag the same way</must>
+<then>an agent reads where a kind goes and what it holds from one file per package, without the site</then>
+</rule>
+
 <rule id="budget_split" refs="system.docs_generator">
 <while>an [area file](#tools.docs.agents.area_file) would hold more [approximate tokens](#tools.docs.agents.approximate_tokens) than the lens's [size budget](#tools.docs.agents.size_budget)</while>
 <must>give each section and [folder scope](#guide.layout.folder_scope) it holds a file of its own; and where it's still over the budget and holds no section, split it into parts at the boundaries between its nodes, in order, each within the budget, the first named by the id and the others by the id, a dot and the part's number from 2, as `language.apis.grpc.2.md`</must>
