@@ -3,23 +3,23 @@
 // design system, the writing and the reference screens its pages follow.
 include = [
   "./site.heron.md",
-  "./lenses.heron",
-  "./icons.heron",
-  "./standard_lenses.heron.md",
-  "./agents.heron.md",
-  "./explore.heron.md",
   "./page_layout.heron.md",
-  "./rendering.heron.md",
-  "./renderers.heron.md",
+  "./lenses.heron",
+  "./standard_lenses.heron.md",
+  "./explore.heron.md",
+  "./agents.heron.md",
   "./reference.heron.md",
-  "./extending.heron.md",
-  "./islands.heron.md",
   "./search.heron.md",
-  "./diagrams.heron.md",
   "./versions.heron.md",
-  "./audiences.heron",
+  "./diagrams.heron.md",
+  "./islands.heron.md",
+  "./renderers.heron.md",
+  "./rendering.heron.md",
+  "./icons.heron",
   "./design_system.heron",
   "./writing.heron.md",
+  "./audiences.heron",
+  "./extending.heron.md",
   "./screens/",
 ]
 
@@ -28,13 +28,13 @@ include = [
 | what people read and what they edit never look different; and the [agent export](#tools.docs.agents.agent_export), the
 | same tree as Markdown files for agents.
 
-tasks_first: goal(actors.reader) {{ A [reader](#actors.reader) gets something done with the product without reading its spec: the docs open on the tasks they can do. }}
+tasks_first: goal(actors.reader) {{ A [reader](#actors.reader) gets something done with the product without reading its spec: the pages written for them come first. }}
 
 pages_stay_true: goal(actors.reader) {{ What a [reader](#actors.reader) copies from the docs works: every example and fact on a page matches the product they have. }}
 
 write_for_readers: goal(actors.author) {{ An [author](#actors.author) writes guides, how-tos, concepts and tutorials in the tree they explain, so readers get pages written for them that can't drift from the spec. }}
 
-read_by_topic: goal(actors.author) {{ An [author](#actors.author) finds the form they need by topic and sees it used before reading its rules. }}
+read_by_topic: goal(actors.author) {{ An [author](#actors.author) finds the form they need by the section that specifies it and sees it used before reading its rules. }}
 
 own_lenses: goal(actors.author) {{ An organization's docs show each of its audiences what it needs, through lenses it declares or changes. }}
 

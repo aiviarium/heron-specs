@@ -13,7 +13,6 @@ import = ["std/doc@1", "std/types@1", "std/grammar@1", "std/docs@1"]
 user: lens {
   title = "User"
   default = true
-  nav = LensNav.TASK
   show = [docs.authored, docs.step, spec.goal, spec.nongoal, spec.example, spec.term, spec.command, types.error]
   hide = [spec.rule, spec.condition, production]
   depth = 2
@@ -22,20 +21,17 @@ user: lens {
 
 developer: lens {
   title = "Developer"
-  nav = LensNav.TOPIC
   summarize = [spec.rule, spec.guidance]
   prefix = "dev"
 }
 
 explore: lens {
   title = "Explore"
-  nav = LensNav.TREE
   prefix = "explore"
 }
 
 agent: lens {
   title = "Agents"
-  nav = LensNav.TREE
   format = LensFormat.MARKDOWN
   marks = false
   hide = [docs.authored]
@@ -52,7 +48,7 @@ agent: lens {
 
 ## User lens {#user_lens}
 
-For a person who wants to use the product: compact and task first. It shows the pages
+For a person who wants to use the product: compact, with the pages written for them first. It shows the pages
 written for them and the facts they act on, and none of the rules that bind an
 implementation. Its reference is shallow: a page per part of the tree, with the
 terms, examples and errors of the concerns below it.
@@ -82,15 +78,16 @@ terms, examples and errors of the concerns below it.
 ## Developer lens {#developer_lens}
 
 For a person writing a tree of their own in the language: concise and navigable. It
-shows the whole tree by topic, with the examples, APIs and diagrams first and each rule
-on one line a reader opens when they need it.
+shows the whole tree, a page per concern, with the examples, APIs and diagrams first and
+each rule on one line a reader opens when they need it.
 
 <rule id="developer_summarizes" refs="system.docs_generator">
 <must>render, in the `developer` lens, each rule, quality and guidance as a [summary line](#tools.docs.lenses.what_a_lens_shows.summary_line), in the place [rendering](#tools.docs.rendering) gives rules, and every other node in full</must>
 </rule>
 
-<rule id="developer_by_topic" refs="system.docs_generator">
-<must>list the tree's sections in the `developer` lens's navigation as topics, as `LensNav.TOPIC` says</must>
+<rule id="developer_sections" refs="system.docs_generator">
+<must>give, in the `developer` lens, the tree's sections their pages and their places in the navigation as the [docs block](#tools.docs.extending.docs_block)'s `depth` says, with the prose they hold</must>
+<then>an author finds the form they need by the section that specifies it</then>
 </rule>
 
 ## Explore lens {#explore_lens}
@@ -104,7 +101,7 @@ says how it's rendered.
 </rule>
 
 <rule id="explore_by_name" refs="system.docs_generator">
-<must>render every node in full in a lens named `explore` that a tree declares, whatever its lists, and take only its `title`, `nav`, `entry` and `prefix` from the override</must>
+<must>render every node in full in a lens named `explore` that a tree declares, whatever its lists, and take only its `title`, `entry` and `prefix` from the override</must>
 <then>no lens list and no [lens mark](#tools.docs.lenses.lens_mark) can keep a node out of the full view</then>
 </rule>
 

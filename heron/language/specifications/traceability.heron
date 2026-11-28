@@ -57,6 +57,12 @@ traceability: section {
       must {{ list in the [gap report](#language.specifications.traceability.gap_report) the rules and use case steps no [surface entry](#heron.language.specifications.contract.surface_entry) implements and no error's prose links, among the rules whose subject is a part or the system and the steps a part takes }}
       then {{ the list is for reading, and never fails a build }}
     }
+
+    gap_report_shown: rule(system.docs_generator) {
+      while {{ a lens shows an entry of the [gap report](#language.specifications.traceability.gap_report) }}
+      must {{ render the report on a gaps page of that lens, one list per gap, grouped by the innermost [feature](#language.specifications.context.feature_kind) each entry stands in, or, for an entry in no feature, by the area it's in, the first two names of its path, with the count of each group and the groups folded, each entry linked, and leave out a gap with nothing in it, and the page where every gap is }}
+      then {{ the `developer` and `explore` lenses show the gaps, the `user` lens, which shows no rule, has no gaps page, and the page never fails a build }}
+    }
   }
 
   errors: section {

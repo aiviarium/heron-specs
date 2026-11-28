@@ -1,6 +1,6 @@
 icons: section {
   | A node can carry an icon, a small monochrome mark the docs show beside its name where a
-  | reader scans: the navigation, a page's title, the cards of a home page. Icons are
+  | reader scans: the navigation's top-level entries, a page's title, the cards of a home page. Icons are
   | information about a node, declared in Heron like any other: a package declares the icons it
   | offers, a node names one, and a kind can name the one its nodes show. Prose has no
   | shortcode or emoji syntax: what a sentence says is said in words.
@@ -52,7 +52,12 @@ icons: section {
     | reader looks for a node among others, small and in the text's colour.
 
     where_shown: rule(system.docs_generator) {
-      must {{ show the icon a node shows, its own or its kind's, before its name in the navigation's entries, in its page's title and on the cards of a home or landing page, and the icon its own [icon mark](#tools.docs.icons.icon_mark) names in the navigation's group headings }}
+      must {{ show the icon a node shows, its own or its kind's, before its name in its page's title and on the cards of a landing page; and the icon its own [icon mark](#tools.docs.icons.icon_mark) names before its name in a top-level entry of the navigation, in the navigation's group headings, on the cards of a home page and in the [area switcher](#tools.docs.site.area_switcher) }}
+    }
+
+    nav_icons_top_level: rule(system.docs_generator) {
+      must_not {{ show an icon in an entry of the navigation below its top level, or the icon of a node's kind in the navigation }}
+      then {{ the navigation's icons are the ones its authors chose, and a deep tree reads as its names }}
     }
 
     kinds_as_icons: rule(system.docs_generator) {

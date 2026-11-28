@@ -1,7 +1,7 @@
 @display("std/docs")
 docs: feature {
   | How the docs generator is configured and what it's given to render: its styling, the
-  | layout each section uses, the components each slot shows, the modules that render kinds,
+  | site's areas, the layout each section uses, the components each slot shows, the modules that render kinds,
   | the [lenses](#tools.docs.lenses.lens_kind) a site is read through, and the [authored pages](#language.markup.authored_pages.authored_page) written for its readers. A
   | tree enters its export once, as `docs { … }`.
   |
@@ -13,12 +13,17 @@ docs: feature {
   |
   | | Export                                       | Specified in                                       |
   | | -------------------------------------------- | -------------------------------------------------- |
-  | | `LensNav`, `LensFormat`, `KindMarks`         | [lenses](#tools.docs.lenses)                       |
+  | | `LensFormat`, `KindMarks`                    | [lenses](#tools.docs.lenses)                       |
+  | | `area`, `tab`, `menu`                        | [the site](#tools.docs.site)                       |
   | | `user`, `developer`, `explore`, `agent`      | [the standard lenses](#tools.docs.standard_lenses) |
   | | `docs`                                       | [the docs generator](#tools.docs.extending)        |
 
   standard_lenses_in_std: rule(system.checker) {
     must {{ resolve `user`, `developer`, `explore` and `agent` in a tree that imports `std/docs` as the lens nodes `std/docs` declares, unless the tree declares its own of that name }}
+  }
+
+  area_in_docs: rule(system.checker) {
+    must {{ accept `area(node)` in a [docs block](#tools.docs.extending.docs_block), its `node` a reference to a node of the tree, flagged `<tab>` or `<menu>`, the flags of the group `placement`, or neither }}
   }
 
   lens_mark_from_doc: rule(system.checker) {

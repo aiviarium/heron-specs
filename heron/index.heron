@@ -14,12 +14,12 @@ import = [
 heron: package(version = "0.6.0", sealed = true) {
   include = [
     "./guide.heron.md",
-    "./actors.heron",
-    "./system.heron",
+    "./learn/",
     "./language/",
     "./cli/",
     "./tools/",
-    "./learn/",
+    "./actors.heron",
+    "./system.heron",
   ]
 
   // A folder's scope is named after the folder, so a name that's an acronym
@@ -71,8 +71,14 @@ heron: package(version = "0.6.0", sealed = true) {
   | built.
 }
 
+// The site's areas: the pages to learn from, the language and the tools,
+// each a tab; the guide, the command line, the actors and the system are
+// the Docs area's.
 docs {
   depth = 3
   theme = "./theme"
   lenses = [user, developer, explore]
+  area(heron.learn)
+  area(heron.language)
+  area(heron.tools)
 }

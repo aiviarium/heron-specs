@@ -13,12 +13,32 @@ declaration of the tree, a part, a command, a use case, a screen, an
 </term>
 
 <term id="site_area">
-A top-level part of the site, a tab in the top bar with its own navigation tree: Docs,
-Reference when the tree has an api, a type, a command or a [schema package](#tools.docs.reference.schema_package), and Glossary when it has a term.
+A top-level part of the site with its own navigation tree: each [declared area](#tools.docs.site.declared_area), in the
+order the [docs block](#tools.docs.extending.docs_block) writes them; Docs, the top-level pages none of them holds; and
+Reference when the tree has an api, a type, a command or a [schema package](#tools.docs.reference.schema_package). Each is
+offered as a tab in the top bar, but the areas of the [area switcher](#tools.docs.site.area_switcher).
+</term>
+
+<term id="declared_area">
+`area(node)` in the [docs block](#tools.docs.extending.docs_block), `std/docs`'s kind for a top-level node of the tree that
+gets a [site area](#tools.docs.site.site_area) of its own, titled with the node's [display name](#language.core_format.naming.display_name) and marked with the icon its
+`@icon` names. Its flag says where it's offered: `<tab>`, the default, as a tab in the top
+bar, or `<menu>`, in the [area switcher](#tools.docs.site.area_switcher).
+</term>
+
+<term id="area_switcher">
+The control at the top of the sidebar, after Fumadocs's product selection, that lists the
+[declared areas](#tools.docs.site.declared_area) flagged `<menu>`, each with its icon, its title and the first sentence of
+its node's prose, and shows the one the page is in.
+</term>
+
+<term id="site_page">
+A page of the whole site rather than of one part of the tree: the features page, the
+diagnostics page, titled as the errors, the glossary and the gaps page.
 </term>
 
 <rule id="page_files" refs="system.docs_generator">
-<must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_glossary.html`, `_diagnostics.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `dev/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
+<must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_features.html`, `_diagnostics.html`, `_glossary.html`, `_gaps.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `dev/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
 <then>every link is relative and the site opens from disk</then>
 </rule>
 
@@ -50,7 +70,16 @@ Reference when the tree has an api, a type, a command or a [schema package](#too
 </rule>
 
 <rule id="gathered_pages" refs="system.docs_generator">
-<must>gather, in each lens, the terms it keeps on a glossary page and the diagnostics it keeps by code on a diagnostics page, each only when the lens keeps one</must>
+<must>gather, in each lens, the terms it keeps on a glossary page, the diagnostics it keeps by code on a diagnostics page and the features it keeps on a features page, each only when the lens keeps one, and the [gap report](#language.specifications.traceability.gap_report) on a gaps page in each lens that shows an entry of it</must>
+</rule>
+
+<rule id="areas_declared" refs="system.docs_generator">
+<must>give each [declared area](#tools.docs.site.declared_area) the pages of its node and of the nodes below it, its node's own page first and the pages below it as the area's top-level entries; give the Docs area every other top-level page; and leave out of a lens every area the lens gives no page</must>
+<then>a site splits its pages into areas by declaring them, and a tree that declares none gets the Docs and Reference areas alone</then>
+</rule>
+
+<rule id="area_order" refs="system.docs_generator">
+<must>order the [site areas](#tools.docs.site.site_area) as the [declared areas](#tools.docs.site.declared_area) in the order the [docs block](#tools.docs.extending.docs_block) writes them, then Docs, then Reference, and make the home page and the [site pages](#tools.docs.site.site_page) part of the first</must>
 </rule>
 
 <rule id="pages_follow_tree" refs="system.docs_generator">
@@ -61,3 +90,30 @@ Reference when the tree has an api, a type, a command or a [schema package](#too
 <must_not>add a sentence of its own to a page</must_not>
 <instead>add headings, labels, navigation and values from the [string catalogue](#tools.docs.writing.string_catalogue), and show a kind with no prose as its structure alone</instead>
 </rule>
+
+<example id="declared_areas">
+```heron
+import = ["std/doc@1", "std/docs@1"]
+
+@icon("graduation-cap")
+learn: section {
+  | Pages for people who start with the product.
+}
+
+@icon("braces")
+language: section {
+  | The language, part by part.
+}
+
+@icon("package")
+store: section {
+  | The store's parts and how they're built.
+}
+
+docs {
+  area(learn)
+  area<tab>(language)
+  area<menu>(store)
+}
+```
+</example>

@@ -11,7 +11,7 @@ lenses: section {
     name. Its fields: `title`, the name the lens switcher shows; `default`, whether the
     lens is the one served at the site's root; `show`, the kinds and categories it renders
     in full; `summarize`, the kinds it renders as one line that expands; `hide`, the kinds
-    it leaves out; `nav`, how its navigation is ordered; `entry`, the [authored pages](#language.markup.authored_pages.authored_page) it puts
+    it leaves out; `entry`, the [authored pages](#language.markup.authored_pages.authored_page) its navigation puts
     first; `depth`, how many levels of sections get pages of their own in it, in place of
     the [docs block](#tools.docs.extending.docs_block)'s; `prefix`, the folder of the site its pages are written in;
     `format`, what it's written as; `marks`, whether it reads [lens marks](#tools.docs.lenses.lens_mark); `budget`, the [size budget](#tools.docs.agents.size_budget) of a file it writes in Markdown; and `kinds`, a `KindMarks`, whether it marks a node's kind with its icon, `ICON`, the default, or not at all, `NONE`.
@@ -20,11 +20,6 @@ lenses: section {
   lens_format: term {{
     `std/docs`'s enum `LensFormat`, what a lens is written as: `HTML`, the default, as pages of
     the site, or `MARKDOWN`, as the plain files of the [agent export](#tools.docs.agents.agent_export).
-  }}
-
-  lens_nav: term {{
-    `std/docs`'s enum `LensNav`, how a lens orders its navigation: `TASK` puts the [authored pages](#language.markup.authored_pages.authored_page) first and the reference after them, `TOPIC` follows the tree's sections as topics,
-    and `TREE` lists every node of the tree in its place.
   }}
 
   lens_mark: term {{
@@ -39,8 +34,8 @@ lenses: section {
     | in scope shadows an imported one.
 
     lens_fields: rule(system.checker) {
-      must {{ check a lens's fields against `lens`'s declaration in `std/docs`: `title` a `String`, `default` an optional `Bool`, `show`, `summarize`, `hide` and `entry` optional lists of references, `nav` a `LensNav`, `depth` an optional `Int`, `prefix` a `String`, `format` an optional `LensFormat`, `marks` an optional `Bool`, `budget` an optional `Int` and `kinds` an optional `KindMarks` }}
-      example {{ `nav = LensNav.PAGES` reports "LensNav has no member PAGES" }}
+      must {{ check a lens's fields against `lens`'s declaration in `std/docs`: `title` a `String`, `default` an optional `Bool`, `show`, `summarize`, `hide` and `entry` optional lists of references, `depth` an optional `Int`, `prefix` a `String`, `format` an optional `LensFormat`, `marks` an optional `Bool`, `budget` an optional `Int` and `kinds` an optional `KindMarks` }}
+      example {{ `format = LensFormat.PDF` reports "LensFormat has no member PDF" }}
     }
 
     lists_name_kinds: rule(system.checker) {
@@ -84,7 +79,6 @@ lenses: section {
       | /// For the support team: the commands they run and the errors customers meet.
       | support: lens {
       |   title = "Support"
-      |   nav = LensNav.TASK
       |   show = [docs.authored, spec.command, types.error]
       |   prefix = "support"
       | }
@@ -173,6 +167,35 @@ lenses: section {
       then {{ the `user` lens's language reference is a page per part of the language, while `developer` and `explore` keep a page per concern }}
     }
 
+    examples_follow_rule: rule(system.docs_generator) {
+      while {{ a lens leaves a rule out and keeps the kind of an example the rule holds }}
+      must {{ leave the rule's examples out with it, unless an example carries a [lens mark](#tools.docs.lenses.lens_mark) of its own that names the lens, and keep every example that stands on its own }}
+      then {{ a lens without rules shows no rule's title as the empty heading of its examples }}
+      @display("A rule's example")
+      rule_example: example {
+        | ```heron
+        | import = ["std/doc@1", "std/docs@1"]
+        |
+        | reader: actor {{ Someone who follows a link. }}
+        |
+        | naming: section {
+        |   link_lookup: rule(reader) {
+        |     must {{ find a link's target by its path }}
+        |     example {{ `[Orders](#naming)` links this section }}
+        |   }
+        |
+        |   a_link: example {{ `[Orders](#naming)` }}
+        | }
+        |
+        | docs {
+        |   lenses = [user, explore]
+        | }
+        | ```
+        |
+        | The `user` lens shows `a_link` on the page of `naming`, and neither `link_lookup` nor its example.
+      }
+    }
+
     containers_kept: rule(system.docs_generator) {
       while {{ a lens leaves a section out and keeps a node below it }}
       must {{ keep the section's heading, and its page where it's a [page node](#tools.docs.site.page_node), as the place of the nodes it keeps, without the section's own prose }}
@@ -220,45 +243,33 @@ lenses: section {
   }
 
   navigation: section {
-    | A lens's `nav` orders its navigation tree and its home page; the pages themselves are
-    | the same [page nodes](#tools.docs.site.page_node) in every lens that keeps them.
+    | Every lens has one navigation, the same in kind whatever the lens shows: the pages it
+    | keeps, as the tree nests them. The pages themselves are the same [page nodes](#tools.docs.site.page_node) in every
+    | lens that keeps them.
 
-    task_nav: rule(system.docs_generator) {
-      while {{ a lens's `nav` is `LensNav.TASK` }}
-      must {{ list in its navigation the pages its `entry` names, then its other [authored pages](#language.markup.authored_pages.authored_page) grouped by kind as guides, tutorials, how-tos and concepts, each group in the order the tree writes it, then a group of the reference: every other page the lens keeps, in the order of the tree, then its diagnostics page, titled with the [string catalogue](#tools.docs.writing.string_catalogue)'s word for errors, and its glossary }}
+    one_navigation: rule(system.docs_generator) {
+      must {{ list in each [site area](#tools.docs.site.site_area)'s navigation the pages the lens keeps in it, nested as the tree nests them and in the order the tree writes them, each branch a disclosure, with the current page's branch open; and list the pages its `entry` names first, in that order, at the top of their area's navigation, and not again in their place }}
+      then {{ every lens's navigation reads the same way, and a label never stands among the links of one level }}
     }
 
-    task_reference_once: rule(system.docs_generator) {
-      while {{ a lens's `nav` is `LensNav.TASK`, and a page of the reference holds nothing the lens shows but its own prose and [authored pages](#language.markup.authored_pages.authored_page) its navigation already lists }}
-      must_not {{ list that page in the reference group }}
-      then {{ a folder of how-tos is listed once, by its how-tos, and not again by its folder }}
+    one_home: rule(system.docs_generator) {
+      must {{ show on a lens's home page the site's title and the root's prose the lens keeps; then the first page its `entry` names, or else the first [authored page](#language.markup.authored_pages.authored_page) it keeps, as the primary link, with the page's title and the first sentence of its prose; then a card for each other top-level entry of the navigation of the home page's [site area](#tools.docs.site.site_area), with the page's title, the icon its author gives it, and the first sentence of its prose where it has one }}
+      then {{ the home page reaches every top-level entry of its area, in every lens }}
     }
 
-    task_home: rule(system.docs_generator) {
-      while {{ a lens's `nav` is `LensNav.TASK` }}
-      must {{ show on its home page the site's title and the root's prose the lens keeps; then the first page its `entry` names, or else its first tutorial, as the primary link, with the page's title and the first sentence of its prose; then a group for each group of its navigation, labelled as the navigation labels it, with a link to each of its pages but the primary one, each with the page's title and the first sentence of its prose where it has one }}
-      then {{ the home page reaches every page its navigation lists, and a group left with no page is left out }}
-    }
-
-    topic_home: rule(system.docs_generator) {
-      while {{ a lens's `nav` is `LensNav.TOPIC` }}
-      must {{ show on its home page the site's title and the root's prose the lens keeps, then a group for each group of its navigation, labelled with its section's title, with a link to each of its pages and the first sentence of the page's prose where it has one }}
-    }
-
-    topic_nav: rule(system.docs_generator) {
-      while {{ a lens's `nav` is `LensNav.TOPIC` }}
-      must {{ list in its navigation the sections the lens keeps, nested as the tree nests them, and the other [page nodes](#tools.docs.site.page_node) it keeps under the section that holds them }}
-      then {{ the navigation names topics and pages, and never a rule, a term or a diagnostic }}
-    }
-
-    tree_nav: rule(system.docs_generator) {
-      while {{ a lens's `nav` is `LensNav.TREE` }}
-      must {{ list in its navigation every page the lens keeps, nested as the tree nests them }}
-      then {{ a node that's an anchor on a page is in that page's outline, never in the navigation }}
+    api_scopes_in_reference: rule(system.docs_generator) {
+      while {{ a section or a [folder scope](#guide.layout.folder_scope) holds an api and no [page node](#tools.docs.site.page_node) of its own but the api's and those of the sections that hold its errors alone, as a folder that describes one API does }}
+      must {{ put its page in the Reference [site area](#tools.docs.site.site_area), which lists the api, and leave it out of the navigation of every other area }}
+      then {{ an API is listed once, in the reference, and never as a page of the docs beside the pages a reader reads through }}
     }
 
     nav_by_area: rule(system.docs_generator) {
-      must {{ split each lens's navigation by [site area](#tools.docs.site.site_area), so each area's tab shows its part of the lens's navigation }}
+      must {{ split each lens's navigation by [site area](#tools.docs.site.site_area), so each area's tab, or its entry of the [area switcher](#tools.docs.site.area_switcher), shows its part of the lens's navigation }}
+    }
+
+    site_pages_last: rule(system.docs_generator) {
+      must {{ list, at the bottom of the navigation of every [site area](#tools.docs.site.site_area), the lens's [site pages](#tools.docs.site.site_page) it has, as one group set apart from the area's own entries: the features, the errors, the glossary and the gaps, in that order, each once }}
+      then {{ the features, the errors and the glossary are a link away from every page, and none is listed twice }}
     }
   }
 

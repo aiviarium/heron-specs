@@ -4,7 +4,7 @@ Every page has the same frame, after Fumadocs: the top bar, the navigation, the 
 and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="frame" refs="system.docs_generator">
-<must>lay out a page as a top bar with the logo, the [site areas](#tools.docs.site.site_area), the lens switcher, search with its shortcut, the version switch and the theme switch; the navigation tree of its [site area](#tools.docs.site.site_area) on the left; a breadcrumb and the page in the middle; and on the right the page's outline, or an op's examples, sticky as the page scrolls</must>
+<must>lay out a page as a top bar with the logo, the tabs of the [site areas](#tools.docs.site.site_area), the lens switcher, search with its shortcut, the version switch and the theme switch; on the left the [area switcher](#tools.docs.site.area_switcher), on a page of one of its areas, above the navigation tree of its [site area](#tools.docs.site.site_area); a breadcrumb and the page in the middle; and on the right the page's outline, or an op's examples, sticky as the page scrolls</must>
 </rule>
 
 <rule id="default_mark" refs="system.docs_generator">
@@ -16,13 +16,30 @@ and a right [column](#heron.language.grammar.lexical.column).
 <must>list in the navigation only pages, the nodes with a page of their own at the lens's depth, and never a node that's an anchor on a page, in every lens</must>
 </rule>
 
-<rule id="outline_nested" refs="system.docs_generator">
-<must>show in a page's outline its headings and, under a heading of a node with no subheadings of its own, the nodes the page shows inside that node with an anchor, or on a page without headings the nodes it shows with an anchor and theirs, two levels deep in all, in the order the page shows them, and mark the entry of what's in view as the page scrolls, its marker drawn on the outline's rail</must>
-<example>a page's outline lists its sections, and under each section the use cases and scenarios it holds</example>
+<rule id="outline_headings" refs="system.docs_generator">
+<must>show in a page's outline its headings alone, its sections and the nodes it renders as headings, two levels deep, in the order the page shows them, the same way in every lens, and mark the entry of what's in view as the page scrolls, its marker drawn on the outline's rail</must>
+<then>a term or a rule on one line is never an entry of its own, and a page's outline is the same list in every lens that shows the same headings</then>
+<example>a page's outline lists its sections, and under each section the sections and use cases it shows as headings</example>
+</rule>
+
+<rule id="no_outline_of_one" refs="system.docs_generator">
+<while>a page has fewer than two headings</while>
+<must_not>show an outline</must_not>
+</rule>
+
+<rule id="area_tabs" refs="system.docs_generator">
+<while>the site has more than one tab</while>
+<must>show in the top bar a tab for each [site area](#tools.docs.site.site_area) in their order, the current one marked, each linking to its area's first page; and one tab for the [area switcher](#tools.docs.site.area_switcher)'s areas, in the place of the first of them, titled with the area the page is in when it's one of them, else with the first</must>
+</rule>
+
+<rule id="area_switcher_shown" refs="system.docs_generator">
+<while>a page is in an area of the [area switcher](#tools.docs.site.area_switcher)</while>
+<must>show the switcher at the top of the sidebar, above the navigation tree, as the page's area with its icon, which opens to the list of the switcher's areas, each a plain link to its area's first page with its icon, its title and the first sentence of its node's prose, the current one marked, that works without a script</must>
+<then>a site that documents more than one product lets a reader pick one and see only its navigation</then>
 </rule>
 
 <rule id="nav_tree" refs="system.docs_generator">
-<must>write the navigation of a [site area](#tools.docs.site.site_area) as a tree on every page: every page's entry, each branch a disclosure whose label links to its page and whose chevron opens and closes it in place without leaving the page, the current page's ancestors open, so that every entry is a link away without a script</must>
+<must>write the navigation of a [site area](#tools.docs.site.site_area) as one tree on every page, in every lens: every page's entry, each branch a disclosure whose label links to its page and whose chevron opens and closes it in place without leaving the page, the current page's ancestors open, so that every entry is a link away without a script</must>
 <then>moving between pages never closes a branch, so an entry followed stays where it was</then>
 </rule>
 
@@ -81,7 +98,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 </rule>
 
 <rule id="controls_look_like_controls" refs="system.docs_generator">
-<must>make every control of the top bar read as one at rest, not only on hover: the [site areas](#tools.docs.site.site_area) as tabs with a mark in the [project colour](#tools.docs.design_system.project_colour) under the current one, the lens switcher and the version switch as selects drawn in the theme, with a visible edge, that the keyboard opens and moves through, search as a field with a frame, a prompt and its shortcut in a key cap, and the theme switch as a button with a visible edge; and give each a focus ring on keyboard focus</must>
+<must>make every control of the top bar read as one at rest, not only on hover: the tabs of the [site areas](#tools.docs.site.site_area) with a mark in the [project colour](#tools.docs.design_system.project_colour) under the current one, the lens switcher and the version switch as selects drawn in the theme, with a visible edge, that the keyboard opens and moves through, search as a field with a frame, a prompt and its shortcut in a key cap, and the theme switch as a button with a visible edge; and give each a focus ring on keyboard focus</must>
 </rule>
 
 <rule id="steps_joined" refs="system.docs_generator">

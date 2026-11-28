@@ -1,19 +1,19 @@
-// The development tools' behaviour: the language server and its API, prose
-// linting, the editor grammar, the docs, the server, the descriptions
-// generated for outside tooling and the VS Code extension.
+// The development tools' behaviour: the language server and its API, the
+// VS Code extension, the docs, prose linting, the server, the editor
+// grammars and the descriptions generated for outside tooling.
 include = [
   "./lsp.heron.md",
   "./lsp_api/",
-  "./prose.heron",
-  "./tree_sitter.heron.md",
+  "./vscode/",
   "./docs/",
+  "./prose.heron",
   "./server.heron.md",
   "./server_api/",
+  "./tree_sitter.heron.md",
   "./asyncapi.heron.md",
   "./proto.heron.md",
   "./openrpc.heron.md",
   "./sparrow.heron.md",
-  "./vscode/",
 ]
 
 @display("Server API")

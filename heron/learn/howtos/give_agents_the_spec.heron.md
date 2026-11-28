@@ -31,7 +31,6 @@ import = ["std/doc@1", "std/docs@1"]
 
 agent: lens {
   title = "Agents"
-  nav = LensNav.TREE
   format = LensFormat.MARKDOWN
   marks = false
   hide = [docs.authored, spec.example]
