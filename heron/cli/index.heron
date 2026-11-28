@@ -9,7 +9,6 @@ include = [
   "./serve.heron",
   "./help.heron",
   "./version.heron",
-  "./release.heron",
 ]
 
 @lens(user, developer)

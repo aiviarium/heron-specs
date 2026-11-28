@@ -18,7 +18,6 @@ requirements: section {
   |
   | | Condition | Says                                                    | In one rule      |
   | | --------- | ------------------------------------------------------- | ---------------- |
-  | | `where`   | the [optional feature](#language.specifications.context.optional_feature) the rule applies with, linked in its text | at most one |
   | | `while`   | a state the rule applies in                             | any number       |
   | | `when`    | the trigger that makes the rule apply                   | at most one trigger, `when` or `if` |
   | | `if`      | the unwanted situation the rule answers                 | as above         |
@@ -35,7 +34,7 @@ requirements: section {
     goals and qualities it serves, its [motivation](#language.specifications.intent.motivation), the assumptions it relies on and the features it belongs to
     beyond the one it stands in, each by the kind it names; the terms it uses are linked in its
     prose. A `rationale {{ … }}` says in one line why it
-    holds, and `@rev` is its [revision](#heron.language.specifications.layers.revisions.revision).
+    holds.
     A limit on the solution with a reason from outside it, such as a regulation or a platform
     the product must run on, is a rule too, with that reason as its rationale.
   }}
@@ -47,7 +46,7 @@ requirements: section {
   }}
 
   rule_condition: term {{
-    A child of a rule from `std/spec`'s `condition` category: one of the six in the [table](#heron.language.markup.components.table), or
+    A child of a rule from `std/spec`'s `condition` category: one of the five in the [table](#heron.language.markup.components.table), or
     one another package adds to the category.
   }}
 
@@ -93,7 +92,7 @@ requirements: section {
   }
 
   conditions_once: rule(system.checker) {
-    if {{ a [rule](#spec.rule) holds a second `where`, `then`, `instead` or `rationale`, or a second trigger, `when` or `if` }}
+    if {{ a [rule](#spec.rule) holds a second `then`, `instead` or `rationale`, or a second trigger, `when` or `if` }}
     must {{ report that it accepts at most one, at the second }}
     then {{ `while` and the conditions of another package repeat freely, and a rule with no condition always holds }}
   }
@@ -106,12 +105,6 @@ requirements: section {
   prose_only_rules: rule(system.checker) {
     may {{ hold only prose, as `late: rule {{ The system must … }}` }}
     then {{ it checks clean and renders as its text, with no sentence built from nodes }}
-  }
-
-  where_links_feature: rule(system.checker) {
-    if {{ the text of a [rule](#spec.rule)'s `where` links no [optional feature](#language.specifications.context.optional_feature) }}
-    must {{ report it as an error at the `where` }}
-    then {{ a state the rule applies in is written with `while` }}
   }
 
   scenario_one_form: rule(system.checker) {
@@ -130,7 +123,7 @@ requirements: section {
   }
 
   ears_sentence: rule(system.docs_generator) {
-    must {{ render a rule's strength, conditions and consequences as one sentence: `where`, each `while`, then `when` or `if`, in that order, then the subject and the strength's words with the behaviour, then each `then` after ", so", then `instead` after ", and must instead", the clauses of one condition joined with "and" }}
+    must {{ render a rule's strength, conditions and consequences as one sentence: each `while`, then `when` or `if`, in that order, then the subject and the strength's words with the behaviour, then each `then` after ", so", then `instead` after ", and must instead", the clauses of one condition joined with "and" }}
     example {{ "When a refund is requested, if the capture date is past, `desk` must reject the request, so the customer is told at once." }}
   }
 
@@ -189,13 +182,6 @@ requirements: section {
       strength: String
       | An `instead` in a rule whose strength is `must`, `should` or `may`; with no strength, the title ends "`must_not` or `should_not`".
       | Reported as [instead_only_negative] says.
-    }
-
-    @display("Where without an optional feature")
-    where_without_feature: error(422, id = "where") {
-      title = "where in {name} links no optional feature; it names the optional feature the requirement applies with, and a state is written with while"
-      name: String
-      | Reported as [where_links_feature] says.
     }
 
     @display("Scenario of no form")

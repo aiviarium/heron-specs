@@ -115,7 +115,7 @@ renderer can read it. Prose carries context and reasons, never a behaviour on it
 </rule>
 
 <rule id="params_are_particular" refs="actors.author">
-<must>declare as a kind's parameters the properties particular to that kind, as its variadic references, after its main positional parameters, what its nodes state a fact about, and as an annotation only a value more than one kind shares, as a [revision](#language.specifications.layers.revisions.revision) or the projections of one surface</must>
+<must>declare as a kind's parameters the properties particular to that kind, as its variadic references, after its main positional parameters, what its nodes state a fact about, and as an annotation only a value more than one kind shares, as the projections of one surface</must>
 <then>a reference has no name of its own: `rule(desk, checkout)` binds the part `desk` and serves the goal `checkout` because of the kinds they are</then>
 </rule>
 
@@ -182,7 +182,7 @@ imports `std/doc` for its sections and nothing for its features, terms, rules an
 <guidance id="named_instances">
 A kind instance with a body and no arguments is written with a name, as
 `saved: scenario { … }`: without one, `scenario { … }` enters a node that must
-already exist. Names also give each scenario and step an anchor to link and verify.
+already exist. Names also give each scenario and step an anchor to link.
 </guidance>
 </section>
 

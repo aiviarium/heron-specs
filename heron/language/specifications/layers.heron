@@ -3,8 +3,8 @@ layers: section {
   | A spec says three things about a technical product, and keeps them apart: why it exists
   | and for whom, what must hold of it as seen from outside, and the exact surface a consumer
   | relies on. Each is a [layer](#language.specifications.layers.layer), and every core kind of
-  | `std/spec` belongs to one. How the product gets built and delivered is no [layer](#heron.language.specifications.layers.layer) of the spec;
-  | it belongs to the implementation's project, with `std/project`.
+  | `std/spec` belongs to one. How the product gets built and delivered is no [layer](#heron.language.specifications.layers.layer) of the spec,
+  | and the spec says nothing of it.
   |
   | | [Layer](#heron.language.specifications.layers.layer)           | Says                                           | Core kinds                                                     |
   | | --------------- | ---------------------------------------------- | -------------------------------------------------------------- |
@@ -105,8 +105,7 @@ layers: section {
     | it serves, its [motivation](#language.specifications.intent.motivation), and the assumptions it relies on, and never references another rule, in its
     | signature or its prose. An error takes no reference, only the error it extends as its parent: it's a result, not a surface, so
     | its prose links the rule that says when it's reported, and it never names who reports
-    | it. `proves`, the reference from a test, lives in the implementation's project. The
-    | annotations are core, with no import.
+    | it. The annotations are core, with no import.
     |
     | | Constructor                                   | Its references name                                                    | Meaning                                          |
     | | --------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------ |
@@ -117,12 +116,10 @@ layers: section {
     | | `persona(…)`                                  | actors                                                                 | the actors it plays                              |
     | | `scenario(…)`, an outcome scenario            | one rule, use case, step or extension                                  | the case it describes                            |
     | | `scenario(…)`, a quality scenario             | the quality                                                            | what it measures                                 |
-    | | `story(…)`, in a project                      | `motivation`                                                           | what it advances                                 |
     | | `example(…)`                                  | one outcome scenario                                                   | the case it pins down                            |
     | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |
     | | `@touch(…)` on a type, an enum, a union, an interface or an error | the kinds in `spec.touchable`                      | what it carries out                              |
     | | `@see(…)` on any node                         | any node but a term                                                    | what it's about                                  |
-    | | `proves(…)`, in a project                     | any requirement, at a [revision](#heron.language.specifications.layers.revisions.revision) | what it proves                                   |
 
     hard_reference: term {{
       A reference [coverage](#heron.language.specifications.traceability.coverage) and the gap checks count: a positional argument a kind's variadic
@@ -144,8 +141,7 @@ layers: section {
       `rule`, `usecase`, `part`, `states` and `transition` join, and which
       `std/types`'s ops and apis and `std/grammar`'s kinds reference; and
       [motivation](#language.specifications.intent.motivation), the category `goal` and
-      `quality` join, which its feature, rule and use case and `std/project`'s
-      story reference. The docs and the language server show a category on a list by its
+      `quality` join, which its feature, rule and use case reference. The docs and the language server show a category on a list by its
       name, linked to it, never as the kinds in it.
     }}
 
@@ -201,28 +197,6 @@ layers: section {
       while {{ a rule or a use case references no goal or quality }}
       must {{ read it as serving the goals declared in the nearest section above it that declares any, the package's own included }}
       then {{ an area that opens with its goals motivates the requirements in it, and a requirement references a goal of its own only where it serves another }}
-    }
-  }
-
-  revisions: section {
-    | A requirement's meaning changes rarely and on purpose. Its `@rev` says which meaning it has,
-    | and a proof names the [revision](#heron.language.specifications.layers.revisions.revision) it was written against, so a changed requirement shows which
-    | of its proofs need a second look.
-
-    revision: term {{
-      A requirement's `@rev(n)`, a whole number from 1, the default: on a rule,
-      a scenario, a use case, a contract entry or an error.
-    }}
-
-    revision_bump: rule(actors.author) {
-      when {{ a change alters what a requirement means, so a proof of the old meaning may no longer prove it }}
-      must {{ raise its [revision](#language.specifications.layers.revisions.revision) by one in the same change }}
-      rationale {{ A wording fix keeps the [revision](#language.specifications.layers.revisions.revision); a change of behaviour doesn't. }}
-    }
-
-    revision_positive: rule(system.checker) {
-      if {{ a `@rev` is less than 1 }}
-      must {{ report it as an error at the value }}
     }
   }
 
@@ -303,13 +277,6 @@ layers: section {
       name: String
       path: String
       | Reported as [layers.references.references_acyclic] says.
-    }
-
-    @display("Revision below 1")
-    revision_below_one: error(422, id = "type") {
-      title = "a revision is a whole number from 1, not {value}"
-      value: String
-      | Reported as [layers.revisions.revision_positive] says.
     }
   }
 }

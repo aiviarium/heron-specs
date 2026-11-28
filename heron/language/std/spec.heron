@@ -1,19 +1,14 @@
 @display("std/spec")
 spec: feature {
-  | The kinds a specification is written in, this one included, in its three [layers](#language.specifications.layers.layer): the intent, the specification and the contract, with the references between them, projects, [lifecycles](#language.specifications.lifecycles.lifecycle) and planning.
+  | The kinds a specification is written in, this one included, in its three [layers](#language.specifications.layers.layer): the intent, the specification and the contract, with the references between them, [lifecycles](#language.specifications.lifecycles.lifecycle) and planning.
   | It's part of the core: like `std/core`, every tree sees it without an import, as the [prelude](#language.core_format.imports.packages.prelude) says, and its kinds keep their paths, as `spec.rule`.
-  | It names no package outside the core: a kind of another package joins one of its annotations by standing in the category that annotation's `on` lists, as `std/project`'s `proves` stands in `revised` for `@rev`, and its kinds join `touchable`, which `std/types`'s ops and `std/grammar`'s productions reference, and `motivation`, which `std/project`'s stories reference.
+  | It names no package outside the core: a kind of another package joins its categories by standing in them, as its kinds join `touchable`, which `std/types`'s ops and `std/grammar`'s productions reference.
   |
   | Its surface is declared in `std/spec/package.heron`. Its kinds, from [`rule`](#spec.rule) on, its
   | annotations, flags and categories are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds,
-  | where it goes and what attaches to it. They're specified in [Projects](#language.specifications.projects),
+  | where it goes and what attaches to it. They're specified in
   | [Intent](#language.specifications.intent), [Features and context](#language.specifications.context),
   | [Requirements](#language.specifications.requirements), [Use cases](#language.specifications.usecases),
   | [Contract](#language.specifications.contract), [References](#language.specifications.layers.references),
-  | [Lifecycles](#language.specifications.lifecycles) and [Open questions](#language.specifications.planning). Its types and funcs
-  | are specified where their behaviour is:
-  |
-  | | Export                                                          | Specified in                                  |
-  | | --------------------------------------------------------------- | --------------------------------------------- |
-  | | `Source`, `git`, `Versioning`, `Bumps`, `FromSpec`, `Releases`  | [Projects](#language.specifications.projects) |
+  | [Lifecycles](#language.specifications.lifecycles) and [Open questions](#language.specifications.planning).
 }

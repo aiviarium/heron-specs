@@ -15,8 +15,8 @@ run(
   @option(value = "file")
   entry: String = ".",
   /// The task's path from the tree's root, such as `seed_local` or `db.migrate`. A path
-  /// that names nothing at the root is looked up inside the tree's `repository` node when
-  /// that node is `std/repo`'s `Repository`, so `heron run setup` runs `repository.setup`.
+  /// that names nothing at the root is looked up inside the tree's [root project](#language.std.impl.root_project), `std/impl`'s
+  /// `project` at `"."`, so `heron run setup` runs that project's `setup` task.
   task: String,
   /// The task's parameters, as `--name value` or `--name=value`, a dash in the name read
   /// as an underscore. A `Bool` given with no value is `true`. A `List` or `Set` takes the

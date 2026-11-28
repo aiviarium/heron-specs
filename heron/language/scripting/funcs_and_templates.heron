@@ -35,7 +35,7 @@ funcs_and_templates: section {
 
     bodiless_registered: rule(system.interpreter) {
       while {{ a func has no body and no value }}
-      must {{ call what `heron` itself registered under its path in the declaring package, such as `process.run` or `repo.ensure_toolchain` }}
+      must {{ call what `heron` itself registered under its path in the declaring package, such as `process.run` or `impl.ensure_toolchain` }}
     }
 
     values_once: rule(system.interpreter) {

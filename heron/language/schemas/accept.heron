@@ -45,7 +45,7 @@ accept: section {
   verbatim_text: rule(system.checker) {
     while {{ a kind accepts `text = Verbatim` }}
     must {{ keep its prose exactly as written, with no inserts, links, tags or emphasis read in it }}
-    example {{ a grammar's `production` and a component's `surface` hold their text verbatim }}
+    example {{ a grammar's `production` and `token` hold their text verbatim }}
   }
 
   errors: section {

@@ -9,8 +9,7 @@ The specs of the Heron system, authored and versioned apart from any implementat
 top-level folder is one spec package (`heron/` is the Heron language, product and command
 line); more products' specs and packages shared across an organization sit beside it. A
 package is sealed: an implementation such as `aiviarium/heron` imports it at a version and
-adds only its own project tree (components, the tests that prove each rule, status and
-releases), and can't amend the spec. Nothing here refers to implementation code.
+can't amend the spec. Nothing here refers to implementation code.
 
 ## CI
 

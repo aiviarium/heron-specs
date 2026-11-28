@@ -17,8 +17,7 @@ include = [
   "./apis.heron",
   "./process.heron",
   "./files.heron",
-  "./repo.heron",
-  "./project.heron",
+  "./impl.heron",
 ]
 
 @lens(user, developer)
@@ -28,7 +27,7 @@ include = [
 | The package files are the one statement of the surface: the API reference renders their
 | types, and this tree links to them rather than repeating them. Only the primitive types are
 | built into `heron`, as the [prelude](#language.core_format.imports.packages.prelude) says.
-| The core is `std/core` with `std/spec`; every other package, `std/project`, `std/grammar` and
+| The core is `std/core` with `std/spec`; every other package, `std/impl`, `std/grammar` and
 | `std/http` among them, is optional and imported by the trees that need it. Standard packages
 | import no package in a cycle, besides the ones
 | [import cycles](#language.core_format.imports.packages.import_cycle) allow among the core and

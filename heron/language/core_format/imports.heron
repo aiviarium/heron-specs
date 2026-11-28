@@ -93,9 +93,45 @@ imports: section {
       if {{ a file imports a package that the scope it's included in already imports }}
       should {{ report repeated import }}
     }
+
+    sealed_package: term {{
+      A package declared with `sealed = true`, as `shop: package(version = "2.1.3", sealed = true) { … }`.
+      A tree that imports it refers to its nodes and can't amend, scope or set into them.
+    }}
+
+    sealed_locked: rule(system.checker) {
+      if {{ a tree that imports a [sealed package](#language.core_format.imports.packages.sealed_package) amends, scopes or sets into one of its nodes }}
+      must {{ report sealed at the path }}
+      then {{ a tree that imports the package can't change what it states, and a change to it is made in the package first }}
+    }
+
+    @display("A sealed package")
+    sealed_package_example: example {
+      | ```heron
+      | import = ["std/schema@1", "std/doc@1"]
+      |
+      | shop: package(version = "0.2.0", sealed = true) {
+      |   shopper: actor {{ Someone who buys from the shop. }}
+      |
+      |   checkout: section {
+      |     totals: rule(shopper) {
+      |       must {{ see the order's total before paying }}
+      |     }
+      |   }
+      | }
+      | ```
+    }
   }
 
   errors: section {
+    @display("Sealed")
+    sealed_node: error(422, id = "sealed") {
+      title = "{path} is in the sealed package {package}: nothing outside it may amend, scope or set into its nodes; import it and refer to them instead"
+      path: String
+      package: String
+      | Reported as [language.core_format.imports.packages.sealed_locked] says.
+    }
+
     repeated_import: error<warning>(422, id = "repeated-import") {
       title = "{package} is already imported where this file is included, so it needs no import here"
       package: String

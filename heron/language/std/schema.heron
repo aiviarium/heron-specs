@@ -16,7 +16,7 @@ schema: feature {
   | | `Layer`                 | [Layers](#language.specifications.layers)                                                                   |
   | | `Ref`                   | [Refs](#language.schemas.kinds.refs)                                                                        |
   | | `Env`, `Insert`         | [Highlighting](#language.schemas.highlighting), [quoting](#language.scripting.processes_and_files.quoting)  |
-  | | `Verbatim`              | [a component's `exports`](#language.specifications.delivery.component_kind)                                 |
+  | | `Verbatim`              | [Verbatim text](#language.schemas.accept.verbatim_text)                                                     |
 
   language_env: rule(system.interpreter) {
     while {{ a `language` is declared with `env` }}

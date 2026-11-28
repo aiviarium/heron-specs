@@ -88,7 +88,7 @@ tags: section {
   variadic_attributes: rule(system.checker) {
     while {{ an attribute names a variadic parameter }}
     must {{ give its value as that parameter's arguments, in order and before the named ones: a quoted value as one, a braced list as one per item }}
-    example {{ `<increment id="first" delivers="refund_story">` is `first: increment(refund_story)`, and `delivers={[refund_story, refund_window]}` gives two }}
+    example {{ `<rule id="late" refs="desk">` is `late: rule(desk)`, and `refs={[desk, self_service]}` gives two }}
   }
 
   required_attributes: rule(system.checker) {

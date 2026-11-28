@@ -7,9 +7,7 @@ include = [
   "./run_a_task.heron.md",
   "./edit_in_vs_code.heron.md",
   "./give_agents_the_spec.heron.md",
-  "./split_spec_and_implementation.heron.md",
-  "./version_a_product.heron.md",
 ]
 
 @lens(user)
-| One task each, from writing rules to publishing a versioned spec.
+| One task each, from writing rules to giving agents the spec.

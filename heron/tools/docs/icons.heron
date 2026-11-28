@@ -20,7 +20,7 @@ icons: section {
 
   declaring: section {
     bundled_icons: rule(system.checker) {
-      must {{ offer, in `std/docs`, a set of [icons](#tools.docs.icons.icon_kind) from Lucide, under its ISC license kept beside them, as `svg_icon` nodes like any a package declares, so the renderer names no icon of its own beyond the ones the theme gives callouts and conformance statuses }}
+      must {{ offer, in `std/docs`, a set of [icons](#tools.docs.icons.icon_kind) from Lucide, under its ISC license kept beside them, as `svg_icon` nodes like any a package declares, so the renderer names no icon of its own beyond the ones the theme gives callouts }}
     }
 
     package_icons: rule(system.checker) {
@@ -66,7 +66,7 @@ icons: section {
     }
 
     theme_icons: rule(system.docs_generator) {
-      must {{ give each callout, a note, a tip, a warning or a danger, and each conformance status, proven, planned, untested or missing, an icon of its own from the theme, the same on every site }}
+      must {{ give each callout, a note, a tip, a warning or a danger, an icon of its own from the theme, the same on every site }}
     }
 
     inline_svg: rule(system.docs_generator) {

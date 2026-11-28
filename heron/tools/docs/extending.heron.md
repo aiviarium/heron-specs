@@ -30,11 +30,6 @@ logo, the logo's version for the light theme, whether the logo holds the site's 
 <must>show each child section as an entry, its title in the margin and its notes beside it</must>
 </rule>
 
-<rule id="release_notes" refs="system.docs_generator">
-<when>the tree records releases</when>
-<must>render each project's release notes from its release records on the changelog page</must>
-</rule>
-
 <rule id="slots" refs="system.docs_generator">
 <must>show a `slot`'s prose and nodes, each through its kind's renderer, in the page `header`, the `sidebar`, or `before` and `after` the content; with `of = <kind>`, show `before` and `after` around every node of that kind, and hand its other names to the kind's renderer to place</must>
 </rule>

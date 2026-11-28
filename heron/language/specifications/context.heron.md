@@ -17,11 +17,6 @@ guidance follow. Features nest and are referenced by path, as
 `refunds.late_rejected`. A rule elsewhere joins a feature by referencing it.
 </term>
 
-<term id="optional_feature">
-A feature with `optional = true`: one a product may leave out, as a plan or a build
-configuration decides. A rule's `where` links the optional feature it applies with.
-</term>
-
 <term id="cross_cutting_feature">
 A feature flagged `<security>`, `<privacy>` or `<operations>`. It holds requirements like
 any other, and the rules of other features join it by referencing it; the flag lets reviews
@@ -59,11 +54,11 @@ point at when the wording itself must be covered.
 </rule>
 
 <rule id="features_index" refs="system.docs_generator">
-<must>render a Features page that lists every feature, nested as they nest, with its goals, an "Optional" mark on an [optional feature](#language.specifications.context.optional_feature), its flags and the number of its requirements, each linked to its page</must>
+<must>render a Features page that lists every feature, nested as they nest, with its goals, its flags and the number of its requirements, each linked to its page</must>
 </rule>
 
 <rule id="feature_page" refs="system.docs_generator">
-<must>give each feature a page of its own with its text, the goals, qualities, actors and assumptions it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario, an example or a proof covers out of all of them, and the list of those none covers</must>
+<must>give each feature a page of its own with its text, the goals, qualities, actors and assumptions it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario or an example covers out of all of them, and the list of those none covers</must>
 </rule>
 
 <rule id="flags_on_features" refs="system.checker">
@@ -129,15 +124,6 @@ refunds: feature(self_service, customer) {
 
   card_only: rule(payments_security) {
     must {{ refund to the card the payment was captured from }}
-  }
-
-  gift_cards: feature(optional = true) {
-    | Refunds to a gift card instead of the card.
-
-    gift_card_limit: rule {
-      where {{ [refunds.gift_cards] }}
-      must {{ refund at most the payment's amount to one gift card }}
-    }
   }
 }
 ```

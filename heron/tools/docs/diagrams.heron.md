@@ -26,6 +26,6 @@ from the theme's tokens, so they work without a script.
 </rule>
 
 <rule id="coverage_graph" refs="system.docs_generator">
-<when>the tree has proofs linking its rules to tests</when>
+<when>the tree has [coverage](#heron.language.specifications.traceability.coverage) for its rules</when>
 <must>show what covers each rule as a graph</must>
 </rule>

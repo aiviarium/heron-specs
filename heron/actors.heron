@@ -11,7 +11,7 @@ actors: section {
   implementer: actor<agent> {{
     An agent, or a person working the same way, that builds or changes part of the system
     from its spec alone: it loads one subtree and the surface of what it targets, and builds
-    until the tests that prove the rules and scenarios of that subtree pass.
+    what that subtree states.
   }}
 
   reader: actor {{

@@ -14,7 +14,7 @@ Write one `rule` per behaviour. Its references go in its signature: the actor or
 must act, then the goal it's for, as `rule(desk, self_service)`; the terms it uses are linked
 in its text. Its body holds one strength,
 `must`, `should`, `may`, `must_not` or `should_not`, with the conditions it holds under:
-`where` with the [optional feature](#heron.language.specifications.context.optional_feature) it applies with, any `while`, and at most one trigger, `when` or `if`. Add `then` for what follows, and `instead` for what to do in place of
+any `while`, and at most one trigger, `when` or `if`. Add `then` for what follows, and `instead` for what to do in place of
 something a rule forbids. Link a term by its name in brackets, `[refund_window]`, which
 reads "refund window" on the page; a bracket meant as text is written `\[optional]`.
 

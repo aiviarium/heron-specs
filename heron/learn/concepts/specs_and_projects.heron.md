@@ -1,14 +1,13 @@
 <concept id="specs_and_projects" @lens="user, developer" @display="Specs and projects">
 A spec says what a system does, as seen from outside: its actors, rules, terms, APIs,
-commands and stories. It never says how the code is built, so it can be read, reviewed
+commands and screens. It never says how the code is built, so it can be read, reviewed
 and versioned on its own.
 
-A project is code with a path, declared with `project` or, for an implementation of a
-spec, with `implements`. A project's tree holds what's about the code: the components
-that implement the spec's parts, the tests that prove its rules, what's still planned,
-and its releases.
+A project is code with a path, declared with `std/impl`'s `project`: a unit of the
+implementation and the spec nodes it implements. The project at `"."` is the repository
+itself, whose `setup` task `heron run setup` runs. The spec never names a project.
 
-The two can share a repository or live apart. Apart, the spec is a [sealed_package] that
-each implementation imports at a version: [keep a spec apart from its implementation](#learn.howtos.split_spec_and_implementation)
-shows how.
+The two can share a repository or live apart. Apart, the spec is a package, often a
+[sealed_package], that the implementation's tree imports at a version, as
+[packages](#language.core_format.imports.packages) say.
 </concept>

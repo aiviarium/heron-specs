@@ -16,7 +16,7 @@ intent: section {
   | | `quality(measure)`     | a quality that matters most, measured by its quality scenarios          |
   |
   | Goals and qualities are the [motivation](#language.specifications.intent.motivation) of the
-  | requirements: a feature, a rule, a use case or a story references the goals and
+  | requirements: a feature, a rule or a use case references the goals and
   | qualities it serves through the category they join.
 
   goal_kind: term {{
@@ -27,7 +27,7 @@ intent: section {
 
   motivation: term {{
     `motivation`, the category of `std/spec` that `goal` and `quality` join: why a requirement
-    exists. A feature, a rule, a use case and a story list it among the kinds
+    exists. A feature, a rule and a use case list it among the kinds
     they reference, so each takes a goal or a quality, and a kind of another package that joins
     it, wherever it takes one.
   }}
@@ -71,11 +71,6 @@ intent: section {
   references_named_kind: rule(system.checker) {
     if {{ a reference that must name an actor, a goal or another kind names a node of a different kind }}
     must {{ report it as an error at the reference }}
-  }
-
-  goals_never_proven: rule(system.checker) {
-    must_not {{ require a proof or a progress for a goal, a `nongoal`, an assumption, an actor, a persona or a quality }}
-    then {{ conformance lists none of them }}
   }
 
   goal_measure_shown: rule(system.docs_generator) {

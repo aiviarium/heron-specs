@@ -1,7 +1,7 @@
 // The Heron system's spec, as a sealed package: the language, the product,
-// the command line and the tools' behaviour. Implementations import it at a
-// version and add only their own project tree; they can't amend it. Every
-// folder is mounted as the scope of its name, as the guide says.
+// the command line and the tools' behaviour. A tree that imports it refers
+// to its nodes and can't amend them. Every folder is mounted as the scope of
+// its name, as the guide says.
 import = [
   "std/schema@1",
   "std/types@1",
@@ -49,7 +49,7 @@ heron: package(version = "0.6.0", sealed = true) {
 
   agents_build_from_spec: goal(measure = "An implementer builds a part from its subtree alone.") {{
     An [implementer](#actors.implementer) builds or changes a part of a system from its spec
-    alone, and knows when it's done because the tests that prove the spec pass.
+    alone, and builds only what the spec states.
   }}
 
   readers_served: goal(measure = "Each audience finds what it needs in its own lens.") {{

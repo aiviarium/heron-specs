@@ -13,7 +13,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 </rule>
 
 <rule id="nav_pages_only" refs="system.docs_generator">
-<must>list in the navigation only pages, the nodes with a page of their own at the lens's depth, and never a node that's an anchor on a page, in every lens and on the project's site</must>
+<must>list in the navigation only pages, the nodes with a page of their own at the lens's depth, and never a node that's an anchor on a page, in every lens</must>
 </rule>
 
 <rule id="outline_nested" refs="system.docs_generator">
