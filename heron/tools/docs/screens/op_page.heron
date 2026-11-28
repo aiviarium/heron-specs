@@ -175,8 +175,9 @@ op_page: screen(route = "/<api>.<op>.html") {
   }
 
   examples: region {
-    | The sticky right [column](#heron.language.grammar.lexical.column): the request example with its language tabs, the example
-    | picker, copy and Try it, the response for the selected status, and the page's outline.
+    | The sticky right [column](#heron.language.grammar.lexical.column): the page's outline at the top, a scroll area of its own
+    | that follows the part of the page in view, then the request example with its language tabs,
+    | the example picker, copy and Try it, and the response for the selected status.
 
     example_forms: rule(system.docs_generator) {
       must {{ show each op example's request as curl against `$BASE_URL`, as a call of the TS client by the op's parameters, and as raw HTTP, all the same request, and its response with its status }}
