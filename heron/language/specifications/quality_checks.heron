@@ -78,7 +78,7 @@ quality_checks: section {
   }
 
   measure_missing: rule(system.linter) {
-    if {{ a quality has no `measure` and no quality scenario serves it }}
+    if {{ a quality has no `measure` and no quality scenario links it }}
     should {{ report measure missing at the quality }}
   }
 

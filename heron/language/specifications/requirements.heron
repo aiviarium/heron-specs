@@ -32,7 +32,7 @@ requirements: section {
   rule_kind: term {{
     `name: rule(refs…) { … }`, one behaviour in one strength node and the conditions that say
     when it applies. A leaf: its references name what it states a fact about, its subject, the
-    goals and qualities it serves, the assumptions it relies on and the features it belongs to
+    goals and qualities it serves, its [motivation](#language.specifications.intent.motivation), the assumptions it relies on and the features it belongs to
     beyond the one it stands in, each by the kind it names; the terms it uses are linked in its
     prose. A `rationale {{ … }}` says in one line why it
     holds, and `@rev` is its [revision](#heron.language.specifications.layers.revisions.revision).
@@ -64,8 +64,9 @@ requirements: section {
     `name: constraint(refs…) { must {{ … }} rationale {{ … }} }`, a limit on the solution with
     a reason from outside it, its rationale, such as a regulation or a platform the product
     must run on: the one requirement that needs no goal to serve. Its references name the goals
-    and qualities it serves, the assumptions it relies on and the actors or personas who asked
-    for it.
+    and qualities it serves, its [motivation](#language.specifications.intent.motivation), the
+    assumptions it relies on and the actors who asked for it; a persona who asked for it is
+    named in its prose.
   }}
 
   part_kind: term {{
@@ -78,8 +79,9 @@ requirements: section {
   scenario_kind: term {{
     `name: scenario(rule) { given {{ … }} when {{ … }} then {{ … }} }`, an outcome scenario:
     one case of the one rule, use case step or extension it references, declarative and short;
-    or, with `stimulus`, `environment`, `response` and `measure` and a reference to a quality, a
-    quality scenario: the measurable form of that quality.
+    or, with `stimulus`, `environment`, `response` and `measure`, a quality scenario: the
+    measurable form of the quality its prose links. A scenario references only a rule or a use
+    case, so a quality scenario takes no reference and names its quality in a link.
   }}
 
   rationale_kind: term {{
@@ -136,7 +138,7 @@ requirements: section {
   }
 
   quality_scenario_measured: rule(system.checker) {
-    if {{ a quality scenario has no `measure`, references no quality, or references something other than the quality it measures }}
+    if {{ a quality scenario has no `measure`, references a rule or a use case, or links no quality in its prose or its fields }}
     must {{ report it as an error at the scenario }}
   }
 
@@ -156,7 +158,7 @@ requirements: section {
   }
 
   rationale_shown: rule(system.docs_generator) {
-    must {{ show a rule's or a constraint's [rationale](#language.specifications.requirements.rationale_kind) after its sentence, and the goals and qualities it serves, the assumptions it relies on, the actors or personas who asked for it and the features it's referenced into as links in its facts }}
+    must {{ show a rule's or a constraint's [rationale](#language.specifications.requirements.rationale_kind) after its sentence, and the goals and qualities it serves, the assumptions it relies on, the actors who asked for it and the features it's referenced into as links in its facts }}
   }
 
   examples_after_sentence: rule(system.docs_generator) {
@@ -164,7 +166,7 @@ requirements: section {
   }
 
   scenario_view: rule(system.docs_generator) {
-    must {{ render an outcome scenario as its given, when and then clauses under its name, with the rule or path it illustrates, and a quality scenario as its stimulus, environment, response and measure with the quality it measures }}
+    must {{ render an outcome scenario as its given, when and then clauses under its name, with the rule or path it illustrates, and a quality scenario as its stimulus, environment, response and measure with the quality its prose links }}
   }
 
   part_view: rule(system.docs_generator) {
@@ -221,7 +223,7 @@ requirements: section {
       title = "scenario {name} {problem}"
       name: String
       problem: String
-      | "mixes outcome clauses and quality fields", "has neither outcome clauses nor quality fields", "references no rule or path of a use case", "references more than one rule or path", "has no measure", "references no quality it measures" or "references something other than the quality it measures".
+      | "mixes outcome clauses and quality fields", "has neither outcome clauses nor quality fields", "references no rule or path of a use case", "references more than one rule or path", "has no measure", "references a rule or a use case; a quality scenario links the quality it measures in its prose" or "links no quality it measures in its prose".
       | Reported as [scenario_one_form], [outcome_illustrates_one] and [quality_scenario_measured] say.
     }
   }
@@ -270,7 +272,8 @@ requirements: section {
     |     then {{ the request is rejected and the payment is unchanged }}
     |   }
     |
-    |   refund_speed: scenario(responsive) {
+    |   refund_speed: scenario {
+    |     | Measures [responsive](#responsive).
     |     stimulus =| a customer asks for a refund
     |     environment =| normal load
     |     response =| the refund is answered

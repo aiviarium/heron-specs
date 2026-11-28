@@ -33,7 +33,7 @@ usecases: section {
     `usecase<level>(refs…)`, one goal of an actor reached with the product, as
     `usecase<subfunction>(customer, self_service)`: its references name its actors, the
     first its [primary actor](#language.specifications.usecases.primary_actor) and any later one a secondary actor, the goals and
-    qualities it's for and the assumptions it depends on. Its level flag of the group
+    qualities it's for, its [motivation](#language.specifications.intent.motivation), and the assumptions it depends on. Its level flag of the group
     `"level"` is `<summary>`, `<user>`, the level of a use case without one, or
     `<subfunction>`. Its `success {{ … }}` child says what holds when it succeeds, and its
     `minimal {{ … }}` child what holds whatever happens.

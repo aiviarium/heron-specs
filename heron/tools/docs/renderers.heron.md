@@ -13,6 +13,11 @@ a kind with a renderer shows properly, and any other kind as a plain node.
 <must>show its nodes as their title, prose, fields and children</must>
 </rule>
 
+<rule id="kind_references_shown" refs="system.docs_generator">
+<while>a kind declared in the tree has a [reference kind list](#language.specifications.layers.references.reference_kind_list)</while>
+<must>show the list in its facts, each kind and category by its name, linked where the site documents it, a category marked as one and never expanded into the kinds in it, as a `Ref(K)` type names a category as written</must>
+</rule>
+
 <rule id="tag_renderers" refs="system.docs_generator">
 <must>render a markup tag through the renderer registered for its kind, with its attributes typed by the kind's parameters, or else through the built-in components of `std/doc`</must>
 </rule>

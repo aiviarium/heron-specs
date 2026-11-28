@@ -82,7 +82,7 @@ with the kind's own arguments, then a body of `accept` entries and typed members
 <rule id="references_kinds" refs="system.checker">
 <while>a kind is declared with `references = [k, …]`</while>
 <must>read the arguments its variadic reference parameter takes as the instance's constructor references, and check them and its `@touch` references against the listed kinds, the kinds in a listed category, and the kinds that extend either, and give a kind that extends it the same list unless it declares its own</must>
-<example>`std/spec` declares `rule(refs<variadic>?: Ref(Any)): kind(references = [actor, part, goal, quality, assumption, feature])`, so `rule(desk, self_service)` references a part and a goal, and `command(name: String, refs<variadic>?: Ref(Any)): kind(references = [spec.touchable])` takes the kinds that join `spec.touchable`</example>
+<example>`std/spec` declares `rule(refs<variadic>?: Ref(Any)): kind(references = [motivation, actor, part, assumption, feature])`, where `goal` and `quality` join the category `motivation`, so `rule(desk, self_service)` references a part and a goal, and `command(name: String, refs<variadic>?: Ref(Any)): kind(references = [spec.touchable])` takes the kinds that join `spec.touchable`</example>
 </rule>
 
 <rule id="heading_kind" refs="system.checker">

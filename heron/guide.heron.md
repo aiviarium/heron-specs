@@ -93,7 +93,7 @@ renderer can read it. Prose carries context and reasons, never a behaviour on it
 | A word                            | a `term`, once, where its domain is                                 |
 | An interaction                    | a `usecase` with its numbered steps and extensions                  |
 | A case of a rule                  | a `scenario(rule)`                                                   |
-| A measured quality                | a `quality` and a quality `scenario(quality)` with its `measure`     |
+| A measured quality                | a `quality` and a quality `scenario` linking it, with its `measure`   |
 | A subcommand                      | a `command`, its parameters its arguments and `@option`s, with its errors |
 | Syntax                            | a `grammar` of `production` and `token` nodes, from `std/grammar`   |
 | A problem the product reports     | an `error` with its status, id, title, members and a link to its rule |

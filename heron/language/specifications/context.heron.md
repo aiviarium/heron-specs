@@ -1,8 +1,8 @@
 # Features and context {#context}
 
 A feature is one capability of the product as its users see it, `feature(refs…)`: the
-goals and qualities it serves and the actors it's for as its references, its intent in its
-text, then what it leaves out and its requirements as children. Features nest, and a
+goals and qualities it serves, the actors it's for and the assumptions it relies on as its
+references, its intent in its text, then what it leaves out and its requirements as children. Features nest, and a
 section is markup only, a titled part of a page that groups nothing a reader or a tool
 counts. Around the requirements stands what helps build them without being required
 behaviour: the domain's words, hints for implementers and the flags that let a reader find
@@ -10,7 +10,8 @@ what cuts across features.
 
 <term id="feature_kind">
 `name: feature(refs…) { … }`, a capability of the product: its references name the goals
-and qualities it serves and the actors it's for, its `|` text says the intent, a `nongoal`
+and qualities it serves, its [motivation](#language.specifications.intent.motivation), the
+actors it's for and the assumptions it relies on, its `|` text says the intent, a `nongoal`
 says what's left out, and its rules, use cases, scenarios, [lifecycles](#language.specifications.lifecycles.lifecycle), terms and
 guidance follow. Features nest and are referenced by path, as
 `refunds.late_rejected`. A rule elsewhere joins a feature by referencing it.
@@ -62,7 +63,7 @@ point at when the wording itself must be covered.
 </rule>
 
 <rule id="feature_page" refs="system.docs_generator">
-<must>give each feature a page of its own with its text, the goals, qualities and actors it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario, an example or a proof covers out of all of them, and the list of those none covers</must>
+<must>give each feature a page of its own with its text, the goals, qualities, actors and assumptions it references as facts, its requirements, those it holds and those that reference it, grouped by kind, and their [coverage](#heron.language.specifications.traceability.coverage): the count of them a scenario, an example or a proof covers out of all of them, and the list of those none covers</must>
 </rule>
 
 <rule id="flags_on_features" refs="system.checker">

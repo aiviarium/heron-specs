@@ -147,6 +147,12 @@ never completes.
 <must>show after its facts each node it references, with what the reference means by the kind it names: its subject, what it serves or measures, what it relies on, who asked for it, or the case it illustrates or refines</must>
 </rule>
 
+<rule id="hover_reference_kinds" refs="system.language_server">
+<while>the node the word names is a kind declared with a [reference kind list](#language.specifications.layers.references.reference_kind_list)</while>
+<must>show after its facts each kind and category on the list by its name, linked to its declaration, a category marked as one and never expanded into the kinds in it</must>
+<example>hover on `rule` shows "its references name `motivation` (category), `actor`, `part`, `assumption`, `feature`", each linked</example>
+</rule>
+
 <rule id="hover_local" refs="system.language_server">
 <while>the word names a `let` or a parameter</while>
 <must>show its declaration and whether it's a let or a parameter</must>

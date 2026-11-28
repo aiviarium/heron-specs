@@ -102,7 +102,7 @@ layers: section {
     | mentions it in its prose and never references it, and a mention counts for the
     | glossary, the term's "used in" and the unlinked-term lint, never for the reference
     | graph. A rule is a leaf: it states one fact about its subject, the goals and qualities
-    | it serves and the assumptions it relies on, and never references another rule, in its
+    | it serves, its [motivation](#language.specifications.intent.motivation), and the assumptions it relies on, and never references another rule, in its
     | signature or its prose. An error takes no reference, only the error it extends as its parent: it's a result, not a surface, so
     | its prose links the rule that says when it's reported, and it never names who reports
     | it. `proves`, the reference from a test, lives in the implementation's project. The
@@ -110,14 +110,15 @@ layers: section {
     |
     | | Constructor                                   | Its references name                                                    | Meaning                                          |
     | | --------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------ |
-    | | `feature(…)`                                  | goals and qualities; actors                                            | what it serves; who it's for                     |
-    | | `rule(subject?, …)`                           | at most one actor or part; goals and qualities; assumptions; features | its subject; what it serves; what it relies on; the features it joins |
-    | | `constraint(…)`                               | goals and qualities; assumptions; actors and personas                 | what it serves; what it relies on; who asked     |
-    | | `usecase(…)`                                  | actors; goals and qualities; assumptions                               | its [primary actor](#heron.language.specifications.usecases.primary_actor), the first, and its secondary actors; what it serves; what it relies on |
+    | | `feature(…)`                                  | `motivation`: goals and qualities; actors; assumptions                 | what it serves; who it's for; what it relies on  |
+    | | `rule(subject?, …)`                           | at most one actor or part; `motivation`; assumptions; features         | its subject; what it serves; what it relies on; the features it joins |
+    | | `constraint(…)`                               | `motivation`; assumptions; actors                                      | what it serves; what it relies on; who asked     |
+    | | `usecase(…)`                                  | actors; `motivation`; assumptions                                      | its [primary actor](#heron.language.specifications.usecases.primary_actor), the first, and its secondary actors; what it serves; what it relies on |
     | | `goal(…)`                                     | actors and personas                                                    | who asked for it                                 |
     | | `persona(…)`                                  | actors                                                                 | the actors it plays                              |
     | | `scenario(…)`, an outcome scenario            | one rule, use case, step or extension                                  | the case it describes                            |
-    | | `scenario(…)`, a quality scenario             | the quality                                                            | what it measures                                 |
+    | | `scenario(…)`, a quality scenario             | none: its prose links the quality it measures                          | what it measures                                 |
+    | | `story(…)`, in a project                      | `motivation`                                                           | what it advances                                 |
     | | `example(…)`                                  | one outcome scenario                                                   | the case it pins down                            |
     | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, constraints, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |
     | | `@touch(…)` on a type, an enum, a union, an interface or an error | the kinds in `spec.touchable`                      | what it carries out                              |
@@ -142,13 +143,17 @@ layers: section {
       custom kind can widen or narrow what its nodes reference. `std/spec` declares
       `touchable`, the category of the spec kinds a contract surface carries out, which its
       `rule`, `constraint`, `usecase`, `part`, `states` and `transition` join, and which
-      `std/types`'s ops and apis and `std/grammar`'s kinds reference.
+      `std/types`'s ops and apis and `std/grammar`'s kinds reference; and
+      [motivation](#language.specifications.intent.motivation), the category `goal` and
+      `quality` join, which its feature, rule, constraint and use case and `std/project`'s
+      story reference. The docs and the language server show a category on a list by its
+      name, linked to it, never as the kinds in it.
     }}
 
     reference_kinds: rule(system.checker) {
       if {{ a [hard reference](#language.specifications.layers.references.hard_reference) names a node whose kind is none of its kind's [reference kind list](#language.specifications.layers.references.reference_kind_list), nor in a category on it, nor a kind that extends one }}
       must {{ report the reference as an error at it, naming the kinds it takes }}
-      example {{ `rule(checker_rule)` where `checker_rule` is a rule reports that a rule references only an actor, a part, a goal, a quality or an assumption }}
+      example {{ `rule(checker_rule)` where `checker_rule` is a rule reports that a rule references only a goal, a quality, an actor, a part, an assumption or a feature }}
     }
 
     op_result_first: rule(system.checker) {

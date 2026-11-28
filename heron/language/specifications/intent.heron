@@ -14,11 +14,22 @@ intent: section {
   | | `nongoal`              | something the product could plausibly do and deliberately doesn't       |
   | | `assumption`           | what the spec relies on an actor or the environment to do               |
   | | `quality(measure)`     | a quality that matters most, measured by its quality scenarios          |
+  |
+  | Goals and qualities are the [motivation](#language.specifications.intent.motivation) of the
+  | requirements: a feature, a rule, a constraint, a use case or a story references the goals and
+  | qualities it serves through the category they join.
 
   goal_kind: term {{
     `name: goal(refs…, measure = "…") {{ … }}`, an outcome the product is for, in the words of
     the people it's for, with no solution in it. A reference to an actor or a persona names who
     asked for it. Rules, use cases and constraints reference the goals they serve.
+  }}
+
+  motivation: term {{
+    `motivation`, the category of `std/spec` that `goal` and `quality` join: why a requirement
+    exists. A feature, a rule, a constraint, a use case and a story list it among the kinds
+    they reference, so each takes a goal or a quality, and a kind of another package that joins
+    it, wherever it takes one.
   }}
 
   actor_kind: term {{
@@ -46,7 +57,7 @@ intent: section {
 
   quality_kind: term {{
     `name: quality(measure = "…") {{ … }}`, one of the few qualities that matter most, as
-    responsiveness or recovery. Its measurable form is a quality scenario that references it.
+    responsiveness or recovery. Its measurable form is a quality scenario that links it in its prose.
   }}
 
   intent_layer: rule(system.checker) {
@@ -76,7 +87,7 @@ intent: section {
   }
 
   stakeholders_as_source: rule(actors.author) {
-    must {{ name who asked for a goal or a constraint by referencing its actor or persona, or, where no actor or persona is declared for them, in its prose, and declare no node only to name them }}
+    must {{ name who asked for a goal by referencing its actor or persona, and who asked for a constraint by referencing its actor, or, where none is declared for them, in its prose, and declare no node only to name them }}
   }
 
   product_intent_on_top: rule(actors.author) {
