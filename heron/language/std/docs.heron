@@ -5,16 +5,17 @@ docs: feature {
   | the [lenses](#tools.docs.lenses.lens_kind) a site is read through, and the [authored pages](#language.markup.authored_pages.authored_page) written for its readers. A
   | tree enters its export once, as `docs { … }`.
   |
-  | Its surface is declared in `std/docs/package.heron`, whose types the API
-  | reference renders; each export is specified where its behaviour is:
+  | Its surface is declared in `std/docs/package.heron`. Its kinds, from [`site`](#docs.site) on, and its
+  | category are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds and where it goes. They're
+  | specified in [the docs generator](#tools.docs.extending), [lenses](#tools.docs.lenses),
+  | [authored pages](#language.markup.authored_pages) and [renderers](#tools.docs.renderers). Its types and its lenses are specified
+  | where their behaviour is:
   |
-  | | Export                                                      | Specified in                                       |
-  | | ----------------------------------------------------------- | -------------------------------------------------- |
-  | | `site`, `docs`, `layout`, `slot`                            | [the docs generator](#tools.docs.extending)        |
-  | | `lens`, `LensNav`, `LensFormat`                             | [lenses](#tools.docs.lenses)                       |
-  | | `user`, `developer`, `explore`, `agent`                     | [the standard lenses](#tools.docs.standard_lenses) |
-  | | `authored`, `guide`, `howto`, `step`, `concept`, `tutorial` | [authored pages](#language.markup.authored_pages)  |
-  | | `renderers` modules                                         | [renderers](#tools.docs.renderers)                 |
+  | | Export                                       | Specified in                                       |
+  | | -------------------------------------------- | -------------------------------------------------- |
+  | | `LensNav`, `LensFormat`, `KindMarks`         | [lenses](#tools.docs.lenses)                       |
+  | | `user`, `developer`, `explore`, `agent`      | [the standard lenses](#tools.docs.standard_lenses) |
+  | | `docs`                                       | [the docs generator](#tools.docs.extending)        |
 
   standard_lenses_in_std: rule(system.checker) {
     must {{ resolve `user`, `developer`, `explore` and `agent` in a tree that imports `std/docs` as the lens nodes `std/docs` declares, unless the tree declares its own of that name }}

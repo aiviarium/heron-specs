@@ -8,3 +8,7 @@
 <must_not>publish the extension to a marketplace from the build</must_not>
 <instead>leave the `.vsix` as the build's output, and publishing to whoever owns the product</instead>
 </rule>
+
+<rule id="extension_icon" refs="system.editor_extension">
+<must>carry Heron's icon as the extension's icon, a 128 by 128 px PNG drawn from the icon in full, named by the manifest's `icon` and packaged in the `.vsix`</must>
+</rule>

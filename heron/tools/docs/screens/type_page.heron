@@ -32,6 +32,26 @@ type_page: screen(route = "/<type>.html", tools.docs.screens.type_page.type_card
     }
   }
 
+  views: region(tools.docs.screens.type_page.views.view_tabs, tools.docs.screens.type_page.views.nested_in_place, tools.docs.screens.type_page.views.flat_paths, tools.docs.screens.type_page.views.filled_example) {
+    | The fields seen three ways, as tabs: Fields, Flat and Example.
+
+    view_tabs: rule(system.docs_generator) {
+      must {{ show the fields of every type that has fields in three tabs, Fields, Flat and Example, with Fields selected, each tab a button that the arrow keys, Home and End move between, and select the tab that holds the anchor in the page's address as the page opens }}
+    }
+
+    nested_in_place: rule(system.docs_generator) {
+      must {{ show under Fields the field [table](#heron.language.markup.components.table), each field whose type is a type of the tree with fields of its own opening in place to that type's fields, nested as deep as they go, a type met again on its own path shown by its name alone }}
+    }
+
+    flat_paths: rule(system.docs_generator) {
+      must {{ show under Flat every field the type holds, the fields of its fields included, one row each by its dotted path, as `tls.cert`, the element of a list as `[]`, with its type, whether it's required, its default and the values of its enum, each row with its own anchor, the type's path, a colon and the dotted path, as `Server:tls.cert`, and each in the search index }}
+    }
+
+    filled_example: rule(system.docs_generator) {
+      must {{ show under Example the type's declaration beside a value of it written in Heron with every field filled in: a string as `"string"`, a number as `0`, a list of one element, the first value of an enum, a union's first variant and a type's own fields in turn }}
+    }
+  }
+
   rules: region(tools.docs.screens.type_page.rules.rules_as_properties) {
     rules_as_properties: rule(system.docs_generator) {
       must {{ show the rules that target the type as its state properties, each with its strength, its conditions and its metrics }}

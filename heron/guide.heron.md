@@ -66,6 +66,11 @@ A file that holds one concern of its folder, as one section, one feature or one 
 <then>the tools are marked `@lens(developer)`, and the guide, a file, carries `@lens(explore)` on its section</then>
 </rule>
 
+<rule id="site_theme" refs="actors.author">
+<must>set the docs block's `theme` to `./theme`, the [theme package](#tools.docs.extending.theme_package) beside the spec's [entry point](#language.core_format.files.entry_point) that holds Heron's lockup as its logo, in both of its versions</must>
+<then>the spec's site is titled with the lockup, and a user's site keeps the generator's own mark</then>
+</rule>
+
 <rule id="folder_names" refs="actors.author">
 <must>name a folder with lower-case words joined by underscores</must>
 <then>the folder's name is a valid scope name, the start of every path below it</then>
@@ -93,7 +98,7 @@ renderer can read it. Prose carries context and reasons, never a behaviour on it
 | A word                            | a `term`, once, where its domain is                                 |
 | An interaction                    | a `usecase` with its numbered steps and extensions                  |
 | A case of a rule                  | a `scenario(rule)`                                                   |
-| A measured quality                | a `quality` and a quality `scenario` linking it, with its `measure`   |
+| A measured quality                | a `quality` and a quality `scenario(quality)` with its `measure`     |
 | A subcommand                      | a `command`, its parameters its arguments and `@option`s, with its errors |
 | Syntax                            | a `grammar` of `production` and `token` nodes, from `std/grammar`   |
 | A problem the product reports     | an `error` with its status, id, title, members and a link to its rule |

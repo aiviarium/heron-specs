@@ -8,17 +8,17 @@ name in every lens, so a link can switch lens and land on the same node.
 <term id="page_node">
 A node that gets a page of its own: a section or a documented [folder scope](#guide.layout.folder_scope) less than
 `depth` levels down, `2` unless the [docs block](#tools.docs.extending.docs_block) sets it; at any depth, an api, an op, a type
-declaration of the tree, a part, a command, a use case, a screen and an
-[authored page](#language.markup.authored_pages.authored_page).
+declaration of the tree, a part, a command, a use case, a screen, an
+[authored page](#language.markup.authored_pages.authored_page), and a kind or an annotation of a [schema package](#tools.docs.reference.schema_package).
 </term>
 
 <term id="site_area">
 A top-level part of the site, a tab in the top bar with its own navigation tree: Docs,
-Reference when the tree has an api or a type, and Glossary when it has a term.
+Reference when the tree has an api, a type, a command or a [schema package](#tools.docs.reference.schema_package), and Glossary when it has a term.
 </term>
 
 <rule id="page_files" refs="system.docs_generator">
-<must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_glossary.html` and `_diagnostics.html`, with the default lens's folder the site's root and every other lens's folder its `prefix`, as `dev/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
+<must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_glossary.html`, `_diagnostics.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `dev/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
 <then>every link is relative and the site opens from disk</then>
 </rule>
 

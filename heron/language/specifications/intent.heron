@@ -57,7 +57,7 @@ intent: section {
 
   quality_kind: term {{
     `name: quality(measure = "…") {{ … }}`, one of the few qualities that matter most, as
-    responsiveness or recovery. Its measurable form is a quality scenario that links it in its prose.
+    responsiveness or recovery. Its measurable form is a quality scenario that references it.
   }}
 
   intent_layer: rule(system.checker) {

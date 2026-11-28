@@ -39,8 +39,7 @@ design_system: section {
       must {{ generate `tokens.css` and every other language's tokens from `tokens.json` alone, and keep the committed outputs equal to what generation writes }}
     }
 
-    readable_contrast: scenario {
-      | Measures [readable](#tools.docs.design_system.readable).
+    readable_contrast: scenario(tools.docs.design_system.readable) {
       stimulus =| a reader reads a text level or a mark colour, other than a mark colour on `bg-highlight` or the level `text-decor`
       environment =| each of the four [surfaces](#heron.tools.docs.design_system.surfaces), in both themes
       response =| the colour stands out from its surface

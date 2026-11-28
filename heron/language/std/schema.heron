@@ -2,21 +2,21 @@
 schema: feature {
   | The kinds a [schema](#language.schemas.kinds.schema) is written with, so the format describes its own packages in Heron.
   |
-  | Its surface is declared in `std/schema/package.heron`, whose types the API
-  | reference renders; each export is specified where its behaviour is:
+  | Its surface is declared in `std/schema/package.heron`. Its kinds, from [`kind`](#schema.kind) on, its
+  | annotations, flags and categories are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds,
+  | where it goes and what attaches to it. They're specified in [Packages](#language.schemas.kinds.packages),
+  | [Declaring kinds](#language.schemas.kinds.declaring), [Accept](#language.schemas.accept),
+  | [Categories](#language.schemas.categories), [Flags](#language.schemas.flags),
+  | [Annotations](#language.schemas.annotations), [Overloads](#language.schemas.overloads) and
+  | [Highlighting](#language.schemas.highlighting). Its types are specified where their behaviour is:
   |
-  | | Export                                                        | Specified in                                                                                                               |
-  | | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-  | | `package`                                                     | [Packages](#language.schemas.kinds.packages)                                                                               |
-  | | `kind`, `accept`, `Mode`                                      | [Declaring kinds](#language.schemas.kinds.declaring), [Accept](#language.schemas.accept), [Modes](#language.schemas.modes) |
-  | | `category`, `flow`, `phrasing`                                | [Categories](#language.schemas.categories)                                                                                 |
-  | | `Layer`, a kind's `layer` and `extends`                       | [Layers](#language.specifications.layers)                                                                                 |
-  | | `flag`, `<repeatable>`                                        | [Flags](#language.schemas.flags)                                                                                           |
-  | | `annotation`                                                  | [Annotations](#language.schemas.annotations)                                                                               |
-  | | `<overload>`                                                  | [Overloads](#language.schemas.overloads)                                                                                   |
-  | | `Ref`                                                         | [Refs](#language.schemas.kinds.refs)                                                                                       |
-  | | `language`, `Env`, `@insert`, `Insert`, `<raw>`, `@highlight` | [Highlighting](#language.schemas.highlighting), [quoting](#language.scripting.processes_and_files.quoting)                 |
-  | | `Verbatim`                                                    | [a component's `exports`](#language.specifications.delivery.component_kind)                                                   |
+  | | Export                  | Specified in                                                                                                |
+  | | ----------------------- | ----------------------------------------------------------------------------------------------------------- |
+  | | `Mode`                  | [Modes](#language.schemas.modes)                                                                            |
+  | | `Layer`                 | [Layers](#language.specifications.layers)                                                                   |
+  | | `Ref`                   | [Refs](#language.schemas.kinds.refs)                                                                        |
+  | | `Env`, `Insert`         | [Highlighting](#language.schemas.highlighting), [quoting](#language.scripting.processes_and_files.quoting)  |
+  | | `Verbatim`              | [a component's `exports`](#language.specifications.delivery.component_kind)                                 |
 
   language_env: rule(system.interpreter) {
     while {{ a `language` is declared with `env` }}

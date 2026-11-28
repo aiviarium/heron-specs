@@ -117,7 +117,7 @@ layers: section {
     | | `goal(…)`                                     | actors and personas                                                    | who asked for it                                 |
     | | `persona(…)`                                  | actors                                                                 | the actors it plays                              |
     | | `scenario(…)`, an outcome scenario            | one rule, use case, step or extension                                  | the case it describes                            |
-    | | `scenario(…)`, a quality scenario             | none: its prose links the quality it measures                          | what it measures                                 |
+    | | `scenario(…)`, a quality scenario             | the quality                                                            | what it measures                                 |
     | | `story(…)`, in a project                      | `motivation`                                                           | what it advances                                 |
     | | `example(…)`                                  | one outcome scenario                                                   | the case it pins down                            |
     | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, constraints, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |

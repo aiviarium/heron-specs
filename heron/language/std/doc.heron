@@ -2,17 +2,11 @@
 doc: feature {
   | Sections and the components documentation needs, so Markdown's forms and tags build the same nodes.
   |
-  | Its surface is declared in `std/doc/package.heron`, whose types the API
-  | reference renders; each export is specified where its behaviour is:
-  |
-  | | Export                                                                                                               | Specified in                                                                                 |
-  | | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-  | | `block`, `inline`                                                                                                    | [Categories](#language.schemas.categories)                                                   |
-  | | `section`                                                                                                            | [Long form](#language.markup.long_form)                                                      |
-  | | `p`, `em`, `strong`, `strike`, `list`, `item`, `quote`, `code`, `divider`                                            | [From Markdown](#language.markup.from_markdown)                                              |
-  | | `table`, `row`, `cell`, `figure`, `image`, `caption`, `link`, `ref`                                                  | [Components](#language.markup.components), [links](#language.markup.links)                   |
-  | | `note`, `tip`, `warning`, `danger`, `details`, `tabs`, `tab`, `definitions`, `diagram`, `toc`, `excerpt`             | [Components](#language.markup.components)                                                    |
-  | | `math`, `span`, `kbd`, `abbr`, `sub`, `sup`, `footnote`                                                              | [Text](#language.markup.text)                                                                |
-  | | `if`, `else`, `for`                                                                                                  | [Logic tags](#language.markup.components.logic_tags)                                         |
-  | | `@lens`                                                                                                              | [Lens marks](#language.markup.lens_marks)                                                    |
+  | Its surface is declared in `std/doc/package.heron`. Its categories, from
+  | [`block`](#doc.block) on, its kinds and its annotation are in the [schema reference](#tools.docs.reference.schema_reference), each
+  | with what it holds, where it goes and what attaches to it. They're specified in
+  | [Categories](#language.schemas.categories), [Long form](#language.markup.long_form),
+  | [From Markdown](#language.markup.from_markdown), [Components](#language.markup.components),
+  | [links](#language.markup.links), [Text](#language.markup.text),
+  | [Logic tags](#language.markup.components.logic_tags) and [Lens marks](#language.markup.lens_marks).
 }

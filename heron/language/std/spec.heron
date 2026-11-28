@@ -4,20 +4,16 @@ spec: feature {
   | It's part of the core: like `std/core`, every tree sees it without an import, as the [prelude](#language.core_format.imports.packages.prelude) says, and its kinds keep their paths, as `spec.rule`.
   | It names no package outside the core: a kind of another package joins one of its annotations by standing in the category that annotation's `on` lists, as `std/project`'s `proves` stands in `revised` for `@rev`, and its kinds join `touchable`, which `std/types`'s ops and `std/grammar`'s productions reference, and `motivation`, which `std/project`'s stories reference.
   |
-  | Its surface is declared in `std/spec/package.heron`, whose types the API
-  | reference renders; each export is specified where its behaviour is:
+  | Its surface is declared in `std/spec/package.heron`. Its kinds, from [`rule`](#spec.rule) on, its
+  | annotations, flags and categories are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds,
+  | where it goes and what attaches to it. They're specified in [Projects](#language.specifications.projects),
+  | [Intent](#language.specifications.intent), [Features and context](#language.specifications.context),
+  | [Requirements](#language.specifications.requirements), [Use cases](#language.specifications.usecases),
+  | [Contract](#language.specifications.contract), [References](#language.specifications.layers.references),
+  | [Lifecycles](#language.specifications.lifecycles) and [Open questions](#language.specifications.planning). Its types and funcs
+  | are specified where their behaviour is:
   |
-  | | Export                                                                        | Specified in                                              |
-  | | ----------------------------------------------------------------------------- | --------------------------------------------------------- |
-  | | `project`, `<external>`, `<shared>`, `Source`, `git`                          | [Projects](#language.specifications.projects)             |
-  | | `Versioning`, `Bumps`, `FromSpec`, `Releases`                                 | [Projects](#language.specifications.projects)             |
-  | | `goal`, `actor`, `<person>`, `<system>`, `<agent>`, `persona`, `nongoal`, `assumption`, `quality`, `motivation` | [Intent](#language.specifications.intent) |
-  | | `feature`, `term`, `guidance`, `<security>`, `<privacy>`, `<operations>`      | [Features and context](#language.specifications.context)  |
-  | | `rule`, `strength`, `condition`, `must` … `instead`, `rationale`, `constraint`, `part`, `touchable` | [Requirements](#language.specifications.requirements) |
-  | | `scenario`, `given`                                                           | [Requirements](#language.specifications.requirements.scenario_kind) |
-  | | `usecase`, `<summary>`, `<user>`, `<subfunction>`, `success`, `minimal`       | [Use cases](#language.specifications.usecases)            |
-  | | `@exit`, `example`, `command`, `@option`, `screen`, `region`, `<deprecated>`  | [Contract](#language.specifications.contract)             |
-  | | `@touch`, `@see`, `@rev`, `revised`                                           | [References](#language.specifications.layers.references)  |
-  | | `states`, `transition`                                                        | [Lifecycles](#language.specifications.lifecycles)         |
-  | | `open`                                                                        | [Open questions](#language.specifications.planning)       |
+  | | Export                                                          | Specified in                                  |
+  | | --------------------------------------------------------------- | --------------------------------------------- |
+  | | `Source`, `git`, `Versioning`, `Bumps`, `FromSpec`, `Releases`  | [Projects](#language.specifications.projects) |
 }

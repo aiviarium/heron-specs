@@ -1,10 +1,15 @@
-// The reference screens: the api page, the op page and the type page.
+// The reference screens: the api page, the op page, the type page and the
+// pages of the schema reference.
 include = [
   "./api_page.heron",
   "./op_page.heron",
   "./type_page.heron",
+  "./schema_page.heron",
+  "./kind_page.heron",
+  "./annotation_page.heron",
 ]
 
-| The reference screens of the docs' API reference: an op page and a type page, with the
-| api page they open from. Each is a screen of nested regions, with the rules on what each
+| The reference screens of the docs' Reference: an op page and a type page, with the
+| api page they open from, and the landing page, the kind page and the annotation page of the
+| [schema reference](#tools.docs.reference.schema_reference). Each is a screen of nested regions, with the rules on what each
 | region holds.
