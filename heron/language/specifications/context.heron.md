@@ -54,7 +54,7 @@ point at when the wording itself must be covered.
 </rule>
 
 <rule id="features_index" refs="system.docs_generator">
-<must>render a Features page that lists every feature, nested as they nest, with its goals, its flags and the number of its requirements, each linked to its page, and its [contract coverage](#language.specifications.traceability.contract_coverage) at the end of its line, as [the coverage figure](#language.specifications.traceability.coverage_figure) says</must>
+<must>render a Features page that lists every feature, nested as they nest, with its goals, its flags and the number of its requirements on its line in every lens, not only on hover, each linked to its page, and its [contract coverage](#language.specifications.traceability.contract_coverage) at the end of its line, as [the coverage figure](#language.specifications.traceability.coverage_figure) says</must>
 </rule>
 
 <rule id="feature_page" refs="system.docs_generator">

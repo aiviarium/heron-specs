@@ -19,13 +19,14 @@ flags: section {
     must {{ resolve it only on that annotation, so that on any other annotation its name is reported as an unknown flag }}
   }
 
-  flag_groups: rule(system.linter) {
+  flag_groups: rule(system.checker) {
     while {{ flags are declared with the same `group`, as `std/http` declares `get`, `post`, `put`, `patch` and `delete` in the group `"method"` }}
-    should {{ report flags of one group where a node carries two flags of one group }}
+    must {{ report two flags of one group on one node, its name's and its kind's flags together, or on one annotation, as `area<tab, menu>(…)` or `@http<get, post>("/x")` }}
+    then {{ the flags of a group are alternatives, as an area's placement, an actor's role and a use case's level are }}
   }
 
   errors: section {
-    flag_group_twice: error<warning>(422, id = "flag-group") {
+    flag_group_twice: error(422, id = "flag-group") {
       title = "<{flag}> and <{other}> are both in the group {group}; a node carries one of them"
       flag: String
       other: String

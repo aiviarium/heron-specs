@@ -17,7 +17,7 @@ Where the content of a package goes, beside the layout of its folders.
 </rule>
 
 <rule id="schema_kinds_by_example" refs="heron.actors.author">
-<must_not>import `std/schema` into Heron's own spec, which would make `kind`, `flag` and the other [schema](#heron.language.schemas.kinds.schema) kinds part of the spec tree</must_not>
-<instead>show a standard package's declarations in examples, and link to one only from a file that imports its package, as [links](#heron.language.markup.links) into imported packages allow</instead>
+<must>show how a standard package's declarations are written in examples, and link to one only from a file that imports its package, as [links](#heron.language.markup.links) into imported packages allow</must>
+<then>the declarations themselves, `kind`, `flag` and the other [schema](#heron.language.schemas.kinds.schema) kinds among them, are documented once, in the [schema reference](#heron.tools.docs.reference.schema_reference) that Heron's site has because its spec imports `std/schema`</then>
 </rule>
 </section>

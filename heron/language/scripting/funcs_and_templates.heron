@@ -54,6 +54,11 @@ funcs_and_templates: section {
       example {{ `resource_ops(name = "pet_category", path = "/categories")` writes `list_pet_categorys(@query cursor?: String): op(Page(PetCategory))` from `list_${name}s(…): op(Page(${name.pascal}))` }}
     }
 
+    reference_arguments: rule(system.interpreter) {
+      must {{ write a reference argument into a macro's source as a path that resolves to the same node from the invocation, qualified by its package when the node is another package's, since the source is parsed as if it had been written there }}
+      example {{ `guides.rules(author = people.editor)`, for an `editor` actor at the root of the package imported from `./people/`, writes `rule(people.editor)` from `rule($author)`, not `rule(editor)` }}
+    }
+
     emit_expansion: rule(system.interpreter) {
       must {{ produce a `do` macro's source as the pieces its `emit(source)` calls add, in order, joined by line breaks }}
     }
