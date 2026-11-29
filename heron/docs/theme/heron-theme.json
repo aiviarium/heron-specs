@@ -1,7 +1,10 @@
 {
+  "tokens": "./tokens.json",
   "logo": "lockup-heron-text.svg",
   "logoLight": "lockup-heron-text-light.svg",
   "wordmark": true,
   "icon": "heron-16.svg",
-  "iconLight": "heron-16-light.svg"
+  "iconLight": "heron-16-light.svg",
+  "lockup": "lockup-heron.svg",
+  "lockupLight": "lockup-heron-light.svg"
 }

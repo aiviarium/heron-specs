@@ -10,15 +10,32 @@ nodes.
 </term>
 
 <term id="theme_package">
-A package of design tokens, fonts, logo and CSS, `npm:<name>@<major>` found in a
+A package of design tokens, fonts, logos, stylesheets and scripts, `npm:<name>@<major>` found in a
 `node_modules` folder at or above the file naming it, or a folder. Its
 `heron-theme.json` lists a token file in the format of the design system's `tokens.json`, its font faces, its
-logo, the logo's version for the light theme, its page icon and that icon's version for light backgrounds, whether the logo holds the site's name, as a lockup does, and its stylesheets.
+logo, the logo's version for the light theme, its page icon and that icon's version for light backgrounds, whether the logo holds the site's name, as a lockup does, its lockup, the large logo a home
+page's heading shows, and that lockup's version for the light theme, its stylesheets, and its scripts, JavaScript or
+TypeScript modules.
 </term>
 
 <rule id="theme_layer" refs="system.docs_generator">
 <must>compose a [theme package](#tools.docs.extending.theme_package) into `_assets/theme/theme.css` in `@layer theme`, after the built-in theme in `@layer heron`, copy its fonts, logos and icons beside it, show its logo in the top bar, its light version in the light theme where it has one, with the site's title beside it, or for screen readers alone where the logo holds the name, and link its icon as every page's icon, its light version where the reader's system prefers light</must>
 <then>a theme changes the look without touching structure</then>
+</rule>
+
+<rule id="theme_bundles" refs="system.docs_generator">
+<must>bundle a [theme package](#tools.docs.extending.theme_package)'s stylesheets, in order, with the stylesheets they import and the files they reference, into its `theme.css`, and its scripts, in order, with the modules they import and TypeScript compiled, into `_assets/theme/theme.js`, loaded as a module by every page, each file referenced copied beside them</must>
+<then>a site is customized with a theme's own CSS and code, built by `heron generate docs` alone</then>
+</rule>
+
+<rule id="theme_bundle_errors" refs="system.docs_generator">
+<if>a [theme package](#tools.docs.extending.theme_package)'s stylesheet or script doesn't parse, or imports a file that isn't there</if>
+<must>fail with the file, the line and the error</must>
+</rule>
+
+<rule id="home_lockup" refs="system.docs_generator">
+<while>the [theme package](#tools.docs.extending.theme_package) has a lockup</while>
+<must>show the lockup as the heading of the home page, labelled with the heading's text, its light version in the light theme where it has one</must>
 </rule>
 
 <rule id="layouts_per_section" refs="system.docs_generator">
