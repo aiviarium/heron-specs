@@ -9,6 +9,7 @@ include = [
   "./edit_in_vs_code.heron.md",
   "./give_agents_the_spec.heron.md",
   "./adopt_a_guide.heron.md",
+  "./split_spec_and_docs.heron.md",
 ]
 
-| One task each, from installing heron to giving agents the spec.
+| One task each, from installing heron to keeping a spec and its docs apart.
