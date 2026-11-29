@@ -47,7 +47,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <while>the [site block](#tools.docs.extending.site_block)'s `urls` is `"clean"`</while>
 <must>write each page but the home page as `index.html` in a folder of the lens's folder named by its node's [path](#language.core_format.naming.node_path) without the package it's in, each name a folder, each `_` as `-`, as `ordering/checkout/index.html`, and a gathered page by its name, as `features/index.html`, keeping the whole path where two pages would share a folder; link each page by its folder with a trailing slash and no file name, relative to the page linking it; and write at each page's file name of the `"files"` layout a page that sends the reader to its folder, its anchor kept; the assets go under `_assets/` at the site's root as in the `"files"` layout</must>
 <then>a site served by a web server has paths without `.html`, links to the flat files keep working, and a site that must open from disk keeps the default `"files"`</then>
-<example>`docs { urls = "clean" }` links the page of `shop.ordering.checkout` as `ordering/checkout/`</example>
+<example>`site { urls = "clean" }` links the page of `shop.ordering.checkout` as `ordering/checkout/`</example>
 </rule>
 
 <rule id="stale_pages" refs="system.docs_generator">
@@ -90,14 +90,14 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <while>a [declared area](#tools.docs.site.declared_area) names a node of a package the tree imports, or the package itself</while>
 <must>document that node and the nodes below it as the tree's own: their pages in the area, the docs tree's links to them resolving to those pages, and their terms on the glossary page</must>
 <then>a docs tree kept beside the spec it imports, as `shop/docs/` beside `shop/spec/`, documents the spec without the spec holding a page of its docs, and the rest of an imported package stays out of the site</then>
-<example>`import = ["../spec/"]` with `docs { area(shop) }` gives the site a Shop area with a page for each of the spec's sections</example>
+<example>`import = ["../spec/"]` with `site { area(shop) }` gives the site a Shop area with a page for each of the spec's sections</example>
 </rule>
 
 <rule id="site_subject" refs="system.docs_generator">
 <while>the [site block](#tools.docs.extending.site_block)'s `subject` names a package the tree imports</while>
 <must>document that package and the nodes below it as the tree's own, with their pages no [declared area](#tools.docs.site.declared_area) holds in the Docs area; title the site with its [display name](#language.core_format.naming.display_name); show its prose and intent on the home page; gather its features on the features page; and start the [agent export](#tools.docs.agents.agent_export) at it, with the tree's own nodes after its own</must>
 <then>a docs tree kept beside its spec presents the spec as the site's product, and its own pages, as `learn/`, as areas beside it</then>
-<example>`docs { subject = shop }` in `shop/docs/` titles the site Shop and lists Shop's features</example>
+<example>`site { subject = shop }` in `shop/docs/` titles the site Shop and lists Shop's features</example>
 </rule>
 
 <rule id="no_empty_slots" refs="system.docs_generator">

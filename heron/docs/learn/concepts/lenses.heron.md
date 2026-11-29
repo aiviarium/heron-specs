@@ -10,6 +10,6 @@ between them and keeps your place.
 
 Every lens is built from the same tree in the same run, so no view can say something
 another contradicts. A tree chooses its lenses in its [site_block], as
-`docs { lenses = [user, contributor, explore] }`, can declare its own with `lens`, and
+`site { lenses = [user, contributor, explore] }`, can declare its own with `lens`, and
 marks a node or a run of prose `@lens(contributor)` to keep it to the lenses it names.
 </concept>

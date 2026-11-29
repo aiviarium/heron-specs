@@ -93,7 +93,7 @@ lenses: section {
 
   choosing: section {
     | The [site block](#tools.docs.extending.site_block) chooses which lenses a site builds and in what order the lens switcher
-    | lists them, as `docs { lenses = [user, contributor, explore] }`.
+    | lists them, as `site { lenses = [user, contributor, explore] }`.
 
     lenses_built: rule(system.docs_generator) {
       must {{ build one set of pages for each lens the site block's `lenses` lists, in one run, from the one checked tree }}
