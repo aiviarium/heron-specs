@@ -4,7 +4,7 @@ minutes and four steps.
 
 <step id="install">
 Heron is one command, `heron`, with the checker, the formatter, the linter, the task
-runner, the docs generator and the language server in it. Put the `heron` binary on your `PATH`,
+runner, the docs generator and the language server in it. [Install it](#learn.howtos.install),
 then run ${cli.help.name}: it lists the commands you have.
 </step>
 

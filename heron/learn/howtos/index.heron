@@ -1,6 +1,7 @@
 // The how-tos of the user lens: one task each, in the order a new user meets
 // them.
 include = [
+  "./install.heron.md",
   "./write_rules.heron.md",
   "./define_an_api.heron.md",
   "./describe_an_rpc_api.heron.md",
@@ -10,4 +11,4 @@ include = [
   "./adopt_a_guide.heron.md",
 ]
 
-| One task each, from writing rules to giving agents the spec.
+| One task each, from installing heron to giving agents the spec.
