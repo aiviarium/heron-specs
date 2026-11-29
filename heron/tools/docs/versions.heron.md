@@ -21,6 +21,28 @@ static site shows comes from wherever the project keeps it: a file, a branch rea
 <must>add a Releases page to the [site pages](#tools.docs.site.site_page): each release in the order returned, its version as a heading linked to its `url`, its `date`, and its `notes` as paragraphs at each blank line, as text</must>
 </rule>
 
+<term id="changes_func">
+`changes(from, to?)` of `std/docs`, which compares the trees at two [entry points](#language.core_format.files.entry_point), a file or a
+folder's `index.heron` each, a relative one from the project's root and `to` the project's
+own tree unless given, and returns a `Change` for each node that differs, so a release's
+changelog comes from the spec rather than being written beside it.
+</term>
+
+<rule id="changes_compared" refs="system.interpreter">
+<must>compare by [node path](#language.core_format.naming.node_path) the named nodes of a kind of both trees, not the standard packages': `added` for one only `to` has, `removed` for one only `from` has, and `changed` for one whose kind or own text differs, its declaration less what its compared children declare, with its prose, whitespace aside; in that order, then by path</must>
+<example>rewording `checkout.total` changes it and not `checkout`, adding `returns` adds it and its rules, and raising the package's `version` changes the package</example>
+</rule>
+
+<rule id="changes_read" refs="system.interpreter">
+<if>a tree can't be read, isn't allowed by the run's [permissions](#language.scripting.permissions), or doesn't check</if>
+<must>throw `ChangesError` with the [entry point](#language.core_format.files.entry_point) and the reason</must>
+</rule>
+
+<rule id="release_changes" refs="system.docs_generator">
+<while>a release on the Releases page has `changes`</while>
+<must>list them after its notes under Added, Changed and Removed, each by its title linked to its page when the site still has the node, with its path</must>
+</rule>
+
 <rule id="loaders_run" refs="system.docs_generator">
 <must>run a [docs loader](#tools.docs.versions.docs_loader) with the project's root as its folder and the [permissions](#language.scripting.permissions) of its code, from `HERON_ALLOW` and the [permissions file](#language.scripting.permissions.permissions_file), asking nothing</must>
 <then>a loader of a pulled repository reaches only its own files until the person generating the site allows more</then>
