@@ -4,7 +4,7 @@ lens is one of these views. The site you're reading has three: `user`, at the si
 for you as a developer who uses Heron: the pages written for you and the full reference,
 each rule on one line you open when you need it; `contributor`, for the people who work on
 Heron itself: every rule in full, with the parts of the system, the gaps and the
-[contract coverage](#language.specifications.traceability.contract_coverage); and `explore`, the whole tree.
+[contract coverage](#heron.language.specifications.traceability.contract_coverage); and `explore`, the whole tree.
 Each has the same navigation, of the pages it shows. The switcher in the top bar moves
 between them and keeps your place.
 

@@ -23,16 +23,16 @@ Connect serve it with GET.
 </step>
 
 <step id="number_fields">
-Leave the [field numbers](#language.apis.grpc.field_number) out while you design: each message numbers its fields in the
+Leave the [field numbers](#heron.language.apis.grpc.field_number) out while you design: each message numbers its fields in the
 order you write them. Once clients depend on the service, number every field of a type
 with `@field(n)` and keep numbers you drop in `@reserved(…)`, so adding or moving a field
-never changes the wire. Each method's [request](#language.apis.grpc.request_message) and [response messages](#language.apis.grpc.response_message), as
+never changes the wire. Each method's [request](#heron.language.apis.grpc.request_message) and [response messages](#heron.language.apis.grpc.response_message), as
 `GetParcelRequest`, are made for you from the op's parameters and result.
 </step>
 
 <step id="give_errors_codes">
 Give each error its HTTP status, as `error(404)`: the code it travels with on every other
-binding is [derived](#language.specifications.contract.codes.derived_code) from it, as
+binding is [derived](#heron.language.specifications.contract.codes.derived_code) from it, as
 `NOT_FOUND` for gRPC and Connect and -32004 for JSON-RPC. Only where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't
 fit, override it with `@proto.status(…)` or `@jsonrpc.code(…)`. ${cli.lint.name} warns about
 an override that sets the code its status derives anyway.
