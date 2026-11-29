@@ -40,9 +40,9 @@ at the site's root. Vale is installed from the Go proxy when it isn't on `PATH`.
 
 GitHub Actions runs the same script on every push and pull request to `main`
 (`.github/workflows/ci.yml`), with heron built from `aiviarium/heron`'s `main` checked out
-beside this repository and Vale required. The spec rendered from this package, at the
-version the implementation pins, is published with the implementation's site, at
-[aiviarium.github.io/heron/spec](https://aiviarium.github.io/heron/spec/).
+beside this repository and Vale required. The site built from `docs/heron/`, at the
+version the implementation pins, is published with the implementation, at
+[aiviarium.github.io/heron](https://aiviarium.github.io/heron/).
 
 ## Examples are fixtures
 
