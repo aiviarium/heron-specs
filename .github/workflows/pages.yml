@@ -1,0 +1,70 @@
+# The combined site on GitHub Pages, https://aiviarium.helight.dev/, built
+# by scripts/pages.sh: a folder per project with a docs tree, as /heron/, and
+# a landing page at the root. The docs are this repository's main, built by
+# heron's main (or the ref the HERON_REF variable names) checked out beside
+# it. Heron's versions under /heron/v/ come from heron's releases.
+#
+# It runs on every push to main, by hand, and once a day, so a new release
+# of heron or a change to its generator reaches the site without a push
+# here.
+#
+# The repository's Settings > Pages > Source must be "GitHub Actions", with
+# aiviarium.helight.dev as its custom domain.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *"
+
+permissions:
+  contents: read
+
+# One deployment at a time; a newer push doesn't cancel one in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: specs
+      - uses: actions/checkout@v7
+        with:
+          repository: aiviarium/heron
+          ref: ${{ vars.HERON_REF || 'main' }}
+          path: heron
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: heron/go.mod
+          cache: true
+          cache-dependency-path: heron/go.sum
+      - uses: actions/configure-pages@v6
+      - name: Build the site
+        working-directory: specs
+        env:
+          HERON_DIR: ${{ github.workspace }}/heron
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/pages.sh "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
