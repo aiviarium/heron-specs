@@ -1,5 +1,3 @@
-// Scripting: code in do blocks, processes and files, tasks, and funcs,
-// macros and templates.
 include = [
   "./code.heron",
   "./processes_and_files.heron.md",

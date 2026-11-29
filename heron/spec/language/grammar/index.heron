@@ -1,4 +1,3 @@
-// The grammar of the core format, as productions.
 include = [
   "./lexical.heron",
   "./structure.heron",

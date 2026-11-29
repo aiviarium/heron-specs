@@ -1,6 +1,3 @@
-// Markup: what prose means, wherever it's written. The grammar says how it's
-// read; this folder says what each form builds, what renders and what the
-// prose view projects.
 include = [
   "./writing.heron.md",
   "./text.heron.md",

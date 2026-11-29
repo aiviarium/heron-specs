@@ -1,4 +1,3 @@
-// The core format: the structured document syntax every Heron file is written in.
 include = [
   "./files.heron",
   "./nodes.heron",

@@ -1,10 +1,3 @@
-// The spec workspace: a folder per project, each with its spec package in
-// spec/ and, where it has a site, the docs tree that imports that spec in
-// docs/. heron/ is the Heron system and authoring/ the guide its spec is
-// written by. Each package is versioned and released on its own, and each
-// is listed here so the workspace checks as one.
-// Nothing here refers to implementation code: an implementation imports a
-// package at a version.
 import = [
   "./heron/spec/",
   "./heron/docs/",

@@ -1,5 +1,3 @@
-// The how-tos of the user lens: one task each, in the order a new user meets
-// them.
 include = [
   "./install.heron.md",
   "./write_rules.heron.md",

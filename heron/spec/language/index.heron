@@ -1,4 +1,3 @@
-// The language: its format, grammar and packages.
 include = [
   "./core_format/",
   "./grammar/",
@@ -11,7 +10,6 @@ include = [
   "./std/",
 ]
 
-// Each area of the language is a feature, with the goal its index declares.
 core_format: feature(core_format.readable_tree) {}
 
 grammar: feature(grammar.forgiving_syntax) {}

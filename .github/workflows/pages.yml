@@ -1,15 +1,4 @@
-# The combined site on GitHub Pages, https://aiviarium.helight.dev/, built
-# by scripts/pages.sh: a folder per project with a docs tree, as /heron/, and
-# a landing page at the root. The docs are this repository's main, built by
-# heron's main (or the ref the HERON_REF variable names) checked out beside
-# it. Heron's versions under /heron/v/ come from heron's releases.
-#
-# It runs on every push to main, by hand, and once a day, so a new release
-# of heron or a change to its generator reaches the site without a push
-# here.
-#
-# The repository's Settings > Pages > Source must be "GitHub Actions", with
-# aiviarium.helight.dev as its custom domain.
+# Pages source must be "GitHub Actions", with aiviarium.helight.dev as the custom domain.
 name: Pages
 
 on:
@@ -22,7 +11,6 @@ on:
 permissions:
   contents: read
 
-# One deployment at a time; a newer push doesn't cancel one in progress.
 concurrency:
   group: pages
   cancel-in-progress: false

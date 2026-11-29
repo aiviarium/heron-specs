@@ -1,9 +1,5 @@
 #!/usr/bin/env bash
-# Local CI for the spec workspace: check, lint, format and render the docs of
-# every package. .github/workflows/ci.yml runs it on GitHub.
-#
-# The heron binary comes from $HERON_BIN, or is built from a sibling checkout
-# of the implementation: ../heron, falling back to ../specs-v0.
+# Check, lint, format-check and render every package. Uses $HERON_BIN or builds ../heron.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"

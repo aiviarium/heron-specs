@@ -1,5 +1,3 @@
-// The types the server's op names, each one JSON object on the wire.
-
 /// A generated file as it would be written.
 GeneratedFile: type {
   path: String

@@ -1,5 +1,3 @@
-// The concepts of the user lens: the ideas the how-tos and the reference
-// take for granted.
 include = [
   "./trees_files_and_packages.heron.md",
   "./specs_and_projects.heron.md",

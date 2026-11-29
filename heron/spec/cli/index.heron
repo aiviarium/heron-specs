@@ -1,4 +1,3 @@
-// The command-line reference: one file per subcommand of the heron binary.
 include = [
   "./check.heron",
   "./fmt.heron",

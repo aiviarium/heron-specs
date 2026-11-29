@@ -1,13 +1,9 @@
-// What a person who uses Heron reads: getting started, the how-tos and the
-// concepts, each an authored page of the user lens.
 include = [
   "./getting_started.heron.md",
   "./howtos/",
   "./concepts/",
 ]
 
-// A folder's scope is named after the folder; the how-tos' title is said
-// here, and the icons of the folders are their pages' type's.
 @display("How-to guides")
 @icon("signpost")
 howtos {}
