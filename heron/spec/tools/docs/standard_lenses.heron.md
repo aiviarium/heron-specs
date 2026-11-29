@@ -1,6 +1,6 @@
 # Standard lenses {#standard_lenses}
 
-`std/docs` ships four lenses, declared in Heron like any other: `user`, for the developers
+`std/site` ships four lenses, declared in Heron like any other: `user`, for the developers
 who use what a tree describes; `contributor`, for the people who work on the product itself;
 `explore`, the whole tree; and `agent`, the whole spec in Markdown for agents. [The standard lenses](#tools.docs.standard_lenses.standard_lens_declarations)
 are written out below as a file that declares them; a site chooses among them, and a package overrides one by
@@ -8,7 +8,7 @@ declaring a lens of the same name.
 
 <example id="standard_lens_declarations" @display="The standard lenses">
 ```heron
-import = ["std/doc@1", "std/types@1", "std/grammar@1", "std/docs@1"]
+import = ["std/doc@1", "std/types@1", "std/grammar@1", "std/site@1"]
 
 user: lens {
   title = "User"
@@ -32,7 +32,7 @@ agent: lens {
   title = "Agents"
   format = LensFormat.MARKDOWN
   marks = false
-  hide = [docs.authored]
+  hide = [site.authored]
   budget = 6000
   prefix = "agents"
 }
@@ -40,7 +40,7 @@ agent: lens {
 </example>
 
 <rule id="declared_in_heron" refs="system.docs_generator">
-<must>read `user`, `contributor`, `explore` and `agent` from their declarations in `std/docs`, with the fields the standard lenses give them, and render them by the same rules as any lens</must>
+<must>read `user`, `contributor`, `explore` and `agent` from their declarations in `std/site`, with the fields the standard lenses give them, and render them by the same rules as any lens</must>
 <then>no lens is built into the generator, and an override of `user`, `contributor` or `agent` changes what it shows</then>
 </rule>
 
@@ -54,7 +54,7 @@ about building the product: its actors, its parts, the [gaps page](#language.spe
 [contract coverage](#language.specifications.traceability.contract_coverage).
 
 <rule id="user_shows" refs="system.docs_generator">
-<must>render in full, in the `user` lens, every node of the tree but its rules, actors and parts, with the sections their pages as the [docs block](#tools.docs.extending.docs_block)'s `depth` says, and each diagnostic with its full text</must>
+<must>render in full, in the `user` lens, every node of the tree but its rules, actors and parts, with the sections their pages as the [site block](#tools.docs.extending.site_block)'s `depth` says, and each diagnostic with its full text</must>
 <then>a developer who uses the product finds the form they need by the section that specifies it, with its productions, examples and errors</then>
 </rule>
 
@@ -84,7 +84,7 @@ as `explore` doesn't.
 </rule>
 
 <rule id="contributor_sections" refs="system.docs_generator">
-<must>give, in the `contributor` lens, the tree's sections their pages and their places in the navigation as the [docs block](#tools.docs.extending.docs_block)'s `depth` says, with the prose they hold</must>
+<must>give, in the `contributor` lens, the tree's sections their pages and their places in the navigation as the [site block](#tools.docs.extending.site_block)'s `depth` says, with the prose they hold</must>
 </rule>
 
 ## Explore lens {#explore_lens}

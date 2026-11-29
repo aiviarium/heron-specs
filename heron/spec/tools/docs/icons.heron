@@ -6,7 +6,7 @@ icons: section {
   | shortcode or emoji syntax: what a sentence says is said in words.
 
   icon_kind: term {{
-    `name: svg_icon { file = "…" }`, `std/docs`'s kind for an icon a package offers: `file`,
+    `name: svg_icon { file = "…" }`, `std/site`'s kind for an icon a package offers: `file`,
     the path of a monochrome SVG file, relative to the file that declares the icon, drawn in
     `currentColor`. The icon's name is its node's name with each `_` read as `-`, so
     `book_open` is `book-open`. A package can keep its icons together in an `icon_set`.
@@ -20,7 +20,7 @@ icons: section {
 
   declaring: section {
     bundled_icons: rule(system.checker) {
-      must {{ offer, in `std/docs`, a set of [icons](#tools.docs.icons.icon_kind) from Lucide, under its ISC license kept beside them, as `svg_icon` nodes like any a package declares, so the renderer names no icon of its own beyond the ones the theme gives callouts }}
+      must {{ offer, in `std/site`, a set of [icons](#tools.docs.icons.icon_kind) from Lucide, under its ISC license kept beside them, as `svg_icon` nodes like any a package declares, so the renderer names no icon of its own beyond the ones the theme gives callouts }}
     }
 
     package_icons: rule(system.checker) {

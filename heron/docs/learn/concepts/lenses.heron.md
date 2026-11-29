@@ -9,7 +9,7 @@ Each has the same navigation, of the pages it shows. The switcher in the top bar
 between them and keeps your place.
 
 Every lens is built from the same tree in the same run, so no view can say something
-another contradicts. A tree chooses its lenses in its [docs_block], as
+another contradicts. A tree chooses its lenses in its [site_block], as
 `docs { lenses = [user, contributor, explore] }`, can declare its own with `lens`, and
 marks a node or a run of prose `@lens(contributor)` to keep it to the lenses it names.
 </concept>

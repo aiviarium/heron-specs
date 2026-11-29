@@ -3,7 +3,7 @@ include = [
   "./schema.heron",
   "./types.heron",
   "./doc.heron",
-  "./docs.heron",
+  "./site.heron",
   "./spec.heron",
   "./grammar.heron",
   "./lint.heron",

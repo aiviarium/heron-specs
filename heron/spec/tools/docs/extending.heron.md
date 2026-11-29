@@ -1,10 +1,10 @@
 # Extending {#extending}
 
 The generator is a set of parts a package can restyle, replace or add to, configured
-once per tree by `std/docs`.
+once per tree by `std/site`.
 
-<term id="docs_block">
-A tree's `docs { … }` block from `std/docs`: its [theme package](#tools.docs.extending.theme_package), its
+<term id="site_block">
+A tree's `site { … }` block from `std/site`: its [theme package](#tools.docs.extending.theme_package), its
 `subject`, its `urls`, its `depth`, the `lenses` its site builds, its [declared areas](#tools.docs.site.declared_area), a `layout` per group of sections and its `slot`
 nodes.
 </term>
@@ -36,7 +36,7 @@ logo, the logo's version for the light theme, whether the logo holds the site's 
 
 <example id="docs_configuration">
 ```heron
-docs {
+site {
   theme = "npm:@acme/heron-theme@2"
 
   layout("api") {

@@ -5,24 +5,24 @@
 </rule>
 
 <term id="docs_loader">
-A func of the tree that the [docs block](#tools.docs.extending.docs_block) names as its
+A func of the tree that the [site block](#tools.docs.extending.site_block) names as its
 `versions` or `releases`, written in Heron and run when the site is generated, so the data a
 static site shows comes from wherever the project keeps it: a file, a branch read with
 `run("git", …)`, or a service asked with `request(…)`.
 </term>
 
 <rule id="versions_loader" refs="system.docs_generator">
-<while>the [docs block](#tools.docs.extending.docs_block) sets `versions` to a func</while>
+<while>the [site block](#tools.docs.extending.site_block) sets `versions` to a func</while>
 <must>list in `versions.json` the names of the versions it returns, as `List(Version)` or `List(String)`, in place of the builds under `.heron/docs/v/`</must>
 </rule>
 
 <rule id="releases_page" refs="system.docs_generator">
-<while>the [docs block](#tools.docs.extending.docs_block) sets `releases` to a func and it returns a release</while>
+<while>the [site block](#tools.docs.extending.site_block) sets `releases` to a func and it returns a release</while>
 <must>add a Releases page to the [site pages](#tools.docs.site.site_page): each release in the order returned, its version as a heading linked to its `url`, its `date`, and its `notes` as paragraphs at each blank line, as text</must>
 </rule>
 
 <term id="changes_func">
-`changes(from, to?)` of `std/docs`, which compares the trees at two [entry points](#language.core_format.files.entry_point), a file or a
+`changes(from, to?)` of `std/site`, which compares the trees at two [entry points](#language.core_format.files.entry_point), a file or a
 folder's `index.heron` each, a relative one from the project's root and `to` the project's
 own tree unless given, and returns a `Change` for each node that differs, so a release's
 changelog comes from the spec rather than being written beside it.

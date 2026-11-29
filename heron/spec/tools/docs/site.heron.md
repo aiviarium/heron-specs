@@ -7,20 +7,20 @@ name in every lens, so a link can switch lens and land on the same node.
 
 <term id="page_node">
 A node that gets a page of its own: a section or a documented [folder scope](#language.core_format.mounts.folder_scope) less than
-`depth` levels down, `2` unless the [docs block](#tools.docs.extending.docs_block) sets it; at any depth, an api, an op, a type
+`depth` levels down, `2` unless the [site block](#tools.docs.extending.site_block) sets it; at any depth, an api, an op, a type
 declaration of the tree, a part, a command, a use case, a screen, an
 [authored page](#language.markup.authored_pages.authored_page), and a kind or an annotation of a [schema package](#tools.docs.reference.schema_package).
 </term>
 
 <term id="site_area">
 A top-level part of the site with its own navigation tree: each [declared area](#tools.docs.site.declared_area), in the
-order the [docs block](#tools.docs.extending.docs_block) writes them; Docs, the top-level pages none of them holds; and
+order the [site block](#tools.docs.extending.site_block) writes them; Docs, the top-level pages none of them holds; and
 Reference when the tree has an api, a type, a command or a [schema package](#tools.docs.reference.schema_package). Each is
 offered as a tab in the top bar, but the areas of the [area switcher](#tools.docs.site.area_switcher).
 </term>
 
 <term id="declared_area">
-`area(node)` in the [docs block](#tools.docs.extending.docs_block), `std/docs`'s kind for a top-level node of the tree that
+`area(node)` in the [site block](#tools.docs.extending.site_block), `std/site`'s kind for a top-level node of the tree that
 gets a [site area](#tools.docs.site.site_area) of its own, titled with the node's [display name](#language.core_format.naming.display_name) and marked with the icon its
 `@icon` names. Its flag says where it's offered: `<tab>`, the default, as a tab in the top
 bar, or `<menu>`, in the [area switcher](#tools.docs.site.area_switcher).
@@ -38,13 +38,13 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 </term>
 
 <rule id="page_files" refs="system.docs_generator">
-<while>the [docs block](#tools.docs.extending.docs_block)'s `urls` is `"files"` or unset</while>
+<while>the [site block](#tools.docs.extending.site_block)'s `urls` is `"files"` or unset</while>
 <must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_features.html`, `_diagnostics.html`, `_glossary.html`, `_gaps.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `contributor/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
 <then>every link is relative and the site opens from disk</then>
 </rule>
 
 <rule id="clean_urls" refs="system.docs_generator">
-<while>the [docs block](#tools.docs.extending.docs_block)'s `urls` is `"clean"`</while>
+<while>the [site block](#tools.docs.extending.site_block)'s `urls` is `"clean"`</while>
 <must>write each page but the home page as `index.html` in a folder of the lens's folder named by its node's [path](#language.core_format.naming.node_path) without the package it's in, each name a folder, each `_` as `-`, as `ordering/checkout/index.html`, and a gathered page by its name, as `features/index.html`, keeping the whole path where two pages would share a folder; link each page by its folder with a trailing slash and no file name, relative to the page linking it; and write at each page's file name of the `"files"` layout a page that sends the reader to its folder, its anchor kept; the assets go under `_assets/` at the site's root as in the `"files"` layout</must>
 <then>a site served by a web server has paths without `.html`, links to the flat files keep working, and a site that must open from disk keeps the default `"files"`</then>
 <example>`docs { urls = "clean" }` links the page of `shop.ordering.checkout` as `ordering/checkout/`</example>
@@ -94,7 +94,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 </rule>
 
 <rule id="site_subject" refs="system.docs_generator">
-<while>the [docs block](#tools.docs.extending.docs_block)'s `subject` names a package the tree imports</while>
+<while>the [site block](#tools.docs.extending.site_block)'s `subject` names a package the tree imports</while>
 <must>document that package and the nodes below it as the tree's own, with their pages no [declared area](#tools.docs.site.declared_area) holds in the Docs area; title the site with its [display name](#language.core_format.naming.display_name); show its prose and intent on the home page; gather its features on the features page; and start the [agent export](#tools.docs.agents.agent_export) at it, with the tree's own nodes after its own</must>
 <then>a docs tree kept beside its spec presents the spec as the site's product, and its own pages, as `learn/`, as areas beside it</then>
 <example>`docs { subject = shop }` in `shop/docs/` titles the site Shop and lists Shop's features</example>
@@ -106,7 +106,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 </rule>
 
 <rule id="area_order" refs="system.docs_generator">
-<must>order the [site areas](#tools.docs.site.site_area) as the [declared areas](#tools.docs.site.declared_area) in the order the [docs block](#tools.docs.extending.docs_block) writes them, then Docs, then Reference, and make the home page and the [site pages](#tools.docs.site.site_page) part of the first</must>
+<must>order the [site areas](#tools.docs.site.site_area) as the [declared areas](#tools.docs.site.declared_area) in the order the [site block](#tools.docs.extending.site_block) writes them, then Docs, then Reference, and make the home page and the [site pages](#tools.docs.site.site_page) part of the first</must>
 </rule>
 
 <rule id="pages_follow_tree" refs="system.docs_generator">
@@ -120,7 +120,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 
 <example id="declared_areas">
 ```heron
-import = ["std/doc@1", "std/docs@1"]
+import = ["std/doc@1", "std/site@1"]
 
 @icon("graduation-cap")
 learn: section {
@@ -137,7 +137,7 @@ store: section {
   | The store's parts and how they're built.
 }
 
-docs {
+site {
   area(learn)
   area<tab>(language)
   area<menu>(store)
