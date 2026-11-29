@@ -8,10 +8,10 @@ dev(
   @option(value = "file")
   entry: String = ".",
 ): command("heron dev", cli.dev.serves_site, cli.dev.rebuilds, cli.dev.reloads, cli.dev.shows_errors) {
-  | Builds the documentation site as `heron generate docs` does, its mounted sites included,
+  | Builds the documentation site as `heron generate docs` does, its [mounted sites](#tools.docs.sites.mounted_site) included,
   | keeps it in memory, serves it, and prints the URL it listens on, as `http://127.0.0.1:7341/`,
   | on standard output. It rebuilds the site whenever a file it's built from changes, and
-  | each page open in a browser reloads once the new build is served. It writes nothing
+  | each page open in a browser reloads once the new build is served. It doesn't write
   | under the working folder, and runs until it's stopped.
 
   | Exits 0 when: the server was closed.
@@ -22,14 +22,14 @@ dev(
     title = "an unknown option, or an entry point whose path can't be resolved"
   }
 
-  example {{ `heron dev --entry site` previews an organization's site, with the project sites it mounts, at `http://127.0.0.1:7341/`. }}
+  example {{ `heron dev --entry site` previews an organization's site, with the project sites it builds under it, at `http://127.0.0.1:7341/`. }}
 
   serves_site: rule(system.docs_generator) {
     must {{ serve over HTTP the files `heron generate docs` writes under `.heron/docs/`, at the same paths, with a folder's `index.html` at the folder's address }}
   }
 
   rebuilds: rule(system.docs_generator) {
-    when {{ a file in the folder of a file of the site's trees, its mounted sites' trees included, or in its theme package's folder, is added, changed or removed }}
+    when {{ a file in the folder of a file of the site's trees, its [mounted sites](#tools.docs.sites.mounted_site)' trees included, or in its theme package's folder, is added, changed or removed }}
     must {{ rebuild the site and serve the new build in place of the old one }}
   }
 
