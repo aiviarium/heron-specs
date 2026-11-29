@@ -1,13 +1,12 @@
-// The spec workspace: every spec package authored here, and the docs built
-// from them. specifications/ holds one folder per spec package, each
-// versioned and released on its own: heron/ is the Heron system's spec and
-// authoring/ the guide it's written by. docs/ holds a folder per site, each
-// a tree that imports the spec it documents and adds the pages written for
-// its readers. Each is listed here so the workspace checks as one.
+// The spec workspace: a folder per project, each with its spec package in
+// spec/ and, where it has a site, the docs tree that imports that spec in
+// docs/. heron/ is the Heron system and authoring/ the guide its spec is
+// written by. Each package is versioned and released on its own, and each
+// is listed here so the workspace checks as one.
 // Nothing here refers to implementation code: an implementation imports a
 // package at a version.
 import = [
-  "./specifications/heron/",
-  "./specifications/authoring/",
-  "./docs/heron/",
+  "./heron/spec/",
+  "./heron/docs/",
+  "./authoring/spec/",
 ]

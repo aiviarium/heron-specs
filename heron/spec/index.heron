@@ -10,7 +10,7 @@ import = [
   "std/grammar@1",
   "std/lint@1",
   "std/docs@1",
-  "../authoring/",
+  "../../authoring/spec/",
 ]
 
 heron: package(version = "0.6.0", sealed = true) {
