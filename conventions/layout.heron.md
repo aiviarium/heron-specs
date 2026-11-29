@@ -77,7 +77,7 @@ A file that holds one concern of its folder, as one section, one feature or one 
 </rule>
 
 <rule id="folder_names" refs="heron.actors.author">
-<must>name a folder with lower-case words joined by underscores</must>
+<must>name a folder with lower-case words joined by `_`</must>
 <then>the folder's name is a valid scope name, the start of every path below it</then>
 </rule>
 

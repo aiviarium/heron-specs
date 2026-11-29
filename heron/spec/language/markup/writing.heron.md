@@ -15,7 +15,7 @@ and a whole [prose file](#language.core_format.prose_layer.prose_file). A string
 
 <term id="prose_text">
 The text of a node or a value written in markup, whichever of the places above holds
-it. Its prefixes and the common indentation of a `{{ }}` body are not part of it.
+it. Its prefixes and the common indentation of a `{{ }}` body aren't part of it.
 </term>
 
 <rule id="same_text" refs="system.parser">

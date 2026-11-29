@@ -35,7 +35,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="outline_first" refs="system.docs_generator">
 <while>the right [column](#heron.language.grammar.lexical.column) holds more than the page's outline, such as an op's request and response examples</while>
-<must>show the outline at the top of the [column](#heron.language.grammar.lexical.column), above everything else it holds</must>
+<must>show the outline first in the [column](#heron.language.grammar.lexical.column)</must>
 <then>the reader finds where they are on the page in the same place on every page, whatever stands beside it</then>
 </rule>
 

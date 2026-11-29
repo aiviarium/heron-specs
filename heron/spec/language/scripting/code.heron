@@ -116,7 +116,7 @@ code: section {
     | | map           | its keys                                                                     | `contains`, `get`                                            |
 
     string_case: rule(system.interpreter) {
-      must {{ split a `String` into words at underscores, hyphens, spaces and each upper-case letter that follows a lower-case one, for `pascal`, `camel`, `snake` and `kebab` }}
+      must {{ split a `String` into words at `_`, `-`, spaces and each upper-case letter that follows a lower-case one, for `pascal`, `camel`, `snake` and `kebab` }}
       example {{ `"pet_category".pascal` is `PetCategory` }}
     }
 

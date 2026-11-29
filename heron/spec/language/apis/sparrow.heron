@@ -68,7 +68,7 @@ sparrow: feature {
     }
 
     facet_names: rule(system.checker) {
-      must {{ name the facet by `@sparrow`'s `facet`, or else by the api's name in lower case with hyphens for underscores, and report invalid facet name where it doesn't match `[a-z0-9-]+(\.[a-z0-9-]+)*` }}
+      must {{ name the facet by `@sparrow`'s `facet`, or else by the api's name in lower case with each `_` as `-`, and report invalid facet name where it doesn't match `[a-z0-9-]+(\.[a-z0-9-]+)*` }}
       example {{ `@sparrow("Acme_Parcels")` reports "Acme_Parcels isn't a valid facet name: write lower-case words, digits and hyphens joined by dots, as acme.parcels" }}
     }
 

@@ -20,7 +20,7 @@ include = [
   "./impl.heron",
 ]
 
-| The standard packages Heron ships. Each is Heron source under `std/` in the repository, a
+| The standard packages that come with Heron. Each is Heron source under `std/` in the repository, a
 | [feature](#language.specifications.context.feature_kind) here with its purpose and
 | where each of its exports is specified.
 | The package files are the one statement of the surface: the API reference renders their

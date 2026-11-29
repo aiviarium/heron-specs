@@ -23,7 +23,7 @@ current scope.
 </term>
 
 <rule id="folder_mounts" refs="system.checker">
-<must>put the `index.heron` of an included folder under a node named after the folder, and the files that index includes under it in turn</must>
+<must>put the `index.heron` of an included folder under a node named after the folder, and the files that index includes under that node</must>
 <example>`include = ["./disputes/"]`: `disputes/index.heron` mounted as `disputes`</example>
 </rule>
 

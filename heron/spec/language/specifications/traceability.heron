@@ -91,12 +91,12 @@ traceability: section {
 
     coverage_on_feature: rule(system.docs_generator) {
       while {{ a feature of the tree has a rule whose subject is a part or the system }}
-      must {{ show on each feature's page, under its requirements, one line with its [contract coverage](#language.specifications.traceability.contract_coverage) as "N of M", or "—" for a feature with no such rule, and the one sentence of the [string catalogue](#tools.docs.writing.string_catalogue) that puts it in perspective }}
+      must {{ show on each feature's page, under its requirements, one line with its [contract coverage](#language.specifications.traceability.contract_coverage) as "N of M", or `—` for a feature with no such rule, and the one sentence of the [string catalogue](#tools.docs.writing.string_catalogue) that puts it in perspective }}
     }
 
     coverage_column: rule(system.docs_generator) {
       while {{ a feature of the Features page has a rule whose subject is a part or the system }}
-      must {{ end each feature's line on the page with its [contract coverage](#language.specifications.traceability.contract_coverage) as "N of M", the figures aligned one under another below one heading, "—" for a feature with no such rule, with the sentence that puts the figure in perspective above the list }}
+      must {{ end each feature's line on the page with its [contract coverage](#language.specifications.traceability.contract_coverage) as "N of M", the figures aligned one under another below one heading, `—` for a feature with no such rule, with the sentence that puts the figure in perspective above the list }}
     }
   }
 

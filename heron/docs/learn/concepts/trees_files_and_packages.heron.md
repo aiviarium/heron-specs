@@ -12,5 +12,5 @@ installed by `heron run setup` and pinned in `heron.lock`.
 
 A package is a tree published for other trees to import, at a major version. No kind
 is built into the language: every kind a file uses comes from a package it imports,
-which is why each file starts with its `import`.
+so each file starts with its `import`.
 </concept>

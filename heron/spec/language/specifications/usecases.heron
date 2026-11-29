@@ -42,7 +42,7 @@ usecases: section {
   primary_actor: term {{
     The actor whose goal a use case reaches: the first actor it references. An actor it
     references after the first is a secondary actor, one the product calls on or serves
-    along the way.
+    while it does.
   }}
 
   main_path: term {{

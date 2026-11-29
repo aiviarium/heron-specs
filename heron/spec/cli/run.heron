@@ -25,7 +25,7 @@ run(
   /// The task's parameters, as `--name value` or `--name=value`, a dash in the name read
   /// as an underscore. A `Bool` given with no value is `true`. A `List` or `Set` takes the
   /// option repeated or comma-separated values; an `Int`, a `Float` or `Decimal`, and a
-  /// `Bool` are parsed as such; an enum takes a variant's name; any other type takes JSON
+  /// `Bool` are parsed as those types; an enum takes a variant's name; any other type takes JSON
   /// when the value starts with `{` or `[`, and the text otherwise.
   @display("--param value")
   params<variadic>?: String,

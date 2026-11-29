@@ -77,7 +77,7 @@ tasks: section {
   ordering: section {
     needs_annotation: rule(system.command_line) {
       while {{ a task has `@needs(…)` }}
-      must {{ run each task it names, and theirs in turn, once and before it, in the order the annotations name them, and the asked task last }}
+      must {{ run each task it names, and the tasks those name, once and before it, in the order the annotations name them, and the asked task last }}
       example {{ `setup` needing `left` and `right`, which both need `base`, runs `base`, `left`, `right`, `setup` }}
     }
 
@@ -205,8 +205,8 @@ tasks: section {
       title = "--{param} takes an Int, not \"{text}\""
       param: String
       text: String
-      | Or the message for the type, such as `takes one of RED, BLUE`, or `‹task› takes no
-      | parameter --‹name›`, `--‹name› needs a value`, `--‹name› is given more than once` and
+      | Or the message for the type, such as `takes one of RED, BLUE`, or
+      | `‹task› takes no parameter --‹name›`, `--‹name› needs a value`, `--‹name› is given more than once` and
       | `unexpected argument ‹arg›; parameters are given as --name value`.
       | Reported as [language.scripting.tasks.params.bad_params] says.
     }

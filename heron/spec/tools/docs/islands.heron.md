@@ -18,7 +18,7 @@ islands' strings, because browsers refuse module scripts and fetches from `file:
 | theme          | switches between dark and light                                                     |
 
 <rule id="islands_enhance" refs="system.docs_generator">
-<must>mark each interactive part with `data-island`, and let the script enhance the markup in place, mounting Solid components only for the overlays: the search palette, the hover cards and Try it</must>
+<must>mark each interactive part with `data-island`, and let the script add behaviour to the markup in place, mounting Solid components only for the overlays: the search palette, the hover cards and Try it</must>
 <then>a page without its script still shows every part, and the overlays get the focus and dismissal behaviour of the UI SDK</then>
 </rule>
 

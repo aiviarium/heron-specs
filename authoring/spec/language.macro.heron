@@ -48,7 +48,7 @@ apis: section {
 
   qualified_codes: rule($author) {
     while {{ a file imports more than one of `std/proto`, `std/jsonrpc` and `std/sparrow` }}
-    must {{ write each override of an [RPC code](#heron.language.apis.rpc.rpc_code) qualified by its package, as `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` and `@sparrow.status(not_found)`, and likewise `@proto.reserved` and `@sparrow.reserved`, since an unqualified `@status` or `@reserved` is ambiguous between the [annotations](#heron.language.core_format.nodes.annotations.annotation_term) of those packages }}
+    must {{ write each override of an [RPC code](#heron.language.apis.rpc.rpc_code) qualified by its package, as `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` and `@sparrow.status(not_found)`, and the same for `@proto.reserved` and `@sparrow.reserved`, since an unqualified `@status` or `@reserved` is ambiguous between the [annotations](#heron.language.core_format.nodes.annotations.annotation_term) of those packages }}
   }
 }
 

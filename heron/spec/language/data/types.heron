@@ -21,8 +21,8 @@ types: section {
     A type declared with `error`, the kind of `std/types` for one problem a product
     reports: `RefundError: error(422) { … }`, its HTTP status first, with its message as
     its `title` and the values it carries as members. It's a type like any other, valid
-    wherever a type is, as a member's type, a parameter's, in `List(…)`, in a union, as a
-    result or as an example's `throws`. The [contract](#language.specifications.contract.error_kind) gives its identity and
+    wherever a type is, as a member's type, a parameter's, in `List(…)`, in a union, as an
+    op's result or as an example's `throws`. The [contract](#language.specifications.contract.error_kind) gives its identity and
     codes.
   }}
 

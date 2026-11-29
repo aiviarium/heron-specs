@@ -14,7 +14,7 @@ requirements: section {
   | | `should`     | positive | should     |
   | | `may`        | positive | may        |
   | | `must_not`   | negative | must not   |
-  | | `should_not` | negative | should not |
+  | | `should_not` | negative | `should not` |
   |
   | | Condition | Says                                                    | In one rule      |
   | | --------- | ------------------------------------------------------- | ---------------- |
@@ -25,7 +25,7 @@ requirements: section {
   | | `instead` | under a negative strength only, the intended alternative | at most one     |
   |
   | A rule with no condition always holds. An exception is a state: `while` with the state in
-  | which the rule applies, or a rule of its own for the exceptional case. A rule may say
+  | which the rule applies, or a rule of its own for the exception. A rule may say
   | why it holds in one `rationale`.
 
   rule_kind: term {{

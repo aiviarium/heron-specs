@@ -4,7 +4,7 @@ contract: section {
   | product's [surfaces](#heron.tools.docs.design_system.surfaces), the errors they report, the types they exchange and examples of each.
   | It's still a requirement, never a design: it pins what a consumer relies on and nothing
   | inside. Every entry names the rules and use case steps it exists for in its constructor. An
-  | error is a result, not an entry that solves anything: its prose links the rule that says when
+  | error is a result: its prose links the rule that says when
   | it's reported, and it never names who reports it. The raiser names the error instead: an op's
   | or a command's `@throws`, a command holding it, or the subject of the rule it links.
   |
