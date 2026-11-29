@@ -25,7 +25,7 @@ The catalogue of every string the tools show that doesn't come from a spec, in
 </rule>
 
 <rule id="no_generated_tells" refs="system.docs_generator">
-<must_not>hold "seamless", "powerful", "effortless", "Let's", "Note that", "Learn more", "Powered by", "Auto-generated", "New", an exclamation mark, a question mark, an emoji or a sparkle</must_not>
+<must_not>hold `seamless`, `powerful`, `effortless`, `Let's`, `Note that`, `Learn more`, `Powered by`, `Auto-generated`, `New`, an exclamation mark, a question mark, an emoji or a sparkle</must_not>
 </rule>
 
 <rule id="interface_style" refs="system.prose_linter">

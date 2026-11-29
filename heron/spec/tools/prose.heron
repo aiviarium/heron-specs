@@ -36,6 +36,12 @@ prose: feature(tools.tools_agree, actors.author) {
       must {{ use the .vale.ini, its styles and its vocabularies as they are, reading only its global `StylesPath` and `Vocab` keys itself }}
     }
 
+    builtin_styles: rule(system.prose_linter) {
+      must {{ offer the styles `Heron` and `AITells` beside those under the `StylesPath`, a style of the project's own of the same name in their place: `Heron` with plain-word substitutions, words that praise instead of inform, and a selection of the Google developer style's rules; `AITells` a fork of the `ai-tells` Vale package, which flags the habits of generated prose }}
+      then {{ a .vale.ini adopts them by naming them in `BasedOnStyles`, with nothing to install or sync, and turns off a rule that reports wrongly on its prose as it turns off any Vale rule }}
+      example {{ `BasedOnStyles = Vale, Heron, AITells` with `AITells.SemicolonUsage = NO` }}
+    }
+
     html_projection: rule(system.prose_linter) {
       must {{ render a file's regions as one HTML document, with [masked spans](#language.markup.prose_view.masked_span) as `<code>` and each region's block as its element }}
       while {{ the region's block is outside the scopes `skip` names: `code` or `pre`, `heading` or `h1` to `h3`, `list` or `li`, `blockquote` or `quote`, `paragraph` or `p` }}
@@ -43,7 +49,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     vale_call: rule(system.prose_linter) {
-      must {{ send each file's document to `vale --output=JSON --ext=.html --no-exit --config=<config>` on standard input, from the configuration's folder, one call per file, at most four at once, each stopped after 30 s }}
+      must {{ send each file's document to `vale --output=JSON --ext=.html --no-exit --config=<config>` on standard input, from the configuration's folder, `<config>` the .vale.ini with its `StylesPath` naming a folder that holds the built-in styles and, over them, the project's own, one call per file, at most four at once, each stopped after 30 s }}
     }
 
     vale_failure: rule(system.prose_linter) {

@@ -170,7 +170,7 @@ lenses: section {
 
     examples_follow_rule: rule(system.docs_generator) {
       while {{ a lens leaves a rule out and keeps the kind of an example the rule holds }}
-      must {{ leave the rule's examples out with it, unless an example carries a [lens mark](#tools.docs.lenses.lens_mark) of its own that names the lens, and keep every example that stands on its own }}
+      must {{ leave the rule's examples out with it, unless an example carries a [lens mark](#tools.docs.lenses.lens_mark) of its own that names the lens, and keep every example that isn't the rule's }}
       then {{ a lens without rules shows no rule's title as the empty heading of its examples }}
       @display("A rule's example")
       rule_example: example {

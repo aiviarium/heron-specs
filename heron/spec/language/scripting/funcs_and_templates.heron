@@ -28,7 +28,7 @@ funcs_and_templates: section {
 
   evaluation: term {{
     Working out a value the tree declares, as `a: String = shout(text = "hi")`, or the
-    source a macro produces, rather than running code on purpose.
+    source a macro produces. Running a task or a `do` block isn't evaluation.
   }}
 
   funcs: section {
@@ -107,7 +107,7 @@ funcs_and_templates: section {
     }
 
     expansion_errors: rule(system.checker) {
-      if {{ a macro's source doesn't parse or check where it lands }}
+      if {{ a macro's source doesn't parse or check where it's expanded }}
       must {{ report the error at the invocation, with the line of the produced source it came from }}
     }
   }

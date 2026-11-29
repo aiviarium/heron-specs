@@ -15,7 +15,7 @@ method and path, its parameters and its [result_type], and `@throws` for its err
 </step>
 
 <step id="add_examples">
-Give the op an `example` per case worth showing: its parameters by name, and either
+Give the op an `example` per case a reader needs to see: its parameters by name, and either
 `returns` or `throws`.
 
 <example id="pets_api" @display="An API with examples">

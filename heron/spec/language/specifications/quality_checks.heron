@@ -16,7 +16,7 @@ quality_checks: section {
   | | Well formed  | compound rules, negations without a condition, long or scripted scenarios, missing measures |
 
   unambiguous_wording: rule(system.prose_linter) {
-    should {{ report weak modal where the text under `must` or `must_not` says "should", "may", "might", "could" or "ideally", and vague word where a rule that serves no quality and stands beside no quality scenario uses a word such as "fast", "robust" or "several" }}
+    should {{ report weak modal where the text under `must` or `must_not` says "should", "may", "might", "could" or "ideally", and vague word where a rule that serves no quality and stands beside no quality scenario uses a word such as `fast`, `robust` or `several` }}
     while {{ the word is used rather than mentioned: unquoted, outside code and unmasked }}
   }
 

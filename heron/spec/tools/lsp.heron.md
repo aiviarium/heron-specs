@@ -62,7 +62,7 @@ includes the document, or the document itself when none does.
 </rule>
 
 <rule id="watched_files" refs="system.language_server">
-<while>the client registers file watchers dynamically</while>
+<while>the client lets the server register file watchers with `client/registerCapability`</while>
 <must>register watchers for `**/*.heron`, `**/*.heron.md`, `**/.vale.ini`, `**/*.txt` and `**/*.yml` once initialized, and on a change reread every file that isn't open and find every [owner entry](#tools.lsp.session.owner_entry) again</must>
 <then>a vocabulary or a Vale style edited outside the editor re-lints</then>
 </rule>

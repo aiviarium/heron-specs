@@ -3,7 +3,7 @@ fmt(
   /// the working folder, one per line.
   @option
   check: Bool = false,
-  /// Prints every file's formatted text, one after another, instead of rewriting it. It
+  /// Prints every file's formatted text, one after another, and leaves the files as they are. It
   /// wins over `--check`.
   @option
   stdout: Bool = false,

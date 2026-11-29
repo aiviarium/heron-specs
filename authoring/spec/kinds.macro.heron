@@ -58,7 +58,7 @@ required_is_parameter: rule($author) {
   example {{ `error(409, id = "refund.WINDOW_EXPIRED")` gives the required status first, positionally, and the optional id by name }}
 }
 
-| An error is a result, not a party: it never names who reports it, with a reference. The
+| An error is a result: it never names who reports it, with a reference. The
 | raiser names it, with `@throws` or by holding it, or the rule its prose links names the
 | raiser as its subject. The spec kinds and their annotations are part of the core, so a spec
 | imports `std/doc` for its sections and nothing for its features, terms, rules and errors.

@@ -61,6 +61,11 @@ their text, which the core maps back onto the source.
 <then>a term's definition in `<term id="x">…</term>` doesn't ask to link the term, and `should` in a rule's `<must>` is a must's</then>
 </rule>
 
+<rule id="block_elements" refs="system.prose_linter">
+<must>project the content of an element whose content starts on a line of its own, as a `<section>` in a Markdown file, as the paragraphs, lists, quotes and [tables](#heron.language.markup.components.table) it holds, and leave out a table's delimiter row, as `| --- | --- |`</must>
+<then>a [table](#heron.language.markup.components.table) inside a section reads as rows of words, as one outside it does</then>
+</rule>
+
 <rule id="masked_spans" refs="system.prose_linter">
 <must>mask inline code, escapes, inserts, [node links](#language.markup.links.node_link) whole, a tag's head with its attributes and its closing tag, and fenced blocks, as `code`, `insert`, `link` or `tag`</must>
 <then>no linter reads a name, a path or an attribute as a word</then>

@@ -15,7 +15,7 @@ requirements: section {
   }
 
   part_not_architecture: rule($author) {
-    must {{ name a part only where it's observable from outside or meaningful to an actor, such as something an operator configures, and bind every other rule to the system }}
+    must {{ name a part only where it's observable from outside or matters to an actor, such as something an operator configures, and bind every other rule to the system }}
     then {{ a part says whose behaviour a rule states and never how the product is divided into code }}
   }
 }
@@ -85,7 +85,7 @@ planning: section {
   open_beside_flag: rule($author) {
     while {{ a file imports `std/types`, beside the core's `std/spec` }}
     must {{ write an open question as `spec.open {{ … }}` }}
-    then {{ the name `open` can't resolve to the `<open>` flag `std/types` gives records, which "open is not a kind or a type" reports }}
+    then {{ the name `open` can't resolve to the `<open>` flag `std/types` gives records, which `open is not a kind or a type` reports }}
   }
 
   spec_never_imports_planning: rule($author) {
