@@ -4,6 +4,43 @@
 <must>write `heron generate docs` into `.heron/docs/` under the working directory, with `versions.json` listing the released builds under `.heron/docs/v/<version>/`</must>
 </rule>
 
+<term id="docs_loader">
+A func of the tree that the [docs block](#tools.docs.extending.docs_block) names as its
+`versions` or `releases`, written in Heron and run when the site is generated, so the data a
+static site shows comes from wherever the project keeps it: a file, a branch read with
+`run("git", …)`, or a service asked with `request(…)`.
+</term>
+
+<rule id="versions_loader" refs="system.docs_generator">
+<while>the [docs block](#tools.docs.extending.docs_block) sets `versions` to a func</while>
+<must>list in `versions.json` the names of the versions it returns, as `List(Version)` or `List(String)`, in place of the builds under `.heron/docs/v/`</must>
+</rule>
+
+<rule id="releases_page" refs="system.docs_generator">
+<while>the [docs block](#tools.docs.extending.docs_block) sets `releases` to a func and it returns a release</while>
+<must>add a Releases page to the [site pages](#tools.docs.site.site_page): each release in the order returned, its version as a heading linked to its `url`, its `date`, and its `notes` as paragraphs at each blank line, as text</must>
+</rule>
+
+<rule id="loaders_run" refs="system.docs_generator">
+<must>run a [docs loader](#tools.docs.versions.docs_loader) with the project's root as its folder and the [permissions](#language.scripting.permissions) of its code, from `HERON_ALLOW` and the [permissions file](#language.scripting.permissions.permissions_file), asking nothing</must>
+<then>a loader of a pulled repository reaches only its own files until the person generating the site allows more</then>
+</rule>
+
+<rule id="loaders_own_tree" refs="system.docs_generator">
+<if>`versions` or `releases` names no func of the tree, as a func of a package it imports</if>
+<must>report it names no func of the tree and generate nothing</must>
+</rule>
+
+<rule id="loaders_kept" refs="system.docs_generator">
+<must>keep the loaders' result in `.heron/cache/docs-loaders.json` under the project's root once they all succeed</must>
+<then>`heron serve` shows the kept result and runs no loader as the tree is edited</then>
+</rule>
+
+<rule id="loader_fails" refs="system.docs_generator">
+<if>a loader throws or returns something else than its list</if>
+<must>use the kept result and warn that the loader failed, or, with none kept, report the failure and generate nothing</must>
+</rule>
+
 <rule id="version_switch" refs="system.docs_generator">
 <while>`versions.json` lists a released build</while>
 <must>offer it in the top bar's version switch, which opens the same page in that build</must>

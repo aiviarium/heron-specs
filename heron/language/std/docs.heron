@@ -17,6 +17,7 @@ docs: feature {
   | | `area`, `tab`, `menu`                        | [the site](#tools.docs.site)                       |
   | | `user`, `contributor`, `explore`, `agent`    | [the standard lenses](#tools.docs.standard_lenses) |
   | | `docs`                                       | [the docs generator](#tools.docs.extending)        |
+  | | `Version`, `Release`                         | [versions](#tools.docs.versions)                   |
 
   standard_lenses_in_std: rule(system.checker) {
     must {{ resolve `user`, `contributor`, `explore` and `agent` in a tree that imports `std/docs` as the lens nodes `std/docs` declares, unless the tree declares its own of that name }}
