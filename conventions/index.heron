@@ -3,7 +3,7 @@
 // package's site shows them; scripts/ci.sh checks and lints them.
 import = [
   "std/doc@1",
-  "../heron/",
+  "../specifications/heron/",
 ]
 
 include = [

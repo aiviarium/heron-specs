@@ -13,7 +13,7 @@ area of the tree, every requirement under a heading with its full id.
 <step id="point_the_agent">
 Tell the agent to read `.heron/agents/INDEX.md` first, in its instructions file or its
 prompt, and to open a file only when its task leads there. An agent that should know one
-part well gets a [context pack](#tools.docs.agents.context_pack) instead: `heron generate --pack orders` writes
+part well gets a [context pack](#heron.tools.docs.agents.context_pack) instead: `heron generate --pack orders` writes
 `.heron/agents/packs/orders.md`, that part in full and one line for each thing it links.
 
 <tip>`heron serve` serves the same files at `/agents/`, current with every edit, and

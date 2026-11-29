@@ -4,45 +4,45 @@ system: a landing page, guides for readers, a list of releases. One repository c
 specs of more than one project, with a docs tree beside each spec. Heron reads any
 layout, so this one is a suggestion, and the repository's
 [examples/split](https://github.com/aiviarium/heron/tree/main/examples/split) folder holds
-a small version of it.
+a small version of it. Heron's own specs repository, [aiviarium/specs](https://github.com/aiviarium/specs), is laid out this way too.
 
 <step id="lay_out_the_repository">
-Keep each project's spec as a [sealed package](#language.core_format.imports.packages.sealed_package) and its docs as a tree of its own:
+Keep each project's spec as a [sealed package](#heron.language.core_format.imports.packages.sealed_package) and its docs as a tree of its own:
 
 ```text
 specifications/shop/index.heron    shop: package(…, sealed = true) { … }
 docs/shop/index.heron              the shop's guides, landing page and docs block
 ```
 
-The spec's checks, its [coverage](#language.specifications.traceability.coverage) and its [agent export](#tools.docs.agents.agent_export) see only the spec. The pages written
+The spec's checks, its [coverage](#heron.language.specifications.traceability.coverage) and its [agent export](#heron.tools.docs.agents.agent_export) see only the spec. The pages written
 for readers stay out of it.
 </step>
 
 <step id="import_the_spec">
 In `docs/shop/index.heron`, import the spec's folder and give it an
-[area](#tools.docs.site.declared_area) of the site: `import = ["std/docs@1",
+[area](#heron.tools.docs.site.declared_area) of the site: `import = ["std/docs@1",
 "../../specifications/shop/"]` and `docs { area(shop) }`. The spec's sections get pages in
 that area, and the docs tree's links into the spec, as `[checkout](#shop.checkout)`, open
-them, as [imported areas](#tools.docs.site.imported_area) say. An area can also name a part
+them, as [imported areas](#heron.tools.docs.site.imported_area) say. An area can also name a part
 of the package, as `area(shop.checkout)`, and leave the rest of it out of the site.
 </step>
 
 <step id="feed_the_site">
 Data that changes between builds, such as the versions and the releases, comes from a
-[docs loader](#tools.docs.versions.docs_loader): a func of the docs tree that the [docs block](#tools.docs.extending.docs_block)
+[docs loader](#heron.tools.docs.versions.docs_loader): a func of the docs tree that the [docs block](#heron.tools.docs.extending.docs_block)
 names as `versions = …` or `releases = …`. It reads a JSON file with `read` and
 `json.decode`, a branch with `run("git", …)` or a service with `request(…)`, so the project
 chooses where that data lives. `heron generate docs` runs it and keeps the result for
 `heron serve`.
 
-<tip>A loader runs with [the permissions](#language.scripting.permissions) of any task, so
-running a program or reaching a host needs a [grant](#language.scripting.permissions.grant): `HERON_ALLOW=run:git,net:api.github.com`
+<tip>A loader runs with [the permissions](#heron.language.scripting.permissions) of any task, so
+running a program or reaching a host needs a [grant](#heron.language.scripting.permissions.grant): `HERON_ALLOW=run:git,net:api.github.com`
 in CI.</tip>
 </step>
 
 <step id="list_what_changed">
 To list what a release changed, compare two versions of the spec with
-[`docs.changes`](#tools.docs.versions.changes_func). Check the earlier version out with
+[`docs.changes`](#heron.tools.docs.versions.changes_func). Check the earlier version out with
 `run("git", …)` into a folder from `temp(…)`, then give the release
 `changes = docs.changes(old, to = "../../specifications/shop/")`. The Releases page lists
 the rules, terms and sections that were added, changed and removed, from the spec itself.

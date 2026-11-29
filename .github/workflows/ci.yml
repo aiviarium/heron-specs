@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          path: heron-specs
+          path: specs
       # heron's main, or the ref the HERON_REF variable names, to check a
       # spec change against the heron branch that implements it.
       - uses: actions/checkout@v7
@@ -51,7 +51,7 @@ jobs:
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
       - name: scripts/ci.sh
-        working-directory: heron-specs
+        working-directory: specs
         env:
           HERON_REQUIRE_VALE: "1"
         run: scripts/ci.sh
