@@ -6,6 +6,7 @@ include = [
   "./generate.heron",
   "./lsp.heron",
   "./serve.heron",
+  "./dev.heron",
   "./help.heron",
   "./version.heron",
 ]
