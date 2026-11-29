@@ -12,7 +12,7 @@ amends: section {
 
   set_declared_fields: rule(system.checker) {
     if {{ `=` or an entered body in a typed node names a field its type doesn't declare }}
-    must {{ not report a field with the closest field }}
+    must {{ report `no field` with the closest field }}
     while {{ the node is closed }}
   }
 

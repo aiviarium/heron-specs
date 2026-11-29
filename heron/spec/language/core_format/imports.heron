@@ -29,7 +29,7 @@ imports: section {
 
     missing_include: rule(system.checker) {
       if {{ no file or folder is at an include entry's path }}
-      must {{ not report such an include, and include nothing for the entry }}
+      must {{ report `no such include` and include nothing for the entry }}
     }
 
     includes_are_guarded: rule(system.checker) {

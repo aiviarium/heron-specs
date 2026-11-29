@@ -41,7 +41,7 @@ recovery: section {
 
     no_member: rule(system.parser) {
       if {{ a line in structure starts with none of the forms a member starts with }}
-      must {{ not report a member, and keep the line in an `ErrorNode` }}
+      must {{ report `no member` and keep the line in an `ErrorNode` }}
       example {{ `= 1`; a `}` with no body open }}
     }
 

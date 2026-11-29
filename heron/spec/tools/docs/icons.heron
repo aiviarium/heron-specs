@@ -34,7 +34,7 @@ icons: section {
 
     names_resolve: rule(system.checker) {
       must {{ resolve the name an [icon mark](#tools.docs.icons.icon_mark) gives to an [icon](#tools.docs.icons.icon_kind) of the tree or of a package it imports, and report a name none has, with the names closest to it }}
-      example {{ `@icon("book-opn")` reports that no icon book-opn exists and suggests book-open }}
+      example {{ `@icon("book-opn")` reports `no icon book-opn; did you mean book-open?` }}
     }
 
     kind_default: rule(system.docs_generator) {
