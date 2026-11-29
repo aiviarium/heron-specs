@@ -1,0 +1,17 @@
+{
+  "tokens": "./tokens.json",
+  "fonts": [
+    {
+      "family": "Bricolage Grotesque",
+      "src": "./fonts/bricolage-grotesque.woff2",
+      "weight": "200 800"
+    }
+  ],
+  "logo": "lockup-aiviarium-text.svg",
+  "logoLight": "lockup-aiviarium-text-light.svg",
+  "wordmark": true,
+  "icon": "aiviarium-16.svg",
+  "iconLight": "aiviarium-16-light.svg",
+  "lockup": "lockup-aiviarium.svg",
+  "lockupLight": "lockup-aiviarium-light.svg"
+}

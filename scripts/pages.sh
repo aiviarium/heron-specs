@@ -15,55 +15,20 @@ src=$(cd "${HERON_DIR:-../heron}" 2>/dev/null && pwd) ||
 
 rm -rf "${out:?}"/*
 
-projects=()
-for f in */docs/index.heron; do
-  [ -f "$f" ] && projects+=("${f%%/*}")
-done
-[ ${#projects[@]} -gt 0 ] || { echo "pages: no project has a docs/index.heron" >&2; exit 1; }
+# The root site, site/index.heron, with every project it mounts.
+bin="$src/.heron/bin/heron"
+(cd "$src" && go build -o "$bin" ./cmd/heron)
+work=$(mktemp -d)
+(cd "$work" && "$bin" generate --entry "$root/site" docs >/dev/null)
+cp -r "$work/.heron/docs/." "$out/"
+rm -rf "$work"
+test -f "$out/index.html"
+echo "pages: /"
 
-for p in "${projects[@]}"; do
-  mkdir -p "$out/$p"
-  if [ "$p" = heron ]; then
-    (cd "$src" && HERON_SPECS_DIR="$root/heron/spec" scripts/spec-setup.sh >/dev/null &&
-      HERON_SPECS_DIR="$root/heron/spec" scripts/pages.sh "$out/$p")
-  else
-    work=$(mktemp -d)
-    (cd "$work" && "$src/.heron/bin/heron" generate --entry "$root/$p/docs" docs >/dev/null)
-    cp -r "$work/.heron/docs/." "$out/$p/"
-    rm -rf "$work"
-  fi
-  test -f "$out/$p/index.html"
-  echo "pages: /$p/"
-done
-
-title() { grep -o '<title>[^<]*</title>' "$out/$1/index.html" | head -1 | sed 's:</*title>::g'; }
-{
-  cat <<'EOF'
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aiviarium specs</title>
-<style>
-  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-  body { max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; line-height: 1.5; }
-  h1 { font-size: 1.5rem; margin-bottom: .25rem; }
-  p { margin-top: 0; opacity: .75; }
-  ul { list-style: none; padding: 0; }
-  li { margin: .75rem 0; }
-  a { font-size: 1.125rem; }
-  small { display: block; opacity: .7; }
-</style>
-</head>
-<body>
-<h1>aiviarium specs</h1>
-<p>The specs of each project, with the docs built from them. Their source is <a href="https://github.com/aiviarium/specs">aiviarium/specs</a>.</p>
-<ul>
-EOF
-  for p in "${projects[@]}"; do
-    printf '<li><a href="%s/">%s</a><small>/%s/</small></li>\n' "$p" "$(title "$p")" "$p"
-  done
-  printf '</ul>\n</body>\n</html>\n'
-} >"$out/index.html"
-echo "pages: / lists ${projects[*]}"
+# Heron's site is replaced by its build with every released version.
+rm -rf "${out:?}/heron"
+mkdir -p "$out/heron"
+(cd "$src" && HERON_SPECS_DIR="$root/heron/spec" scripts/spec-setup.sh >/dev/null &&
+  HERON_SPECS_DIR="$root/heron/spec" scripts/pages.sh "$out/heron")
+test -f "$out/heron/index.html"
+echo "pages: /heron/"

@@ -7,9 +7,9 @@ authored_pages: section {
   | shows the forms.
 
   authored_page: term {{
-    A node of a kind in `std/site`'s category `authored`: `guide`, `howto`, `concept` or
-    `tutorial`. It holds prose, the blocks of `std/doc`, examples and, for a how-to or a
-    tutorial, steps.
+    A node of a kind in `std/site`'s category `authored`: `guide`, `howto`, `concept`,
+    `tutorial`, [`page`](#tools.docs.sites.page_kind) or [`article`](#tools.docs.sites.article_kind). It holds prose, the blocks of `std/doc`, examples and, for a
+    how-to or a tutorial, steps.
   }}
 
   guide_kind: term {{

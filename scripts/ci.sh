@@ -60,4 +60,14 @@ step "conventions: lint"
 step "conventions: fmt --check"
 "$heron" fmt --check conventions
 
+# The root site, which mounts each project's.
+step "site: check"
+"$heron" check site
+step "site: lint"
+"$heron" lint site
+step "site: fmt --check"
+"$heron" fmt --check site
+step "site: generate docs"
+(cd site && "$heron" generate docs)
+
 step "ok"
