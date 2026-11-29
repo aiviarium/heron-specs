@@ -38,8 +38,16 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 </term>
 
 <rule id="page_files" refs="system.docs_generator">
+<while>the [docs block](#tools.docs.extending.docs_block)'s `urls` is `"files"` or unset</while>
 <must>write each page of a lens as a file in the lens's folder named by its node's [path](#language.core_format.naming.node_path), as `orders.ordering.html`, the lens's home page as `index.html` and its gathered pages as `_features.html`, `_diagnostics.html`, `_glossary.html`, `_gaps.html` and the pages of the [schema reference](#tools.docs.reference.schema_reference), with the default lens's folder the site's root and every other lens's folder its `prefix`, as `contributor/orders.ordering.html`; and write the assets once, under `_assets/` at the root</must>
 <then>every link is relative and the site opens from disk</then>
+</rule>
+
+<rule id="clean_urls" refs="system.docs_generator">
+<while>the [docs block](#tools.docs.extending.docs_block)'s `urls` is `"clean"`</while>
+<must>write each page but the home page as `index.html` in a folder of the lens's folder named by its node's [path](#language.core_format.naming.node_path) without the package it's in, each name a folder, underscores as hyphens, as `ordering/checkout/index.html`, and a gathered page by its name, as `features/index.html`, keeping the whole path where two pages would share a folder; link each page by its folder with a trailing slash and no file name, relative to the page linking it; and write at each page's file name of the `"files"` layout a page that sends the reader to its folder, its anchor kept; the assets go under `_assets/` at the site's root as in the `"files"` layout</must>
+<then>a site served by a web server has paths without `.html`, links to the flat files keep working, and a site that must open from disk keeps the default `"files"`</then>
+<example>`docs { urls = "clean" }` links the page of `shop.ordering.checkout` as `ordering/checkout/`</example>
 </rule>
 
 <rule id="stale_pages" refs="system.docs_generator">
