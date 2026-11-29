@@ -18,6 +18,7 @@ heron_docs: package(version = "0.6.0") {
 
 docs {
   subject = heron
+  urls = "clean"
   depth = 3
   theme = "./theme"
   lenses = [user, contributor, explore]
