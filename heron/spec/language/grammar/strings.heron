@@ -1,7 +1,6 @@
 strings: section {
-  | A string is a value written between quotes, which interpolates, or between backticks,
-  | which doesn't. A type in parentheses in front of either says what language the text
-  | is in.
+  | Strings are written between quotes, which interpolate, or between backticks, which
+  | don't. A type in parentheses in front of either says what language the text is in.
 
   quoted: section {
     quote_runs: rule(system.parser) {

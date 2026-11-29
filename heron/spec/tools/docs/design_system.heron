@@ -97,7 +97,7 @@ design_system: section {
 
     flows_without_hairlines: rule(actors.implementer) {
       must_not {{ draw a hairline between consecutive items of one flow, such as rules, terms, steps or diagnostics }}
-      instead {{ separate them by space, and keep hairlines for the edges of regions, the rows of [tables](#heron.language.markup.components.table) and code blocks; the line that joins the numbers of a stepper's steps is part of its marks, not a separator }}
+      instead {{ separate them by space, and keep hairlines for the edges of regions, the rows of [tables](#heron.language.markup.components.table) and code blocks; the line that joins the numbers of a stepper's steps belongs to its marks }}
     }
 
     one_level_of_indent: rule(actors.implementer) {
