@@ -1,6 +1,6 @@
 @display("Quality checks")
 quality_checks: section {
-  | The lints check what ISO/IEC/IEEE 29148 asks of a set of requirements: each one
+  | The lints check what ISO/IEC/IEEE 29148 asks of a set of requirements: each
   | singular, unambiguous and verifiable, and the set complete, consistent and separated
   | from planning. The spec-aware prose lints run in `heron lint` and in editors through
   | the prose provider, and report warnings coded `Spec.` and the check's name.
@@ -16,7 +16,7 @@ quality_checks: section {
   | | Well formed  | compound rules, negations without a condition, long or scripted scenarios, missing measures |
 
   unambiguous_wording: rule(system.prose_linter) {
-    should {{ report weak modal where the text under `must` or `must_not` says "should", "may", "might", "could" or "ideally", and vague word where a rule that serves no quality and stands beside no quality scenario uses a word such as `fast`, `robust` or `several` }}
+    should {{ report weak modal where the text under `must` or `must_not` says "should", "may", "might", "could" or "ideally", and vague word where a rule without a quality it serves or a quality scenario beside it uses a word such as `fast`, `robust` or `several` }}
     while {{ the word is used rather than mentioned: unquoted, outside code and unmasked }}
   }
 
@@ -61,7 +61,7 @@ quality_checks: section {
   }
 
   bare_negation: rule(system.prose_linter) {
-    if {{ a rule says "not", "never" or "no" under a negative strength with no condition and no `instead` }}
+    if {{ a rule says "not", "never" or "no" under a negative strength without a condition or an `instead` }}
     should {{ report negation without a condition at the word }}
   }
 
@@ -72,7 +72,7 @@ quality_checks: section {
   }
 
   design_words: rule(system.prose_linter) {
-    if {{ the text of an intent or specification node says a design word, `database`, `table`, `class`, `microservice`, `endpoint`, `column` or `schema migration`, and the tree declares no term of that name }}
+    if {{ the text of an intent or specification node says a design word, `database`, `table`, `class`, `microservice`, `endpoint`, `column` or `schema migration`, and the tree doesn't declare a term of that name }}
     should {{ report a design word at the word, outside code spans, links and quotes }}
     then {{ a product whose domain has such things, as a document tool has its [tables](#heron.language.markup.components.table), declares them as terms }}
   }
@@ -154,7 +154,7 @@ quality_checks: section {
     vague_word: error<warning>(422, id = "Spec.VagueWord") {
       title = "\"{word}\" is vague in a rule without a metric; measure it or say exactly"
       word: String
-      | A word that can't be checked, in a rule no quality bounds.
+      | A word that can't be checked, in a rule without a quality that bounds it.
       | Reported as [language.specifications.quality_checks.unambiguous_wording] says.
     }
 

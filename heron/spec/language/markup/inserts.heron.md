@@ -1,7 +1,7 @@
 # Inserts {#inserts}
 
 `$name`, `$a.b`, `$f(args)` and `${expr}` insert a value into the text, in the same
-[forms](#language.grammar.strings.inserts) a string uses. The checker resolves them; the
+[forms](#language.grammar.strings.inserts) a string uses. The checker resolves them. The
 docs show what they insert.
 
 <term id="insertion">

@@ -24,8 +24,8 @@ static site shows comes from wherever the project keeps it: a file, a branch rea
 <term id="changes_func">
 `changes(from, to?)` of `std/site`, which compares the trees at two [entry points](#language.core_format.files.entry_point), a file or a
 folder's `index.heron` each, a relative one from the project's root and `to` the project's
-own tree unless given, and returns a `Change` for each node that differs, so a release's
-changelog comes from the spec rather than being written beside it.
+own tree unless given, and returns a `Change` for each node that differs. A release's
+changelog then comes from the spec rather than being written beside it.
 </term>
 
 <rule id="changes_compared" refs="system.interpreter">
@@ -49,13 +49,13 @@ changelog comes from the spec rather than being written beside it.
 </rule>
 
 <rule id="loaders_own_tree" refs="system.docs_generator">
-<if>`versions` or `releases` names no func of the tree, as a func of a package it imports</if>
-<must>report it names no func of the tree and generate nothing</must>
+<if>`versions` or `releases` doesn't name a func of the tree, as a func of a package it imports</if>
+<must>report that it doesn't name a func of the tree and generate nothing</must>
 </rule>
 
 <rule id="loaders_kept" refs="system.docs_generator">
 <must>keep the loaders' result in `.heron/cache/docs-loaders.json` under the project's root once they all succeed</must>
-<then>`heron serve` shows the kept result and runs no loader as the tree is edited</then>
+<then>`heron serve` shows the kept result and doesn't run a loader as the tree is edited</then>
 </rule>
 
 <rule id="loader_fails" refs="system.docs_generator">

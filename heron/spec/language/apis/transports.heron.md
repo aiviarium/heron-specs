@@ -1,9 +1,9 @@
 # Transports {#transports}
 
-A transport carries an api's ops over a protocol. It's declared with the
+A transport sends an api's ops over a protocol. It's declared with the
 `transport` kind of `std/apis` in a package, beside the annotations that bind ops to it, and
 implemented by code built into `heron`, which the run registers.
-The annotation is the binding: an op is carried by the transport of the package
+The annotation is the binding, and the op is sent by the transport of the package
 whose annotation stands on it or on its api.
 
 | Package     | Binds | Streams |
@@ -15,7 +15,7 @@ whose annotation stands on it or on its api.
 | `std/ws`    | `@ws(path)` on an api or op opens a socket. Each op becomes a message type on it. | Streams in both directions are the socket's messages. |
 
 <term id="transport_kind">
-A protocol that carries ops, declared as `carrier: transport` in a package and
+A protocol that sends ops, declared as `carrier: transport` in a package and
 implemented in `heron` through the `Transport` interface of `std/apis`: `send(op, request)` sends one
 request of an op and returns its response.
 </term>
@@ -41,7 +41,7 @@ its calls through `wire.carrier`.
 </rule>
 
 <rule id="binding_without_transport" refs="system.interpreter">
-<if>the packages of an op's annotations declare no transport</if>
+<if>the packages of an op's annotations don't declare a transport</if>
 <must>fail the call with "op ‹op› is bound by ‹annotations›, but no transport of those packages is declared"</must>
 <example>an op with only `@http<get>` fails so until `std/http` has a transport</example>
 </rule>
@@ -59,5 +59,5 @@ its calls through `wire.carrier`.
 </rule>
 
 <rule id="std_transports" refs="system.interpreter">
-<must>implement transports for `std/http`, `std/proto`, `std/jsonrpc` and `std/ws` in `heron`, so the standard protocols work without a third-party package</must>
+<must>implement transports for `std/http`, `std/proto`, `std/jsonrpc` and `std/ws` in `heron`, working without a third-party package</must>
 </rule>

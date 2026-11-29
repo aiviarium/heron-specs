@@ -2,7 +2,7 @@
 
 Configuration is data set on paths that packages declare: `ci.retries.staging = 0`
 sets one key of a typed node, and a second file [layers](#heron.language.specifications.layers.layer) on the first. The amending rules
-are the [core format](#language.core_format.amends)'s; this section says how they read
+are the [core format](#language.core_format.amends)'s. This section says how they read
 as configuration. [The base configuration](#language.data.configuration.data_configuration) sets `ci`, and [a second file](#language.data.configuration.data_layering)
 [layers](#heron.language.specifications.layers.layer) on it.
 
@@ -39,7 +39,7 @@ and an `if` expression chooses a value, as in
 
 <rule id="typed_configuration" refs="system.checker">
 <if>a path sets a key that the type of the node it amends doesn't declare</if>
-<must>report no field with the closest field</must>
+<must>report that the field isn't declared, with the closest field</must>
 <while>the node is typed and closed</while>
 </rule>
 

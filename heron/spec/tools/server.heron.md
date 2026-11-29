@@ -13,7 +13,7 @@ whose one op returns that export as JSON.
 | `/agents/…`       | the [agent export](#tools.docs.agents.agent_export) of the tree, rendered live                  |
 | `/`               | a redirect to `/docs/`                                                   |
 
-The API is JSON over HTTP: each request and response body is one JSON object; no op of the
+The API is JSON over HTTP: each request and response body is one JSON object. No op of the
 server reads or writes CBOR.
 
 <rule id="address" refs="system.server">
@@ -43,7 +43,7 @@ server reads or writes CBOR.
 
 <rule id="loopback_default" refs="system.server">
 <must>listen on the loopback address unless `--addr` names another, and authenticate no request: whoever reaches the address reads the workspace</must>
-<then>a server stays private to its machine unless someone binds it elsewhere on purpose</then>
+<then>a server is reachable only from its machine unless someone binds it elsewhere on purpose</then>
 </rule>
 
 <rule id="non_loopback_warning" refs="system.server">
@@ -52,7 +52,7 @@ server reads or writes CBOR.
 </rule>
 
 <rule id="same_origin" refs="system.server">
-<if>a request under `/api/` carries an `Origin` other than the server's own</if>
+<if>a request under `/api/` has an `Origin` other than the server's own</if>
 <must>refuse it with origin not allowed</must>
 <then>a web page of another site can't drive a server on the reader's machine</then>
 </rule>

@@ -1,8 +1,8 @@
 @display("Responses and errors")
 responses: section {
   | An op's [result type](#language.apis.responses.result_type) is its success, and its errors are declared beside it with
-  | `@throws`, so the [result type](#language.apis.responses.result_type) never has to wrap a failure. How each outcome travels is
-  | the transport's: an HTTP status, a gRPC status or a WebSocket error frame.
+  | `@throws`, so the [result type](#language.apis.responses.result_type) never has to wrap a failure. The transport sets how each outcome is sent:
+  | an HTTP status, a gRPC status or a WebSocket error frame.
 
   result_type: term {{
     The type an op returns on success, its first argument as in `op(Refund)`. A
@@ -29,13 +29,13 @@ responses: section {
 
   extended_errors: rule(system.docs_generator) {
     while {{ `@throws` names an error that others extend }}
-    must {{ read it as that error and every error that extends it, each after the one it extends }}
+    must {{ read it as that error and the errors that extend it, each after the one it extends }}
     example {{ `@throws(StoreError)` lists `StoreError` with 400, `NotFound` with 404 and `Conflict` with 409 when both extend `StoreError` }}
   }
 
   responses_shown: rule(system.docs_generator) {
     must {{ show an op's responses as its success, with status 200 when it's bound to HTTP, and then each error it declares, with its status }}
-    then {{ an op with no [result type](#language.apis.responses.result_type) shows no success body }}
+    then {{ an op with no [result type](#language.apis.responses.result_type) doesn't show a success body }}
   }
 
   thrown_types_are_errors: rule(system.checker) {
@@ -49,7 +49,7 @@ responses: section {
   }
 
   transport_errors: rule(system.interpreter) {
-    when {{ a transport answers a call with a declared error }}
+    when {{ a transport returns a declared error from a call }}
     must {{ throw it in the caller as a Heron error of that type, with its fields }}
     then {{ `attempt(…)` catches it like any [thrown error](#language.scripting.code.thrown_error) }}
   }

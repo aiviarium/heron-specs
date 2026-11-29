@@ -11,7 +11,7 @@ requirements: section {
 
   rationale_in_place: rule($author) {
     should {{ give a rule whose reason isn't plain from the goal it serves a [rationale](#heron.language.specifications.requirements.rationale_kind) of one line, and edit it in place when the reason changes }}
-    then {{ the spec keeps why a rule holds next to the rule, and no separate log of decisions is needed }}
+    then {{ the spec keeps the reason for a rule next to the rule, and a separate log of decisions isn't needed }}
   }
 
   part_not_architecture: rule($author) {
@@ -38,7 +38,7 @@ context: section {
 
 intent: section {
   stakeholders_as_source: rule($author) {
-    must {{ name who asked for a goal by referencing its actor or persona, or, where none is declared for them, in its prose, and declare no node only to name them }}
+    must {{ name who asked for a goal by referencing its actor or persona, or, where none is declared for them, in its prose, and not declare a node only to name them }}
   }
 
   product_intent_on_top: rule($author) {
@@ -76,7 +76,7 @@ layout: section {
   }
 
   planning_apart: rule($author) {
-    must_not {{ put an open question where the [entry point](#heron.language.core_format.files.entry_point) of an implementer reaches it on the way to the requirements }}
+    must_not {{ put an open question where the [entry point](#heron.language.core_format.files.entry_point) of an implementer leads to it on the way to the requirements }}
     instead {{ keep it in a [planning tree](#heron.language.specifications.planning.planning_tree) }}
   }
 }
@@ -90,7 +90,7 @@ planning: section {
 
   spec_never_imports_planning: rule($author) {
     must_not {{ import the [planning tree](#heron.language.specifications.planning.planning_tree) from the spec tree }}
-    instead {{ let the [planning tree](#heron.language.specifications.planning.planning_tree) import the spec, so the spec never loads its questions }}
+    instead {{ let the [planning tree](#heron.language.specifications.planning.planning_tree) import the spec, so that the spec loads none of its questions }}
   }
 
   resolving_translates: rule($author) {

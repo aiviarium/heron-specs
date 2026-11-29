@@ -1,6 +1,6 @@
 # Standard lenses {#standard_lenses}
 
-`std/site` ships four lenses, declared in Heron like any other: `user`, for the developers
+`std/site` provides four lenses, declared in Heron like any other: `user`, for the developers
 who use what a tree describes; `contributor`, for the people who work on the product itself;
 `explore`, the whole tree; and `agent`, the whole spec in Markdown for agents. [The standard lenses](#tools.docs.standard_lenses.standard_lens_declarations)
 are written out below as a file that declares them; a site chooses among them, and a package overrides one by
@@ -84,7 +84,7 @@ as `explore` doesn't.
 </rule>
 
 <rule id="contributor_sections" refs="system.docs_generator">
-<must>give, in the `contributor` lens, the tree's sections their pages and their places in the navigation as the [site block](#tools.docs.extending.site_block)'s `depth` says, with the prose they hold</must>
+<must>give, in the `contributor` lens, the tree's sections their pages and their places in the navigation as the [site block](#tools.docs.extending.site_block)'s `depth` says, with the prose they contain</must>
 </rule>
 
 ## Explore lens {#explore_lens}
@@ -95,7 +95,7 @@ out opens. [The explore view](#tools.docs.explore)
 says how it's rendered.
 
 <rule id="explore_shows_all" refs="system.docs_generator">
-<must>render every node of the tree in full in the `explore` lens, whatever its kind and whatever [lens marks](#tools.docs.lenses.lens_mark) it carries</must>
+<must>render every node of the tree in full in the `explore` lens, whatever its kind and whatever [lens marks](#tools.docs.lenses.lens_mark) it has</must>
 </rule>
 
 <rule id="explore_by_name" refs="system.docs_generator">
@@ -111,7 +111,7 @@ every [layer](#language.specifications.layers.layer), in full, as the plain Mark
 audiences, and it leaves out the [authored pages](#language.markup.authored_pages.authored_page), which retell the spec for people.
 
 <rule id="agent_shows" refs="system.docs_generator">
-<must>write, in the `agent` lens, every node of the tree in full but the [authored pages](#language.markup.authored_pages.authored_page), whatever [lens marks](#tools.docs.lenses.lens_mark) it carries, as Markdown</must>
+<must>write, in the `agent` lens, every node of the tree in full but the [authored pages](#language.markup.authored_pages.authored_page), whatever [lens marks](#tools.docs.lenses.lens_mark) it has, as Markdown</must>
 <then>a node another lens leaves out by a mark is still in the export, and the tutorials and how-tos aren't</then>
 </rule>
 

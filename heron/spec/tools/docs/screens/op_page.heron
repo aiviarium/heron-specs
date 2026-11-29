@@ -29,7 +29,7 @@ op_page: screen(route = "/<api>.<op>.html") {
     }
 
     types_by_api: rule(system.docs_generator) {
-      must {{ list each api's types right after its ops, under the api's own heading, as a group titled Types that's closed unless the page shown is one of them, each type under the first api that names it, and the types no api names under the name of the scope that declares them }}
+      must {{ list each api's types right after its ops, under the api's own heading, as a group titled Types that's closed unless the page shown is one of them, each type under the first api that names it, and the types that aren't named by any api under the name of the scope that declares them }}
       then {{ an HTTP api's types and an RPC service's messages are never listed as one group }}
     }
   }
@@ -144,7 +144,7 @@ op_page: screen(route = "/<api>.<op>.html") {
 
     responses: region(tools.docs.screens.op_page.body.responses.responses_by_outcome, tools.docs.screens.op_page.body.responses.error_rule_once, tools.docs.screens.op_page.body.responses.streams_shown, tools.docs.screens.op_page.body.responses.errors_by_code) {
       responses_by_outcome: rule(system.docs_generator) {
-        must {{ list the success response first with status 200, then each error the op or its api throws, followed by each error that extends it, with its status and the rule or condition behind it }}
+        must {{ list the success response first with status 200, then each error the op or its api throws, followed by the errors that extend it, with its status and the rule or condition behind it }}
       }
 
       error_rule_once: rule(system.docs_generator) {

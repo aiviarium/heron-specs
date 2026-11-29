@@ -1,5 +1,5 @@
 <howto id="write_rules" @display="Write a feature with rules">
-A feature holds one capability of a system: the goals it serves, the words it uses and the
+A feature describes one capability of a system: the goals it serves, the words it uses and the
 rules it follows. Each rule states one behaviour, with the part of the system that's bound
 by it.
 
@@ -11,11 +11,11 @@ it, so every page can link them.
 
 <step id="add_rules">
 Write one `rule` per behaviour. Its references go in its signature: the actor or part that
-must act, then the goal it's for, as `rule(desk, self_service)`; the terms it uses are linked
-in its text. Its body holds one strength,
-`must`, `should`, `may`, `must_not` or `should_not`, with the conditions it holds under:
+must act, then the goal it's for, as `rule(desk, self_service)`. The terms it uses are linked
+in its text. Its body has one strength,
+`must`, `should`, `may`, `must_not` or `should_not`, with the conditions it applies under:
 any `while`, and at most one trigger, `when` or `if`. Add `then` for what follows, and `instead` for what to do in place of
-something a rule forbids. Link a term by its name in brackets, `[refund_window]`, which
+something the rule prohibits. Link a term by its name in brackets, `[refund_window]`, which
 reads "refund window" on the page; a bracket meant as text is written `\[optional]`.
 
 <example id="refunds_feature" @display="A feature with rules">

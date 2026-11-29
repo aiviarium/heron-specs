@@ -3,11 +3,11 @@
 system: section {
   | The parts of the system this spec talks about, each named by the role it plays as seen from
   | outside: what it reads, what it answers and what it reports. A rule references the part
-  | whose behaviour it states, its subject; a part is no architecture: how it's built is the implementation's
+  | whose behaviour it states, its subject; a part isn't an architecture, and how it's built is the implementation's
   | business, not the spec's.
   |
-  | Every part but the editor extension ships in the one `heron` command, so a laptop, a CI job
-  | and an agent run the same parts at the same version; the extension runs that command.
+  | Every part but the editor extension is part of the one `heron` command, so a laptop, a CI job
+  | and an agent run the same parts at the same version. The extension runs that command.
 
   command_line: part {{
     The `heron` command: it reads its arguments, finds the [entry point](#language.core_format.files.entry_point), runs the commands
@@ -60,7 +60,7 @@ system: section {
 
   docs_generator: part {{
     Renders a tree as a static documentation site: a page per node, the API reference, search
-    and the interactive parts each page loads; and as the Markdown files agents read.
+    and the interactive parts each page loads, and as the Markdown files agents read.
   }}
 
   server: part {{

@@ -11,7 +11,7 @@ tasks: section {
   }}
 
   task_flags: term {{
-    What a task carries besides its parameters: `<confirm>` asks before it runs,
+    The settings a task has besides its parameters: `<confirm>` asks before it runs,
     `<command>` also exposes it to agent harnesses as a command, `@needs(a, b)` runs other
     tasks first and `@undo(t)` names the task that reverses it, such as a deploy's rollback.
   }}
@@ -29,7 +29,7 @@ tasks: section {
 
     no_such_task: rule(system.command_line) {
       if {{ the path names nothing, or a node that isn't a task }}
-      must {{ report no task and exit with status 2 }}
+      must {{ report that the path has no task and exit with status 2 }}
     }
 
     checked_first: rule(system.command_line) {
@@ -55,7 +55,7 @@ tasks: section {
     }
 
     bad_params: rule(system.command_line) {
-      if {{ an option names no parameter, has no value, doesn't parse as its type, is given twice for a parameter that isn't a list, or an argument isn't an option }}
+      if {{ an option doesn't name a parameter, has no value, doesn't parse as its type, is given twice for a parameter that isn't a list, or an argument isn't an option }}
       must {{ report bad parameter, run nothing and exit with status 2 }}
     }
 
@@ -98,7 +98,7 @@ tasks: section {
 
     needs_non_task: rule(system.command_line) {
       if {{ `@needs` names a node that isn't a task }}
-      must {{ report needs no task, run nothing and exit with status 2 }}
+      must {{ report that the node isn't a task, run nothing and exit with status 2 }}
     }
 
     task_refs_checked: rule(system.checker) {

@@ -1,7 +1,7 @@
 @display("API page")
 api_page: screen(route = "/<api>.html") {
   | An api's landing page in the API reference: what it is, how it travels on the wire, and
-  | every op grouped by the surface it belongs to, one line each, so a reader finds an op
+  | every op grouped by the surface it belongs to, one line each. A reader finds an op
   | without opening each one. The top bar and the sidebar are the [op page](#tools.docs.screens.op_page)'s.
 
   lead: region(tools.docs.screens.api_page.lead.api_facts) {

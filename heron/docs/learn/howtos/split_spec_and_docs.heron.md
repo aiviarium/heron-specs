@@ -1,6 +1,6 @@
 <howto id="split_spec_and_docs" @display="Keep a spec and its docs apart">
 A spec says what a system does. Its docs site also needs things that aren't part of the
-system: a landing page, guides for readers, a list of releases. One repository can hold the
+system: a landing page, guides for readers, a list of releases. One repository can contain the
 specs of more than one project, with a docs tree beside each spec. Heron reads any
 layout, so this one is a suggestion, and the repository's
 [examples/split](https://github.com/aiviarium/heron/tree/main/examples/split) folder holds
@@ -31,12 +31,12 @@ of the package, as `area(shop.checkout)`, and leave the rest of it out of the si
 Data that changes between builds, such as the versions and the releases, comes from a
 [docs loader](#heron.tools.docs.versions.docs_loader): a func of the docs tree that the [site block](#heron.tools.docs.extending.site_block)
 names as `versions = …` or `releases = …`. It reads a JSON file with `read` and
-`json.decode`, a branch with `run("git", …)` or a service with `request(…)`, so the project
-chooses where that data lives. `heron generate docs` runs it and keeps the result for
+`json.decode`, a branch with `run("git", …)` or a service with `request(…)`. The project
+chooses where that data comes from. `heron generate docs` runs it and keeps the result for
 `heron serve`.
 
 <tip>A loader runs with [the permissions](#heron.language.scripting.permissions) of any task, so
-running a program or reaching a host needs a [grant](#heron.language.scripting.permissions.grant): `HERON_ALLOW=run:git,net:api.github.com`
+running a program or connecting to a host needs a [grant](#heron.language.scripting.permissions.grant): `HERON_ALLOW=run:git,net:api.github.com`
 in CI.</tip>
 </step>
 

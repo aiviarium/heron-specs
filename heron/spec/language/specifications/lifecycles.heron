@@ -1,8 +1,8 @@
 lifecycles: section {
   | A field whose value moves through states, such as a payment's status, is modelled once
   | as a [lifecycle](#language.specifications.lifecycles.lifecycle): its first state, its
-  | last ones and every change allowed between them. Ops point at the changes they make, so
-  | the model never names the surface and the dependency runs from the surface to the model.
+  | last ones and every change allowed between them. Ops point at the changes they make. The
+  | model never names the surface and the dependency runs from the surface to the model.
 
   lifecycle: term {{
     `states(field) { … }`, the lifecycle of an enum field such as `Payment.status`, with
@@ -32,7 +32,7 @@ lifecycles: section {
 
   lifecycle_view: rule(system.docs_generator) {
     must {{ show a [lifecycle](#language.specifications.lifecycles.lifecycle) as a diagram of its states and transitions, with a [table](#heron.language.markup.components.table) beside it of each transition's name, its from and to states and the ops that perform it }}
-    then {{ a transition no op performs shows "No op" in the [table](#heron.language.markup.components.table) }}
+    then {{ a transition without an op that performs it shows "No op" in the [table](#heron.language.markup.components.table) }}
   }
 
   lifecycle_field_enum: rule(system.checker) {
@@ -46,7 +46,7 @@ lifecycles: section {
   }
 
   lifecycle_lints: rule(system.linter) {
-    should {{ report incomplete [lifecycle](#heron.language.specifications.lifecycles.lifecycle) for a state with no way in or out, a transition no op performs, and an op that changes the field without referencing a transition }}
+    should {{ report incomplete [lifecycle](#heron.language.specifications.lifecycles.lifecycle) for a state with no way in or out, a transition without an op that performs it, and an op that changes the field without referencing a transition }}
   }
 
   errors: section {

@@ -5,7 +5,7 @@ code: section {
   | [casts](#language.grammar.code.expressions.cast) and in type arguments.
 
   statements: section {
-    | A code block holds a fixed set of statements; anything else on a line of code is an
+    | A code block has a fixed set of statements. Anything else on a line of code is an
     | expression.
 
     statement_shapes: rule(system.parser) {
@@ -144,7 +144,7 @@ code: section {
     ParenExpr: production {{ LParen Expr RParen }}
     /// A [cast](#language.grammar.code.expressions.cast), and an [embedded string](#language.grammar.strings.embedded.embedded_string) when the value is a string.
     CastExpr: production {{ LParen Type RParen Expr }}
-    /// Two operands; the operator is the token between them.
+    /// Two operands. The operator is the token between them.
     BinaryExpr: production(language.grammar.code.expressions.operator_continues_line, language.grammar.code.expressions.operator_precedence, language.grammar.code.expressions.unspaced_operators, language.grammar.code.expressions.word_logic) {{ lhs:Expr rhs:Expr }}
     UnaryExpr: production(language.grammar.code.expressions.unary_operators) {{ KwNot? Minus? Expr }}
     IfExpr: production(language.grammar.code.statements.else_placement) {{ KwIf cond:Expr then:Code KwElse? else:Code? elseIf:IfExpr? }}

@@ -19,7 +19,7 @@ guidance follow. Features nest and are referenced by path, as
 
 <term id="cross_cutting_feature">
 A feature flagged `<security>`, `<privacy>` or `<operations>`. It holds requirements like
-any other, and the rules of other features join it by referencing it; the flag lets reviews
+any other, and the rules of other features join it by referencing it. The flag lets reviews
 and deciders find it and load it on its own.
 </term>
 

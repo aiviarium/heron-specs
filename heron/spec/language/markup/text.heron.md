@@ -1,8 +1,8 @@
 # Text {#text}
 
 Inside [prose text](#language.markup.writing.prose_text), emphasis is Markdown's, code is
-verbatim, and a backslash keeps a character from starting a form. The docs render each;
-the prose view keeps the words and masks the code.
+verbatim, and a backslash keeps a character from starting a form. The docs render each.
+The prose view keeps the words and masks the code.
 
 <rule id="emphasis" refs="system.docs_generator">
 <must>render `**text**` as strong, and `*text*` or `_text_` as emphasis where the markers don't touch a letter or digit on their outer side</must>
@@ -14,7 +14,7 @@ the prose view keeps the words and masks the code.
 </rule>
 
 <rule id="code_span_verbatim" refs="system.docs_generator">
-<must>render a code span as inline code holding exactly the characters between its backticks</must>
+<must>render a code span as inline code with exactly the characters between its backticks</must>
 <then>`` `$limit` `` shows the dollar sign and the name, never the value</then>
 </rule>
 
@@ -29,5 +29,5 @@ the prose view keeps the words and masks the code.
 
 <rule id="fenced_code_verbatim" refs="system.docs_generator">
 <must>render a fenced block as a code block titled by its info string, holding its lines with their common indentation, and the space after a `|` prefix, removed</must>
-<then>`$`, `<`, `[` and `}}` inside a fence are text, so a fence shows Heron, JSON or shell exactly as written</then>
+<then>`$`, `<`, `[` and `}}` inside a fence are text, which lets a fence show Heron, JSON or shell exactly as written</then>
 </rule>

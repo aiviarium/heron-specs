@@ -2,7 +2,7 @@
 
 What [the language server](#system.language_server) answers: one [session](#tools.lsp.session.lsp_session) per client,
 over standard input and output from `heron lsp`. It answers from the same checked tree as `heron check`
-and `heron lint`, so an editor never disagrees with them.
+and `heron lint`. An editor never disagrees with them.
 
 ## Session {#session}
 
@@ -11,14 +11,14 @@ of its [owner entry](#tools.lsp.session.owner_entry), and rechecks everything op
 making that cheap.
 
 <term id="lsp_session" @display="LSP session">
-One client's language server: its open documents, the analyses of their trees and the
+The state of one client's language server: its open documents, the analyses of their trees and the
 diagnostics last published. Sessions on one server share the registry and nothing
 else.
 </term>
 
 <term id="canonical_identity">
 The one identity of a file, whatever URI reached it: percent-escapes, a `localhost`
-host, `.` and `..` segments, symbolic links and trailing slashes all collapse to it.
+host, `.` and `..` segments, symbolic links and trailing slashes all resolve to it.
 A URI of another scheme, such as an untitled buffer, is its own identity, and
 `heron:/std/<path>` names a standard package's embedded file.
 </term>
@@ -41,7 +41,7 @@ includes the document, or the document itself when none does.
 
 <rule id="outermost_entry" refs="system.language_server">
 <must>check an open document in its [owner entry](#tools.lsp.session.owner_entry), and find it again when its tree no longer includes the document</must>
-<example>spec/language/grammar/lexical.heron is checked in spec/index.heron, not in spec/language/index.heron, so its links into the rest of spec/ resolve</example>
+<example>spec/language/grammar/lexical.heron is checked in spec/index.heron, not in spec/language/index.heron. Its links into the rest of spec/ resolve</example>
 </rule>
 
 <rule id="recheck_all_open" refs="system.language_server">
@@ -73,7 +73,7 @@ includes the document, or the document itself when none does.
 
 ## Diagnostics {#diagnostics}
 
-Each diagnostic reaches the client with the name of what reported it, so the
+The client receives each diagnostic with the name of what reported it, so the
 editor's hover can say whether the checker, a lint or Vale found it.
 
 | Reported by                   | Code sent        | Source         |
@@ -103,7 +103,7 @@ editor's hover can say whether the checker, a lint or Vale found it.
 ## Completion {#completion}
 
 Completion offers what fits where the cursor stands, from the [schemas](#language.schemas.kinds.schema) in scope.
-It's triggered by `.`, `:`, `@`, `<`, `$`, `#`, `"`, `/` and `{`; in prose a plain word
+It's triggered by `.`, `:`, `@`, `<`, `$`, `#`, `"`, `/` and `{`. In prose a plain word
 never completes.
 
 | Where the cursor is                    | Items                                                           |
@@ -250,7 +250,7 @@ The legend's token types are `namespace`, `type`, `class`, `enum`, `interface`, 
 </rule>
 
 <rule id="vocabulary_actions" refs="system.language_server">
-<while>a diagnostic is a Vale alert on a single word</while>
+<while>a diagnostic is a Vale alert on one word</while>
 <must>also offer, per vocabulary the .vale.ini names, to accept the word or reject it, as the commands `heron.vale.accept` and `heron.vale.reject`</must>
 </rule>
 
@@ -286,7 +286,7 @@ Beyond the protocol, a session answers two requests and serves one URI scheme.
 
 <rule id="preview_request" refs="system.language_server">
 <when>a client sends `heron/preview` with a document's `uri` and a `position`</when>
-<must>answer with the innermost node declared at the position, or the file's top-level nodes when there is none, rendered from the open documents as typed by the renderer of `heron generate docs`, as its page in the docs shows it: the page's content when it has a page, its own view otherwise; with the node's path, empty for the file, and the docs' stylesheet as `styles` when the request asks for it</must>
+<must>answer with the innermost node declared at the position, or the file's top-level nodes when there is none, rendered from the open documents as typed by the renderer of `heron generate docs`, as its page in the docs shows it: the page's content when it has a page, its own view otherwise; with the node's path, empty for the file, and the docs' stylesheet as `styles` when the request sets `styles`</must>
 <while>the render succeeds</while>
 <then>a client previews a node as the docs show it without a server of its own</then>
 </rule>
@@ -303,7 +303,7 @@ Beyond the protocol, a session answers two requests and serves one URI scheme.
 
 <rule id="workspace_uris" refs="system.language_server">
 <must>name each file of the workspace by its `file:` URI under the workspace's root URI in every location and diagnostic it sends, each standard file by its `heron:/std/` URI, and a workspace file in hover text by its path relative to the workspace</must>
-<then>a client maps a URI to the file's workspace path by taking the root URI off it, and needs no copy of the server's folders</then>
+<then>a client maps a URI to the file's workspace path by taking the root URI off it, and doesn't need a copy of the server's folders</then>
 </rule>
 
 <rule id="capabilities" refs="system.language_server">

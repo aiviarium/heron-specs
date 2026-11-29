@@ -76,7 +76,7 @@ permissions: section {
 
     always_kept: rule(system.command_line) {
       when {{ the answer is `a` or `always` }}
-      must {{ allow it for the run and add the [grant](#language.scripting.permissions.grant) to the project's entry in the [permissions file](#language.scripting.permissions.permissions_file), making the file when there's none }}
+      must {{ allow it for the run add the [grant](#language.scripting.permissions.grant) to the project's entry in the [permissions file](#language.scripting.permissions.permissions_file), and make the file when there's none }}
       then {{ the file is written again from its entries, so comments in it aren't kept }}
     }
 

@@ -1,6 +1,6 @@
-| The spec's authors design; an implementation builds what a version of the package states
+| The spec's authors design. An implementation builds what a version of the package states
 | and can't amend it. A behaviour the spec doesn't state goes back to the authors as a
-| finding; the implementer doesn't choose one.
+| finding. The implementer doesn't choose one.
 
 unstated_behaviour_is_a_finding: rule($implementer) {
   when {{ building needs a behaviour the spec doesn't state }}

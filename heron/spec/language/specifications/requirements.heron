@@ -24,13 +24,13 @@ requirements: section {
   | | `then`    | the consequence guaranteed once the rule has applied    | at most one      |
   | | `instead` | under a negative strength only, the intended alternative | at most one     |
   |
-  | A rule with no condition always holds. An exception is a state: `while` with the state in
+  | A rule without a condition always applies. An exception is a state: `while` with the state in
   | which the rule applies, or a rule of its own for the exception. A rule may say
   | why it holds in one `rationale`.
 
   rule_kind: term {{
     `name: rule(refs…) { … }`, one behaviour in one strength node and the conditions that say
-    when it applies. A leaf: its references name what it states a fact about, its subject, the
+    when it applies. A leaf. Its references name what it states a fact about, its subject, the
     goals and qualities it serves, its [motivation](#language.specifications.intent.motivation), the assumptions it relies on and the features it belongs to
     beyond the one it stands in, each by the kind it names; the terms it uses are linked in its
     prose. A `rationale {{ … }}` says in one line why it
@@ -41,8 +41,8 @@ requirements: section {
 
   rule_strength: term {{
     The node that says what a requirement asks and holds the behaviour as text, as in
-    ``must {{ reject the request with the refund window's error }}``. The renderer puts the
-    strength's words in front of the text, so the text starts with the verb.
+    ``must {{ reject the request with the refund window's error }}``. The text starts with the verb, since the renderer puts the
+    strength's words in front of it.
   }}
 
   rule_condition: term {{
@@ -57,7 +57,7 @@ requirements: section {
 
   state_property: term {{
     A rule with no condition, such as `single_sale: rule { must {{ sell a pet at most once }} }`:
-    it holds at every point the product can be observed. The type that holds the state names
+    it holds at every point the product can be observed. The type that stores the state names
     it with `@touch`.
   }}
 
@@ -94,7 +94,7 @@ requirements: section {
   conditions_once: rule(system.checker) {
     if {{ a [rule](#spec.rule) holds a second `then`, `instead` or `rationale`, or a second trigger, `when` or `if` }}
     must {{ report that it accepts at most one, at the second }}
-    then {{ `while` and the conditions of another package repeat freely, and a rule with no condition always holds }}
+    then {{ `while` and the conditions of another package repeat freely, and a rule without a condition always applies }}
   }
 
   instead_only_negative: rule(system.checker) {
@@ -103,7 +103,7 @@ requirements: section {
   }
 
   prose_only_rules: rule(system.checker) {
-    may {{ hold only prose, as `late: rule {{ The system must … }}` }}
+    may {{ contain only prose, as `late: rule {{ The system must … }}` }}
     then {{ it checks clean and renders as its text, with no sentence built from nodes }}
   }
 
@@ -128,7 +128,7 @@ requirements: section {
   }
 
   no_repeated_connective: rule(system.docs_generator) {
-    while {{ the text of a rule's `then` or `instead` already holds the connective the sentence of the [rule](#language.specifications.requirements.rule_kind) would join it with, as a `then` that reads "the nearest declaration wins, so a section named `grammar` hides a kind of that name" }}
+    while {{ the text of a rule's `then` or `instead` already holds the connective the sentence of the [rule](#language.specifications.requirements.rule_kind) would join it with, as a `then` that reads "the nearest declaration is used, so a section named `grammar` hides a kind of that name" }}
     must {{ end the sentence before that clause and render the clause as the next sentence of the paragraph, starting with a capital }}
     then {{ no sentence reads ", so … so" or "instead … instead" }}
   }

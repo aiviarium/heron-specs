@@ -8,7 +8,7 @@ Heron itself: every rule in full, with the parts of the system, the gaps and the
 Each has the same navigation, of the pages it shows. The switcher in the top bar moves
 between them and keeps your place.
 
-Every lens is built from the same tree in the same run, so no view can say something
+The lenses are built from the same tree in the same run. No view can say something
 another contradicts. A tree chooses its lenses in its [site_block], as
 `site { lenses = [user, contributor, explore] }`, can declare its own with `lens`, and
 marks a node or a run of prose `@lens(contributor)` to keep it to the lenses it names.

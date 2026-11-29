@@ -1,5 +1,5 @@
 lexical: section {
-  | The parser reads characters directly: there's no separate lexer, and what a run of
+  | The parser reads characters directly. There's no separate lexer, and what a run of
   | characters means depends on the [syntax mode](#language.grammar.structure.modes.syntax_mode) it's read in. This section gives the
   | characters every mode shares, how a line says what it is, and the token kinds the
   | [lossless tree](#language.grammar.recovery.lossless_tree) holds.
@@ -9,7 +9,7 @@ lexical: section {
   }}
 
   trivia: term {{
-    The tokens that carry layout rather than meaning: `Whitespace`, `Newline` and
+    The tokens for layout rather than meaning: `Whitespace`, `Newline` and
     `Comment`. They stay in the tree, so the text can be printed back, but no production
     reads them.
   }}
@@ -54,7 +54,7 @@ lexical: section {
 
   no_comments_in_text: rule(system.parser) {
     must_not {{ read `//` as a comment inside a prose line, a doc line, a `{{ }}` body or a string }}
-    then {{ a URL in prose or in a string needs no escape }}
+    then {{ a URL in prose or in a string doesn't need an escape }}
   }
 
   comment_members: rule(system.parser) {
@@ -65,7 +65,7 @@ lexical: section {
   reserved_words: term {{
     `do`, `let`, `if`, `else`, `for`, `in`, `return`, `not`, `and`, `or`, `is`, `true` and
     `false`: the words code and expressions read as keywords. In structure they're
-    names, so a rule's `if {{ … }}` and a field named `for` need no escape.
+    names, so a rule's `if {{ … }}` and a field named `for` don't need an escape.
   }}
 
   words_in_structure: rule(system.parser) {
@@ -96,7 +96,7 @@ lexical: section {
     Newline: token(language.grammar.lexical.line_ends) {{ "\n" | "\r\n" }}
     /// A comment, to the end of its line.
     Comment: token(language.grammar.lexical.comments, language.grammar.lexical.no_comments_in_text) {{ "//" [^/\r\n] [^\r\n]* | "//" }}
-    /// A run of characters the parser couldn't place, kept so the tree stays lossless.
+    /// A run of characters the parser couldn't place, kept so the tree remains lossless.
     Error: token {{ any character }}
     /// A name.
     Ident: token(language.grammar.lexical.identifiers) {{ [\p{L}_] [\p{L}\p{N}_]* }}
@@ -145,7 +145,7 @@ lexical: section {
     Star: token {{ "*" }}
     Slash: token {{ "/" }}
     Percent: token {{ "%" }}
-    /// A union of types; followed by a space.
+    /// A union of types, followed by a space.
     Bar: token {{ "|" }}
     /// An intersection of types.
     Amp: token {{ "&" }}

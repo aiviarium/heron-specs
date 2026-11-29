@@ -11,7 +11,7 @@ is the one [gRPC and Connect](#language.apis.grpc) gives, the same the docs show
 </rule>
 
 <rule id="proto_contents" refs="system.generator">
-<must>write each file as `proto3` with its `package`, an import of each well-known type it uses, every service of the package with its methods, their streams and idempotency levels, and every message and enum the methods reach, in the order they're first reached, each with its docs as comments</must>
+<must>write each file as `proto3` with its `package`, an import of each well-known type it uses, every service of the package with its methods, their streams and idempotency levels, and every message and enum the methods use, in the order they're first used, each with its docs as comments</must>
 </rule>
 
 <rule id="proto_lint_clean" refs="system.generator">

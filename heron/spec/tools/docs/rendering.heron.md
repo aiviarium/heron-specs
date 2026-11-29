@@ -2,8 +2,8 @@
 
 Every lens renders by the same baseline, `explore` included: a page reads as text, its
 hierarchy comes from headings and the navigation, and structure shows only where the
-data has it. How a rule's sentence is built is [the requirements' rendering](#language.specifications.requirements.ears_sentence); these
-rules say how it and the nodes around it sit on the page.
+data has it. A rule's sentence is built as [the requirements' rendering](#language.specifications.requirements.ears_sentence) says. These
+rules say how it and the nodes around it are placed on the page.
 
 <term id="small_table">
 Data a page would show as a [table](#heron.language.markup.components.table) that has one [column](#heron.language.grammar.lexical.column), or fewer than three rows below
@@ -30,17 +30,17 @@ its header.
 <rule id="gutter_marks" refs="system.docs_generator">
 <while>the lens's `kinds` is `ICON`, as it is unless set</while>
 <must>show beside each node a page renders inline as a block of its own, a rule, a goal, a term, a scenario, a use case, a transition or a diagnostic, the icon it shows in the left gutter, level with its first line: muted, in the [project colour](#tools.docs.design_system.project_colour) on hover, with the node's kind and name as its tooltip and label, and as the link to the node's anchor; and on a narrow screen, before its text; and, before the name of a defined node that has a heading of its own, such as a [lifecycle](#language.specifications.lifecycles.lifecycle), its kind's icon</must>
-<then>a reader tells the nodes a page defines from its descriptive prose at a glance, and the text never moves for the mark</then>
+<then>a reader tells the nodes a page defines from its descriptive prose at a glance, and the mark doesn't move the text</then>
 </rule>
 
 <rule id="content_order" refs="system.docs_generator">
-<must>render a node's children, outside the `explore` lens, in this order: its terms; then its rules, qualities and guidance; then the nodes rendered in full that are none of the others, such as examples, APIs and diagrams; then its sections; then its diagnostics, and a section that holds only diagnostics; each group in the order the tree writes it</must>
+<must>render a node's children, outside the `explore` lens, in this order: its terms; then its rules, qualities and guidance; then the nodes rendered in full that are none of the others, such as examples, APIs and diagrams; then its sections; then its diagnostics, and a section of only diagnostics; each group in the order the tree writes it</must>
 <then>a language page reads as its prose, the words it defines, the rules that use them, its contract, the concerns below it and, last, the errors it reports, as the intent, specification and contract [layers](#language.specifications.layers.layer) do, and `explore` keeps the tree's order</then>
 </rule>
 
 <rule id="intent_first" refs="system.docs_generator">
 <must>render a node's goals and its other intent-layer children, outside the `explore` lens, right after its lead prose and before the groups of its other children, each as a block marked with its kind's icon, holding its text and its measure</must>
-<then>an area reads from its goals down to its rules and then its contract, and a goal never reads as another child page</then>
+<then>an area reads from its goals down to its rules and then its contract, and a goal doesn't read as another child page</then>
 </rule>
 
 <rule id="goals_not_pages" refs="system.docs_generator">
@@ -72,7 +72,7 @@ its header.
 </rule>
 
 <rule id="diagnostics_compact" refs="system.docs_generator">
-<must>list the diagnostics of the diagnostics page as compact entries grouped by code: a code with one diagnostic as its code and its message on one line with its fix, the first sentence of its prose, under it; a code with two or more as the code once, with each message and its fix under it</must>
+<must>list the diagnostics of the diagnostics page as compact entries grouped by code, listing a code with one diagnostic as its code and its message on one line with its fix, the first sentence of its prose, under it, and a code with two or more as the code once, with each message and its fix under it</must>
 </rule>
 
 <rule id="one_indent" refs="system.docs_generator">
@@ -80,7 +80,7 @@ its header.
 </rule>
 
 <rule id="content_width" refs="system.docs_generator">
-<must>set every block of a page, prose, rules, callouts, lists, fields, code blocks, [tables](#heron.language.markup.components.table), examples and diagrams, to the page's one width, the measure of the type scale of the [design tokens](#tools.docs.design_system.tokens), whatever the page holds, and scroll a code block or a [table](#heron.language.markup.components.table) wider than that inside its own frame; an op's examples stand in the right [column](#heron.language.grammar.lexical.column), at its width</must>
+<must>set every block of a page, prose, rules, callouts, lists, fields, code blocks, [tables](#heron.language.markup.components.table), examples and diagrams, to the page's one width, the measure of the type scale of the [design tokens](#tools.docs.design_system.tokens), whatever the page contains, and scroll a code block or a [table](#heron.language.markup.components.table) wider than that inside its own frame; an op's examples stand in the right [column](#heron.language.grammar.lexical.column), at its width</must>
 <then>every block of a page shares one left and one right edge, and that width is the same on every page</then>
 </rule>
 

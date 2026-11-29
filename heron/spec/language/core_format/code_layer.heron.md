@@ -1,7 +1,7 @@
 # Code {#code_layer}
 
-Code runs only inside `do { … }`, and nothing outside `do` ever runs. The surface is
-deliberately small: code decides, combines and calls. Real work runs in the programs
+Code runs only inside `do { … }`, and nothing outside `do` ever runs. Code is deliberately small. It decides, combines and
+calls. Real work runs in the programs
 `std/process` launches; the [Scripting](#language.scripting) section covers both.
 
 <rule id="nothing_runs_outside_do" refs="system.interpreter">
@@ -18,6 +18,6 @@ deliberately small: code decides, combines and calls. Real work runs in the prog
 </rule>
 
 <rule id="do_needs_a_kind" refs="system.checker">
-<if>a node whose kind accepts no code has a `do` block</if>
+<if>a node whose kind doesn't accept code has a `do` block</if>
 <must>report takes no do block</must>
 </rule>

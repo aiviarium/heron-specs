@@ -21,7 +21,7 @@ what it's about, with `owner` naming who answers it.
 </rule>
 
 <rule id="planning_checks" refs="system.linter">
-<should>report open questions whose prose links a node about to ship</should>
+<should>report open questions whose prose links a node about to be released</should>
 </rule>
 
 <example id="specifications_planning" @display="A planning file">

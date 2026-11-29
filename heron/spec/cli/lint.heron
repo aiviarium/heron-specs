@@ -46,7 +46,7 @@ lint(
   }
 
   fix_in_place: rule(system.command_line) {
-    must {{ apply each file's edits from its end backwards, so earlier offsets stay valid, and keep the file's permissions }}
+    must {{ apply each file's edits from its end backwards, so earlier offsets remain correct, and keep the file's permissions }}
   }
 
 }

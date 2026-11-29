@@ -59,9 +59,9 @@ Position: type {
 
 /// A node rendered as its docs page shows it.
 PreviewPage: type {
-  /// The node's path in the tree; empty for the file itself.
+  /// The node's path in the tree, empty for the file itself.
   path: String
-  /// The rendered markup, styled by `styles`; empty when the render failed.
+  /// The rendered markup, styled by `styles`, empty when the render failed.
   html: String
   /// The error that stopped the render.
   error?: String
@@ -85,7 +85,7 @@ errors: section {
   no_file: error(404, id = "lsp.NO_FILE") {
     title = "no file {uri}"
     uri: String
-    | An invalid-parameters error: the URI names no open document, loaded file or file on disk.
+    | An invalid-parameters error, returned when the URI doesn't name an open document, loaded file or file on disk.
     | Reported as [tools.lsp.extensions.source_request_otherwise] says.
   }
 }

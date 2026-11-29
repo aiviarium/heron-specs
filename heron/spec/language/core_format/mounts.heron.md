@@ -2,7 +2,7 @@
 
 A [mount](#language.core_format.mounts.mount) gives a subtree a prefix: files included inside a scope, or a folder included
 by its name, put their nodes under that scope. A scope written `name.{ … }` is the
-other way to reach a path from one place.
+other way to refer to a path from one place.
 
 <term id="mount">
 The node under which the files of a subtree are put: the scope an `include` is set in, or a
@@ -32,7 +32,7 @@ current scope.
 </rule>
 
 <rule id="mounted_names_prefixed" refs="system.checker">
-<must>let names be seen into a [mount](#language.core_format.mounts.mount), from the files mounted there, and never out of it: a sibling reaches a mounted name through the mount's prefix</must>
+<must>let names be seen into a [mount](#language.core_format.mounts.mount), from the files mounted there, and never out of it: a sibling refers to a mounted name through the mount's prefix</must>
 <example>`orders.pet_lifecycle`, not `pet_lifecycle`, from a file beside the `orders` folder</example>
 </rule>
 

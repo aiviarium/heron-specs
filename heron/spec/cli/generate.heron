@@ -24,12 +24,12 @@ generate(
 ): command("heron generate", cli.generate.block_only_for_all, cli.generate.unknown_target) {
   | Checks the tree and runs the adapters of the generation targets asked for, or of every
   | registered target that isn't run on request alone for none, writing their files under
-  | the working folder and printing `wrote ‹path›` for each file it changed. Run with no
+  | the working folder and printing `wrote ‹path›` for each file it changed. Run without
   | targets, it also writes its section of the managed ignore block in the working folder's
   | `.gitignore`: `/.heron/` and every file an adapter marks as a build output. Options
   | come before the targets.
 
-  | Exits 0 when: every target ran; unchanged files aren't rewritten.
+  | Exits 0 when: every target ran. Unchanged files aren't rewritten.
   exit_1: error(500, id = "heron generate exit 1") {
     title = "the tree doesn't check, a target has no adapter, or an adapter failed or returned a path outside the working folder"
   }

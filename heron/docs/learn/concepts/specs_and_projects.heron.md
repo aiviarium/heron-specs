@@ -7,7 +7,7 @@ A project is code with a path, declared with `std/impl`'s `project`: a unit of t
 implementation and the spec nodes it implements. The project at `"."` is the repository
 itself, whose `setup` task `heron run setup` runs. The spec never names a project.
 
-The two can share a repository or live apart. Apart, the spec is a package, often a
+They can share a repository or live apart. Apart, the spec is a package, often a
 [sealed_package], that the implementation's tree imports at a version, as
 [packages](#heron.language.core_format.imports.packages) say.
 </concept>

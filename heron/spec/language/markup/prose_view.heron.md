@@ -19,7 +19,7 @@ with its text, its [masked spans](#language.markup.prose_view.masked_span) and i
 
 <term id="masked_span">
 A range of a region's text that a linter must not read as words. It keeps its source
-text, so offsets stay true, and it's listed beside the text with what it masks.
+text, so offsets remain true, and it's listed beside the text with what it masks.
 </term>
 
 <term id="source_map">
@@ -83,7 +83,7 @@ their text, which the core maps back onto the source.
 
 <rule id="exact_map" refs="system.prose_linter">
 <must>map every character of a region's text, in order, to its byte range in the file, and map the space that joins two lines to the whole line break between them, prefix and indentation included</must>
-<then>a finding lands on the exact words, and one across a joined break covers the break</then>
+<then>a finding is reported on the exact words, and one across a joined break covers the break</then>
 </rule>
 
 <rule id="fixes_exact" refs="system.linter">

@@ -4,9 +4,9 @@ jsonrpc: feature {
   | it, or on one op alone, with the method's name as its first argument. A request is an
   | object with `jsonrpc`, `id`, `method` and `params`, and its response has the request's
   | `id` and a `result` or an `error`. An op with no [result type](#language.apis.responses.result_type)
-  | is a [notification](#language.apis.jsonrpc.jsonrpc_notification), which is never answered. How the messages are framed, over HTTP, with
-  | the language server protocol's `Content-Length` headers, length-prefixed or one per
-  | WebSocket frame, and whether they're JSON or CBOR, is the api's.
+  | is a [notification](#language.apis.jsonrpc.jsonrpc_notification), which is never answered. The api chooses the framing, which is HTTP, the
+  | language server protocol's `Content-Length` headers, length-prefixed or one per
+  | WebSocket frame, and chooses JSON or CBOR for the messages.
 
   @display("JSON-RPC method")
   jsonrpc_method: term {{
@@ -28,7 +28,7 @@ jsonrpc: feature {
 
   @display("JSON-RPC framing")
   jsonrpc_framing: term {{
-    How an api's messages travel, from `std/jsonrpc`'s `Framing`: `http`, each request
+    The framing of an api's messages, from `std/jsonrpc`'s `Framing`: `http`, each request
     sent with POST to the [server URL](#language.apis.rpc.server_url) and answered in the response;
     `content_length`, the language server protocol's `Content-Length` header and a blank
     line before each message; `length_prefixed`, a 4-byte big-endian length before each;
@@ -37,8 +37,8 @@ jsonrpc: feature {
 
   @display("JSON-RPC code")
   jsonrpc_code: term {{
-    The [RPC code](#language.apis.rpc.rpc_code) of an error over JSON-RPC, an integer that
-    the error object's `code` carries: the one its status [derives](#language.specifications.contract.codes.jsonrpc_derived),
+    The [RPC code](#language.apis.rpc.rpc_code) of an error over JSON-RPC, an integer in
+    the error object's `code`: the one its status [derives](#language.specifications.contract.codes.jsonrpc_derived),
     or the one `@code(-32602)` of `std/jsonrpc` sets. JSON-RPC reserves -32768 to -32000: the
     predefined codes -32700 and -32600 to -32603, and -32099 to -32000 for servers' own.
   }}

@@ -29,7 +29,7 @@ kind_page: screen(route = "/_schema.<kind>.html") {
 
     holds: rule(system.docs_generator) {
       must {{ show under Holds the kinds the kind accepts, those of each category it accepts grouped under the category's name and the others under Other, each linked and marked with its `max`, and that it holds prose or code where it accepts them }}
-      example {{ a rule holds strength: `must`, `should`, `may`, `must_not` and `should_not`; condition: `when`, `while`, `if`, `then` and `instead`; and other: `rationale` and `example` }}
+      example {{ a rule has strength: `must`, `should`, `may`, `must_not` and `should_not`; condition: `when`, `while`, `if`, `then` and `instead`; and other: `rationale` and `example` }}
     }
 
     kind_references: rule(system.docs_generator) {

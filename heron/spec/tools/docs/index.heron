@@ -22,9 +22,9 @@ include = [
   "./screens/",
 ]
 
-| What the docs generator makes of a checked tree: a documentation site of plain files that
-| work without a server, the same pages `heron serve` shows live as the spec browser, so
-| what people read and what they edit never look different; and the [agent export](#tools.docs.agents.agent_export), the
+| The docs generator writes two things from a checked tree. One is a documentation site of plain files that
+| work without a server, the same pages `heron serve` shows as the spec browser, so
+| what people read and what they edit never look different. The other is the [agent export](#tools.docs.agents.agent_export), the
 | same tree as Markdown files for agents.
 
 tasks_first: goal(actors.reader) {{ A [reader](#actors.reader) gets something done with the product from its reference: the pages written for them come first, and each rule is a line they open when they need it. }}
@@ -39,7 +39,7 @@ own_lenses: goal(actors.author) {{ An organization's docs show each of its audie
 
 work_in_full: goal(actors.author) {{ An [author](#actors.author) who works on the product itself reads every requirement in full, with the actors, the parts and the gaps the spec leaves. }}
 
-full_view: goal(actors.implementer) {{ Nothing another lens leaves out is hidden from an [implementer](#actors.implementer): one view shows every node with its formal parts. }}
+full_view: goal(actors.implementer) {{ An [implementer](#actors.implementer) sees every node with its formal parts in one view, whatever other lenses leave out. }}
 
 agents_read_the_spec: goal(actors.implementer, measure = "An agent answers a question about a requirement from the index and one file.") {{ An [implementer](#actors.implementer) that's an agent reads the spec as plain files sized for it: an index first, then the one file its task needs. }}
 

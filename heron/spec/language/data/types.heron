@@ -20,7 +20,7 @@ types: section {
   error_type: term {{
     A type declared with `error`, the kind of `std/types` for one problem a product
     reports: `RefundError: error(422) { … }`, its HTTP status first, with its message as
-    its `title` and the values it carries as members. It's a type like any other, valid
+    its `title` and the values it has as members. It's a type like any other, valid
     wherever a type is, as a member's type, a parameter's, in `List(…)`, in a union, as an
     op's result or as an example's `throws`. The [contract](#language.specifications.contract.error_kind) gives its identity and
     codes.
@@ -54,13 +54,13 @@ types: section {
   }}
 
   untagged_union: term {{
-    A union whose values carry no [tag](#language.data.types.variant_tag), told apart by their shape alone:
+    A union whose values have no [tag](#language.data.types.variant_tag), told apart by their structure alone:
     `union<untagged>(String, Int)`, which `String | Int` is short for. Its body names are
     labels for the docs only, never on the wire.
   }}
 
   interface_kind: term {{
-    Shared members and behaviour, as in Kotlin. Its members become part of every type that
+    Shared members and behaviour, as in Kotlin. Its members become part of any type that
     implements it, a default fills a member the type doesn't set, and its funcs are shared
     behaviour that's never encoded. A type's positional arguments are the interfaces it
     implements: `Refund: type(Audited)` is short for `type(implements = [Audited])`.
@@ -68,13 +68,13 @@ types: section {
 
   patch_type: term {{
     `Patch(T)`, which makes every member of `T` optional, for updates: an absent member
-    stays unchanged and `null` clears it, as in
+    is left unchanged and `null` clears it, as in
     `update_refund(id: String, changes: Patch(RefundRequest)): op(Refund)`.
   }}
 
   closed_records: rule(system.checker) {
     if {{ a constructor call or a [record value](#language.data.values.record_value) sets a member its type doesn't declare }}
-    must {{ report no member with the closest member }}
+    must {{ report that the member isn't declared, with the closest member }}
     while {{ the type is closed, as every type without `<open>` is }}
   }
 
@@ -89,7 +89,7 @@ types: section {
 
   errors_never_enums: rule(system.checker) {
     must_not {{ accept an enum as an error, in `@throws` or a `throw` }}
-    instead {{ report not an error, since an error carries a message and an enum variant doesn't }}
+    instead {{ report not an error, since an error has a message and an enum variant doesn't }}
   }
 
   error_inheritance: rule(system.checker) {
@@ -98,7 +98,7 @@ types: section {
   }
 
   throws_covers_extensions: rule(system.checker) {
-    must {{ read an error named in `@throws`, or held by a command, as that error and every error that extends it, directly or through others }}
+    must {{ read an error named in `@throws`, or held by a command, as that error and the errors that extend it, directly or through others }}
     then {{ `@throws(RefundError)` covers `RefundWindowExpired` and `PaymentNotFound`, and a caught error is matched by its type or a parent's, as `result.error is RefundError` }}
   }
 
@@ -136,7 +136,7 @@ types: section {
 
   restating_members: rule(system.checker) {
     if {{ two interfaces a type implements provide the same member with different types or defaults }}
-    must {{ report member to restate unless the type restates the member }}
+    must {{ report the conflicting member unless the type restates it }}
     example {{ a type may also restate a member with the same type to change its default, or a func to replace its body }}
   }
 

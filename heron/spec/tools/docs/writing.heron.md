@@ -1,8 +1,8 @@
 # Writing in the interface {#writing}
 
-Pages and tools carry labels, values and structure, not explanations. Every sentence a
+Pages and tools show labels, values and structure, not explanations. Every sentence a
 reader meets comes from a spec; what the tools add is a label from [the catalogue](#tools.docs.writing.string_catalogue).
-Some rules bind the tools, which a reader can check on every page; the rest bind the
+Some rules bind the tools, which a reader can check on every page. The rest bind the
 implementer who writes the view and the reviewer of it.
 
 <term id="string_catalogue" aliases={["string catalogue"]}>
@@ -21,7 +21,7 @@ The catalogue of every string the tools show that doesn't come from a spec, in
 
 <rule id="labels_not_sentences" refs="system.docs_generator">
 <must_not>hold an entry that ends with a full stop</must_not>
-<then>the docs show no helper sentences, no intro lines saying what a page or panel shows, and no paragraphs in empty states</then>
+<then>the docs don't show helper sentences, intro lines saying what a page or panel shows, or paragraphs in empty states</then>
 </rule>
 
 <rule id="no_generated_tells" refs="system.docs_generator">

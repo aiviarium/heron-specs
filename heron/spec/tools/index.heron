@@ -24,7 +24,7 @@ docs: feature(readers_served, docs.tasks_first, docs.pages_stay_true, docs.write
 @display("VS Code extension")
 vscode: feature(actors.author) {}
 
-| What the development tools do, as their users see it: the language server, prose linting,
+| The development tools as their users see them: the language server, prose linting,
 | the editor grammar, the docs, the server and the VS Code extension.
 
 tools_agree: goal(measure = "Editor, CI and docs report the same problems.") {{

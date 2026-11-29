@@ -1,7 +1,7 @@
 # Processes and files {#processes_and_files}
 
 Processes and files are funcs of `std/process` and `std/files` that reach the world
-through the run's capabilities, so a run records what they did and a test can answer
+through the run's capabilities. A run records what they did and a test can answer
 them. [Seeding and exporting](#language.scripting.processes_and_files.scripting_processes)
 shows both.
 
@@ -59,12 +59,12 @@ belongs to the run.
 </section>
 
 <section id="quoting">
-A value inserted into a script is the one place code meets a shell, so the language
+A value inserted into a script is the one place code meets a shell, and the language
 says how a value is made safe there.
 
 <rule id="sh_quoting" refs="system.interpreter">
 <while>a language is declared with `@insert(Insert.QUOTE)` and is `sh`, `bash` or `zsh`, as `std/process`'s `sh` is</while>
-<must>quote each value inserted into its embeds as one shell word: as written when it's non-empty and holds only letters, digits and `-_./:=@%+,`, and otherwise in single quotes, with each `'` written as `'\''`</must>
+<must>quote each value inserted into its embeds as one shell word: as written when it's non-empty and made only of letters, digits and `-_./:=@%+,`, and otherwise in single quotes, with each `'` written as `'\''`</must>
 <example>`(sh)"rm $path"` with `path = "a b; rm -rf"` is `rm 'a b; rm -rf'`</example>
 </rule>
 

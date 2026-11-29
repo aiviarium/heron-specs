@@ -14,7 +14,7 @@ A part of a string that a type fills in later, written `%name%`, as in
 </rule>
 
 <rule id="arithmetic" refs="system.interpreter">
-<must>add, subtract, multiply and divide numbers, giving an `Int` when both are `Int` and dividing an `Int` by an `Int` towards zero, and give `%` the remainder; join two strings or two lists with `+`</must>
+<must>add, subtract, multiply and divide numbers, with an `Int` result when both are `Int` and `Int` division towards zero, and give `%` the remainder; join two strings or two lists with `+`</must>
 <example>`7 / 2` is `3`, `7 % 3` is `1`, `1.5 + 1` is `2.5`, `"a" + "b"` is `"ab"`, `[1] + [2]` is `[1, 2]`</example>
 </rule>
 
@@ -34,5 +34,5 @@ A part of a string that a type fills in later, written `%name%`, as in
 
 <rule id="structural_guards" refs="system.checker">
 <must>check a type parameter's guard structurally, by the type's members</must>
-<then>concrete types stay nominal after compilation, so tagged encodings carry their names</then>
+<then>concrete types stay nominal after compilation, so tagged encodings include their names</then>
 </rule>

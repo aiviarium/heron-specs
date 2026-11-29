@@ -1,10 +1,9 @@
 # Renderers {#renderers}
 
-Renderers per kind are built into `heron`, and the docs and the live preview share them:
-a kind with a renderer shows properly, and any other kind as a plain node.
+Renderers per kind are built into `heron`, and the docs and the live preview share them. A kind with a renderer shows properly, and any other kind as a plain node.
 
 <rule id="renderer_per_kind" refs="system.docs_generator">
-<must>render a node through the renderer registered for its kind's declaration path, such as `spec.rule`, with the latest registration winning</must>
+<must>render a node through the renderer registered for its kind's declaration path, such as `spec.rule`, with the latest registration taking precedence</must>
 <while>a renderer is registered for the kind</while>
 </rule>
 

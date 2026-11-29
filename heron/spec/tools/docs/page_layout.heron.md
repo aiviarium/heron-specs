@@ -1,6 +1,6 @@
 # Page layout {#page_layout}
 
-Every page has the same frame, after Fumadocs: the top bar, the navigation, the page
+Pages share one frame, after Fumadocs: the top bar, the navigation, the page
 and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="frame" refs="system.docs_generator">
@@ -9,7 +9,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="default_mark" refs="system.docs_generator">
 <must>show the site's title alone in the top bar where no [theme package](#tools.docs.extending.theme_package) gives a logo, and link a page icon only where a [theme package](#tools.docs.extending.theme_package) gives one</must>
-<then>every site carries its own project's brand, and one without a theme carries none</then>
+<then>a site shows its own project's brand, and one without a theme shows none</then>
 </rule>
 
 <rule id="nav_pages_only" refs="system.docs_generator">
@@ -34,7 +34,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 </rule>
 
 <rule id="outline_first" refs="system.docs_generator">
-<while>the right [column](#heron.language.grammar.lexical.column) holds more than the page's outline, such as an op's request and response examples</while>
+<while>the right [column](#heron.language.grammar.lexical.column) contains more than the page's outline, such as an op's request and response examples</while>
 <must>show the outline first in the [column](#heron.language.grammar.lexical.column)</must>
 <then>the reader finds where they are on the page in the same place on every page, whatever stands beside it</then>
 </rule>
@@ -46,7 +46,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="outline_follows_scroll" refs="system.docs_generator">
 <must>keep the outline's marked entry in the outline's view as the page scrolls: when the entry marked changes and it isn't in view, scroll the outline, never the page, by as little as brings it into view with an entry's room beside it, smoothly while the reader allows motion and at once otherwise, and leave a scroll of the outline by hand as the reader left it until the entry marked changes</must>
-<then>scrolling the page always shows where the reader is in the outline, and the outline never fights a reader who scrolls it</then>
+<then>scrolling the page always shows where the reader is in the outline, and the outline yields to a reader who scrolls it</then>
 </rule>
 
 <rule id="outline_marker_slides" refs="system.docs_generator">
@@ -67,7 +67,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="nav_tree" refs="system.docs_generator">
 <must>write the navigation of a [site area](#tools.docs.site.site_area) as one tree on every page, in every lens: every page's entry, each branch a disclosure whose label links to its page and whose chevron opens and closes it in place without leaving the page, the current page's ancestors open, so that every entry is a link away without a script</must>
-<then>moving between pages never closes a branch, so an entry followed stays where it was</then>
+<then>moving between pages never closes a branch and leaves an entry followed where it was</then>
 </rule>
 
 <rule id="nav_tree_keyboard" refs="system.docs_generator">
@@ -91,17 +91,17 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="narrow_screens" refs="system.docs_generator">
 <when>the window is 1180 px wide or less</when>
-<must>drop the right [column](#heron.language.grammar.lexical.column) below the page, and at 820 px or less collapse to one [column](#heron.language.grammar.lexical.column) with the navigation behind a button</must>
+<must>drop the right [column](#heron.language.grammar.lexical.column) below the page, and at 820 px or less use one [column](#heron.language.grammar.lexical.column) with the navigation behind a button</must>
 </rule>
 
 <rule id="theme_before_paint" refs="system.docs_generator">
-<must>apply the theme the reader chose, kept in `localStorage` as `heron-theme`, before the page paints, follow the system's light or dark preference until one is chosen, and declare the page's colour schemes and set the canvas to the theme's page colour in the page's head, so the canvas takes the theme before the stylesheet loads, in every browser</must>
+<must>apply the theme the reader chose, kept in `localStorage` as `heron-theme`, before the page paints, follow the system's light or dark preference until one is chosen, and declare the page's colour schemes and set the canvas to the theme's page colour in the page's head, to give the canvas the theme before the stylesheet loads, in every browser</must>
 </rule>
 
 <rule id="frame_uses_window" refs="system.docs_generator">
 <while>the window is wider than 1180 px</while>
-<must>lay the frame out as three [columns](#heron.language.grammar.lexical.column) inside the window's width, up to a maximum of 1920 px and centred beyond it: the navigation at the frame's left edge, the right [column](#heron.language.grammar.lexical.column) at its right edge, each as wide on every page at a given window width, the right one whether it holds an outline, an outline above an op's examples, the examples alone or nothing; and the page in the space between them, at one width that depends only on the window, clamped between about 560 and 760 px, centred in that space</must>
-<then>the content has the same width and the same x on every page at a given window width, so moving between pages never changes it, and the room on either side of it is equal</then>
+<must>lay the frame out as three [columns](#heron.language.grammar.lexical.column) inside the window's width, up to a maximum of 1920 px and centred beyond it: the navigation at the frame's left edge, the right [column](#heron.language.grammar.lexical.column) at its right edge, each as wide on every page at any window width, the right one whether it has an outline, an outline above an op's examples, the examples alone or nothing; and the page in the space between them, at one width that depends only on the window, clamped between about 560 and 760 px, centred in that space</must>
+<then>the content has the same width and the same x on every page at any window width, so moving between pages never changes it, and the room on either side of it is equal</then>
 </rule>
 
 <rule id="stable_frame" refs="system.docs_generator">
@@ -117,7 +117,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="page_transitions" refs="system.docs_generator">
 <while>the reader allows motion</while>
-<must>move between pages of a site with a view transition that keeps the top bar and the navigation in place, where the browser has one: a same-document transition for a page shown in place, and a cross-document one for a page loaded whole</must>
+<must>move between pages of a site with a view transition that keeps the top bar and the navigation in place, where the browser supports one, a same-document transition for a page shown in place and a cross-document one for a page loaded whole</must>
 </rule>
 
 <rule id="quiet_scrollers" refs="system.docs_generator">

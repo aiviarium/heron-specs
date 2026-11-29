@@ -22,7 +22,7 @@ check(
   | Options come before the [entry points](#language.core_format.files.entry_point), and take one
   | dash or two.
 
-  | Exits 0 when: no [entry point](#language.core_format.files.entry_point) has an error; warnings and hints don't count.
+  | Exits 0 when: no [entry point](#language.core_format.files.entry_point) has an error. Warnings and hints don't count.
   exit_1: error(422, id = "heron check exit 1") {
     title = "an entry point has an error"
   }

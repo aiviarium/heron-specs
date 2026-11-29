@@ -1,5 +1,5 @@
 accept: section {
-  | What a body may hold is its kind's [schema](#language.schemas.kinds.schema): each `accept(…)` entry in a kind's body admits
+  | A body may contain what its kind's [schema](#language.schemas.kinds.schema) allows: each `accept(…)` entry in a kind's body admits
   | one thing, and a kind that accepts nothing takes no body. The [schema](#language.schemas.kinds.schema) decides only what's
   | valid, never how a body parses.
   |
@@ -55,7 +55,7 @@ accept: section {
       kind: String
       child_kind: String
       kinds: String
-      | The tail reads "; it accepts no child kinds" when the kind accepts none.
+      | The tail reads `; it accepts no child kinds` when the kind accepts none.
       | Reported as [language.schemas.accept.unaccepted_child] and [language.specifications.lifecycles.transition_body] say.
     }
 

@@ -5,8 +5,8 @@ those files from the same tree as your docs, so they never drift from it.
 
 <step id="write_the_export">
 Run `heron generate agents` in the folder of your tree. It writes `.heron/agents/`:
-`INDEX.md`, which says what the product is, how to read the files and which file holds
-what, with each file's size; `llms.txt`, which points to it; and one Markdown file per
+`INDEX.md`, which says what the product is, how to read the files and what each file
+contains, with each file's size; `llms.txt`, which points to it; and one Markdown file per
 area of the tree, every requirement under a heading with its full id.
 </step>
 

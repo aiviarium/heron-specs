@@ -18,15 +18,15 @@ strings: section {
     }
 
     multi_line_values: rule(system.interpreter) {
-      must {{ trim a string that spans lines: the line end after the opening quotes, a last line that holds only indentation, and the indentation every other non-blank line shares }}
+      must {{ trim a string that spans lines: the line end after the opening quotes, a last line that is only indentation, and the indentation every other non-blank line shares }}
       example {{ an indented `"""` block reads as its text, as a `{{ }}` body does }}
     }
   }
 
   raw: section {
     raw_runs: rule(system.parser) {
-      must {{ open a raw string at a run of backticks and close it at the next run of the same length, reading everything between as text with no escapes and no inserts }}
-      then {{ two backticks are always the empty raw string, so a raw string that holds backticks opens with a run of three or more whose length no run of backticks inside it has }}
+      must {{ open a raw string at a run of backticks and close it at the next run of the same length, reading everything between as text without escapes or inserts }}
+      then {{ two backticks are always the empty raw string, so a raw string that contains backticks opens with a run of three or more whose length no run of backticks inside it has }}
     }
 
     one_line_raw: rule(system.parser) {
@@ -46,18 +46,18 @@ strings: section {
     insert_forms: rule(system.parser) {
       must {{ read `$` followed by `{` as an expression insert up to its matching `}`, and `$` followed by a name as a path insert whose path ends at a `.` that no name follows }}
       then {{ a `$` followed by anything else is text }}
-      example {{ `"$ 5"` and `"US$"` need no escape, and in `"$a.b."` the last `.` is text }}
+      example {{ `"$ 5"` and `"US$"` don't need an escape, and in `"$a.b."` the last `.` is text }}
     }
 
     insert_calls: rule(system.parser) {
-      must {{ read a list directly after a path insert as the call's arguments only when it parses as an argument list with no errors and no parameters }}
+      must {{ read a list directly after a path insert as the call's arguments only when it parses as an argument list without errors or parameters }}
       then {{ a list with errors or parameters stays text, with the `(` that opens it }}
       example {{ `$schema(T)`: a call; `get_$name(@path id: Int)` in a template: the insert `$name`, then text }}
     }
 
     insert_fallback_linear: rule(system.parser) {
       must {{ remember each offset where an insert's arguments, a link or a tag failed to parse, and not try it again from there }}
-      then {{ parsing stays linear in the length of the text, whatever the number of failed attempts }}
+      then {{ parsing remains linear in the length of the text, whatever the number of failed attempts }}
     }
 
     nothing_follows_a_call: rule(system.parser) {
@@ -76,12 +76,12 @@ strings: section {
     embedded_string: term {{
       Another language's text as a value: a [cast](#language.grammar.code.expressions.cast) to the language in front of a string, as
       `(sh)"…"` on one line, `(sh)"""…"""` over several, or ```` (sql)```…``` ```` raw.
-      The quoted forms insert `$name` and `${expr}`; the backtick form is raw.
+      The quoted forms insert `$name` and `${expr}`. The backtick form is raw.
     }}
 
     embedded_is_cast: rule(system.parser) {
       must {{ parse an [embedded string](#language.grammar.strings.embedded.embedded_string) as a `CastExpr` whose value is a string or a raw string, with the same quote and backtick rules as any string }}
-      then {{ the parser knows no languages: the type in the [cast](#language.grammar.code.expressions.cast) decides how the text is checked, highlighted and run }}
+      then {{ the parser doesn't know any language, and the type in the [cast](#language.grammar.code.expressions.cast) decides how the text is checked, highlighted and run }}
     }
   }
 
@@ -90,7 +90,7 @@ strings: section {
   tree: grammar(notation = "ungrammar", source = "grammar/heron.ungram") {
     /// Quotes around text, escapes and inserts.
     StringLit: production(language.grammar.strings.quoted.multi_line_values, language.grammar.strings.quoted.one_line_strings, language.grammar.strings.quoted.quote_runs, language.grammar.strings.quoted.string_escapes) {{ Quote StringPart* Quote }}
-    /// An insert; text and escapes are tokens between the parts.
+    /// An insert. Text and escapes are tokens between the parts.
     StringPart: production {{ Insert }}
     /// `$path`, `$path(args)` or `${expr}`, in a string or in prose.
     Insert: production(language.grammar.strings.inserts.insert_calls, language.grammar.strings.inserts.insert_fallback_linear, language.grammar.strings.inserts.insert_forms, language.grammar.strings.inserts.nothing_follows_a_call) {{ Dollar? DollarBrace? Path? Flags? Args? Expr? RBrace? }}

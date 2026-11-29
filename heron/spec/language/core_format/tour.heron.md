@@ -5,7 +5,7 @@ Every construct of the core in one file, [the format tour](#language.core_format
 `@source` stand for whatever packages define. Reading it line by line:
 
 - `title` and `import` are set on the [implicit root](#language.core_format.files.implicit_root), which is open, and `docs` is a
-  local that never reaches the output.
+  local that never appears in the output.
 - `overview` is a section with `|` lines: inline Markdown, a link to `tour_term`, an
   inserted value, an interpolated link and a `note` tag.
 - `gauge` is declared with the `large` kind flag, kind arguments, an annotation and

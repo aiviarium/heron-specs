@@ -1,10 +1,10 @@
 lenses: section {
   | One tree has readers who want different things from it: a developer who uses the product
-  | wants its pages and its reference, with each rule a line to open when they need it; a
-  | person who works on the product itself wants every rule in full, with its parts and its
-  | gaps; and an agent or a reviewer wants the whole tree. A lens is one of these ways
+  | needs its pages and its reference, with each rule a line to open when they need it; a
+  | person who works on the product itself needs every rule in full, with its parts and its
+  | gaps. An agent or a reviewer wants the whole tree. A lens is one of these ways
   | through the tree. Every lens of a site is rendered from the same checked tree in the same
-  | run, so no lens can drift from another, and lenses are declared in Heron, so a package
+  | run, so no lens can drift from another. Lenses are declared in Heron, and a package
   | adds its own beside the [standard lenses](#tools.docs.standard_lenses).
 
   lens_kind: term {{
@@ -107,11 +107,11 @@ lenses: section {
 
     no_lens: rule(system.checker) {
       if {{ a [site block](#tools.docs.extending.site_block) sets `lenses` to an empty list }}
-      must {{ report no lens at the list }}
+      must {{ report an empty lens list at the list }}
     }
 
     one_default: rule(system.checker) {
-      if {{ the lenses a [site block](#tools.docs.extending.site_block) lists hold no lens whose `default` is true, or more than one }}
+      if {{ the lenses a [site block](#tools.docs.extending.site_block) lists don't include a lens whose `default` is true, or include more than one }}
       must {{ report one default lens at the `lenses` list }}
     }
 
@@ -152,7 +152,7 @@ lenses: section {
 
     kind_lists: rule(system.docs_generator) {
       must {{ leave out a node whose kind the lens's `hide` names, render as a [summary line](#tools.docs.lenses.what_a_lens_shows.summary_line) a node whose kind `summarize` names, and render in full a node whose kind `show` names, by the first of these that holds; and where none holds, do the same with each of the kind's categories }}
-      then {{ a list naming the kind itself wins over one naming its category, and between two lists naming the same kind or category, `hide` wins over `summarize` and `summarize` over `show` }}
+      then {{ a list naming the kind itself takes precedence over one naming its category, and between two lists naming the same kind or category, `hide` takes precedence over `summarize` and `summarize` over `show` }}
       example {{ with `show = [doc.block]` and `hide = [spec.rule]`, a rule is left out though its kind is a block }}
     }
 
@@ -169,9 +169,9 @@ lenses: section {
     }
 
     examples_follow_rule: rule(system.docs_generator) {
-      while {{ a lens leaves a rule out and keeps the kind of an example the rule holds }}
-      must {{ leave the rule's examples out with it, unless an example carries a [lens mark](#tools.docs.lenses.lens_mark) of its own that names the lens, and keep every example that isn't the rule's }}
-      then {{ a lens without rules shows no rule's title as the empty heading of its examples }}
+      while {{ a lens leaves a rule out and keeps the kind of an example under the rule }}
+      must {{ leave the rule's examples out with it, unless an example has a [lens mark](#tools.docs.lenses.lens_mark) of its own that names the lens, and keep every example that isn't the rule's }}
+      then {{ a lens without rules doesn't show a rule's title as the empty heading of its examples }}
       @display("A rule's example")
       rule_example: example {
         | ```heron
@@ -210,19 +210,19 @@ lenses: section {
     }
 
     empty_containers_dropped: rule(system.docs_generator) {
-      while {{ a lens shows nothing of a section's or a [folder scope](#language.core_format.mounts.folder_scope)'s subtree, neither a node below it nor a [prose run](#language.markup.lens_marks.prose_run) of its own }}
+      while {{ a lens doesn't show any of a section's or a [folder scope](#language.core_format.mounts.folder_scope)'s subtree, neither a node below it nor a [prose run](#language.markup.lens_marks.prose_run) of its own }}
       must_not {{ give the section or the scope a heading, a page or a place in the navigation in that lens }}
       then {{ a folder whose pages and prose are all marked for `contributor` has no empty page in `user` }}
     }
 
     marked_nodes: rule(system.docs_generator) {
-      while {{ a node or a [prose run](#language.markup.lens_marks.prose_run) carries a [lens mark](#tools.docs.lenses.lens_mark) }}
+      while {{ a node or a [prose run](#language.markup.lens_marks.prose_run) has a [lens mark](#tools.docs.lenses.lens_mark) }}
       must {{ leave it, with its subtree, out of every lens the mark doesn't name, except `explore` and a lens whose `marks` is false }}
     }
 
     marks_unread: rule(system.docs_generator) {
       while {{ a lens's `marks` is false }}
-      must {{ decide every node and [prose run](#language.markup.lens_marks.prose_run) by the lens's kind lists alone, whatever [lens marks](#tools.docs.lenses.lens_mark) it carries }}
+      must {{ decide every node and [prose run](#language.markup.lens_marks.prose_run) by the lens's kind lists alone, whatever [lens marks](#tools.docs.lenses.lens_mark) it has }}
       then {{ a lens for every reader of the whole tree, as `agent` is, isn't narrowed by marks written for the site's audiences }}
     }
 
@@ -233,12 +233,12 @@ lenses: section {
     }
 
     marks_inherit: rule(system.docs_generator) {
-      while {{ a node or a [prose run](#language.markup.lens_marks.prose_run) below a marked node carries no [lens mark](#tools.docs.lenses.lens_mark) of its own }}
+      while {{ a node or a [prose run](#language.markup.lens_marks.prose_run) below a marked node doesn't have a [lens mark](#tools.docs.lenses.lens_mark) of its own }}
       must {{ give it the lenses of the nearest marked node above it }}
     }
 
     inner_mark_narrows: rule(system.docs_generator) {
-      while {{ a marked node holds a node or a [prose run](#language.markup.lens_marks.prose_run) marked with a lens its own mark doesn't name }}
+      while {{ a marked node contains a node or a [prose run](#language.markup.lens_marks.prose_run) marked with a lens its own mark doesn't name }}
       must {{ leave the inner one out of that lens too }}
       then {{ a [lens mark](#tools.docs.lenses.lens_mark) narrows the lenses of what's above it and never widens them }}
     }
@@ -251,22 +251,22 @@ lenses: section {
   }
 
   navigation: section {
-    | Every lens has one navigation, the same in kind whatever the lens shows: the pages it
-    | keeps, as the tree nests them. The pages themselves are the same [page nodes](#tools.docs.site.page_node) in every
+    | A lens has one navigation, the same in kind whatever the lens shows: the pages it
+    | keeps, as the tree nests them. The pages themselves are the same [page nodes](#tools.docs.site.page_node) in any
     | lens that keeps them.
 
     one_navigation: rule(system.docs_generator) {
       must {{ list in each [site area](#tools.docs.site.site_area)'s navigation the pages the lens keeps in it, nested as the tree nests them and in the order the tree writes them, each branch a disclosure, with the current page's branch open; and list the pages its `entry` names first, in that order, at the top of their area's navigation, and not again in their place }}
-      then {{ every lens's navigation reads the same way, and a label never stands among the links of one level }}
+      then {{ a lens's navigation reads the same way as any other's, and a label doesn't stand among the links of one level }}
     }
 
     one_home: rule(system.docs_generator) {
       must {{ show on a lens's home page the site's title and the root's prose the lens keeps; then the first page its `entry` names, or else the first [authored page](#language.markup.authored_pages.authored_page) it keeps, as the primary link, with the page's title and the first sentence of its prose; then a card for each other top-level entry of the navigation of the home page's [site area](#tools.docs.site.site_area), with the page's title, the icon its author gives it, and the first sentence of its prose where it has one }}
-      then {{ the home page reaches every top-level entry of its area, in every lens }}
+      then {{ the home page links to every top-level entry of its area, in every lens }}
     }
 
     api_scopes_in_reference: rule(system.docs_generator) {
-      while {{ a section or a [folder scope](#language.core_format.mounts.folder_scope) holds an api and no [page node](#tools.docs.site.page_node) of its own but the api's and those of the sections that hold its errors alone, as a folder that describes one API does }}
+      while {{ a section or a [folder scope](#language.core_format.mounts.folder_scope) holds an api and no [page node](#tools.docs.site.page_node) of its own but the api's and those of the sections that contain only its errors, as a folder that describes one API does }}
       must {{ put its page in the Reference [site area](#tools.docs.site.site_area), which lists the api, and leave it out of the navigation of every other area }}
       then {{ an API is listed once, in the reference, and never as a page of the docs beside the pages a reader reads through }}
     }
@@ -352,7 +352,7 @@ lenses: section {
       title = "{lens}: {reason}"
       lens: String
       reason: String
-      | A prefix is `""` or one lower-case path segment, and only the default lens is written at the root.
+      | A prefix is `""` or one lower-case path segment. The default lens alone is written at the root.
       | Reported as [tools.docs.lenses.choosing.empty_prefix_only_default] and [tools.docs.lenses.declaring.prefix_form] say.
     }
 

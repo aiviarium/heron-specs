@@ -3,7 +3,7 @@ impl: feature {
   | The implementation of a spec as projects: the units of code a repository holds, at paths
   | from its root, and the spec nodes each one implements. The project at `"."` is the
   | repository itself, and `heron run setup` runs its `setup` task. Only `std/impl` refers to
-  | a spec from the implementation's side; the spec never names it. It's the domain other
+  | a spec from the implementation's side. The spec never names it. It's the domain other
   | systems build on, and it says nothing of how they work.
   |
   | Its surface is declared in `std/impl/package.heron`, whose types the API reference renders.
@@ -18,7 +18,7 @@ impl: feature {
   | | `implements` | `List(Ref(Any))`       | the spec nodes the project implements                           |
   | | `paths`      | `Map(String, String)`  | a file pattern per subtree, narrowing it to part of the project |
   | | `depends_on` | `List(Ref(project))`   | the projects it uses, the edges of the project graph            |
-  | | `members`    | `List(Ref(project))`   | the projects a group holds                                      |
+  | | `members`    | `List(Ref(project))`   | the projects a group contains                                   |
   | | `source`     | `Source`               | where an external project's code comes from                     |
   | | `toolchain`  | `Map(String, String)`  | the tools it builds with and their versions                     |
 

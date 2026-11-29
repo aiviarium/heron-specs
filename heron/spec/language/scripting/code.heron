@@ -22,15 +22,15 @@ code: section {
   }}
 
   code_fault: term {{
-    A mistake in the code itself that shows only as it runs: an operand of the wrong type,
+    A mistake in the code itself that can only be found by running it, such as an operand of the wrong type,
     a division by zero, a missing argument, a func that calls itself. It names the file,
     line and [column](#heron.language.grammar.lexical.column) where it happened, fails the run and is never caught.
   }}
 
   values: section {
     | Code computes with the values of [Data](#language.data): `Int`, `Float`, `Bool`,
-    | `String`, lists, maps, records and null, plus [typed strings](#language.data.typed_strings.typed_string), which carry their
-    | language with their text, and references to nodes. A type is a value too, as the
+    | `String`, lists, maps, records and null, plus [typed strings](#language.data.typed_strings.typed_string), which have a
+    | language as well as text, and references to nodes. A type is a value too, as the
     | first argument of `json.decode(List(Pet), text)`.
 
     ints_stay_whole: rule(system.interpreter) {
@@ -65,7 +65,7 @@ code: section {
 
     structural_equality: rule(system.interpreter) {
       must {{ compare with `==` and `!=` by structure, an `Int` equal to the `Float` of the same number and a [typed string](#language.data.typed_strings.typed_string) equal to its text }}
-      then {{ `==` never fails, and values of different shapes are unequal }}
+      then {{ `==` never fails, and values of different types are unequal }}
     }
 
     membership: rule(system.interpreter) {
@@ -148,7 +148,7 @@ code: section {
     }
 
     fields_not_locals: rule(system.interpreter) {
-      if {{ an assignment's path starts with a local, or is a single name }}
+      if {{ an assignment's path starts with a local, or is one name }}
       must {{ fail with locals never change }}
     }
 
@@ -179,7 +179,7 @@ code: section {
     }
 
     return_ends_the_call: rule(system.interpreter) {
-      must {{ end the func, task or [hook](#language.scripting.code.hook) with `return`'s value from any depth of `if` and `for` that stands as a statement or as a `let`'s value }}
+      must {{ end the func, task or [hook](#language.scripting.code.hook) with `return`'s value from any depth of `if` and `for` that is a statement or a `let`'s value }}
     }
 
     return_in_expression: rule(system.interpreter) {
@@ -213,14 +213,14 @@ code: section {
     }
 
     bodiless_funcs: rule(system.interpreter) {
-      if {{ a func with no body and no value is called and nothing is registered under its path }}
+      if {{ a func that has no body and no value is called and nothing is registered under its path }}
       must {{ fail with no implementation }}
     }
 
     uncallable: rule(system.interpreter) {
       if {{ code calls a node that isn't a func, task, op or type, or calls a macro }}
       must {{ fail with can't be called }}
-      then {{ a macro is invoked in structure, where its source lands, never from code }}
+      then {{ a macro is invoked in structure, where its source is inserted, never from code }}
     }
 
     calls_recorded: rule(system.interpreter) {
@@ -264,7 +264,7 @@ code: section {
     }
 
     attempt_one_call: rule(system.interpreter) {
-      if {{ `attempt` is given anything but one argument }}
+      if {{ `attempt` isn't given exactly one argument }}
       must {{ fail with attempt takes one call }}
     }
 
@@ -294,7 +294,7 @@ code: section {
 
     hooks_in_order: rule(system.interpreter) {
       when {{ a node's code is run }}
-      must {{ run each of its `do` blocks in reading order, with the given values as locals, and stop at the first `return` }}
+      must {{ run each of its `do` blocks in reading order, with the passed values as locals, and stop at the first `return` }}
     }
   }
 

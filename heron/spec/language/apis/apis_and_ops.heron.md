@@ -1,8 +1,8 @@
 # APIs and ops {#apis_and_ops}
 
 An api describes operations, never a transport. Its ops take ordinary parameters and
-return ordinary types, and transport packages bind them with annotations, so one op can
-carry bindings for several protocols at once. An api with no bindings is a plain
+return ordinary types, and transport packages bind them with annotations. One op can
+have bindings for several protocols at once. An api with no bindings is a plain
 interface in the language, whose ops become methods in generated code. `api`, `op` and
 `example` are kinds of `std/types`, so a file that writes them imports `std/types@1`.
 

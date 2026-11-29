@@ -13,13 +13,13 @@ nodes.
 A package of design tokens, fonts, logos, stylesheets and scripts, `npm:<name>@<major>` found in a
 `node_modules` folder at or above the file naming it, or a folder. Its
 `heron-theme.json` lists a token file in the format of the design system's `tokens.json`, its font faces, its
-logo, the logo's version for the light theme, its page icon and that icon's version for light backgrounds, whether the logo holds the site's name, as a lockup does, its lockup, the large logo a home
+logo, the logo's version for the light theme, its page icon and that icon's version for light backgrounds, whether the logo includes the site's name, as a lockup does, its lockup, the large logo a home
 page's heading shows, and that lockup's version for the light theme, its stylesheets, and its scripts, JavaScript or
 TypeScript modules.
 </term>
 
 <rule id="theme_layer" refs="system.docs_generator">
-<must>compose a [theme package](#tools.docs.extending.theme_package) into `_assets/theme/theme.css` in `@layer theme`, after the built-in theme in `@layer heron`, copy its fonts, logos and icons beside it, show its logo in the top bar, its light version in the light theme where it has one, with the site's title beside it, or for screen readers alone where the logo holds the name, and link its icon as every page's icon, its light version where the reader's system prefers light</must>
+<must>compose a [theme package](#tools.docs.extending.theme_package) into `_assets/theme/theme.css` in `@layer theme`, after the built-in theme in `@layer heron`, copy its fonts, logos and icons beside it, show its logo in the top bar, its light version in the light theme where it has one, with the site's title beside it, or for screen readers alone where the logo includes the name, and link its icon as every page's icon, its light version where the reader's system prefers light</must>
 <then>a theme changes the look without touching structure</then>
 </rule>
 

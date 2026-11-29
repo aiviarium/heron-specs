@@ -9,7 +9,7 @@ as `https://example.com/shop/`.
 </term>
 
 <term id="page_url">
-A page's absolute address: the [site URL](#tools.docs.publishing.site_url) followed by the page's link from the site's root, its
+A page's absolute address is the [site URL](#tools.docs.publishing.site_url) followed by the page's link from the site's root, its
 lens's folder included.
 </term>
 
@@ -41,7 +41,7 @@ and shown when a page of the site is shared.
 <while>the [site block](#tools.docs.extending.site_block) sets no `url`</while>
 <must_not>write `sitemap.xml`, `robots.txt`, a canonical link, `og:url` or `og:image`</must_not>
 <instead>write the other properties alone</instead>
-<then>a site opened from disk names no address it doesn't have</then>
+<then>a site opened from disk names only addresses it has</then>
 </rule>
 
 <rule id="redirects_unindexed" refs="system.docs_generator">

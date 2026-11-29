@@ -1,10 +1,10 @@
 long_form: section {
   | Prefixing every line suits text that sits between structure, not a page that's mostly
-  | text. A [`{{ }}` body](#language.core_format.prose_layer.prose_body) and a [prose file](#language.core_format.prose_layer.prose_file) hold the same prose without prefixes. In a
+  | text. A [`{{ }}` body](#language.core_format.prose_layer.prose_body) and a [prose file](#language.core_format.prose_layer.prose_file) contain the same prose without prefixes. In a
   | [prose file](#language.core_format.prose_layer.prose_file), headings declare sections, each named by its `{#name}` and shown by its text as its
   | [display name](#language.core_format.naming.display_name), and fenced blocks marked `heron` hold structure, read in place as members
   | of the current section. A name never comes from a heading's text, so rewording a heading
-  | breaks no link.
+  | doesn't break a link.
   |
   | [A prose file](#language.markup.long_form.markup_prose_file) and [the same page in structure](#language.markup.long_form.markup_page_structure) build the same tree.
 

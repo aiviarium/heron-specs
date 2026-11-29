@@ -1,5 +1,5 @@
 icons: section {
-  | A node can carry an icon, a small monochrome mark the docs show beside its name where a
+  | A node can have an icon, a small monochrome mark the docs show beside its name where a
   | reader scans: the navigation, a page's title, the cards of a home page. Icons are
   | information about a node, declared in Heron like any other: a package declares the icons it
   | offers, a node names one, and a kind can name the one its nodes show. Prose has no
@@ -20,7 +20,7 @@ icons: section {
 
   declaring: section {
     bundled_icons: rule(system.checker) {
-      must {{ offer, in `std/site`, a set of [icons](#tools.docs.icons.icon_kind) from Lucide, under its ISC license kept beside them, as `svg_icon` nodes like any a package declares, so the renderer names no icon of its own beyond the ones the theme gives callouts }}
+      must {{ offer, in `std/site`, a set of [icons](#tools.docs.icons.icon_kind) from Lucide, under its ISC license kept beside them, as `svg_icon` nodes like any a package declares, and the renderer takes its icons from them and from the ones the theme gives callouts }}
     }
 
     package_icons: rule(system.checker) {
@@ -34,7 +34,7 @@ icons: section {
 
     names_resolve: rule(system.checker) {
       must {{ resolve the name an [icon mark](#tools.docs.icons.icon_mark) gives to an [icon](#tools.docs.icons.icon_kind) of the tree or of a package it imports, and report a name none has, with the names closest to it }}
-      example {{ `@icon("book-opn")` reports "no icon book-opn; did you mean book-open?" }}
+      example {{ `@icon("book-opn")` reports that no icon book-opn exists and suggests book-open }}
     }
 
     kind_default: rule(system.docs_generator) {
@@ -48,7 +48,7 @@ icons: section {
   }
 
   showing: section {
-    | Icons help a reader scan; they never carry what the words don't. They're shown where a
+    | Icons help a reader scan and never say what the words don't. They're shown where a
     | reader looks for a node among others, small and in the text's colour.
 
     where_shown: rule(system.docs_generator) {
@@ -98,7 +98,7 @@ icons: section {
     }
 
     used_icons_only: rule(system.docs_generator) {
-      must {{ ship with a site the icons its pages and its search show, and no other }}
+      must {{ write to a site the icons its pages and its search show, and no other }}
     }
 
     no_icons_for_agents: rule(system.docs_generator) {
