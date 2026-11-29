@@ -37,7 +37,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     builtin_styles: rule(system.prose_linter) {
-      must {{ offer the styles `Heron` and `AITells` beside those under the `StylesPath`, a style of the project's own of the same name in their place: `Heron` with plain-word substitutions, words that praise instead of inform, and a selection of the Google developer style's rules; `AITells` a fork of the `ai-tells` Vale package, which flags the habits of generated prose }}
+      must {{ offer the styles `Heron` and `AITells` beside those under the `StylesPath`, a style of the project's own of the same name in their place: `Heron` with plain-word substitutions, words that praise instead of inform, and a selection of the Google developer style's rules; `AITells` a fork of the `ai-tells` Vale package, which flags the habits of generated prose, less what reports the words a spec in Heron needs, as `lens`, `surface`, `implements` and a path that names a node }}
       then {{ a .vale.ini adopts them by naming them in `BasedOnStyles`, with nothing to install or sync, and turns off a rule that reports wrongly on its prose as it turns off any Vale rule }}
       example {{ `BasedOnStyles = Vale, Heron, AITells` with `AITells.SemicolonUsage = NO` }}
     }

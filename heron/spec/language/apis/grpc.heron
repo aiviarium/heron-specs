@@ -1,7 +1,7 @@
 @display("gRPC and Connect")
 grpc: feature {
   | `@proto("acme.parcels.v1")` of `std/proto` on an api binds each of its ops to a method
-  | of one gRPC service, and every type the methods reach to a protobuf message. The
+  | of one gRPC service, and every type the methods use, directly or through other types, to a protobuf message. The
   | projection is fixed by the rules below. The docs, `heron generate proto` and a
   | transport agree on every name and number without a second description. The service is
   | served over gRPC by default, and over gRPC-Web and Connect where `protocols` says so.

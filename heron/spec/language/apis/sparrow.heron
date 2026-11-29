@@ -2,7 +2,7 @@
 sparrow: feature {
   | `@sparrow("acme.parcels")` of `std/sparrow` on an api binds it to a service of a Sparrow
   | RPC [facet](#language.apis.sparrow.sparrow_facet), each of its ops to a method, and every
-  | type the methods reach to a type definition of the facet. Sparrow is a CBOR protocol
+  | type the methods use, directly or through other types, to a type definition of the facet. Sparrow is a CBOR protocol
   | whose payloads are read by numbers alone: a call names its facet and method by id, a
   | struct is an array by field tag, an enum value is a sigil. The projection is fixed by
   | the rules below. The docs, `heron generate sparrow` and a server built on Sparrow's
