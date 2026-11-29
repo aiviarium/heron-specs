@@ -18,7 +18,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     vale_binary_otherwise: rule(system.prose_linter) {
-      while {{ none of them has Vale }}
+      while {{ none of them has Vale, or `HERON_VALE` is `off` }}
       must {{ report nothing from the Vale provider }}
     }
 
