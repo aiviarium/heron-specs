@@ -1,5 +1,3 @@
-// The language server's own methods, beyond the language server protocol's,
-// described as JSON-RPC with std/jsonrpc: the api, its types and its errors.
 import = ["std/jsonrpc@1"]
 
 | The requests [the language server](#system.language_server) answers beyond the language

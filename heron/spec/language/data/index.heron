@@ -1,4 +1,3 @@
-// Data: values, typed strings, configuration, types and enums, and encodings.
 include = [
   "./values.heron",
   "./typed_strings.heron",

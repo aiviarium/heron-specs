@@ -1,6 +1,3 @@
-// The errors the server's API answers: each with its HTTP status, the
-// message its body carries as `error` and its id as `code`.
-
 no_such_file: error(404, id = "server.NO_SUCH_FILE") {
   title = "{path}: no such file"
   path: String

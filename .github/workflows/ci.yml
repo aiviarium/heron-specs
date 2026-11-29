@@ -1,7 +1,3 @@
-# scripts/ci.sh on GitHub: check, lint (with Vale), format-check and render
-# the docs of every package, with heron built from aiviarium/heron's main
-# (or vars.HERON_REF) checked out beside this repository, at ../heron, where
-# ci.sh looks for it.
 name: CI
 
 on:

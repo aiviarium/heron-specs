@@ -1,6 +1,3 @@
-// The VS Code extension: its language client, the languages it
-// contributes, the live preview, the commands it runs, how it's packaged,
-// and the errors it shows.
 include = [
   "./client.heron.md",
   "./languages.heron.md",

@@ -85,6 +85,18 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <example>`import = ["../spec/"]` with `docs { area(shop) }` gives the site a Shop area with a page for each of the spec's sections</example>
 </rule>
 
+<rule id="site_subject" refs="system.docs_generator">
+<while>the [docs block](#tools.docs.extending.docs_block)'s `subject` names a package the tree imports</while>
+<must>document that package and the nodes below it as the tree's own, with their pages no [declared area](#tools.docs.site.declared_area) holds in the Docs area; title the site with its [display name](#language.core_format.naming.display_name); show its prose and intent on the home page; gather its features on the features page; and start the [agent export](#tools.docs.agents.agent_export) at it, with the tree's own nodes after its own</must>
+<then>a docs tree kept beside its spec presents the spec as the site's product, and its own pages, as `learn/`, as areas beside it</then>
+<example>`docs { subject = shop }` in `shop/docs/` titles the site Shop and lists Shop's features</example>
+</rule>
+
+<rule id="no_empty_slots" refs="system.docs_generator">
+<must_not>show, in a [table](#language.markup.components.table), a heading whose cells are empty in every row, or a badge, label or icon slot with nothing in it</must_not>
+<instead>leave out the heading with its cells, or the slot, so no page shows space where the tree states nothing</instead>
+</rule>
+
 <rule id="area_order" refs="system.docs_generator">
 <must>order the [site areas](#tools.docs.site.site_area) as the [declared areas](#tools.docs.site.declared_area) in the order the [docs block](#tools.docs.extending.docs_block) writes them, then Docs, then Reference, and make the home page and the [site pages](#tools.docs.site.site_page) part of the first</must>
 </rule>

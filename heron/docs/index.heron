@@ -1,7 +1,3 @@
-// The Heron site: the pages to learn Heron from, its theme, and the spec it
-// documents, imported from the spec folder beside it. Nothing here is part
-// of the spec: an implementation imports this package for the site and for
-// the examples its tests run.
 import = [
   "std/schema@1",
   "std/doc@1",
@@ -20,14 +16,14 @@ heron_docs: package(version = "0.6.0") {
   | The pages for people who use Heron, and the site that shows them beside the spec.
 }
 
-// The site's areas: the pages to learn from, the language and the tools,
-// each a tab; the guide, the command line, the actors and the system are
-// the Docs area's.
 docs {
+  subject = heron
   depth = 3
   theme = "./theme"
   lenses = [user, contributor, explore]
   area(heron_docs.learn)
   area(heron.language)
+  area(heron.cli)
   area(heron.tools)
+  area(heron.guide)
 }

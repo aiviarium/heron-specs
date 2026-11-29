@@ -1,6 +1,5 @@
-// The house rules of this repository: how its spec packages are laid out,
-// named and published. They aren't a package and ship with none, so no
-// package's site shows them; scripts/ci.sh checks and lints them.
+// House rules for this repository; not a package. scripts/ci.sh checks it.
+
 import = [
   "std/doc@1",
   "../heron/spec/",

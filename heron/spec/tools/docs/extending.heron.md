@@ -5,7 +5,7 @@ once per tree by `std/docs`.
 
 <term id="docs_block">
 A tree's `docs { … }` block from `std/docs`: its [theme package](#tools.docs.extending.theme_package), its
-`depth`, the `lenses` its site builds, its [declared areas](#tools.docs.site.declared_area), a `layout` per group of sections and its `slot`
+`subject`, its `depth`, the `lenses` its site builds, its [declared areas](#tools.docs.site.declared_area), a `layout` per group of sections and its `slot`
 nodes.
 </term>
 

@@ -1,4 +1,3 @@
-// Schemas: kinds, categories, flags and annotations, and how packages declare them.
 include = [
   "./kinds.heron.md",
   "./accept.heron",

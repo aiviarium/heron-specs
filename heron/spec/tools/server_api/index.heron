@@ -1,6 +1,3 @@
-// The server's API: `spec_server`, its types and its errors. An
-// implementation generates its handlers from this folder, and every client
-// reads the same description.
 import = ["std/http@1"]
 
 include = ["./types.heron", "./errors.heron"]

@@ -1,5 +1,3 @@
-// Specifications: the kinds a spec is written in, from std/spec, in its three
-// layers, with planning and how a spec tree is laid out.
 include = [
   "./intent.heron",
   "./context.heron.md",

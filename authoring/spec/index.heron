@@ -1,8 +1,3 @@
-// A guide to writing Heron specs and building from them, as a sealed
-// package. Importing it adds nothing to a tree: a spec adopts the guide by
-// invoking `authoring.rules` where the guide's rules go, binding them to its
-// own actors. Each section of the guide is a macro whose template is a file
-// of its own, as `kinds.macro.heron`.
 import = [
   "std/schema@1",
   "std/types@1",

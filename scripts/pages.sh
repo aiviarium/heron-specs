@@ -1,15 +1,7 @@
 #!/usr/bin/env bash
-# The combined site, published at https://aiviarium.helight.dev/: one folder
-# per project that has a docs tree, as /heron/, and a landing page at the root
-# that links them. .github/workflows/pages.yml runs it on GitHub.
+# Builds https://aiviarium.helight.dev/ into <out dir>, using the heron checkout at $HERON_DIR (default ../heron).
 #
 #   scripts/pages.sh <out dir>
-#
-# Heron's site is built by the implementation's own scripts/pages.sh, from a
-# checkout of aiviarium/heron at $HERON_DIR (default ../heron), with this
-# checkout as the spec: its versions under v/ come from heron's releases, as
-# they always have. Every other project's docs tree is built by that heron,
-# as the tree is now.
 set -euo pipefail
 [ $# -eq 1 ] || { echo "usage: scripts/pages.sh <out dir>" >&2; exit 2; }
 mkdir -p "$1"
@@ -44,8 +36,6 @@ for p in "${projects[@]}"; do
   echo "pages: /$p/"
 done
 
-# The landing page: a link to each project's site, titled with its site's
-# own title.
 title() { grep -o '<title>[^<]*</title>' "$out/$1/index.html" | head -1 | sed 's:</*title>::g'; }
 {
   cat <<'EOF'

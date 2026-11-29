@@ -1,6 +1,3 @@
-// The docs generator: the site it writes, the lenses it's read through, how
-// each page is laid out and rendered, the parts a tree extends, and the
-// design system, the writing and the reference screens its pages follow.
 include = [
   "./site.heron.md",
   "./page_layout.heron.md",

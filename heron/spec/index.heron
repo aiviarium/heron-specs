@@ -1,8 +1,3 @@
-// The Heron system's spec, as a sealed package: the language, the product,
-// the command line and the tools' behaviour. A tree that imports it refers
-// to its nodes and can't amend them. Every folder is mounted as the scope of
-// its name, as the repository's conventions say. The guide it's written by
-// is the authoring package's, adopted in its guide section.
 import = [
   "std/schema@1",
   "std/types@1",
@@ -23,10 +18,6 @@ heron: package(version = "0.6.0", sealed = true) {
     "./system.heron",
   ]
 
-  // A folder's scope is named after the folder, so a name that's an acronym
-  // gets its display name here, where the folder is included, and its icon.
-  // The folders that hold a capability of Heron are its features, declared
-  // here with the goals they serve.
   @display("CLI")
   @icon("terminal")
   cli: feature(cli.scriptable, actors.author) {}
@@ -37,8 +28,6 @@ heron: package(version = "0.6.0", sealed = true) {
   @icon("braces")
   language: feature(one_source, actors.author) {}
 
-  // The authoring guide, adopted where the guide's section is: its rules
-  // bind this package's own actors.
   guide {
     authoring.rules(author = actors.author, implementer = actors.implementer)
   }

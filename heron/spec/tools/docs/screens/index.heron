@@ -1,5 +1,3 @@
-// The reference screens: the api page, the op page, the type page and the
-// pages of the schema reference.
 include = [
   "./api_page.heron",
   "./op_page.heron",

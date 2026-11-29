@@ -1,4 +1,3 @@
-// The standard packages: one file per package, its surface and its rules.
 include = [
   "./core.heron",
   "./schema.heron",
