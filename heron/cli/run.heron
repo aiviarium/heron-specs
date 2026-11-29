@@ -11,6 +11,10 @@ run(
   /// each recorded with the role `undo`.
   @option
   undo_on_failure: Bool = false,
+  /// A [grant](#language.scripting.permissions.grant) for the run, such as `run:pnpm` or
+  /// `write:~/.cache/seed`; given more than once, or several comma-separated.
+  @option(value = "grant")
+  allow?: List(String),
   /// The [entry point](#language.core_format.files.entry_point): a file, or a folder's `index.heron`; also written `--entry=file`.
   @option(value = "file")
   entry: String = ".",

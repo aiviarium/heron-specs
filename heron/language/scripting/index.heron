@@ -3,7 +3,9 @@
 include = [
   "./code.heron",
   "./processes_and_files.heron.md",
+  "./requests.heron",
   "./tasks.heron",
+  "./permissions.heron",
   "./funcs_and_templates.heron",
 ]
 

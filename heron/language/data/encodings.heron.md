@@ -1,12 +1,14 @@
 # Encodings {#encodings}
 
-A value has one model and several encodings. JSON is what `std/json` reads and writes.
+A value has one model and several encodings. JSON is what `std/json` reads and writes, and
+CSV what `std/csv` does.
 Further wire formats are packages of their own, whose annotations add what the format
 needs without changing the types.
 
 | Package     | Annotations and rules                                                                                     |
 | ----------- | --------------------------------------------------------------------------------------------------------- |
 | `std/json`  | Field names and casing with `@key(name)` and `@keys(case)`, the discriminator field of a union, and 64-bit integers written as strings |
+| `std/csv`   | A header row naming the fields, and every cell a `String` |
 | `std/cbor`  | Semantic tags, such as 0 and 1 for time or 2 and 3 for bignums, and integer map keys                     |
 | `std/proto` | [Field numbers](#language.apis.grpc.field_number) `@field(3)`, `@reserved(4, 5)`, wire encodings `@field<sint>` and `@field<fixed>`, and an enum's zero value, as [gRPC and Connect](#language.apis.grpc.types) maps each type. `api` and `op` map to services and methods, and `Stream(T)` to streaming |
 | `std/xml`   | `@xml(attribute = true)`, element names, namespaces, and wrapped or unwrapped lists. Mixed content maps to prose bodies |
@@ -39,5 +41,19 @@ back as the type.
 
 <rule id="json_annotations" refs="system.interpreter">
 <must>apply the rest of `std/json`'s annotations when a value is written or read: a union's discriminator field, and 64-bit integers as strings</must>
+</rule>
+</section>
+
+<section id="csv">
+`csv.decode(Type, text)` reads rows of comma-separated values and `csv.encode(rows)` writes
+them, for rows kept as files or answered by a service.
+
+<rule id="csv_decode" refs="system.interpreter">
+<must>read the first row as the field names and each row after it as a map from them to its cells, each a `String`, or a record of the type given, and throw `std/csv`'s `DecodeError` with the parser's message where the text isn't CSV</must>
+<example>`csv.decode(List(Row), "name,size\nx,1\n")` is one `Row` with `name = "x"` and `size = "1"`</example>
+</rule>
+
+<rule id="csv_encode" refs="system.interpreter">
+<must>write a list of records or maps as a header row of every field any of them has, in sorted order, then a row for each, an absent field as an empty cell, quoting a cell as CSV does, and throw `std/csv`'s `EncodeError` for anything else</must>
 </rule>
 </section>

@@ -83,7 +83,13 @@ says how a value is made safe there.
 <section id="files">
 
 <rule id="file_paths" refs="system.interpreter">
-<must>join a relative path given to `read`, `write`, `run`'s `cwd` or `stdout` to the project's root, and `write` the directories a file needs</must>
+<must>join a relative path given to `read`, `write`, `list`, `run`'s `cwd` or `stdout` to the project's root, and `write` the directories a file needs</must>
+</rule>
+
+<rule id="list_files" refs="system.interpreter">
+<must>return from `list(dir, pattern?)` the files under the folder at any depth, as paths from it with `/`, sorted, and with a pattern only those whose last part matches it</must>
+<then>a symbolic link is listed as a file and not followed</then>
+<example>`list("data", pattern = "*.json")` is `["a.json", "sub/c.json"]` for `data/a.json`, `data/b.txt` and `data/sub/c.json`</example>
 </rule>
 
 <rule id="file_errors" refs="system.interpreter">
