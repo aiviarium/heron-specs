@@ -1,7 +1,7 @@
 import = [
   "std/schema@1",
   "std/doc@1",
-  "std/docs@1",
+  "std/site@1",
   "../spec/",
 ]
 
@@ -16,7 +16,7 @@ heron_docs: package(version = "0.6.0") {
   | The pages for people who use Heron, and the site that shows them beside the spec.
 }
 
-docs {
+site {
   subject = heron
   urls = "clean"
   depth = 3

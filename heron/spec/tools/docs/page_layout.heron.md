@@ -81,7 +81,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="lens_switcher" refs="system.docs_generator">
 <while>the site builds more than one [lens](#tools.docs.lenses.lens_kind)</while>
-<must>show in the top bar, right beside the version switch, a dropdown captioned as the view, its options the `title` of each lens in the order of the docs block's `lenses`, the current one selected, each a plain link that works without a script, drawn as the version switch's select once a script runs</must>
+<must>show in the top bar, right beside the version switch, a dropdown captioned as the view, its options the `title` of each lens in the order of the site block's `lenses`, the current one selected, each a plain link that works without a script, drawn as the version switch's select once a script runs</must>
 </rule>
 
 <rule id="no_switcher_alone" refs="system.docs_generator">

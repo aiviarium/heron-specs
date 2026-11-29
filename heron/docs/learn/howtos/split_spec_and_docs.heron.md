@@ -11,7 +11,7 @@ Keep each project's spec as a [sealed package](#heron.language.core_format.impor
 
 ```text
 shop/spec/index.heron    shop: package(…, sealed = true) { … }
-shop/docs/index.heron    the shop's guides, landing page and docs block
+shop/docs/index.heron    the shop's guides, landing page and site block
 ```
 
 The spec's checks, its [coverage](#heron.language.specifications.traceability.coverage) and its [agent export](#heron.tools.docs.agents.agent_export) see only the spec. The pages written
@@ -20,8 +20,8 @@ for readers stay out of it.
 
 <step id="import_the_spec">
 In `shop/docs/index.heron`, import the spec's folder and give it an
-[area](#heron.tools.docs.site.declared_area) of the site: `import = ["std/docs@1",
-"../spec/"]` and `docs { area(shop) }`. The spec's sections get pages in
+[area](#heron.tools.docs.site.declared_area) of the site: `import = ["std/site@1",
+"../spec/"]` and `site { area(shop) }`. The spec's sections get pages in
 that area, and the docs tree's links into the spec, as `[checkout](#shop.checkout)`, open
 them, as [imported areas](#heron.tools.docs.site.imported_area) say. An area can also name a part
 of the package, as `area(shop.checkout)`, and leave the rest of it out of the site.
@@ -29,7 +29,7 @@ of the package, as `area(shop.checkout)`, and leave the rest of it out of the si
 
 <step id="feed_the_site">
 Data that changes between builds, such as the versions and the releases, comes from a
-[docs loader](#heron.tools.docs.versions.docs_loader): a func of the docs tree that the [docs block](#heron.tools.docs.extending.docs_block)
+[docs loader](#heron.tools.docs.versions.docs_loader): a func of the docs tree that the [site block](#heron.tools.docs.extending.site_block)
 names as `versions = …` or `releases = …`. It reads a JSON file with `read` and
 `json.decode`, a branch with `run("git", …)` or a service with `request(…)`, so the project
 chooses where that data lives. `heron generate docs` runs it and keeps the result for
@@ -42,9 +42,9 @@ in CI.</tip>
 
 <step id="list_what_changed">
 To list what a release changed, compare two versions of the spec with
-[`docs.changes`](#heron.tools.docs.versions.changes_func). Check the earlier version out with
+[`site.changes`](#heron.tools.docs.versions.changes_func). Check the earlier version out with
 `run("git", …)` into a folder from `temp(…)`, then give the release
-`changes = docs.changes(old, to = "../spec/")`. The Releases page lists
+`changes = site.changes(old, to = "../spec/")`. The Releases page lists
 the rules, terms and sections that were added, changed and removed, from the spec itself.
 </step>
 

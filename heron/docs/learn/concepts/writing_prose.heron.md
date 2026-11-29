@@ -17,7 +17,7 @@ headings and elements alone is a `.heron.md` file, included like any other.
 <example id="prose_with_elements" @display="Prose with elements">
 ```heron.md
 ~~~heron
-import = ["std/doc@1", "std/docs@1"]
+import = ["std/doc@1", "std/site@1"]
 ~~~
 
 # Refunds {#refunds}

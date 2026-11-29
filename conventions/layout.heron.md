@@ -8,7 +8,7 @@ The repository holds the specs of more than one project, and the docs built from
 | `conventions/`       | These house rules, which ship with no package                              |
 
 <rule id="specs_and_docs_apart" refs="heron.actors.author">
-<must>keep in a spec package only what the system does, and put getting started, the how-tos, the concepts, the theme and the docs block in the project's docs tree, `<project>/docs/`, which imports the package from `../spec/`</must>
+<must>keep in a spec package only what the system does, and put getting started, the how-tos, the concepts, the theme and the site block in the project's docs tree, `<project>/docs/`, which imports the package from `../spec/`</must>
 <then>a spec's checks, coverage and agent export see only the spec, and the site shows the reader's pages beside it</then>
 </rule>
 
@@ -72,7 +72,7 @@ A file that holds one concern of its folder, as one section, one feature or one 
 </rule>
 
 <rule id="site_theme" refs="heron.actors.author">
-<must>set the docs block's `theme` to `./theme`, the [theme package](#heron.tools.docs.extending.theme_package) beside the docs tree's [entry point](#heron.language.core_format.files.entry_point) that holds Heron's lockup as its logo, in both of its versions</must>
+<must>set the site block's `theme` to `./theme`, the [theme package](#heron.tools.docs.extending.theme_package) beside the docs tree's [entry point](#heron.language.core_format.files.entry_point) that holds Heron's lockup as its logo, in both of its versions</must>
 <then>the spec's site is titled with the lockup, and a user's site keeps the generator's own mark</then>
 </rule>
 

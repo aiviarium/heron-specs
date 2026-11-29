@@ -49,7 +49,7 @@ its paragraphs included.
 
 <example id="marked_prose_example" @display="A marked prose run">
 ```heron
-import = ["std/doc@1", "std/docs@1"]
+import = ["std/doc@1", "std/site@1"]
 
 refunds: section {
   @lens(user)
@@ -60,7 +60,7 @@ refunds: section {
   | it once the provider confirms.
 }
 
-docs {
+site {
   lenses = [user, contributor, explore]
 }
 ```

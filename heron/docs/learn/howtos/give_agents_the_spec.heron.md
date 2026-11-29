@@ -22,18 +22,18 @@ part well gets a [context pack](#heron.tools.docs.agents.context_pack) instead: 
 
 <step id="choose_what_it_reads">
 To change what agents read, declare a lens named `agent` in your tree, written as
-Markdown, as `std/docs`'s is: its `hide` and `show` lists choose the kinds, and `budget`
+Markdown, as `std/site`'s is: its `hide` and `show` lists choose the kinds, and `budget`
 the size each file is split at.
 
 <example id="own_agent_lens" @display="An agent lens of your own">
 ```heron
-import = ["std/doc@1", "std/docs@1"]
+import = ["std/doc@1", "std/site@1"]
 
 agent: lens {
   title = "Agents"
   format = LensFormat.MARKDOWN
   marks = false
-  hide = [docs.authored, spec.example]
+  hide = [site.authored, spec.example]
   budget = 4000
   prefix = "agents"
 }

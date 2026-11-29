@@ -6,7 +6,7 @@ audiences: section {
   | disagree. The scenarios below illustrate the rules that serve each of its goals.
 
   opens_on_written_pages: scenario(tools.docs.lenses.navigation.one_home) {
-    given {{ a site whose [docs block](#tools.docs.extending.docs_block) lists `user`, `contributor` and `explore`, and a tree whose first section holds a guide and whose second holds two how-tos }}
+    given {{ a site whose [site block](#tools.docs.extending.site_block) lists `user`, `contributor` and `explore`, and a tree whose first section holds a guide and whose second holds two how-tos }}
     when {{ the reader opens the site's `index.html` }}
     then {{ the page is the `user` lens's home, with the guide as its primary link and a card for each section }}
     then {{ the navigation lists the two sections, the guide under the first and the how-tos under the second }}
@@ -89,7 +89,7 @@ audiences: section {
   }
 
   declared_lens_built: scenario(tools.docs.lenses.choosing.lenses_built) {
-    given {{ a tree that declares `support: lens { … prefix = "support" }` and lists it in its [docs block](#tools.docs.extending.docs_block) }}
+    given {{ a tree that declares `support: lens { … prefix = "support" }` and lists it in its [site block](#tools.docs.extending.site_block) }}
     when {{ the docs are generated }}
     then {{ the site has the lens's pages under `support/`, and the lens switcher lists its title }}
   }
@@ -97,7 +97,7 @@ audiences: section {
   override_used: scenario(tools.docs.lenses.declaring.overriding) {
     given {{ a tree that declares its own `user` lens with a different `show` }}
     when {{ the docs are generated }}
-    then {{ the site's root shows what the tree's `user` lens shows, and `std/docs`'s `user` lens is unused }}
+    then {{ the site's root shows what the tree's `user` lens shows, and `std/site`'s `user` lens is unused }}
   }
 
   everything_in_explore: scenario(tools.docs.standard_lenses.explore_lens.explore_shows_all) {

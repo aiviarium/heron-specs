@@ -1,13 +1,13 @@
 @display("Authored pages")
 authored_pages: section {
   | Most pages of a site are derived from the tree's structure. An [authored page](#language.markup.authored_pages.authored_page) is written
-  | for a reader instead: a guide, a how-to, a concept or a tutorial, as `std/docs` declares
+  | for a reader instead: a guide, a how-to, a concept or a tutorial, as `std/site` declares
   | them. It stays true to the spec it explains because its examples are checked, its facts
   | are inserted from the nodes that state them, and its links resolve. [A how-to](#language.markup.authored_pages.howto_example)
   | shows the forms.
 
   authored_page: term {{
-    A node of a kind in `std/docs`'s category `authored`: `guide`, `howto`, `concept` or
+    A node of a kind in `std/site`'s category `authored`: `guide`, `howto`, `concept` or
     `tutorial`. It holds prose, the blocks of `std/doc`, examples and, for a how-to or a
     tutorial, steps.
   }}
@@ -52,7 +52,7 @@ authored_pages: section {
     }
 
     steps_only_in_tasks: rule(system.checker) {
-      if {{ a `step` of `std/docs` stands anywhere but in a how-to or a tutorial }}
+      if {{ a `step` of `std/site` stands anywhere but in a how-to or a tutorial }}
       must {{ report that the parent doesn't accept it, as for any kind its parent doesn't accept }}
     }
 
@@ -131,7 +131,7 @@ authored_pages: section {
   @display("A how-to")
   howto_example: example {
     | ```heron
-    | import = ["std/doc@1", "std/docs@1"]
+    | import = ["std/doc@1", "std/site@1"]
     |
     | cli: section {
     |   check(@option verbose: Bool = false): command("acme check") {{ Checks the files of a folder. }}
