@@ -2,9 +2,9 @@
 
 A spec is a tree of [Heron files](#language.core_format.files.heron_file) like any
 other, so its layout is the core format's: an entry file includes the rest, and a
-folder included as `./name/` becomes a scope of that name. What a spec adds is where
-each kind goes, so that an implementer loads one subtree and the surface of what it
-targets, and nothing else until a link leads there. Heron's own spec follows this
+folder included as `./name/` becomes a scope of that name. A spec adds a place for
+each kind, so that an implementer loads one subtree and the surface of what it
+targets, and loads more only when a link leads there. Heron's own spec follows this
 layout.
 
 <term id="feature_subtree">

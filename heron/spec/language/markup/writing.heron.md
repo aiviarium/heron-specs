@@ -1,6 +1,6 @@
 # Writing {#writing}
 
-Prose is written in five places, and all five hold the same text: [`|` lines](#language.core_format.prose_layer.prose_lines),
+Prose is written in five places, and the same text works in all five: [`|` lines](#language.core_format.prose_layer.prose_lines),
 a [`{{ }}` body](#language.core_format.prose_layer.prose_body), a prose value after `=|` or `= {{`, [`///` doc lines](#language.core_format.prose_layer.doc_lines),
 and a whole [prose file](#language.core_format.prose_layer.prose_file). A string literal is a sixth where a field is typed
 `Prose`, with less read in it.
@@ -24,7 +24,7 @@ it. Its prefixes and the common indentation of a `{{ }}` body aren't part of it.
 </rule>
 
 <rule id="one_prose_syntax" refs="system.parser">
-<must>read [prose text](#language.markup.writing.prose_text) as one syntax, Heron-flavored Markdown: Markdown's forms and [kind elements](#language.markup.tags.component_tag) freely mixed, the same in `|` lines, a `{{ }}` body and a [prose file](#language.core_format.prose_layer.prose_file), and Markdown inside an element read as Markdown</must>
+<must>read [prose text](#language.markup.writing.prose_text) as one syntax, Heron-flavored Markdown, with Markdown's forms and [kind elements](#language.markup.tags.component_tag) freely mixed, the same in `|` lines, a `{{ }}` body and a [prose file](#language.core_format.prose_layer.prose_file), and Markdown inside an element read as Markdown</must>
 <then>a [prose file](#language.core_format.prose_layer.prose_file) of elements alone is a [prose_file] like any other, and `<em>text</em>` and `*text*` build the one `std/doc` node</then>
 </rule>
 
@@ -40,5 +40,5 @@ it. Its prefixes and the common indentation of a `{{ }}` body aren't part of it.
 
 <rule id="doc_lines_end" refs="system.parser">
 <must>end a run of `///` lines at the first line that doesn't start with `///` after its indentation, an empty line included</must>
-<then>a `///` comment separated from a member by a blank line documents nothing</then>
+<then>a `///` comment separated from a member by a blank line doesn't document anything</then>
 </rule>

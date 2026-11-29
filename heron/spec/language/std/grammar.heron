@@ -1,8 +1,8 @@
 @display("std/grammar")
 grammar: feature {
-  | A language's grammar as a surface of the contract [layer](#heron.language.specifications.layers.layer): its productions and tokens, in a notation whose operators are `|`, `?`, `*`, `+` and grouping. A spec that describes a language imports it; the core kinds of a spec don't need it.
+  | A language's grammar as a surface of the contract [layer](#heron.language.specifications.layers.layer): its productions and tokens, in a notation whose operators are `|`, `?`, `*`, `+` and grouping. A spec that describes a language imports it. The core kinds of a spec don't need it.
   | Its kinds, [`grammar`](#grammar.grammar), `production` and `token`, are in the [schema reference](#tools.docs.reference.schema_reference), each
-  | with what it holds and where it goes.
+  | with what it contains and where it goes.
 
   grammar_kind: term {{
     `name: grammar(notation = …, source = "…") { … }`, a language's syntax as productions

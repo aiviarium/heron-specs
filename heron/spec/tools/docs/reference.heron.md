@@ -17,7 +17,7 @@ a page for each kind and a page for each annotation.
 <term id="containment_tree" aliases={["containment tree"]}>
 What goes inside what, worked out from the kinds' `accept`: at its top what stands at a file's
 top, the categories that the nodes at the top of the tree's files join and some kind accepts, or
-where there's no such node each category one of its own kinds accepts, then the kinds no kind holds; and below each kind the kinds it accepts, those of a category under the
+where there's no such node each category one of its own kinds accepts, then the kinds that aren't accepted by any kind; and below each kind the kinds it accepts, those of a category under the
 category's name.
 </term>
 

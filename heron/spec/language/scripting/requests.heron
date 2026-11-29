@@ -1,5 +1,5 @@
 requests: section {
-  | Code sends HTTP requests with `std/http`'s `request`, through the run's capabilities, so a
+  | Code sends HTTP requests with `std/http`'s `request`, through the run's capabilities. A
   | run records what it asked for and a test can answer it. A request reaches only the hosts
   | the person running it [allowed](#language.scripting.permissions.grant).
 

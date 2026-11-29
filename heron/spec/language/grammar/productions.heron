@@ -3,14 +3,14 @@ productions: section {
   | text a file is made of, in the notation of the design. The tree productions, under
   | [structure](#language.grammar.structure.tree), [code](#language.grammar.code.tree),
   | [strings](#language.grammar.strings.tree) and [prose](#language.grammar.prose.tree), say
-  | which nodes the parser builds from it and what each holds; with the
+  | which nodes the parser builds from it and what each contains; with the
   | [tokens](#language.grammar.lexical.tokens) they are [the parser](#system.parser)'s
   | `ungrammar` file, from which its node kinds and typed views are generated.
   |
   | Their notation is the one the `ungrammar` format uses: `Name = A | B` is a sum whose alternatives are node
   | kinds, `Name = a b c` a node with those children in order, `label:Kind` names a child
   | that occurs twice, and `?` and `*` mark an optional and a repeated child. A tree
-  | production lists what a node can hold, not the order of the text: the rules beside
+  | production lists what a node can contain, not the order of the text: the rules beside
   | each production say how the text is read.
 
   ungram_is_the_spec: rule(system.parser) {

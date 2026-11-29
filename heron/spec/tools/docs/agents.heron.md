@@ -7,8 +7,8 @@ in Markdown, so what it shows is decided by the same lists and marks as the site
 pages, and a package changes it by declaring a lens of that name.
 
 Agents read a spec as files: a short index first, then only the file a task needs, each
-small enough to read whole and plain enough to quote. So the export holds no page chrome,
-no diagram and no script, gives every requirement its full id where a search finds it, and
+small enough to read whole and plain enough to quote. So the export leaves out page chrome,
+diagrams and scripts, gives every requirement its full id where a search finds it, and
 says the same thing in the same place in every file.
 
 <term id="agent_export" aliases={["agent export"]}>
@@ -68,8 +68,8 @@ in full and the surface of what it links, for a task that needs that part alone.
 
 <rule id="budget_split" refs="system.docs_generator">
 <while>an [area file](#tools.docs.agents.area_file) would hold more [approximate tokens](#tools.docs.agents.approximate_tokens) than the lens's [size budget](#tools.docs.agents.size_budget)</while>
-<must>give each section and [folder scope](#language.core_format.mounts.folder_scope) it holds a file of its own; and where it's still over the budget and holds no section, split it into parts at the boundaries between its nodes, in order, each within the budget, the first named by the id and the others by the id, a dot and the part's number from 2, as `language.apis.grpc.2.md`</must>
-<then>only a file of one node larger than the budget is over it, and the same tree always splits the same way</then>
+<must>give each section and [folder scope](#language.core_format.mounts.folder_scope) it contains a file of its own; and where it's still over the budget and has no section, split it into parts at the boundaries between its nodes, in order, each within the budget, the first named by the id and the others by the id, a dot and the part's number from 2, as `language.apis.grpc.2.md`</must>
+<then>only a file of one node larger than the budget is over it, and a tree splits the same way every time</then>
 </rule>
 
 <rule id="deterministic_export" refs="system.docs_generator">
@@ -90,7 +90,7 @@ in full and the surface of what it links, for a task that needs that part alone.
 ## Index {#index}
 
 <rule id="index_contents" refs="system.docs_generator">
-<must>write in the [agent index](#tools.docs.agents.agent_index), in this order: the site's title; what the product is, from its intent: the prose of the tree's top and each of its goals and of what it leaves out, one line each; how to read the files: the order of the [layers](#language.specifications.layers.layer) in a file, the form of a heading and its [stable id](#tools.docs.agents.stable_id), the strengths, the links and the mark on [derived lists](#language.specifications.layers.derived_list); and the map of the top areas alone, the [area files](#tools.docs.agents.area_file) with no other [area file](#tools.docs.agents.area_file) above them, each as a link to its path with its title, the first sentence of its node's prose as plain text, cut at a word to 100 characters, and its size in [approximate tokens](#tools.docs.agents.approximate_tokens), in the order of the tree; and last a part `Features` that groups the tree by [feature](#language.specifications.context.feature_kind): each feature, nested as they nest, as a link to the file that holds it with its title and the number of its requirements, those it holds and those that reference it</must>
+<must>write in the [agent index](#tools.docs.agents.agent_index), in this order: the site's title; what the product is, from its intent: the prose of the tree's top and each of its goals and of what it leaves out, one line each; how to read the files: the order of the [layers](#language.specifications.layers.layer) in a file, the form of a heading and its [stable id](#tools.docs.agents.stable_id), the strengths, the links and the mark on [derived lists](#language.specifications.layers.derived_list); and the map of the top areas alone, the [area files](#tools.docs.agents.area_file) with no other [area file](#tools.docs.agents.area_file) above them, each as a link to its path with its title, the first sentence of its node's prose as plain text, cut at a word to 100 characters, and its size in [approximate tokens](#tools.docs.agents.approximate_tokens), in the order of the tree; and last a part `Features` that groups the tree by [feature](#language.specifications.context.feature_kind): each feature, nested as they nest, as a link to the file it is in with its title and the number of its requirements, those it contains and those that reference it</must>
 <then>the index grows with the number of top areas and features, not with the number of files, and an agent goes down from it one area or one feature at a time</then>
 </rule>
 
@@ -110,7 +110,7 @@ An [area file](#tools.docs.agents.area_file) reads from why to what to exactly h
 goals and actors, then what the product guarantees, then the exact surface.
 
 <rule id="file_order" refs="system.docs_generator">
-<must>write an [area file](#tools.docs.agents.area_file) as its node's title and id as its heading; a line linking the [agent index](#tools.docs.agents.agent_index) and, for a part, the parts before and after it; its node's prose; a part `Sections` with each section it holds, its heading, its id and its prose, or a link where it has a file of its own; then the parts `Intent`, `Specification` and `Contract`, each with the file's nodes of that [layer](#language.specifications.layers.layer) in the order the tree writes them; then `Notes`, with its nodes of no [layer](#language.specifications.layers.layer); and last `Terms used here`</must>
+<must>write an [area file](#tools.docs.agents.area_file) as its node's title and id as its heading; a line linking the [agent index](#tools.docs.agents.agent_index) and, for a part, the parts before and after it; its node's prose; a part `Sections` with each section in it, its heading, its id and its prose, or a link where it has a file of its own; then the parts `Intent`, `Specification` and `Contract`, each with the file's nodes of that [layer](#language.specifications.layers.layer) in the order the tree writes them; then `Notes`, with its nodes of no [layer](#language.specifications.layers.layer); and last `Terms used here`</must>
 <then>whatever file an agent opens, the reasons come first and the exact bytes last</then>
 </rule>
 
@@ -125,7 +125,7 @@ goals and actors, then what the product guarantees, then the exact surface.
 </rule>
 
 <rule id="contract_signatures" refs="system.docs_generator">
-<must>write an op as its signature, its name with each parameter's name, type, place and whether it's optional, and its result; then each of its bindings, its HTTP method and path, its gRPC method, its JSON-RPC method and its [Sparrow method](#language.apis.sparrow.sparrow_method) with its id, shape, input, output and flags; then each error it answers with the effective code of each binding, its HTTP status, [gRPC code](#language.apis.grpc.status_codes.grpc_code), JSON-RPC code, [Sparrow code](#language.apis.sparrow.status_codes.sparrow_code) or sigil, each marked derived or explicit; write an api with its bindings, its [Sparrow service](#language.apis.sparrow.sparrow_service) and facet with their ids and the facet hash among them; write an error the same way, with its id, status, severity, the error it extends, its title and its members, the inherited ones included; and write a command as its usage line, its arguments, its options with their defaults, and its exits with their statuses</must>
+<must>write an op as its signature, its name with each parameter's name, type, place and whether it's optional, and its result; then each of its bindings, its HTTP method and path, its gRPC method, its JSON-RPC method and its [Sparrow method](#language.apis.sparrow.sparrow_method) with its id, shape, input, output and flags; then each error of the op with the effective code of each binding, its HTTP status, [gRPC code](#language.apis.grpc.status_codes.grpc_code), JSON-RPC code, [Sparrow code](#language.apis.sparrow.status_codes.sparrow_code) or sigil, each marked derived or explicit; write an api with its bindings, its [Sparrow service](#language.apis.sparrow.sparrow_service) and facet with their ids and the facet hash among them; write an error the same way, with its id, status, severity, the error it extends, its title and its members, the inherited ones included; and write a command as its usage line, its arguments, its options with their defaults, and its exits with their statuses</must>
 <then>an agent reads the whole boundary of an op or a command from one place</then>
 </rule>
 

@@ -27,7 +27,7 @@ version: command("heron version", cli.version.prints_versions, cli.version.versi
   unknown_build: rule(system.command_line) {
     while {{ the binary doesn't know the commit or the time it was built from }}
     must {{ print `unknown` in its place }}
-    then {{ the lines and their order are the same for every build, so a script reads them by their first word }}
+    then {{ the lines and their order are the same for every build. A script reads them by their first word }}
   }
 
   version_option: rule(system.command_line) {

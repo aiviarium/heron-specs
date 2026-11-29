@@ -1,5 +1,5 @@
 prose: feature(tools.tools_agree, actors.author) {
-  | What [the prose linter](#system.prose_linter) reports over the [prose view](#language.markup.prose_view): Vale for style and
+  | What [the prose linter](#system.prose_linter) reports over the [prose view](#language.markup.prose_view), which is Vale for style and
   | spelling, and the spec-aware lints of `std/lint`, which [the quality checks](#language.specifications.quality_checks) specify.
   | Both report through `heron lint`, CI and the [language server](#system.language_server) alike.
 
@@ -37,7 +37,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     builtin_styles: rule(system.prose_linter) {
-      must {{ offer the styles `Heron` and `AITells` beside those under the `StylesPath`, a style of the project's own of the same name in their place: `Heron` with plain-word substitutions, words that praise instead of inform, and a selection of the Google developer style's rules; `AITells` a fork of the `ai-tells` Vale package, which flags the habits of generated prose }}
+      must {{ offer the styles `Heron` and `AITells` beside those under the `StylesPath`, a style of the project's own of the same name in their place: `Heron` with plain-word substitutions, words that praise instead of inform, and a selection of the Google developer style's rules; `AITells` a fork of the `ai-tells` Vale package, which flags the habits of generated prose, less what reports the words a spec in Heron needs, as `lens`, `surface`, `implements` and a path that names a node }}
       then {{ a .vale.ini adopts them by naming them in `BasedOnStyles`, with nothing to install or sync, and turns off a rule that reports wrongly on its prose as it turns off any Vale rule }}
       example {{ `BasedOnStyles = Vale, Heron, AITells` with `AITells.SemicolonUsage = NO` }}
     }
@@ -49,7 +49,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     vale_call: rule(system.prose_linter) {
-      must {{ send each file's document to `vale --output=JSON --ext=.html --no-exit --config=<config>` on standard input, from the configuration's folder, `<config>` the .vale.ini with its `StylesPath` naming a folder that holds the built-in styles and, over them, the project's own, one call per file, at most four at once, each stopped after 30 s }}
+      must {{ send each file's document to `vale --output=JSON --ext=.html --no-exit --config=<config>` on standard input, from the configuration's folder, `<config>` the .vale.ini with its `StylesPath` naming a folder with the built-in styles and, over them, the project's own, one call per file, at most four at once, each stopped after 30 s }}
     }
 
     vale_failure: rule(system.prose_linter) {
@@ -60,7 +60,7 @@ prose: feature(tools.tools_agree, actors.author) {
     alert_mapping: rule(system.prose_linter) {
       must {{ map each alert's line and 1-based inclusive rune [columns](#heron.language.grammar.lexical.column) to byte offsets of the document, then through the document's regions and their [source maps](#language.markup.prose_view.source_map) to the source, as an alert }}
       while {{ the alert lies within one region, outside every mask, at or above `min_level` }}
-      then {{ an alert lands on the right words, never inside code, links, inserts or tags }}
+      then {{ an alert is placed on the right words, never inside code, links, inserts or tags }}
     }
 
     alert_fixes: rule(system.prose_linter) {
@@ -84,7 +84,7 @@ prose: feature(tools.tools_agree, actors.author) {
     }
 
     vocabulary_edit_otherwise: rule(system.prose_linter) {
-      if {{ the file isn't a .vale.ini, it names no such vocabulary or has no `StylesPath`, or the word isn't one word }}
+      if {{ the file isn't a .vale.ini, it doesn't name such a vocabulary or has no `StylesPath`, or the word isn't one word }}
       must {{ fail the command with an error saying which }}
     }
 

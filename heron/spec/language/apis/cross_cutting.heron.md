@@ -2,8 +2,8 @@
 
 What holds for many ops at once, such as who may call them, how often, how their
 results are paged and whether a retry is safe, is written as an annotation on the ops
-or on their api. The standard packages declare none of these: a package declares the
-ones its system needs, as ordinary annotations, and the tools carry them as they're
+or on their api. The standard packages declare none of these. A package declares the
+ones its system needs, as ordinary annotations, and the tools pass them on as they're
 written.
 
 | Concern       | Written as, in a package of the system's own                       |

@@ -19,13 +19,13 @@ Set `HERON_VERSION` to install another release, as `HERON_VERSION=0.6.0+build1`,
 <step id="check_it">
 Run ${cli.version.name}. It prints the release, the version of the Heron spec the release
 implements, and the commit it was built from. A tree that imports packages from Git also
-needs `git` on your `PATH`, and nothing else.
+needs `git` on your `PATH`, and no other tool.
 </step>
 
 <step id="pin_it">
 Before 1.0, a release can change the language and the standard packages in ways that make
 a tree that checked before fail. In a project's CI, install the release the project was
-written for, so its checks change only when you move it:
+written for. Its checks then change only when you move it:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/aiviarium/heron/main/scripts/install.sh | HERON_VERSION=0.6.0+build1 sh

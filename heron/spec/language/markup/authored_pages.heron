@@ -2,7 +2,7 @@
 authored_pages: section {
   | Most pages of a site are derived from the tree's structure. An [authored page](#language.markup.authored_pages.authored_page) is written
   | for a reader instead: a guide, a how-to, a concept or a tutorial, as `std/site` declares
-  | them. It stays true to the spec it explains because its examples are checked, its facts
+  | them. It matches the spec it explains because its examples are checked, its facts
   | are inserted from the nodes that state them, and its links resolve. [A how-to](#language.markup.authored_pages.howto_example)
   | shows the forms.
 

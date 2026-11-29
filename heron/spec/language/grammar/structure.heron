@@ -1,6 +1,6 @@
 structure: section {
   | Structure is what a file's root and every `{ … }` body hold: members, one to a line.
-  | A member says what it is by its shape, read left to right, so the parser never needs
+  | A member says what it is by its form, read left to right. The parser never needs
   | the kind a member is written in.
 
   modes: section {
@@ -20,7 +20,7 @@ structure: section {
     | | `{`, in a [tag attribute](#language.markup.tags.tag_attribute)    | an expression                        | the matching `}`                  |
 
     syntax_mode: term {{
-      How the parser reads the characters of a construct: as structure, code, prose,
+      The way the parser reads the characters of a construct, as structure, code, prose,
       string text or raw text. Each construct's opener sets the mode of its inside.
     }}
 
@@ -46,7 +46,7 @@ structure: section {
 
   member_shapes: section {
     | The parser reads a member's leading forms first, then its path, then what follows the
-    | path. The first shape that fits is the member's.
+    | path. The first form that fits is the member's.
     |
     | | Written                                 | Member       |
     | | --------------------------------------- | ------------ |
@@ -147,7 +147,7 @@ structure: section {
   tree: grammar(notation = "ungrammar", source = "grammar/heron.ungram") {
     start = language.grammar.structure.tree.File
 
-    /// A file of structure: its implicit root's members.
+    /// A file of structure, being its implicit root's members.
     File: production {{ Member* }}
     /// One member of a body.
     Member: production(language.grammar.structure.lines.newlines_end_members) {{
@@ -160,11 +160,11 @@ structure: section {
     Value: production(language.grammar.structure.member_shapes.declaration_shape) {{ Doc? Annotation* Path Flags? Params? Question? Colon Type Eq Expr }}
     /// Amends a node that exists.
     Enter: production(language.grammar.structure.member_shapes.enter_shape) {{ Doc? Annotation* Path Body }}
-    /// A node of the path's kind holding only text, or an entered node's text.
+    /// A node of the path's kind with only text, or an entered node's text.
     TextNode: production(language.grammar.structure.member_shapes.enter_shape) {{ Doc? Annotation* Path ProseBlock }}
     /// Amends a path, creating it if it's missing; with no path, a group.
     Scope: production(language.grammar.structure.member_shapes.enter_shape) {{ Doc? Annotation* Path? Dot StructBody }}
-    /// A call: of a kind, a macro or a func.
+    /// A call of a kind, a macro or a func.
     Invoke: production(language.grammar.structure.member_shapes.invoke_shape) {{ Doc? Annotation* Path Flags? Args? Body? Eq? Expr? }}
     /// Sets a field that exists.
     Set: production(language.grammar.structure.member_shapes.enter_shape, language.grammar.structure.modes.prose_after_eq) {{ Doc? Annotation* Path Eq Expr }}

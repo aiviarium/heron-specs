@@ -3,8 +3,8 @@ contract: section {
   | The contract [layer](#heron.language.specifications.layers.layer) says exactly what a consumer can observe and rely on: the entries of the
   | product's [surfaces](#heron.tools.docs.design_system.surfaces), the errors they report, the types they exchange and examples of each.
   | It's still a requirement, never a design: it pins what a consumer relies on and nothing
-  | inside. Every entry names the rules and use case steps it exists for in its constructor. An
-  | error is a result: its prose links the rule that says when
+  | inside. The entry names the rules and use case steps it exists for in its constructor. An
+  | error is a result, and its prose links the rule that says when
   | it's reported, and it never names who reports it. The raiser names the error instead: an op's
   | or a command's `@throws`, a command holding it, or the subject of the rule it links.
   |
@@ -23,7 +23,7 @@ contract: section {
   | | `screen(route)`                                        | regions, nested as the layout nests                            |
 
   surface_entry: term {{
-    One entry of a surface, the same shape on every surface: a stable name, typed inputs,
+    One entry of a surface, the same parts on every surface: a stable name, typed inputs,
     outcomes keyed by result, of which errors are some, named examples, a `deprecated` flag
     and its links. An `op`, a `command`, a `screen`'s region and a grammar's production are
     entries.
@@ -34,7 +34,7 @@ contract: section {
     the product reports, an [error type](#language.data.types.error_type) of `std/types`, with one identity wherever it's
     reported: its id, the node's name when `id` is left out. Its status, the first argument,
     is its one required [projection](#language.specifications.contract.error_projection). Its `title` is the message, with a
-    `{name}` for each value it carries filled in where it happens, each a member of the error
+    `{name}` for each value it includes filled in where it happens, each a member of the error
     typed as a record's is, as `payment: String`. Its severity flag of the group
     `"severity"`, `<warning>`, `<info>` or `<hint>`, says how serious it is as a diagnostic,
     an error without one. Its prose links the rule that says when it's reported, as
@@ -64,7 +64,7 @@ contract: section {
     `name(params): command("heron check") { … }`, an entry of a command line, declared as an
     op is. Each parameter is an input: a positional argument in the order written, or, marked
     `@option(short, env, value)`, a named option, `--dry-run` for `dry_run`; `?` or a default
-    makes it optional and `<variadic>` repeats it. Its body holds the errors it exits with, or
+    makes it optional and `<variadic>` repeats it. Its body lists the errors it exits with, or
     `@throws` names them, its examples and its subcommands, and its usage line is derived from
     its parameters.
   }}
@@ -81,7 +81,7 @@ contract: section {
   placeholders_declared: rule(system.checker) {
     if {{ an error's `title` or `related` holds a `{name}` that no member of the error declares, its own or inherited, or a member it declares appears in neither }}
     must {{ report it as an error at the [placeholder](#heron.language.core_format.expressions.placeholder), or as a warning at the member }}
-    then {{ every value a message carries is also given as data, so nobody parses the message }}
+    then {{ every value a message contains is also given as data, so nobody parses the message }}
   }
 
   error_title_required: rule(system.checker) {
@@ -95,7 +95,7 @@ contract: section {
   }
 
   one_identity: rule(system.checker) {
-    must {{ give each error one identity, its id, for every surface that reports it, and report it on each surface through its [projection](#language.specifications.contract.error_projection) there }}
+    must {{ give each error one identity, its id, shared wherever it's reported, and report it on each surface through its [projection](#language.specifications.contract.error_projection) there }}
     then {{ a diagnostic, an API error and an exit status of the same problem are one error }}
   }
 
@@ -132,7 +132,7 @@ contract: section {
 
   codes: section {
     | An error's status is its HTTP status, and the code it's reported with on every other
-    | surface is derived from it by the rules below, so an error states one code and every
+    | surface is derived from it by the rules below. An error states one code and every
     | binding agrees. Where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit, an override annotation of the surface
     | sets one: `@proto.status` for gRPC and Connect, `@sparrow.status` for Sparrow,
     | `@jsonrpc.code` for JSON-RPC and `@exit` for a command line.
@@ -187,7 +187,7 @@ contract: section {
     jsonrpc_derived: rule {
       must {{ report an error over JSON-RPC with the code the [table](#heron.language.markup.components.table) gives its status, unless its `@jsonrpc.code` sets one }}
       example {{ `error(404)` is -32004, `error(429)` is -32029 and `error(500)` is -32603 }}
-      then {{ a client error lands in the server range, -32000 to -32099, which JSON-RPC leaves to the server }}
+      then {{ a client error maps into the server range, -32000 to -32099, which JSON-RPC leaves to the server }}
     }
 
     | | Status        | Exit status |
@@ -207,7 +207,7 @@ contract: section {
     }
 
     effective_codes_shown: rule(system.docs_generator) {
-      must {{ show an error's status with its text, and its effective code on each surface that reports it, as a fact marked derived or explicit }}
+      must {{ show an error's status with its text, and its effective code wherever it's reported, as a fact marked derived or explicit }}
       example {{ an error with the status 404 thrown by an op bound to gRPC shows "gRPC `NOT_FOUND`, derived" }}
     }
   }

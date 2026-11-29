@@ -1,7 +1,7 @@
 # Components {#components}
 
 The components prose places are `std/doc`'s kinds. Block components stand on lines of
-their own, or as children in structure; inline ones sit inside a sentence. Which is
+their own, or as children in structure. Inline ones sit inside a sentence. Which is
 which is the kind's `in` category, `block` or `inline`.
 
 | Component                          | Placement     | Use                                                      |

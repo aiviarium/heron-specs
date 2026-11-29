@@ -51,7 +51,7 @@ layers: section {
     if {{ a node's [layer reference](#language.specifications.layers.layer_reference) names a node in a lower [layer](#language.specifications.layers.layer) than its own }}
     must {{ report the reference as an error at it }}
     then {{ a contract entry may name a rule or a goal, and a rule a goal, while no goal names a rule and no rule names an error or an op }}
-    rationale {{ A higher [layer](#language.specifications.layers.layer) stays true while the [layers](#language.specifications.layers.layer) below it change, so it never depends on them. }}
+    rationale {{ A higher [layer](#language.specifications.layers.layer) remains true when the [layers](#language.specifications.layers.layer) below it change, so it never depends on them. }}
   }
 
   same_layer_free: rule(system.checker) {
@@ -96,14 +96,14 @@ layers: section {
     | constructor names the interfaces it implements. The gap checks and [coverage](#heron.language.specifications.traceability.coverage) count both.
     | `@see` writes the rare [soft reference](#language.specifications.layers.references.soft_reference), for documentation: the docs show it as "See also"
     | and [coverage](#heron.language.specifications.traceability.coverage) ignores it. Prose links come first; `@see` is for a reference the prose
-    | can't carry.
+    | can't express.
     |
     | A [term](#heron.language.specifications.context.term_kind) is vocabulary: a node
     | mentions it in its prose and never references it, and a mention counts for the
     | glossary, the term's "used in" and the unlinked-term lint, never for the reference
-    | graph. A rule is a leaf: it states one fact about its subject, the goals and qualities
+    | graph. A rule is a leaf. It states one fact about its subject, the goals and qualities
     | it serves, its [motivation](#language.specifications.intent.motivation), and the assumptions it relies on, and never references another rule, in its
-    | signature or its prose. An error takes no reference, only the error it extends as its parent: it's a result, so
+    | signature or its prose. An error takes no reference, only the error it extends as its parent: it's a result and
     | its prose links the rule that says when it's reported, and it never names who reports
     | it. The annotations are core, with no import.
     |
@@ -122,7 +122,7 @@ layers: section {
     | | `@see(…)` on any node                         | any node but a term                                                    | what it's about                                  |
 
     hard_reference: term {{
-      A reference [coverage](#heron.language.specifications.traceability.coverage) and the gap checks count: a positional argument a kind's variadic
+      A reference [coverage](#heron.language.specifications.traceability.coverage) and the gap checks count, being a positional argument a kind's variadic
       reference parameter takes, written after its main positional parameters, or an argument
       of `@touch`, which means the same.
     }}
@@ -233,7 +233,7 @@ layers: section {
       kind: String
       to: String
       from: String
-      | A goal linking a rule, or a rule linking an op or an error. The fix is a reference on the lower node: a reference in its constructor or `@touch`, or a link to the rule in the error's prose.
+      | A goal linking a rule, or a rule linking an op or an error. The fix is a reference on the lower node, in its constructor or `@touch`, or else a link to the rule in the error's prose.
       | Reported as [layers.references_point_up] says.
     }
 

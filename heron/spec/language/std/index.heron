@@ -28,7 +28,7 @@ include = [
 | built into `heron`, as the [prelude](#language.core_format.imports.packages.prelude) says.
 | The core is `std/core` with `std/spec`; every other package, `std/impl`, `std/grammar` and
 | `std/http` among them, is optional and imported by the trees that need it. Standard packages
-| import no package in a cycle, besides the ones
+| don't import a package in a cycle, besides the ones
 | [import cycles](#language.core_format.imports.packages.import_cycle) allow among the core and
 | the packages it's written with.
 
@@ -54,9 +54,9 @@ std_surface_reviewed: rule(actors.implementer) {
 
 newer_copy_wins: rule(system.checker) {
   when {{ a copy of a standard package with the same major version and a newer minor version is installed than the one built into the binary }}
-  must {{ use the installed copy, keeping the embedded one as the fallback }}
+  must {{ use the installed copy, with the embedded one as the fallback }}
 }
 
 batteries: goal(measure = "A tree checks with no package installed.") {{
-  Every tree has the standard kinds it needs without installing anything.
+  A tree has the standard kinds it needs without installing anything.
 }}

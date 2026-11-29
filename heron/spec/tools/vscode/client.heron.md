@@ -12,5 +12,5 @@
 </rule>
 
 <rule id="restart_command" refs="system.editor_extension">
-<must>stop the language client and start it again on Heron: Restart Language Server, reading `heron.path` afresh, and do the same when `heron.path` changes</must>
+<must>stop the language client and start it again on `Heron: Restart Language Server`, reading `heron.path` afresh, and do the same when `heron.path` changes</must>
 </rule>

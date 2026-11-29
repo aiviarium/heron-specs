@@ -1,8 +1,8 @@
 @display("Bindings and amends")
 amends: section {
   | `=` sets what exists. `metadata.title = "Hello"` sets one field and keeps the others,
-  | while `metadata = { … }` replaces the whole value. Across files, a later amend wins, in
-  | reading order.
+  | while `metadata = { … }` replaces the whole value. Across files, the later amend takes
+  | effect, in reading order.
 
   open_node: term {{
     A node whose fields aren't fixed by a type: a file's [implicit root](#language.core_format.files.implicit_root), a map, an untyped
@@ -12,12 +12,12 @@ amends: section {
 
   set_declared_fields: rule(system.checker) {
     if {{ `=` or an entered body in a typed node names a field its type doesn't declare }}
-    must {{ report no field with the closest field }}
+    must {{ report `no field` with the closest field }}
     while {{ the node is closed }}
   }
 
   set_one_field: rule(system.checker) {
-    must {{ set only the field a path names, keeping the node's other fields, and replace the whole value when the path names the node itself }}
+    must {{ set only the field a path names, and keep the node's other fields, and replace the whole value when the path names the node itself }}
     example {{ `ci.retries.staging = 0` after `ci.{ retries = { main = 0 } }`: both keys are set }}
   }
 
@@ -34,7 +34,7 @@ amends: section {
 
   reading_order: rule(system.checker) {
     must {{ apply settings top to bottom and left to right within a file, and a file on top of the files it includes, in include order }}
-    then {{ an amend in a file wins over the same path set in a file it includes }}
+    then {{ an amend in a file overrides the same path set in a file it includes }}
   }
 
   errors: section {

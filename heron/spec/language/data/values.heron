@@ -1,5 +1,5 @@
 values: section {
-  | Every value has a type, from its literal or from what's expected where it's written.
+  | A value has a type, from its literal or from what's expected where it's written.
   | The [core format](#language.core_format.values) says which literal reads as which type;
   | this section names the types and what [absence](#language.data.values.absence) means.
   |
@@ -31,7 +31,7 @@ values: section {
   }}
 
   any_and_object: term {{
-    `Any` holds any value, and `Object` is an untyped map.
+    `Any` accepts any value, and `Object` is an untyped map.
   }}
 
   record_value: term {{

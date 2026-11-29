@@ -1,5 +1,5 @@
 fmt(
-  /// Changes nothing, and prints the path of every file that isn't formatted, relative to
+  /// Doesn't change any file, and prints the path of every file that isn't formatted, relative to
   /// the working folder, one per line.
   @option
   check: Bool = false,

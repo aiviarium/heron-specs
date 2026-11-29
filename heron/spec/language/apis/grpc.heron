@@ -1,8 +1,8 @@
 @display("gRPC and Connect")
 grpc: feature {
   | `@proto("acme.parcels.v1")` of `std/proto` on an api binds each of its ops to a method
-  | of one gRPC service, and every type the methods reach to a protobuf message. The
-  | projection is fixed by the rules below, so the docs, `heron generate proto` and a
+  | of one gRPC service, and every type the methods use, directly or through other types, to a protobuf message. The
+  | projection is fixed by the rules below. The docs, `heron generate proto` and a
   | transport agree on every name and number without a second description. The service is
   | served over gRPC by default, and over gRPC-Web and Connect where `protocols` says so.
 
@@ -26,7 +26,7 @@ grpc: feature {
   }}
 
   response_message: term {{
-    The message a method answers with, `<Method>Response`, with one field that holds the
+    The message a method returns, `<Method>Response`, with one field for the
     op's [result](#language.apis.responses.result_type), or none for an op that returns
     nothing.
   }}
@@ -51,7 +51,7 @@ grpc: feature {
 
   service: section {
     proto_ops: rule(system.checker) {
-      must {{ bind every op of an api that carries `@proto` with a `package` to a method of its [service](#language.apis.grpc.proto_service), and report proto outside a service at an op's `@proto` when its api carries none }}
+      must {{ bind every op of an api that has `@proto` with a `package` to a method of its [service](#language.apis.grpc.proto_service), and report proto outside a service at an op's `@proto` when its api has none }}
     }
 
     proto_arguments: rule(system.checker) {
@@ -82,8 +82,8 @@ grpc: feature {
 
   messages: section {
     request_fields: rule {
-      must {{ make the [request message](#language.apis.grpc.request_message) from the op's parameters in the order written, leaving out those that travel as [metadata](#language.apis.grpc.proto_metadata), with each field named after its parameter, and a streamed parameter as one field of the stream's element type }}
-      then {{ each message of a client stream carries one element }}
+      must {{ make the [request message](#language.apis.grpc.request_message) from the op's parameters in the order written, leaving out those sent as [metadata](#language.apis.grpc.proto_metadata), with each field named after its parameter, and a streamed parameter as one field of the stream's element type }}
+      then {{ each message of a client stream contains one element }}
       example {{ `get_parcel(@path id: String)` takes `GetParcelRequest { string id = 1; }` }}
     }
 
@@ -94,12 +94,12 @@ grpc: feature {
     }
 
     message_names_taken: rule {
-      while {{ a type the service reaches already has the name `<Method>Request` or `<Method>Response` }}
+      while {{ a type the service uses already has the name `<Method>Request` or `<Method>Response` }}
       must {{ name the method's message with the service's name before it, as `<Service><Method>Request` }}
     }
 
     type_messages: rule {
-      must {{ make a message of every record, union and [error type](#language.data.types.error_type) a method's messages reach, named as the type, and of an instance of a [generic type](#language.data.types.generic_type) named after the type and then its arguments }}
+      must {{ make a message of every record, union and [error type](#language.data.types.error_type) a method's messages use, named as the type, and of an instance of a [generic type](#language.data.types.generic_type) named after the type and then its arguments }}
       example {{ `Page(Parcel)` is the message `PageParcel` }}
     }
 
@@ -183,7 +183,7 @@ grpc: feature {
 
     unmappable_types: rule(system.checker) {
       if {{ a type a method reaches has no protobuf form: a list or map of lists or maps, a map keyed by anything but a string, an integer or a boolean, a list or map as a union's variant, or a union expression other than `T | Null` of a primitive type }}
-      must {{ report no protobuf mapping at the type, saying why }}
+      must {{ report that the type has no protobuf mapping, saying why }}
     }
   }
 

@@ -1,12 +1,12 @@
 @display("std/site")
 site: feature {
-  | How the docs generator is configured and what it's given to render: its styling, the
+  | The docs generator's configuration and what it's given to render: its styling, the
   | site's areas, the layout each section uses, the components each slot shows, the modules that render kinds,
   | the [lenses](#tools.docs.lenses.lens_kind) a site is read through, and the [authored pages](#language.markup.authored_pages.authored_page) written for its readers. A
   | tree enters its export once, as `site { … }`.
   |
   | Its surface is declared in `std/site/package.heron`. Its kinds, from [`config`](#site.config) on, and its
-  | category are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds and where it goes. They're
+  | category are in the [schema reference](#tools.docs.reference.schema_reference), each with what it contains and where it goes. They're
   | specified in [the docs generator](#tools.docs.extending), [lenses](#tools.docs.lenses),
   | [authored pages](#language.markup.authored_pages) and [renderers](#tools.docs.renderers). Its types and its lenses are specified
   | where their behaviour is:

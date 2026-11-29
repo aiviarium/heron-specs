@@ -1,8 +1,8 @@
 prose: section {
   | Prose is read in three places: `|` and `///` lines, where each line has its prefix,
-  | `{{ }}` bodies, which have none, and whole [prose files](#language.core_format.prose_layer.prose_file). All three read the same inline
+  | `{{ }}` bodies, which have none, and whole [prose files](#language.core_format.prose_layer.prose_file). These places read the same inline
   | forms: text, escapes, code spans, links, inserts and tags, and fenced blocks at the
-  | start of a line. What the text means is the [Markup](#language.markup) section's.
+  | start of a line. The [Markup](#language.markup) section covers what the text means.
 
   lines_and_blocks: section {
     prose_line_runs: rule(system.parser) {
@@ -16,7 +16,7 @@ prose: section {
     }
 
     inline_on_one_line_otherwise: rule(system.parser) {
-      when {{ a tag or a fenced block stays open at the end of a `|` or `///` line }}
+      when {{ a tag or a fenced block is still open at the end of a `|` or `///` line }}
       must {{ continue it onto the following lines that have the same prefix }}
     }
 
@@ -36,8 +36,8 @@ prose: section {
     }
 
     code_spans: rule(system.parser) {
-      must {{ close inline code opened with a run of backticks at the next run of the same length on the same line, reading nothing inside it }}
-      then {{ inserts, links, tags and `}}` are plain characters in inline code, and a run with no closing run on its line is text }}
+      must {{ close inline code opened with a run of backticks at the next run of the same length on the same line, and not read anything inside it }}
+      then {{ inserts, links, tags and `}}` are plain characters in inline code, and a run without a closing run on its line is text }}
     }
 
     links: rule(system.parser) {

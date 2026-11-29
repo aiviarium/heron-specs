@@ -12,7 +12,7 @@ Where the content of a package goes, beside the layout of its folders.
 </rule>
 
 <rule id="grammar_per_concern" refs="heron.actors.author">
-<must>hold each concern's tree productions in a `tech.grammar` of its own in that concern's file, every one naming `grammar/heron.ungram` as its `source`</must>
+<must>put each concern's tree productions in a `tech.grammar` of its own in that concern's file, every one naming `grammar/heron.ungram` as its `source`</must>
 <then>the grammars with that source are together the file, and a production written in two of them fails the test that keeps them equal</then>
 </rule>
 

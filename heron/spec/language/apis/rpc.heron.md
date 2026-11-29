@@ -1,12 +1,12 @@
 # RPC bindings {#rpc}
 
-An RPC binding carries an op as a method of a service. The op stays the contract: its
-parameters, its [result type](#language.apis.responses.result_type) and its errors are
-written once, and the binding says only how a call travels. `std/proto` binds an api to a
+An RPC binding exposes an op as a method of a service. The op remains the contract, with its
+parameters, its [result type](#language.apis.responses.result_type) and its errors
+written once, and the binding says only how a call is sent. `std/proto` binds an api to a
 gRPC service, served over gRPC, gRPC-Web or Connect, as [gRPC and Connect](#language.apis.grpc)
 specifies, `std/jsonrpc` binds an api or single ops to JSON-RPC 2.0 methods, as
 [JSON-RPC](#language.apis.jsonrpc) does, and `std/sparrow` binds an api to a service of a
-[Sparrow facet](#language.apis.sparrow.sparrow_facet), as [Sparrow](#language.apis.sparrow) does. One op may carry an HTTP route,
+[Sparrow facet](#language.apis.sparrow.sparrow_facet), as [Sparrow](#language.apis.sparrow) does. One op may have an HTTP route,
 a gRPC method, a method of JSON-RPC and a [Sparrow method](#language.apis.sparrow.sparrow_method) at once, and it's still one op with
 one page in the docs.
 
@@ -15,8 +15,8 @@ Connect, with one op also served over JSON-RPC, and streams in all four ways; th
 in the repository binds it to a [Sparrow facet](#language.apis.sparrow.sparrow_facet) too.
 
 <term id="rpc_method" @display="RPC method">
-An op as an RPC binding carries it: its name on the wire, the request it takes, the
-response it answers with and the errors it fails with, each projected from the op's
+An op as an RPC binding exposes it: its name on the wire, the request it takes, the
+response it returns and the errors it fails with, each projected from the op's
 parameters, its [result type](#language.apis.responses.result_type) and its `@throws`.
 </term>
 
@@ -29,7 +29,7 @@ streaming for a streamed parameter, and bidirectional for both.
 <term id="rpc_code" @display="RPC code">
 An error's code on an RPC binding: a gRPC status code, a JSON-RPC error code or a Sparrow
 core status code, each [derived](#language.specifications.contract.codes.derived_code) from
-its status, so the error keeps one identity on every binding. Where the [derived code](#heron.language.specifications.contract.codes.derived_code)
+its status. The error has one identity on every binding. Where the [derived code](#heron.language.specifications.contract.codes.derived_code)
 doesn't fit, an override of the binding's package sets it on the error:
 `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` or `@sparrow.status(not_found)`. An
 error that extends another inherits its overrides.

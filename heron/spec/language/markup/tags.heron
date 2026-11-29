@@ -4,13 +4,13 @@ tags: section {
   | `<warning>…</warning>`, `<kbd>R</kbd>`, `<toc depth="2" />`, or
   | `<step id="install">…</step>`, a named node with a page of its own. Its name is a kind,
   | its attributes are the kind's arguments, and its content is the kind's body. There's no
-  | raw HTML: an element that names no kind is an error, never markup passed through, and a
+  | raw HTML: an element that doesn't name a kind is an error, never markup passed through, and a
   | `class`, a `style` or a `<script>` is an error like any other undeclared name.
 
   @display("Kind element")
   component_tag: term {{
     An element in [prose text](#language.markup.writing.prose_text) naming a kind in scope: `<kind attr="text" other={expr} flag>content</kind>`,
-    or `<kind … />` with no content. On lines of its own it's a block; inside a sentence it's
+    or `<kind … />` with no content. On lines of its own it's a block. Inside a sentence it's
     inline. Either may span several lines and nest.
   }}
 
@@ -22,12 +22,12 @@ tags: section {
 
   tags_are_kinds: rule(system.checker) {
     must {{ resolve an element's name as a name in code is resolved, and where that names nothing, by suffix as a [link path](#language.core_format.naming.link_path) is, to a kind; and report unknown tag with the closest kind where it names none }}
-    then {{ prose holds no raw HTML: `<div>` is an error unless a package declares `div` }}
+    then {{ prose doesn't contain raw HTML: `<div>` is an error unless a package declares `div` }}
   }
 
   element_ids: rule(system.checker) {
     must {{ read an element with an `id` attribute as a node named by the `id`, of the element's kind, a child of the node whose text or body holds it, with a [node path](#language.core_format.naming.node_path), an anchor and, as the lens's depth says, a page of its own }}
-    then {{ its [display name](#language.core_format.naming.display_name) comes from its `@display` or its name, never from its text, so rewording the text breaks no link }}
+    then {{ its [display name](#language.core_format.naming.display_name) comes from its `@display` or its name, never from its text, so rewording the text doesn't break a link }}
   }
 
   element_bodies: rule(system.checker) {
@@ -37,7 +37,7 @@ tags: section {
 
   anonymous_elements: rule(system.checker) {
     while {{ an element has no `id` and stands in a node's text or inside a sentence, rather than on lines of its own in a named element's body }}
-    must {{ read it as content of that text, which renders in place and declares no node }}
+    must {{ read it as content of that text, which renders in place and doesn't declare a node }}
   }
 
   element_needs_id: rule(system.checker) {
@@ -46,7 +46,7 @@ tags: section {
   }
 
   annotation_attributes: rule(system.checker) {
-    must {{ read an attribute `@name="args"` or `@name={args}` as the annotation `@name(args)` on the element's node, and a bare `@name` as `@name` with no arguments; a quoted value is one string where the annotation's first parameter takes one, and its arguments as written otherwise, each reference reaching what a [short link](#language.markup.links.short_link) of the same text reaches }}
+    must {{ read an attribute `@name="args"` or `@name={args}` as the annotation `@name(args)` on the element's node, and a bare `@name` as `@name` with no arguments; a quoted value is one string where the annotation's first parameter takes one, and its arguments as written otherwise, each reference resolving as a [short link](#language.markup.links.short_link) of the same text does }}
     example {{ `<concept id="lenses" @lens="user, contributor" @display="Lenses">` is `@lens(user, contributor) @display("Lenses") lenses: concept`, and `<screen id="refunds" @touch="refunds.window">` is `@touch(refunds.window) refunds: screen` }}
   }
 
@@ -87,7 +87,7 @@ tags: section {
 
   variadic_attributes: rule(system.checker) {
     while {{ an attribute names a variadic parameter }}
-    must {{ give its value as that parameter's arguments, in order and before the named ones: a quoted value as one, a braced list as one per item }}
+    must {{ give its value as that parameter's arguments, in order and before any named arguments: a quoted value as one, a braced list as one per item }}
     example {{ `<rule id="late" refs="desk">` is `late: rule(desk)`, and `refs={[desk, self_service]}` gives two }}
   }
 

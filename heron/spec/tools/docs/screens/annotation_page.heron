@@ -11,7 +11,7 @@ annotation_page: screen(route = "/_schema.<annotation>.html") {
     }
 
     annotation_facts: rule(system.docs_generator) {
-      must {{ show as facts what the annotation attaches to, each kind linked to its page and each category by its name linked to its anchor, or any node where its `on` names none, and whether it's repeatable, its declaration's kind carrying `<repeatable>` }}
+      must {{ show as facts what the annotation attaches to, each kind linked to its page and each category by its name linked to its anchor, or any node where its `on` names none, and whether it's repeatable, its declaration's kind with `<repeatable>` }}
     }
   }
 

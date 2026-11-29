@@ -4,7 +4,7 @@ core: feature {
   | The core also includes [std/spec](#language.std.spec): the spec kinds and the annotations they share, which every spec needs.
   |
   | Its surface is declared in `std/core/package.heron`. Its kinds, from [`func`](#core.func) on, its flags and
-  | its annotations are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds and what it attaches
+  | its annotations are in the [schema reference](#tools.docs.reference.schema_reference), each with what it contains and what it attaches
   | to. They're specified in [Flags](#language.core_format.nodes.flags), [Exports](#language.core_format.exports),
   | [Doc lines](#language.core_format.prose_layer.doc_lines), [display names](#language.core_format.naming.display_name),
   | [icons](#tools.docs.icons), [Responses and errors](#language.apis.responses),

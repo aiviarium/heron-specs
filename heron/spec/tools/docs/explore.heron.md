@@ -11,7 +11,7 @@ for. It's denser than the other lenses and follows the same
 </rule>
 
 <rule id="marks_shown" refs="system.docs_generator">
-<must>show, in the `explore` lens, beside each node and [prose run](#language.markup.lens_marks.prose_run) that carries a [lens mark](#tools.docs.lenses.lens_mark), the `title` of each lens the mark names, as quiet tags in one row at the start of what's marked, in the mark's order</must>
+<must>show, in the `explore` lens, beside each node and [prose run](#language.markup.lens_marks.prose_run) that has a [lens mark](#tools.docs.lenses.lens_mark), the `title` of each lens the mark names, as quiet tags in one row at the start of what's marked, in the mark's order</must>
 </rule>
 
 <rule id="kinds_shown" refs="system.docs_generator">

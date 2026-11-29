@@ -1,7 +1,7 @@
 # AsyncAPI {#asyncapi}
 
-An extra for outside tooling: an AsyncAPI description of each api of a tree, generated on
-demand. The docs stay the reference; the description lets tools that read AsyncAPI, such as
+An AsyncAPI description of each api of a tree, generated on demand, is an extra for outside
+tooling. The docs stay the reference. The description lets tools that read AsyncAPI, such as
 code generators and mock servers, read a Heron api too.
 
 <rule id="asyncapi_target" refs="system.generator">

@@ -3,7 +3,7 @@ types: feature {
   | Records, enums, unions, interfaces, errors, apis and ops, and the types data and APIs build on.
   |
   | Its surface is declared in `std/types/package.heron`. Its kinds, from [`type`](#types.type) on, and its
-  | flags are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds and where it goes. They're
+  | flags are in the [schema reference](#tools.docs.reference.schema_reference), each with what it contains and where it goes. They're
   | specified in [Records](#language.data.types.type_kind), [Enums](#language.data.types.enum_kind),
   | [unions](#language.data.types.union_kind) and [untagged unions](#language.data.types.untagged_union),
   | [Interfaces](#language.data.types.interface_kind), [Error types](#language.data.types.error_type) and

@@ -1,11 +1,11 @@
 <section id="layout">
-The repository holds the specs of more than one project, and the docs built from them.
+The repository contains the specs of more than one project, and the docs built from them.
 
 | Folder               | Holds                                                                      |
 | -------------------- | -------------------------------------------------------------------------- |
 | `<project>/spec/`    | The project's sealed spec package, versioned and released on its own       |
 | `<project>/docs/`    | The project's site: a tree that imports `../spec/` and adds the pages written for its readers |
-| `conventions/`       | These house rules, which ship with no package                              |
+| `conventions/`       | These house rules, which belong to no package                              |
 
 <rule id="specs_and_docs_apart" refs="heron.actors.author">
 <must>keep in a spec package only what the system does, and put getting started, the how-tos, the concepts, the theme and the site block in the project's docs tree, `<project>/docs/`, which imports the package from `../spec/`</must>
@@ -18,7 +18,7 @@ The repository holds the specs of more than one project, and the docs built from
 </rule>
 
 Inside a spec package, the tree is split by [spec domain](#layout.spec_domain), then by concern. Each [spec domain](#layout.spec_domain) is a folder at the top, each
-folder holds an index file and one file per concern, and a concern with parts of its own
+folder has an index file and one file per concern, and a concern with parts of its own
 is a folder again.
 
 | Folder       | Holds                                                                                      |
@@ -34,11 +34,11 @@ language or the command line.
 </term>
 
 <term id="concern_file" aliases={["concern file"]}>
-A file that holds one concern of its folder, as one section, one feature or one command.
+A file with one concern of its folder, as one section, one feature or one command.
 </term>
 
 <rule id="capabilities_are_features" refs="heron.actors.author">
-<must>declare each folder that holds a capability of Heron as a [feature](#heron.language.specifications.context.feature_kind) where the folder is included, with the goals its index declares, as `grammar: feature(grammar.forgiving_syntax) {}`, and each standard package as a feature of its own</must>
+<must>declare each folder for a capability of Heron as a [feature](#heron.language.specifications.context.feature_kind) where the folder is included, with the goals its index declares, as `grammar: feature(grammar.forgiving_syntax) {}`, and each standard package as a feature of its own</must>
 <then>the language's areas, the command line, the tools, the docs, the VS Code extension and each standard package are features, and the sections inside them only title parts of their pages</then>
 </rule>
 
@@ -68,7 +68,7 @@ A file that holds one concern of its folder, as one section, one feature or one 
 <rule id="folder_lenses" refs="heron.actors.author">
 <while>a folder is for some [lenses](#heron.tools.docs.lenses.lens_kind) of the docs alone</while>
 <must>mark its scope with `@lens` in the index that includes the folder, right after the include list, as `@lens(contributor) internals {}`</must>
-<then>a file that's for some lenses alone carries the mark on its section instead, as the guide, the actors and the system carry `@lens(contributor)`</then>
+<then>a file that's for some lenses alone has the mark on its section instead, as the guide, the actors and the system have `@lens(contributor)`</then>
 </rule>
 
 <rule id="site_theme" refs="heron.actors.author">

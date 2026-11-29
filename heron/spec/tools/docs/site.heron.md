@@ -3,7 +3,7 @@
 A site is a home page, one page per [page node](#tools.docs.site.page_node), and the pages that gather one kind
 across the tree, once for each [lens](#tools.docs.lenses.lens_kind) it builds. Every other node shows on the page of its
 nearest ancestor that has one, at its own anchor, and a page and an anchor have the same
-name in every lens, so a link can switch lens and land on the same node.
+name in every lens, so a link can switch lens and open the same node.
 
 <term id="page_node">
 A node that gets a page of its own: a section or a documented [folder scope](#language.core_format.mounts.folder_scope) less than
@@ -45,23 +45,23 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 
 <rule id="clean_urls" refs="system.docs_generator">
 <while>the [site block](#tools.docs.extending.site_block)'s `urls` is `"clean"`</while>
-<must>write each page but the home page as `index.html` in a folder of the lens's folder named by its node's [path](#language.core_format.naming.node_path) without the package it's in, each name a folder, each `_` as `-`, as `ordering/checkout/index.html`, and a gathered page by its name, as `features/index.html`, keeping the whole path where two pages would share a folder; link each page by its folder with a trailing slash and no file name, relative to the page linking it; and write at each page's file name of the `"files"` layout a page that sends the reader to its folder, its anchor kept; the assets go under `_assets/` at the site's root as in the `"files"` layout</must>
+<must>write each page but the home page as `index.html` in a folder of the lens's folder named by its node's [path](#language.core_format.naming.node_path) without the package it's in, each name a folder, each `_` as `-`, as `ordering/checkout/index.html`, and a gathered page by its name, as `features/index.html`, and by the whole path where two pages would share a folder; link each page by its folder with a trailing slash and no file name, relative to the page linking it; and write at each page's file name of the `"files"` layout a page that sends the reader to its folder, its anchor kept; the assets go under `_assets/` at the site's root as in the `"files"` layout</must>
 <then>a site served by a web server has paths without `.html`, links to the flat files keep working, and a site that must open from disk keeps the default `"files"`</then>
 <example>`site { urls = "clean" }` links the page of `shop.ordering.checkout` as `ordering/checkout/`</example>
 </rule>
 
 <rule id="stale_pages" refs="system.docs_generator">
 <must>list the files each run writes in a `.manifest` file of the site's folder, remove the files the previous run's manifest lists that this run doesn't write, and keep every file that manifest doesn't list</must>
-<then>a page whose node is gone or moved leaves no stale copy, and files someone else put in the folder stay</then>
+<then>a page whose node is gone or moved doesn't leave a stale copy, and files someone else put in the folder stay</then>
 </rule>
 
 <rule id="lens_data" refs="system.docs_generator">
-<must>write each lens's search index, hover cards and island strings into a `data.js` of the lens's own folder, holding only the nodes that lens keeps</must>
+<must>write each lens's search index, hover cards and island strings into a `data.js` of the lens's own folder, with only the nodes that lens keeps</must>
 <then>searching in a lens finds what that lens shows</then>
 </rule>
 
 <rule id="stable_anchors" refs="system.docs_generator">
-<must>give a node the same page file name and the same anchor, its [path](#language.core_format.naming.node_path), in every lens that keeps it</must>
+<must>give a node the same page file name and the same anchor, its [path](#language.core_format.naming.node_path), in any lens that keeps it</must>
 <then>a link to a node in one lens becomes a link to it in another by changing only the folder</then>
 </rule>
 
@@ -74,7 +74,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 </rule>
 
 <rule id="site_title" refs="system.docs_generator">
-<must>title the site with the root project's [display name](#language.core_format.naming.display_name), or the entry file's folder when the tree declares no project</must>
+<must>title the site with the root project's [display name](#language.core_format.naming.display_name), or the entry file's folder when the tree doesn't declare a project</must>
 </rule>
 
 <rule id="gathered_pages" refs="system.docs_generator">
@@ -82,7 +82,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 </rule>
 
 <rule id="areas_declared" refs="system.docs_generator">
-<must>give each [declared area](#tools.docs.site.declared_area) the pages of its node and of the nodes below it, its node's own page first and the pages below it as the area's top-level entries; give the Docs area every other top-level page; and leave out of a lens every area the lens gives no page</must>
+<must>give each [declared area](#tools.docs.site.declared_area) the pages of its node and of the nodes below it, its node's own page first and the pages below it as the area's top-level entries; give the Docs area every other top-level page; and leave out of a lens every area without a page in the lens</must>
 <then>a site splits its pages into areas by declaring them, and a tree that declares none gets the Docs and Reference areas alone</then>
 </rule>
 

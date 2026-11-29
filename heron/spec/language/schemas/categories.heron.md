@@ -1,7 +1,7 @@
 # Categories {#categories}
 
 A category is an open set of kinds. A body that accepts a category accepts every kind
-in it, whichever package declares the kind, so a package adds blocks that `std/doc`'s
+in it, whichever package declares the kind. A package adds blocks that `std/doc`'s
 sections take without touching `std/doc`.
 
 <term id="category_term" @display="Category">

@@ -1,7 +1,7 @@
 @display("Examples on ops")
 examples: section {
   | An op's examples are what a reader looks at first and what a check runs. Each one sets
-  | the op's parameters and states the outcome next to them, so the same node serves as
+  | the op's parameters and states the outcome next to them. The same node is
   | documentation, a mock response and a contract check.
 
   op_example: term {{

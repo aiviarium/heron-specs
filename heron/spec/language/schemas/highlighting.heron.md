@@ -1,4 +1,4 @@
-# Two layers of highlighting {#highlighting}
+# Highlighting layers {#highlighting}
 
 Highlighting comes in two [layers](#heron.language.specifications.layers.layer). The first needs only the grammar, so every file is
 coloured before any package loads; the second comes from the [schemas](#language.schemas.kinds.schema) in `import` and
@@ -7,7 +7,7 @@ says what each name is.
 <term id="static_highlighting">
 Highlighting from the core grammar alone: names, `<flags>`, `@annotations`, strings
 and raw strings, comments, brace counts, `$` invocations and `#` links. One TextMate
-or tree-sitter grammar covers every file without loading a package.
+or tree-sitter grammar covers files without loading a package.
 </term>
 
 <term id="semantic_highlighting">
@@ -19,7 +19,7 @@ injection.
 </term>
 
 <rule id="static_layer" refs="system.language_server">
-<must>colour every file by one grammar of the language that reads no package, [the editor grammar](#system.editor_grammar)</must>
+<must>colour every file by one grammar of the language that doesn't read a package, [the editor grammar](#system.editor_grammar)</must>
 </rule>
 
 | A name that resolves to | Token type   | Modifier                                |

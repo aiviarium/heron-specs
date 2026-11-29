@@ -2,7 +2,7 @@
 
 A [schema](#language.schemas.kinds.schema) says which kinds, categories, flags,
 annotations and embedded languages a package adds, and where each is valid. [Schemas](#language.schemas.kinds.schema) are
-[Heron files](#language.core_format.files.heron_file) that import `std/schema`, so the
+[Heron files](#language.core_format.files.heron_file) that import `std/schema`. The
 format describes its own packages, and they're how the system is extended: everything a
 package adds is declared in one, so nothing needs a new build of the `heron` binary.
 

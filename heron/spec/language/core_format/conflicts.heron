@@ -1,5 +1,5 @@
 conflicts: section {
-  | Two writings of one thing conflict when nothing orders them. Every conflict is an error
+  | Writing one thing twice is a conflict when nothing orders the writings. Every conflict is an error
   | coded `conflict`, reported at the later site with the earlier one as a related site.
   | Repeated things, such as `example(…)` written more than once, are child nodes of their
   | own and never conflict.

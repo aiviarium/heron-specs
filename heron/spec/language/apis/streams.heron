@@ -1,8 +1,8 @@
 @display("Streams and sockets")
 streams: section {
   | A value that flows rather than arrives once is a `Stream(T)`. Where it stands says who
-  | sends it, and each transport carries it the way it can: HTTP streams results as
-  | server-sent events, a WebSocket carries both directions as messages, and gRPC has
+  | sends it, and each transport sends it the way it can: HTTP streams results as
+  | server-sent events, a WebSocket sends both directions as messages, and gRPC has
   | server, client and bidirectional streams.
 
   stream_type: term {{
@@ -30,7 +30,7 @@ streams: section {
   no_streamed_http_params: rule(system.checker) {
     if {{ an op bound only to `std/http` takes a streamed parameter }}
     must {{ report streamed parameter over HTTP at the parameter }}
-    then {{ server-sent events carry only results, and a client stream needs a socket or gRPC }}
+    then {{ server-sent events send only results, and a client stream needs a socket or gRPC }}
   }
 
   errors: section {

@@ -6,14 +6,14 @@ audiences: section {
   | disagree. The scenarios below illustrate the rules that serve each of its goals.
 
   opens_on_written_pages: scenario(tools.docs.lenses.navigation.one_home) {
-    given {{ a site whose [site block](#tools.docs.extending.site_block) lists `user`, `contributor` and `explore`, and a tree whose first section holds a guide and whose second holds two how-tos }}
+    given {{ a site whose [site block](#tools.docs.extending.site_block) lists `user`, `contributor` and `explore`, and a tree whose first section holds a guide and whose second has two how-tos }}
     when {{ the reader opens the site's `index.html` }}
     then {{ the page is the `user` lens's home, with the guide as its primary link and a card for each section }}
     then {{ the navigation lists the two sections, the guide under the first and the how-tos under the second }}
   }
 
   rules_on_one_line: scenario(tools.docs.standard_lenses.user_lens.user_summarizes) {
-    given {{ a section that holds a rule, a term and a command }}
+    given {{ a section with a rule, a term and a command }}
     when {{ the reader opens the section's page in the `user` lens }}
     then {{ the page shows the command with its options and exit codes, and the rule as one line that opens in place }}
     then {{ the glossary lists the term }}
@@ -63,7 +63,7 @@ audiences: section {
   }
 
   unknown_lens_reported: scenario(tools.docs.lenses.declaring.lens_names_resolve) {
-    given {{ a node marked `@lens(users)` in a tree that declares no lens `users` }}
+    given {{ a node marked `@lens(users)` in a tree without a lens `users` }}
     when {{ the author runs `heron check` }}
     then {{ it fails with unknown lens, listing `user`, `contributor` and `explore` }}
   }

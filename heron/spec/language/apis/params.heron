@@ -1,11 +1,11 @@
 @display("Params and locations")
 params: section {
   | An op's parameters are ordinary parameters: a name, a type, `?` when it may be left out
-  | and a default. Where a value travels on the wire is the transport's business, so it's
+  | and a default. Where a value is sent on the wire is the transport's business, so it's
   | written as an annotation of the transport's package on the parameter, never read from
   | the parameter's name: a parameter named `body` is just a parameter.
   |
-  | | Annotation        | Package     | The value travels                                    |
+  | | Annotation        | Package     | The value is sent                                    |
   | | ----------------- | ----------- | ---------------------------------------------------- |
   | | `@path`           | `std/http`  | in the path, where the route writes `:name`           |
   | | `@query`          | `std/http`  | in the query string                                  |
@@ -47,7 +47,7 @@ params: section {
   }
 
   header_name_default: rule(system.docs_generator) {
-    while {{ `@header` names no header }}
+    while {{ `@header` is written without a name }}
     must {{ show the parameter as the header named after it }}
     example {{ `@header("Idempotency-Key") key: String` travels as `Idempotency-Key`, and `@header key: String` as `key` }}
   }
@@ -64,7 +64,7 @@ params: section {
   }
 
   route_names_params: rule(system.checker) {
-    if {{ a route's `:name` names no parameter of the op, or a `@path` parameter isn't named in the route }}
+    if {{ a route's `:name` doesn't match a parameter of the op, or a `@path` parameter isn't named in the route }}
     must {{ report route and parameters disagree at the route }}
   }
 

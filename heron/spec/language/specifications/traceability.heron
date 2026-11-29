@@ -1,6 +1,6 @@
 @display("Gaps")
 traceability: section {
-  | The links between the [layers](#heron.language.specifications.layers.layer) say what each node exists for and what carries it out.
+  | The links between the [layers](#heron.language.specifications.layers.layer) say what each node exists for and what implements it.
   | `heron lint` turns them into the gaps of the intent, which the [gaps page](#heron.language.specifications.traceability.gaps_page)
   | gathers, and the docs show how much of the specification a contract entry carries out as
   | a figure, the [contract coverage](#heron.language.specifications.traceability.contract_coverage), never as a list or a matrix.
@@ -21,8 +21,8 @@ traceability: section {
   contract_coverage: term {{
     Of a feature's rules whose subject is a part or the system, how many a [surface entry](#heron.language.specifications.contract.surface_entry)
     implements or an error's prose links, out of all of them, as "12 of 40". The rules are
-    already the formal statement of what the system does, so the figure is read in that light:
-    a contract entry is needed only where a consumer relies on an exact surface.
+    already the formal statement of what the system does, so the figure is read in that light.
+    A contract entry is needed only where a consumer relies on an exact surface.
   }}
 
   uncovered_shown: rule(system.linter) {
@@ -40,7 +40,7 @@ traceability: section {
     | | a `Fails.` extension that no error's prose links           | `heron lint`         | warning   |
     | | a reference that points down                               | `heron check`        | error     |
     |
-    | A rule about the boundary that no entry implements is no gap: the rule states the
+    | A rule about the boundary without an entry that implements it isn't a gap: the rule states the
     | behaviour, and the [contract coverage](#heron.language.specifications.traceability.contract_coverage) counts it.
 
     unserved_goal: rule(system.linter) {
@@ -66,11 +66,11 @@ traceability: section {
     gaps_gathered: rule(system.docs_generator) {
       while {{ `heron lint` reports a gap of the four above for the tree }}
       must {{ render the gaps on the [gaps page](#language.specifications.traceability.gaps_page), grouped by the innermost [feature](#language.specifications.context.feature_kind) each stands in, or, for one in no feature, by the area it's in, the first two names of its path, with the count of each group and the groups folded, each gap its node, linked, and its message }}
-      then {{ the gaps are in one place, and the page never fails a build }}
+      then {{ the gaps are in one place, and the page doesn't fail a build }}
     }
 
     no_gaps_no_page: rule(system.docs_generator) {
-      while {{ `heron lint` reports no gap of the four above for the tree }}
+      while {{ `heron lint` doesn't report a gap of the four above for the tree }}
       must_not {{ write a [gaps page](#language.specifications.traceability.gaps_page) or list one in the navigation }}
     }
 
@@ -86,7 +86,7 @@ traceability: section {
     | lists the rules it leaves out.
 
     coverage_counted: rule(system.docs_generator) {
-      must {{ count a feature's [contract coverage](#language.specifications.traceability.contract_coverage) over the rules it holds, at any depth outside a nested feature, and the rules anywhere that reference it }}
+      must {{ count a feature's [contract coverage](#language.specifications.traceability.contract_coverage) over the rules it contains, at any depth outside a nested feature, and the rules anywhere that reference it }}
     }
 
     coverage_on_feature: rule(system.docs_generator) {

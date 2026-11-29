@@ -1,12 +1,12 @@
 <howto id="adopt_a_guide" @display="Adopt or write a guide">
-A guide is a set of rules for whoever writes a spec and whoever builds from it, shipped as a
+A guide is a set of rules for whoever writes a spec and whoever builds from it, delivered as a
 package that exports a macro. Importing the package adds nothing to your tree; invoking the
 macro where the rules go adopts them, bound to your own actors.
 
 <step id="import_the_guide">
 Import the guide's package, as `git+https://github.com/aiviarium/specs//authoring/spec@v0`
-for Heron's authoring guide. The import makes the macro visible and changes nothing else:
-no page, no count and no lint.
+for Heron's authoring guide. The import makes the macro visible and changes nothing else: it doesn't add
+a page, a count or a lint.
 </step>
 
 <step id="invoke_the_macro">

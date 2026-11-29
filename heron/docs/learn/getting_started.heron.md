@@ -12,7 +12,7 @@ then run ${cli.help.name}: it lists the commands you have.
 Make an empty folder and write this as `index.heron` in it. The folder's
 `index.heron` is where every command starts reading. Its `import` brings in the
 standard packages whose kinds the file uses: `section` and `term` from `std/doc`.
-`rule` and `actor` need no import: they're part of the core.
+`rule` and `actor` don't need an import: they're part of the core.
 
 <example id="first_tree" @display="index.heron">
 ```heron
@@ -34,7 +34,7 @@ checkout: section {
 </step>
 
 <step id="check">
-Run ${cli.check.name} in the folder. It prints nothing and exits with status 0: the
+Run ${cli.check.name} in the folder. It is silent and exits with status 0: the
 tree checks. Now change `rule(shopper)` to `rule(shoper)` and run it again. It prints one
 line, the file, line and [column](#heron.language.grammar.lexical.column), then the message ${language.core_format.naming.errors.unknown_name.title}
 with the closest name it found, and exits with status 1. Put the name back.

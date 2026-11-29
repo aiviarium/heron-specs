@@ -7,7 +7,7 @@ include = [
   "./annotation_page.heron",
 ]
 
-| The reference screens of the docs' Reference: an op page and a type page, with the
+| The reference screens of the docs' Reference are an op page and a type page, with the
 | api page they open from, and the landing page, the kind page and the annotation page of the
 | [schema reference](#tools.docs.reference.schema_reference). Each is a screen of nested regions, with the rules on what each
-| region holds.
+| region shows.

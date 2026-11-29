@@ -62,7 +62,7 @@ run(
 
   failure_stops: rule(system.command_line) {
     when {{ a task fails }}
-    must {{ stop, print `heron run: ‹path› failed: ‹error›` on standard error and exit with status 1, running no task after it }}
+    must {{ stop, print `heron run: ‹path› failed: ‹error›` on standard error and exit with status 1, and not run any task after it }}
   }
 
   install_before_check: rule(system.command_line) {

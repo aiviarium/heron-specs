@@ -1,9 +1,9 @@
 @display("std/schema")
 schema: feature {
-  | The kinds a [schema](#language.schemas.kinds.schema) is written with, so the format describes its own packages in Heron.
+  | The kinds a [schema](#language.schemas.kinds.schema) is written with. The format describes its own packages in Heron.
   |
   | Its surface is declared in `std/schema/package.heron`. Its kinds, from [`kind`](#schema.kind) on, its
-  | annotations, flags and categories are in the [schema reference](#tools.docs.reference.schema_reference), each with what it holds,
+  | annotations, flags and categories are in the [schema reference](#tools.docs.reference.schema_reference), each with what it contains,
   | where it goes and what attaches to it. They're specified in [Packages](#language.schemas.kinds.packages),
   | [Declaring kinds](#language.schemas.kinds.declaring), [Accept](#language.schemas.accept),
   | [Categories](#language.schemas.categories), [Flags](#language.schemas.flags),

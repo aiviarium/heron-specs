@@ -3,8 +3,8 @@ intent: section {
   | The intent [layer](#heron.language.specifications.layers.layer) says why a product exists and for whom: its goals, the actors that cross
   | its boundary, what it deliberately leaves out, what it relies on others to do, and the
   | qualities that matter most. Intent is validated with the people it's for and measured in the
-  | product's use; no test proves it. A whole product's intent, its vision, actors, personas and
-  | top goals, opens the package; an area opens with the goals of its own.
+  | product's use. No test proves it. A whole product's intent, its vision, actors, personas and
+  | top goals, opens the package. An area opens with the goals of its own.
   |
   | | Kind                   | Holds                                                                  |
   | | ---------------------- | ---------------------------------------------------------------------- |
@@ -28,7 +28,7 @@ intent: section {
   motivation: term {{
     `motivation`, the category of `std/spec` that `goal` and `quality` join: why a requirement
     exists. A feature, a rule and a use case list it among the kinds
-    they reference, so each takes a goal or a quality, and a kind of another package that joins
+    they reference: each takes a goal or a quality, and a kind of another package that joins
     it, wherever it takes one.
   }}
 

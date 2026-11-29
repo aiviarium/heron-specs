@@ -6,7 +6,7 @@ funcs_and_templates: section {
   | a file of its own.
 
   func_kind: term {{
-    A logical function, the prelude's `func`, with the same signature shape as an op:
+    A logical function, the prelude's `func`, with the same kind of signature as an op:
     parameters for its inputs and its [result type](#language.apis.responses.result_type)
     as the first argument, `func(Order)`. One expression is written with `=`; one that
     needs steps takes a `do` body, where `return` gives the result. It can also be
@@ -63,12 +63,12 @@ funcs_and_templates: section {
     }
 
     source_template: rule(system.interpreter) {
-      must {{ produce a macro's source from the [template file](#language.core_format.files.template_file) its `source` names as from a template written inline: the whole file is what the string would hold between its quotes, filled and trimmed the same way }}
+      must {{ produce a macro's source from the [template file](#language.core_format.files.template_file) its `source` names as from a template written inline: the whole file is what the string would contain between its quotes, filled and trimmed the same way }}
       example {{ `rule($author)` in `kinds.macro.heron` writes `rule(actors.author)` for `authoring.kinds(author = actors.author)`, as it would inside `(heron)"""…"""` }}
     }
 
     source_at_load: rule(system.checker) {
-      must {{ read a macro's [template file](#language.core_format.files.template_file) with the tree's other files, at the path its `source` gives relative to the file that declares the macro, so expanding it reads no file }}
+      must {{ read a macro's [template file](#language.core_format.files.template_file) with the tree's other files, at the path its `source` gives relative to the file that declares the macro, so expanding it doesn't read a file }}
       then {{ a [template file](#language.core_format.files.template_file) that two macros name is read once and serves both }}
     }
 
@@ -92,7 +92,7 @@ funcs_and_templates: section {
     }
 
     expansion_is_evaluation: rule(system.interpreter) {
-      must {{ expand a macro as [evaluation](#language.scripting.funcs_and_templates.evaluation), so it starts no process and writes no file }}
+      must {{ expand a macro as [evaluation](#language.scripting.funcs_and_templates.evaluation), so it doesn't start a process or write a file }}
     }
 
     macro_expansion: rule(system.checker) {

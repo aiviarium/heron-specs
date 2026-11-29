@@ -12,7 +12,7 @@ its `tagline` under it, its prose and blocks, its [actions](#tools.docs.sites.ac
 
 <term id="action_kind">
 `name: action { … }`, a link a [home](#tools.docs.sites.home_kind) shows as a button: labelled with its
-[display name](#language.core_format.naming.display_name), leading to the page of the node `to` names or to the address `href` holds.
+[display name](#language.core_format.naming.display_name), and leads to the page of the node `to` names or to the address `href` gives.
 </term>
 
 <term id="page_kind">

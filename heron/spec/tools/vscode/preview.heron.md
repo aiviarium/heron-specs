@@ -1,16 +1,16 @@
 # Preview {#preview}
 
 The preview shows the node under the cursor as its docs page shows it, from the
-language server's [heron/preview](#tools.lsp.extensions.preview_request) request, so it needs no
+language server's [heron/preview](#tools.lsp.extensions.preview_request) request, so it doesn't need a
 server of its own and always sees the text as typed.
 
 <rule id="preview_to_the_side" refs="system.editor_extension">
-<must>open on Heron: Open Preview to the Side a webview beside the active Heron editor that shows `heron/preview` of its cursor, styled by the stylesheet the first answer carries, and ask again 100 ms after the last edit or cursor move in that editor, or at once when another Heron editor becomes active</must>
+<must>open on `Heron: Open Preview to the Side` a webview beside the active Heron editor that shows `heron/preview` of its cursor, styled by the stylesheet given in the first answer, and ask again 100 ms after the last edit or cursor move in that editor, or at once when another Heron editor becomes active</must>
 <then>the preview follows the edits and the cursor as the author types</then>
 </rule>
 
 <rule id="preview_error_in_place" refs="system.editor_extension">
-<if>an answer carries an `error`</if>
+<if>an answer has an `error`</if>
 <must>keep the last page and show the error above it</must>
 </rule>
 

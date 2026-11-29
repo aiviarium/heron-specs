@@ -1,7 +1,7 @@
 # Example: extending std/types from std/http {#extending_types}
 
 Part of `std/types` infers its members: a type's body accepts `member`, a kind with
-`typed = true`, so `amount: Money?` needs no kind written. `std/http` then attaches its
+`typed = true`, so `amount: Money?` doesn't need a kind written. `std/http` then attaches its
 flags and annotations to `std/types`' kinds from its own side, and an api that imports
 both reads as one vocabulary.
 

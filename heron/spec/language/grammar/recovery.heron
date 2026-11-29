@@ -5,7 +5,7 @@ recovery: section {
   | formatter and the language server can use.
 
   lossless_tree: term {{
-    A syntax tree whose tokens hold every byte of the input exactly once, in order,
+    A syntax tree whose tokens contain every byte of the input exactly once, in order,
     [trivia](#language.grammar.lexical.trivia) and errors included, so printing its
     tokens reproduces the file.
   }}
@@ -41,14 +41,14 @@ recovery: section {
 
     no_member: rule(system.parser) {
       if {{ a line in structure starts with none of the forms a member starts with }}
-      must {{ report no member and keep the line in an `ErrorNode` }}
+      must {{ report `no member` and keep the line in an `ErrorNode` }}
       example {{ `= 1`; a `}` with no body open }}
     }
 
     progress: rule(system.parser) {
-      if {{ a member or statement consumed nothing }}
+      if {{ a member or statement didn't consume anything }}
       must {{ keep one character in an `ErrorNode` and go on after it }}
-      then {{ every pass of the loop moves forward, so the parse ends }}
+      then {{ every pass of the loop moves forward. The parse ends }}
     }
   }
 
@@ -84,7 +84,7 @@ recovery: section {
   }
 
   errors: section {
-    | Every syntax error is coded `syntax` and reported by [the parser](#system.parser) at the offset where the parser expected something else.
+    | A syntax error is always coded `syntax` and reported by [the parser](#system.parser) at the offset where the parser expected something else.
 
     end_of_line: error(422, id = "syntax") {
       title = "expected the end of the line"
@@ -154,7 +154,7 @@ recovery: section {
 
     missing_param_name: error(422, id = "syntax") {
       title = "expected a parameter name"
-      | A parameter list holds an entry that doesn't start with a name.
+      | A parameter list has an entry that doesn't start with a name.
       | Reported as [language.grammar.recovery.missing.missing_parts] says.
     }
 

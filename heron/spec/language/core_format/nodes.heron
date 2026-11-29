@@ -17,17 +17,17 @@ nodes: section {
   kind_slot: term {{
     The place after `:` in a declaration. Kind and type share it: `limit: rule` and
     `amount: Money` are the same construct, and so are `case(…)` and
-    `String(max = 500)`. The kind decides which arguments and children a node may have.
+    `String(max = 500)`. The kind sets which arguments and children a node may have.
   }}
 
   left_to_right: rule(system.checker) {
     must {{ decide what's valid on the right or below from what stands on the left or above }}
-    then {{ the parent scope decides a name's flags, the kind its arguments and children, and `import` which annotations exist }}
+    then {{ the parent scope determines a name's flags, the kind its arguments and children, and `import` which annotations exist }}
   }
 
   bodies_hold_members: rule(system.checker) {
     must {{ configure a node only through its kind's arguments, fields and accepted children, never through free text }}
-    then {{ the kind decides which members of its body are valid }}
+    then {{ the kind determines which members of its body are valid }}
   }
 
   declaring: section {
@@ -51,7 +51,7 @@ nodes: section {
     | same node, and a field a type declares is entered the same way.
 
     enter_never_creates: rule(system.checker) {
-      if {{ `name { … }` names no node that exists and no field its parent's type declares }}
+      if {{ `name { … }` doesn't name a node that exists or a field its parent's type declares }}
       must_not {{ create a node }}
       instead {{ report entering never creates with the closest field }}
       while {{ the parent is closed }}
@@ -69,40 +69,40 @@ nodes: section {
 
   creating: section {
     | `kind(args)`, with an optional body, creates an anonymous node, as in
-    | `case(days_ago = 31)`. A kind that only holds text needs no parentheses:
+    | `case(days_ago = 31)`. A kind that takes only text doesn't need parentheses:
     | `example {{ requested on day 30: accepted }}` creates an example, because a `{{ }}`
     | body never enters an existing node. Naming it is only a prefix.
 
     calls_construct: rule(system.checker) {
       when {{ a body calls a kind with parentheses, or names a kind with a `{{ }}` body and no node of that name exists }}
       must {{ construct a new node of that kind }}
-      then {{ a bare name before `{` always means the node that exists, so a kind instance with a structure body and no arguments is written with a name }}
+      then {{ a bare name before `{` always means the node that exists, so a kind instance with a structure body and without arguments is written with a name }}
     }
 
     calls_yield: rule(system.interpreter) {
       must {{ add to the body what a call in it yields: a kind call its node, a macro its members, and a func the nodes it returns }}
-      then {{ a call that yields nothing just runs, at check time }}
+      then {{ a call that doesn't yield anything just runs, at check time }}
     }
 
     arguments: rule(system.checker) {
-      must {{ fill a kind's or call's parameters from its arguments: named ones by name, and positional ones, in declaration order, into the parameters no argument names }}
+      must {{ fill a kind's or call's parameters from its arguments: named ones by name, and positional ones, in declaration order, into the parameters that named arguments leave unfilled }}
       example {{ `screen(route = "/refunds", refund_window)` gives the route by name and fills the next parameter, the screen's references, with `refund_window` }}
     }
 
     optional_before_references: rule(system.checker) {
       while {{ an optional parameter that takes no reference comes before a variadic one that takes references }}
-      must {{ pass over the optional parameter with a positional argument that's a path naming no type, which fills the references instead }}
+      must {{ pass over the optional parameter with a positional argument that's a path that doesn't name a type, which fills the references instead }}
       example {{ `op(Refund, refund_window)` returns a `Refund` and references `refund_window`, and `op(refund_window)` only references it }}
     }
 
     argument_errors: rule(system.checker) {
-      if {{ there are more positional arguments than parameters, a named argument names no parameter, or a required parameter has no argument }}
+      if {{ there are more positional arguments than parameters, a named argument doesn't name a parameter, or a required parameter has no argument }}
       must {{ report an argument past the last parameter, an unknown argument with the closest parameter, or a missing argument }}
     }
   }
 
   params_and_args: term {{
-    Two different lists. `(name: Type)` directly after the name declares inputs that
+    Parentheses give different lists. `(name: Type)` directly after the name declares inputs that
     callers and cases supply; `(name = value)` directly after the kind configures the kind.
     Both attach with no space. Positional arguments fill parameters in declaration order,
     so `code("sh", "Example File")` is `code(lang = "sh", title = "Example File")`, and a
@@ -118,7 +118,7 @@ nodes: section {
   flags: section {
     flag_term: term {{
       A name in `< >` directly after a name or a kind, with no space. On the kind it
-      qualifies the kind, as in `task<confirm>`; on the name it qualifies the name and is
+      qualifies the kind, as in `task<confirm>`. On the name it qualifies the name and is
       valid only where the parent scope declares it. `< >` holds flags only: type
       arguments are ordinary arguments, as in `List(Payment)`.
     }}
@@ -137,7 +137,7 @@ nodes: section {
     }
 
     known_flags: rule(system.checker) {
-      if {{ a flag names no flag of its [flag namespace](#language.core_format.nodes.flags.flag_namespace) and no flag in scope declared without `on` }}
+      if {{ a flag doesn't name a flag of its [flag namespace](#language.core_format.nodes.flags.flag_namespace) or a flag in scope declared without `on` }}
       must {{ report unknown flag, with the kinds a flag of that name attaches to, or else the closest flag of the namespace }}
       then {{ a flag on a kind it doesn't attach to is reported where it's written }}
     }

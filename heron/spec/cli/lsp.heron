@@ -3,7 +3,7 @@ lsp(
   /// `300ms`. Zero, the value it starts from, means the default.
   @option(value = "duration")
   debounce: String = "150ms",
-  /// Accepted for editors that pass it; standard input and output are the only transport.
+  /// Accepted for editors that pass it. Standard input and output are the only transport.
   @option
   stdio: Bool = true,
 ): command("heron lsp", cli.lsp.answers_lsp) {

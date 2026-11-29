@@ -4,7 +4,7 @@ and VSCodium, colours Heron, reports the checker's diagnostics where they are in
 shows a live preview rendered as the docs are.
 
 <step id="install">
-Install the extension's `.vsix` file with Extensions: Install from VSIX…, and put the `heron`
+Install the extension's `.vsix` file with `Extensions: Install from VSIX…`, and put the `heron`
 binary on your `PATH`, or set `heron.path` to it.
 </step>
 
@@ -15,12 +15,12 @@ language server.
 </step>
 
 <step id="preview">
-Run Heron: Open Preview to the Side. The preview beside the code shows the node under the
+Run `Heron: Open Preview to the Side`. The preview beside the code shows the node under the
 cursor as its docs page shows it, and follows as you type and move.
 </step>
 
 <step id="read_the_site">
 To read the whole site as it stands, run ${cli.serve.name} in the tree's folder and open the
-address it prints; reload a page to see your latest edits.
+address it prints. Reload a page to see your latest edits.
 </step>
 </howto>

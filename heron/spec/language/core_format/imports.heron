@@ -29,7 +29,7 @@ imports: section {
 
     missing_include: rule(system.checker) {
       if {{ no file or folder is at an include entry's path }}
-      must {{ report no such include and include nothing for the entry }}
+      must {{ report `no such include` and include nothing for the entry }}
     }
 
     includes_are_guarded: rule(system.checker) {
@@ -48,7 +48,7 @@ imports: section {
 
     rounds: rule(system.checker) {
       must {{ resolve names declared further down or in a later include }}
-      then {{ ordering matters only where two amends set the same path, and then the later one wins }}
+      then {{ ordering matters only where two amends set the same path, and then the later one takes effect }}
     }
   }
 

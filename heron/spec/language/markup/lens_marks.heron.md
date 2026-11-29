@@ -32,18 +32,18 @@ its paragraphs included.
 </rule>
 
 <rule id="element_marks" refs="system.checker">
-<while>an element that declares no node has an `@lens` attribute, as `<p @lens="user, explore">…</p>`</while>
+<while>an element that doesn't declare a node has an `@lens` attribute, as `<p @lens="user, explore">…</p>`</while>
 <must>read it as a [lens mark](#tools.docs.lenses.lens_mark) on the element's content, checked as one on a [prose run](#language.markup.lens_marks.prose_run)</must>
 <then>a prose file's block that is such an element is a marked [prose run](#language.markup.lens_marks.prose_run), as `|` lines under `@lens(user, explore)` are</then>
 </rule>
 
 <rule id="element_marks_shown" refs="system.docs_generator">
-<while>an element inside a [prose run](#language.markup.lens_marks.prose_run) carries a [lens mark](#tools.docs.lenses.lens_mark)</while>
+<while>an element inside a [prose run](#language.markup.lens_marks.prose_run) has a [lens mark](#tools.docs.lenses.lens_mark)</while>
 <must>render its content only in the lenses the mark names, and in explore with the mark's lenses beside it, as a marked run renders</must>
 </rule>
 
 <rule id="only_lens_on_prose" refs="system.linter">
-<if>a [prose run](#language.markup.lens_marks.prose_run) carries an annotation other than `@lens`</if>
+<if>a [prose run](#language.markup.lens_marks.prose_run) has an annotation other than `@lens`</if>
 <should>report annotation placement at it</should>
 </rule>
 

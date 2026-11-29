@@ -4,17 +4,17 @@ design_system: section {
   | of Fumadocs and Mintlify in the docs. One set of tokens, declared once in `tokens.json`, holds
   | the colours, type, sizes, radii, spacing and motion, generated to CSS variables
   | (`--h-<name>`) and the other languages the tools are built in, and used by the docs and
-  | their islands. The rules on the tokens bind [the docs generator](#system.docs_generator); the rules on
+  | their islands. The rules on the tokens bind [the docs generator](#system.docs_generator). The rules on
   | composing them bind whoever builds a view.
 
   surfaces: term {{
-    The four neutral background colours, with no tint: `bg-page` for the page, `bg-raised`
+    Neutral background colours without a tint: `bg-page` for the page, `bg-raised`
     for bars and cards, `bg-soft` for [table](#heron.language.markup.components.table) heads, code titles and fields, and
     `bg-highlight` for the selected item.
   }}
 
   text_levels: term {{
-    The four levels of text: `text` for the body, `text-secondary`, `text-faint`, the
+    The levels of text: `text` for the body, `text-secondary`, `text-faint`, the
     faintest a person still reads, and `text-decor`, for decoration only.
   }}
 
@@ -25,7 +25,7 @@ design_system: section {
   }}
 
   status_colours: term {{
-    The colours that carry meaning: `status-ok`, `status-warn`, `status-error` and
+    The colours that mean something: `status-ok`, `status-warn`, `status-error` and
     `status-info` for HTTP methods and statuses, results and diagnostics, and `type` for a
     type's name wherever it appears.
   }}
@@ -74,7 +74,7 @@ design_system: section {
 
     prose_in_code: rule(system.docs_generator) {
       must {{ colour the text of a `{{ }}` body and of a `|` line in a code block at the `text` level, as prose outside code is, and keep the faint levels for comments alone }}
-      then {{ the sentences of an example read as sentences, and only a `//` or `///` comment reads as an aside }}
+      then {{ the sentences of an example read as sentences, and a `//` or `///` comment alone reads as an aside }}
     }
 
     small_text_for_facts: rule(system.docs_generator) {
@@ -155,6 +155,6 @@ design_system: section {
     The base of the docs' islands: behaviours and primitives with Solid bindings, such as popups,
     selection, typeahead, roving focus, reordering, resizing and virtualized lists, which
     the islands compose into their components. Its skill is part of the
-    repository's generated agent files, so an agent composes from the same behaviours.
+    repository's generated agent files and lets an agent compose from the same behaviours.
   }}
 }

@@ -24,7 +24,7 @@ typed_strings: section {
   }
 
   parsers_by_path: rule(system.checker) {
-    must {{ hold one parser per [typed string](#language.data.typed_strings.typed_string) type, keyed by its type's path in `std/types`: `types.Duration`, `types.Money` and `types.Timestamp` }}
+    must {{ have one parser per [typed string](#language.data.typed_strings.typed_string) type, keyed by its type's path in `std/types`: `types.Duration`, `types.Money` and `types.Timestamp` }}
     then {{ a type declared outside `std/` never parses from a string }}
   }
 
