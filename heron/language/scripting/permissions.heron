@@ -65,7 +65,18 @@ permissions: section {
 
     asked_on_terminal: rule(system.command_line) {
       when {{ code needs a [grant](#language.scripting.permissions.grant) it wasn't given and standard input is a terminal }}
-      must {{ ask `Allow ‹task› to ‹access› ‹target›? [y/N] ` on standard error, and allow it for the rest of the run on `y` or `yes` }}
+      must {{ ask `Allow ‹task› to ‹access› ‹target›? [y/N/always] ` on standard error, and allow it for the rest of the run on `y` or `yes` }}
+    }
+
+    always_kept: rule(system.command_line) {
+      when {{ the answer is `a` or `always` }}
+      must {{ allow it for the run and add the [grant](#language.scripting.permissions.grant) to the project's entry in the [permissions file](#language.scripting.permissions.permissions_file), making the file when there's none }}
+      then {{ the file is written again from its entries, so comments in it aren't kept }}
+    }
+
+    null_input: rule(system.command_line) {
+      must_not {{ take the null device as standard input for a terminal }}
+      then {{ `heron run setup </dev/null` asks nothing and fails on the first missing [grant](#language.scripting.permissions.grant) }}
     }
 
     denied: rule(system.interpreter) {
