@@ -78,6 +78,13 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <then>a site splits its pages into areas by declaring them, and a tree that declares none gets the Docs and Reference areas alone</then>
 </rule>
 
+<rule id="imported_area" refs="system.docs_generator">
+<while>a [declared area](#tools.docs.site.declared_area) names a node of a package the tree imports, or the package itself</while>
+<must>document that node and the nodes below it as the tree's own: their pages in the area, the docs tree's links to them resolving to those pages, and their terms on the glossary page</must>
+<then>a docs tree kept beside the spec it imports, as `docs/shop/` beside `specifications/shop/`, documents the spec without the spec holding a page of its docs, and the rest of an imported package stays out of the site</then>
+<example>`import = ["../../specifications/shop/"]` with `docs { area(shop) }` gives the site a Shop area with a page for each of the spec's sections</example>
+</rule>
+
 <rule id="area_order" refs="system.docs_generator">
 <must>order the [site areas](#tools.docs.site.site_area) as the [declared areas](#tools.docs.site.declared_area) in the order the [docs block](#tools.docs.extending.docs_block) writes them, then Docs, then Reference, and make the home page and the [site pages](#tools.docs.site.site_page) part of the first</must>
 </rule>
