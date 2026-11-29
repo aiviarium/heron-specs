@@ -33,7 +33,7 @@ category's name.
 </rule>
 
 <rule id="schema_packages_listed" refs="system.docs_generator">
-<while>a tree imports `std/schema`</while>
+<while>a tree imports `std/schema` and its [site block](#tools.docs.extending.site_block) doesn't set `reference` to `false`</while>
 <must>write the [schema reference](#tools.docs.reference.schema_reference) for every [schema package](#tools.docs.reference.schema_package) it sees, in the `Schema` part: its landing page first, then each package as a group titled with its import name, as `std/spec`, closed unless the page shown is one of its pages, listing its kinds and then its annotations</must>
 <then>a tree that declares kinds of its own, as a package of interface elements does, gets the same reference as the standard packages</then>
 </rule>

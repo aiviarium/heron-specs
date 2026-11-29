@@ -8,8 +8,8 @@ and a right [column](#heron.language.grammar.lexical.column).
 </rule>
 
 <rule id="default_mark" refs="system.docs_generator">
-<must>show Heron's icon as the top bar's mark beside the site's title, its version for light backgrounds in the light theme, where no [theme package](#tools.docs.extending.theme_package) gives a logo; and link Heron's 16 px icon as every page's icon, its version for light backgrounds where the reader's system prefers light</must>
-<then>a site with no theme reads as made with Heron, and a theme's logo replaces the mark alone</then>
+<must>show the site's title alone in the top bar where no [theme package](#tools.docs.extending.theme_package) gives a logo, and link a page icon only where a [theme package](#tools.docs.extending.theme_package) gives one</must>
+<then>every site carries its own project's brand, and one without a theme carries none</then>
 </rule>
 
 <rule id="nav_pages_only" refs="system.docs_generator">

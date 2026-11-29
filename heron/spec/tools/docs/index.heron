@@ -1,6 +1,7 @@
 include = [
   "./site.heron.md",
   "./publishing.heron.md",
+  "./sites.heron.md",
   "./page_layout.heron.md",
   "./lenses.heron",
   "./standard_lenses.heron.md",

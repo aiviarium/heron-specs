@@ -19,6 +19,7 @@ heron_docs: package(version = "0.6.0") {
 site {
   subject = heron
   urls = "clean"
+  url = "https://aiviarium.helight.dev/heron/"
   depth = 3
   theme = "./theme"
   lenses = [user, contributor, explore]

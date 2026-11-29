@@ -1,0 +1,24 @@
+import = ["std/schema@1", "std/doc@1", "std/site@1"]
+
+@display("aiviarium")
+aiviarium: package(version = "1.0") {
+  @display("aiviarium specs")
+  front: home {
+    tagline = "The specs of each aiviarium project, with the docs built from them"
+    | Each project's spec states what it does, and its site is generated from that spec.
+
+    @display("Heron's docs")
+    heron_docs: action { href = "heron/" }
+
+    @display("Source on GitHub")
+    source: action { href = "https://github.com/aiviarium/specs" }
+  }
+}
+
+site {
+  subject = aiviarium
+  urls = "clean"
+  reference = false
+  url = "https://aiviarium.helight.dev/"
+  mount("heron", "../heron/docs/")
+}
