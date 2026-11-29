@@ -9,6 +9,7 @@ include = [
   "./grammar.heron",
   "./lint.heron",
   "./json.heron",
+  "./csv.heron",
   "./http.heron",
   "./ws.heron",
   "./proto.heron",
