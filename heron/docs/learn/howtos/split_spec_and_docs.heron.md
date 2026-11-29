@@ -10,8 +10,8 @@ a small version of it. Heron's own specs repository, [aiviarium/specs](https://g
 Keep each project's spec as a [sealed package](#heron.language.core_format.imports.packages.sealed_package) and its docs as a tree of its own:
 
 ```text
-specifications/shop/index.heron    shop: package(…, sealed = true) { … }
-docs/shop/index.heron              the shop's guides, landing page and docs block
+shop/spec/index.heron    shop: package(…, sealed = true) { … }
+shop/docs/index.heron    the shop's guides, landing page and docs block
 ```
 
 The spec's checks, its [coverage](#heron.language.specifications.traceability.coverage) and its [agent export](#heron.tools.docs.agents.agent_export) see only the spec. The pages written
@@ -19,9 +19,9 @@ for readers stay out of it.
 </step>
 
 <step id="import_the_spec">
-In `docs/shop/index.heron`, import the spec's folder and give it an
+In `shop/docs/index.heron`, import the spec's folder and give it an
 [area](#heron.tools.docs.site.declared_area) of the site: `import = ["std/docs@1",
-"../../specifications/shop/"]` and `docs { area(shop) }`. The spec's sections get pages in
+"../spec/"]` and `docs { area(shop) }`. The spec's sections get pages in
 that area, and the docs tree's links into the spec, as `[checkout](#shop.checkout)`, open
 them, as [imported areas](#heron.tools.docs.site.imported_area) say. An area can also name a part
 of the package, as `area(shop.checkout)`, and leave the rest of it out of the site.
@@ -44,7 +44,7 @@ in CI.</tip>
 To list what a release changed, compare two versions of the spec with
 [`docs.changes`](#heron.tools.docs.versions.changes_func). Check the earlier version out with
 `run("git", …)` into a folder from `temp(…)`, then give the release
-`changes = docs.changes(old, to = "../../specifications/shop/")`. The Releases page lists
+`changes = docs.changes(old, to = "../spec/")`. The Releases page lists
 the rules, terms and sections that were added, changed and removed, from the spec itself.
 </step>
 

@@ -33,10 +33,10 @@ export PATH="$PATH:$(go env GOPATH)/bin"
 command -v vale >/dev/null || go install github.com/vale-cli/vale/v3/cmd/vale@v3.28.1
 export HERON_REQUIRE_VALE=1
 
-# A tree is a folder of specifications/ or docs/ with an index.heron: a spec
+# A tree is a project's spec/ or docs/ folder with an index.heron: a spec
 # package, or the docs of one.
 trees=()
-for f in specifications/*/index.heron docs/*/index.heron; do
+for f in */spec/index.heron */docs/index.heron; do
   [ -f "$f" ] && trees+=("${f%/index.heron}")
 done
 if [ ${#trees[@]} -eq 0 ]; then echo "no packages found" >&2; exit 1; fi

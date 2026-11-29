@@ -1,19 +1,19 @@
 <section id="layout">
 The repository holds the specs of more than one project, and the docs built from them.
 
-| Folder                        | Holds                                                                      |
-| ----------------------------- | -------------------------------------------------------------------------- |
-| `specifications/<project>/`   | One sealed spec package, versioned and released on its own                 |
-| `docs/<project>/`             | The project's site: a tree that imports its spec and adds the pages written for its readers |
-| `conventions/`                | These house rules, which ship with no package                              |
+| Folder               | Holds                                                                      |
+| -------------------- | -------------------------------------------------------------------------- |
+| `<project>/spec/`    | The project's sealed spec package, versioned and released on its own       |
+| `<project>/docs/`    | The project's site: a tree that imports `../spec/` and adds the pages written for its readers |
+| `conventions/`       | These house rules, which ship with no package                              |
 
 <rule id="specs_and_docs_apart" refs="heron.actors.author">
-<must>keep in a spec package only what the system does, and put getting started, the how-tos, the concepts, the theme and the docs block in the project's docs tree, which imports the package by its folder</must>
+<must>keep in a spec package only what the system does, and put getting started, the how-tos, the concepts, the theme and the docs block in the project's docs tree, `<project>/docs/`, which imports the package from `../spec/`</must>
 <then>a spec's checks, coverage and agent export see only the spec, and the site shows the reader's pages beside it</then>
 </rule>
 
 <rule id="package_tags" refs="heron.actors.author">
-<must>tag a release of a package with its folder and version, as `specifications/heron/v0.7.0`, and its docs tree at the same commit, as `docs/heron/v0.7.0`</must>
+<must>tag a release of a package with its folder and version, as `heron/spec/v0.7.0`, and its docs tree at the same commit, as `heron/docs/v0.7.0`</must>
 <then>each project here is released on its own, and an import from git resolves to the newest tag of its own folder, as [packages](#heron.language.core_format.imports.packages) say</then>
 </rule>
 

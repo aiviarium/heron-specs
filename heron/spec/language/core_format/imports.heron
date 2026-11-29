@@ -77,7 +77,7 @@ imports: section {
 
     package_tags: rule(system.interpreter) {
       must {{ resolve an import from git of a folder at a major version to the newest tag that is the folder's path and a version of that major, so one repository versions each of its packages on its own, and to the newest plain version tag where the repository has no tag for the folder at that major version }}
-      example {{ `git+https://github.com/aiviarium/specs//specifications/heron@v0` resolves to the tag `specifications/heron/v0.7.0`, and a repository with no such tag to `v0.6.0` }}
+      example {{ `git+https://github.com/aiviarium/specs//heron/spec@v0` resolves to the tag `heron/spec/v0.7.0`, and a repository with no such tag to `v0.6.0` }}
     }
 
     file_imports: rule(system.checker) {
