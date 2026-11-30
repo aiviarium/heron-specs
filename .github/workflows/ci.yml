@@ -21,12 +21,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: specs
-      # heron's main, or the ref the HERON_REF variable names, to check a
-      # spec change against the heron branch that implements it.
+      # heron at the branch of the same name, when there is one, so a spec
+      # change is checked against the heron branch that implements it;
+      # otherwise main. The HERON_REF variable overrides both.
+      - name: The heron branch to build
+        id: heron
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          ref=${{ vars.HERON_REF || '' }}
+          if [ -z "$ref" ]; then
+            ref=main
+            if [ "$BRANCH" != main ] && git ls-remote --exit-code --heads https://github.com/aiviarium/heron "refs/heads/$BRANCH" >/dev/null; then
+              ref=$BRANCH
+            fi
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "aiviarium/heron at $ref"
       - uses: actions/checkout@v7
         with:
           repository: aiviarium/heron
-          ref: ${{ vars.HERON_REF || 'main' }}
+          ref: ${{ steps.heron.outputs.ref }}
           path: heron
 
       # The Go version heron's go.mod names, with the module and build caches
