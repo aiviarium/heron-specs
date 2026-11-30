@@ -96,8 +96,8 @@ jsonrpc: feature {
     }
 
     wire_names: rule {
-      must {{ name a method's params, by name, and the fields of its params and result by their names in JSON, where a service's `@keys(case)` sets the case of its calls' parameters and of every type they reach that sets none }}
-      then {{ `@keys(camel)` on a service gives it the language server protocol's names, as `textDocument` for `text_document` }}
+      must {{ name a method's params, by name, and the fields of its params and result by their names in JSON, in the case the binding's [`json.keys(case)`](#language.data.formats.statements) sets, with a `json.key(Type.member, "name")` statement's name for that member }}
+      then {{ `json.keys(camel)` in a binding gives it the language server protocol's names, as `textDocument` for `text_document` }}
     }
 
     params_alone: rule(system.checker) {
@@ -109,7 +109,7 @@ jsonrpc: feature {
 
   wire: section {
     framed_messages: rule {
-      must {{ frame a binding's messages by its `framing`, `http` where it sets none, and encode them as its `encoding` says: JSON, or, for `cbor`, CBOR maps without the `jsonrpc` member }}
+      must {{ frame a binding's messages by its `framing`, `http` where it sets none, and encode them in its `encoding`: `json.codec` where it names none, or `cbor.codec`, as CBOR maps without the `jsonrpc` member }}
       then {{ the language server's service is bound this way, `content_length` and JSON }}
     }
   }
@@ -133,7 +133,6 @@ jsonrpc: feature {
     |
     | // The language server protocol's own framing, with each method's params as one
     | // record, its fields named in lower camel case, as textDocument.
-    | @keys(camel)
     | language_server: service {
     |   @throws(ContentModified)
     |   hover(p: HoverParams): call(Hover)
@@ -144,6 +143,8 @@ jsonrpc: feature {
     | }
     |
     | language_server_rpc: jsonrpc.binding<all_calls>(language_server, framing = content_length) {
+    |   json.keys(camel)
+    |
     |   hover = method("textDocument/hover", p = params())
     |   did_open = notification("textDocument/didOpen", p = params())
     |

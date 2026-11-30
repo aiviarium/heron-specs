@@ -86,6 +86,13 @@ types: section {
     `update_refund(id: String, changes: Patch(RefundRequest)): call(Refund)`.
   }}
 
+  literal_fixed: rule(system.checker) {
+    if {{ a constructor call or a [record value](#language.data.values.record_value) sets a member of a `Literal(v)` type }}
+    must {{ report it, since the member always has the value `v` }}
+    then {{ a record built without it has `v`, and an encoding writes `v` on the wire }}
+    example {{ `T(kind = 16, a = 1)` for `kind: Literal(16)` reports "kind is Literal(16), which always holds 16: it's never set by hand" }}
+  }
+
   closed_records: rule(system.checker) {
     if {{ a constructor call or a [record value](#language.data.values.record_value) sets a member its type doesn't declare }}
     must {{ report that the member isn't declared, with the closest member }}

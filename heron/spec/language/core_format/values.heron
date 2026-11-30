@@ -29,7 +29,7 @@ values: section {
   enum_values: rule(system.checker) {
     while {{ an enum is expected }}
     must {{ accept the variant's path, its bare name, or a string naming it in any case, and report not a variant with the closest variant for a name or string that names none }}
-    example {{ `@keys(case = Case.camel)`, `@keys(camel)` and `@keys("Camel")`: the same variant }}
+    example {{ `json.keys(case = json.Case.camel)`, `json.keys(camel)` and `json.keys("Camel")`: the same variant }}
   }
 
   strings_parsed_by_type: rule(system.checker) {

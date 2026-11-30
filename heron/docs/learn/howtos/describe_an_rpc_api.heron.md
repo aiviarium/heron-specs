@@ -47,7 +47,7 @@ call, as `get_parcel = method("parcels.get")`, or flag it `<all_calls>` to bind 
 by its own name. A notification's entry is `notification(name)`. A language-server style
 binding takes each method's params as one record, placed with `p = params()`, frames its
 messages with `framing = content_length`, and names its fields in lower camel case with
-`@keys(camel)` of `std/json` on the service.
+the statement `json.keys(camel)` of `std/json` in the binding.
 
 <example id="rpc_howto_example" @display="One service, four protocols">
 ```heron

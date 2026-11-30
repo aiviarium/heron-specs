@@ -41,8 +41,9 @@ code: section {
     | | 1     | `or`                                   |
     | | 2     | `and`                                  |
     | | 3     | `==` `!=` `<` `<=` `>` `>=` `in` `is`  |
-    | | 4     | `+` `-`                                |
-    | | 5     | `*` `/` `%`                            |
+    | | 4     | `\|`, a union of types                 |
+    | | 5     | `+` `-`                                |
+    | | 6     | `*` `/` `%`                            |
 
     operator_precedence: rule(system.parser) {
       must {{ group binary operators by the levels of the [table](#heron.language.markup.components.table), a higher level first, and operators of one level from the left }}
@@ -74,9 +75,14 @@ code: section {
     }
 
     union_not_prose: rule(system.parser) {
-      must_not {{ read a `|` after a value as an operator or as the start of prose }}
-      instead {{ report the rest of the line, since a prose value starts only right after `=` }}
-      example {{ `x = a | b`: `x = a` and an error at `|` }}
+      must {{ read a `|` followed by a space after a value on its line as the union operator, and any other `|` after a value as the rest of the line, which is reported, since a prose value starts only right after `=` }}
+      example {{ `Metadata = Map(u64 | String, Any)` is a union in a type argument, and `x = a |b` is `x = a` and an error at `|` }}
+    }
+
+    union_of_types: rule(system.checker) {
+      if {{ an operand of `|` is neither a type, a generic type's call nor another union }}
+      must {{ report it, since `|` joins types and never combines values }}
+      example {{ `n: Int = 1 | 2` reports "| joins types into a union, and 1 isn't a type: it never combines values" }}
     }
 
     cast: term {{

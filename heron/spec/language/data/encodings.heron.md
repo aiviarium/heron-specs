@@ -2,14 +2,15 @@
 
 A value has one model and several encodings. JSON is what `std/json` reads and writes, and
 CSV what `std/csv` does.
-Further wire formats are packages of their own, whose annotations add what the format
-needs without changing the types.
+Further wire formats are packages of their own. An encoding's options are statements of the
+binding or [format](#language.data.formats) that writes in it, never annotations on the
+contract's types, so one type can have several wire forms.
 
 | Package     | Annotations and rules                                                                                     |
 | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `std/json`  | Field names and casing with `@key(name)` and `@keys(case)`, the discriminator field of a union, and 64-bit integers written as strings |
+| `std/json`  | Field names and casing with the statements `json.key(Type.member, "name")` and `json.keys(case)` in a binding or format |
 | `std/csv`   | A header row naming the fields, and every cell a `String` |
-| `std/cbor`  | Semantic tags, such as 0 and 1 for time or 2 and 3 for bignums, and integer map keys                     |
+| `std/cbor`  | [CBOR](#language.data.formats.cbor_mapping) in the forms CDDL states: `@cbor.array`, `@cbor.key` and `@cbor.tag` on a format's own types, and `cbor.keys(case)`, `cbor.deterministic()` and `cbor.as_array(Type)` statements |
 | `std/proto` | [Field numbers](#language.apis.grpc.field_number) `@field(3)`, `@reserved(4, 5)`, wire encodings `@field<sint>` and `@field<fixed>`, and an enum's zero value, as [gRPC and Connect](#language.apis.grpc.types) maps each type. `api` and `op` map to services and methods, and `Stream(T)` to streaming |
 | `std/xml`   | `@xml(attribute = true)`, element names, namespaces, and wrapped or unwrapped lists. Mixed content maps to prose bodies |
 
@@ -35,8 +36,8 @@ back as the type.
 
 
 <rule id="json_names" refs="system.interpreter">
-<must>write and read each field of a record by its name in JSON: a member's `@key(name)`, or else its name in the case its type's `@keys(case)` sets, `camel` for lower camel case, and its name as written for none</must>
-<example>a value of `@keys(camel) Position: type { line_number: Int }` is written `{"lineNumber": 1}`, and `{"lineNumber": 1}` read back as one</example>
+<must>write and read each field of a record by its member's name as written, and in a binding or format by the names its `std/json` statements give: a `json.key(Type.member, "name")` statement's name, or else the name in the case `json.keys(case)` sets, `camel` for lower camel case</must>
+<example>`json.encode(Position(line_number = 1))` is `{"line_number": 1}`, and a binding with `json.keys(camel)` sends the same value as `{"lineNumber": 1}`</example>
 </rule>
 
 <rule id="json_annotations" refs="system.interpreter">
