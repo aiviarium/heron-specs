@@ -1,7 +1,7 @@
 @display("Annotation page")
 annotation_page: screen(route = "/_schema.<annotation>.html") {
   | An annotation's page in the [schema reference](#tools.docs.reference.schema_reference): how it's written, what it attaches
-  | to and what checks it. The top bar and the sidebar are the [op page](#tools.docs.screens.op_page)'s.
+  | to and what checks it. The top bar and the sidebar are the [call page](#tools.docs.screens.op_page)'s.
 
   lead: region(tools.docs.screens.annotation_page.lead.annotation_signature, tools.docs.screens.annotation_page.lead.annotation_facts) {
     | The title, as `@touch`, its declaration and its facts.
@@ -17,7 +17,7 @@ annotation_page: screen(route = "/_schema.<annotation>.html") {
 
   params: region(tools.docs.screens.annotation_page.params.annotation_params) {
     annotation_params: rule(system.docs_generator) {
-      must {{ show the annotation's parameters as the op page shows an op's, with their types, whether each is required and their defaults }}
+      must {{ show the annotation's parameters as the call page shows a call's, with their types, whether each is required and their defaults }}
     }
   }
 

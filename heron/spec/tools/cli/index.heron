@@ -13,7 +13,7 @@ include(
 )
 
 | The `heron` binary's subcommands, one reference each: usage, arguments, options, exit
-| codes and examples. Each is declared as an op is, its parameters its arguments and,
+| codes and examples. Each is declared as a call is, its parameters its arguments and,
 | marked `@option`, its options, so its usage line is derived from its declaration.
 |
 | The commands share their conventions. Options come before the positional arguments and

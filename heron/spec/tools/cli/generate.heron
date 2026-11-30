@@ -16,9 +16,9 @@ generate(
   ///
   /// And those run only when they're named, for outside tooling:
   ///
-  /// - `asyncapi` writes an [AsyncAPI](#tools.asyncapi) document of each api, under `.heron/asyncapi/`.
+  /// - `asyncapi` writes an [AsyncAPI](#tools.asyncapi) document of each service with HTTP or WebSocket bindings, under `.heron/asyncapi/`.
   /// - `proto` writes the [`.proto` files](#tools.proto) of the tree's gRPC services, under `.heron/proto/`.
-  /// - `openrpc` writes an [OpenRPC](#tools.openrpc) document of each api with JSON-RPC methods, under `.heron/openrpc/`.
+  /// - `openrpc` writes an [OpenRPC](#tools.openrpc) document of each JSON-RPC binding, under `.heron/openrpc/`.
   /// - `sparrow` writes each [Sparrow facet](#tools.sparrow) of the tree as canonical CBOR with a JSON rendering, and all of them as one Sparrow `schema` document, under `.heron/sparrow/`.
   targets<variadic>?: String,
 ): command("heron generate", cli.generate.block_only_for_all, cli.generate.unknown_target) {

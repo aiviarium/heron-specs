@@ -266,8 +266,8 @@ lenses: section {
     }
 
     api_scopes_in_reference: rule(system.docs_generator) {
-      while {{ a section or a [folder scope](#language.core_format.mounts.folder_scope) holds an api and no [page node](#tools.docs.site.page_node) of its own but the api's and those of the sections that contain only its errors, as a folder that describes one API does }}
-      must {{ put its page in the Reference [site area](#tools.docs.site.site_area), which lists the api, and leave it out of the navigation of every other area }}
+      while {{ a section or a [folder scope](#language.core_format.mounts.folder_scope) holds a service and no [page node](#tools.docs.site.page_node) of its own but the service's and those of the sections that contain only its errors, as a folder that describes one API does }}
+      must {{ put its page in the Reference [site area](#tools.docs.site.site_area), which lists the service, and leave it out of the navigation of every other area }}
       then {{ an API is listed once, in the reference, and never as a page of the docs beside the pages a reader reads through }}
     }
 

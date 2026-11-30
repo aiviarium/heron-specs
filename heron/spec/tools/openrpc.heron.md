@@ -1,15 +1,15 @@
 # OpenRPC {#openrpc}
 
 An extra for outside tooling, like [AsyncAPI](#tools.asyncapi): an OpenRPC document of
-each api with [JSON-RPC methods](#language.apis.jsonrpc.jsonrpc_method), generated on
+each `jsonrpc.binding` of the tree, with its [JSON-RPC methods](#language.apis.jsonrpc.jsonrpc_method), generated on
 demand, which the OpenRPC playground, its client generators and its mock servers read.
 
 <rule id="openrpc_target" refs="system.generator">
-<must>write, for `heron generate openrpc`, one OpenRPC 1.3 document per api that has [JSON-RPC methods](#language.apis.jsonrpc.jsonrpc_method), as `.heron/openrpc/<api path>.json`, with the api's servers</must>
+<must>write, for `heron generate openrpc`, one OpenRPC 1.3 document per `jsonrpc.binding`, as `.heron/openrpc/<binding path>.json`, with the binding's servers</must>
 </rule>
 
 <rule id="openrpc_methods" refs="system.generator">
-<must>describe each method by its wire name with its params, by name or by position as its [params structure](#language.apis.jsonrpc.params_structure) says and a `@params` record's fields as the params, its result, none for a [notification](#language.apis.jsonrpc.jsonrpc_notification), its errors with their codes and messages, and its [examples](#language.apis.examples.call_example) as pairings of params and result</must>
+<must>describe each method by its wire name with its params, by name or by position as its [params structure](#language.apis.jsonrpc.params_structure) says and the fields of a record placed with `params()` as the params, its result, none for a [notification](#language.apis.jsonrpc.jsonrpc_notification), its errors with their codes through the binding and messages, and its [examples](#language.apis.examples.call_example) as pairings of params and result</must>
 </rule>
 
 <rule id="openrpc_schemas" refs="system.generator">

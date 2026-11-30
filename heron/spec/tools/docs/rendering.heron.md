@@ -80,7 +80,7 @@ its header.
 </rule>
 
 <rule id="content_width" refs="system.docs_generator">
-<must>set every block of a page, prose, rules, callouts, lists, fields, code blocks, [tables](#heron.language.markup.components.table), examples and diagrams, to the page's one width, the measure of the type scale of the [design tokens](#tools.docs.design_system.tokens), whatever the page contains, and scroll a code block or a [table](#heron.language.markup.components.table) wider than that inside its own frame; an op's examples stand in the right [column](#heron.language.grammar.lexical.column), at its width</must>
+<must>set every block of a page, prose, rules, callouts, lists, fields, code blocks, [tables](#heron.language.markup.components.table), examples and diagrams, to the page's one width, the measure of the type scale of the [design tokens](#tools.docs.design_system.tokens), whatever the page contains, and scroll a code block or a [table](#heron.language.markup.components.table) wider than that inside its own frame; a call's examples stand in the right [column](#heron.language.grammar.lexical.column), at its width</must>
 <then>every block of a page shares one left and one right edge, and that width is the same on every page</then>
 </rule>
 

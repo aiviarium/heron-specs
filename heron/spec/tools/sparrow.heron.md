@@ -2,12 +2,12 @@
 
 An extra for outside tooling, like [Protobuf](#tools.proto): the tree's [Sparrow facets](#language.apis.sparrow.sparrow_facet),
 generated on demand, as the canonical CBOR a Sparrow peer publishes and hashes, so a server
-built on Sparrow's reference library serves a Heron api as it's described, and a client checks it
+built on Sparrow's reference library serves a Heron service as its facet binds it, and a client checks it
 against the facet hash the docs show. Every name, id and tag in them is the one
 [Sparrow](#language.apis.sparrow) gives.
 
 <rule id="sparrow_target" refs="system.generator">
-<must>write, for `heron generate sparrow`, each facet of the tree as `.heron/sparrow/<facet>.sparrow`, the facet's canonical CBOR, beside `<facet>.json`, and every facet together, as Sparrow's `schema` document, as `schema.sparrow` and `schema.json`</must>
+<must>write, for `heron generate sparrow`, each `sparrow.facet` of the tree as `.heron/sparrow/<facet>.sparrow`, the facet's canonical CBOR, beside `<facet>.json`, and every facet together, as Sparrow's `schema` document, as `schema.sparrow` and `schema.json`</must>
 <example>`acme.parcels` is written to `.heron/sparrow/acme.parcels.sparrow`</example>
 </rule>
 

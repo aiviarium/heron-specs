@@ -1,6 +1,6 @@
 type_page: screen(route = "/<type>.html", tools.docs.screens.type_page.type_cards) {
   | A type's page in the API reference: its definition, its fields, its rules, its
-  | [lifecycles](#language.specifications.lifecycles.lifecycle) and where it's used. The top bar and the sidebar are the [op page](#tools.docs.screens.op_page)'s.
+  | [lifecycles](#language.specifications.lifecycles.lifecycle) and where it's used. The top bar and the sidebar are the [call page](#tools.docs.screens.op_page)'s.
 
   signature: region(tools.docs.screens.type_page.signature.definition_first, tools.docs.screens.type_page.signature.proto_definition) {
     | The definition as a Heron signature in a code block titled with its file.
@@ -66,7 +66,7 @@ type_page: screen(route = "/<type>.html", tools.docs.screens.type_page.type_card
 
   used_by: region(tools.docs.screens.type_page.used_by.backlinks) {
     backlinks: rule(system.docs_generator) {
-      must {{ link back to the ops, fields and types that refer to the type }}
+      must {{ link back to the calls, fields and types that refer to the type }}
     }
   }
 

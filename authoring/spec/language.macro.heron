@@ -43,12 +43,16 @@ apis: section {
   }
 
   declared_in_packages: rule($author) {
-    should {{ declare a cross-cutting concern as an annotation `on = [types.api, types.op]` in a package of the system, and put it on the api when it holds for every op }}
+    should {{ declare a cross-cutting concern as an annotation `on = [types.service, types.call]` in a package of the system, and put it on the service when it holds for every call }}
   }
 
-  qualified_codes: rule($author) {
-    while {{ a file imports more than one of `std/proto`, `std/jsonrpc` and `std/sparrow` }}
-    must {{ write each override of an [RPC code](#heron.language.apis.rpc.rpc_code) qualified by its package, as `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` and `@sparrow.status(not_found)`, and the same for `@proto.reserved` and `@sparrow.reserved`, since an unqualified `@status` or `@reserved` is ambiguous between the [annotations](#heron.language.core_format.nodes.annotations.annotation_term) of those packages }}
+  codes_in_bindings: rule($author) {
+    must {{ write each override of an [RPC code](#heron.language.apis.rpc.rpc_code) as a `code(…)` statement of the binding it holds for, as `code(ParcelNotFound, NOT_FOUND)` in a `proto.service`, `code(ParcelNotFound, -32004)` in a `jsonrpc.binding` and `code(ParcelNotFound, not_found)` in a `sparrow.facet`, and only where the code the error's status derives doesn't fit }}
+    then {{ the error stays the same on every transport, and each binding says what it answers it with }}
+  }
+
+  bindings_beside_service: rule($author) {
+    should {{ write a service's bindings right after it, named after it and their transport, as `parcels_http`, `parcels_grpc`, `parcels_rpc`, `parcels_ws` and `parcels_sparrow` }}
   }
 }
 
@@ -70,6 +74,6 @@ scripting: section {
   }
 
   short_code: rule($author) {
-    should {{ keep a block to calls, with parsing, data processing, real control flow and long pipelines in a program or script that `run` calls, and system behaviour in an op }}
+    should {{ keep a block to calls, with parsing, data processing, real control flow and long pipelines in a program or script that `run` calls, and system behaviour in a call }}
   }
 }

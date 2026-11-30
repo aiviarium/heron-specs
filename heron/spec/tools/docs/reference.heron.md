@@ -24,7 +24,7 @@ category's name.
 ## Parts {#parts}
 
 <rule id="reference_parts" refs="system.docs_generator">
-<must>gather the Reference [site area](#tools.docs.site.site_area)'s navigation in three parts, each under a heading of its own and only where it has a page: `API`, the pages of the api, op and type nodes; `Schema`, the pages of the [schema reference](#tools.docs.reference.schema_reference); and `CLI`, the pages of the tree's commands</must>
+<must>gather the Reference [site area](#tools.docs.site.site_area)'s navigation in three parts, each under a heading of its own and only where it has a page: `API`, the pages of the service, call, notification and type nodes; `Schema`, the pages of the [schema reference](#tools.docs.reference.schema_reference); and `CLI`, the pages of the tree's commands</must>
 <then>the pages of the API reference keep their look and their place in its part, and the link to the [site area](#tools.docs.site.site_area) is titled Reference</then>
 </rule>
 
@@ -46,11 +46,11 @@ category's name.
 <rule id="overloads_one_page" refs="system.docs_generator">
 <while>a kind of a [schema package](#tools.docs.reference.schema_package) has [overloads](#language.schemas.overloads.overload)</while>
 <must>give the kind one page, with each of its signatures in the order declared: how a node is written in each, and under Signatures each signature with its docs, its parameters and its fields; and one entry in the navigation, the search index and the [containment tree](#tools.docs.reference.containment_tree)</must>
-<example>`error`'s page shows `error(status: Int, id?: String, status_text?: String)` and `error(extends: Ref(error), status?: Int, id?: String, status_text?: String)`, and lists `@exit`, `@proto.status`, `@sparrow.status` and `@code` under Annotations and `<warning>`, `<info>` and `<hint>` under Flags in their group `"severity"`, where the tree imports the packages that declare them</example>
+<example>`error`'s page shows `error(status: Int, id?: String, status_text?: String)` and `error(extends: Ref(error), status?: Int, id?: String, status_text?: String)`, and lists `@exit` under Annotations and `<warning>`, `<info>` and `<hint>` under Flags in their group `"severity"`, where the tree imports the packages that declare them</example>
 </rule>
 
 <rule id="qualified_annotations" refs="system.docs_generator">
-<must>write an annotation of the [schema reference](#tools.docs.reference.schema_reference) by its package's name and its own, as `@proto.status` and `@sparrow.status`, where another [schema package](#tools.docs.reference.schema_package) declares an annotation of its name too, and by its name alone otherwise, as `@exit` and `@code`</must>
+<must>write an annotation of the [schema reference](#tools.docs.reference.schema_reference) by its package's name and its own, as `@scoring.weight` and `@billing.weight` for two packages that both declare `weight`, where another [schema package](#tools.docs.reference.schema_package) declares an annotation of its name too, and by its name alone otherwise, as `@exit`</must>
 </rule>
 
 <rule id="schema_searched" refs="system.docs_generator">

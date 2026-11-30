@@ -1,7 +1,7 @@
 # Server {#server}
 
 What `heron serve` serves on one address: the spec browser, the [agent export](#tools.docs.agents.agent_export) and the API,
-whose one op returns that export as JSON.
+whose one call returns that export as JSON.
 
 ## Serving {#serving}
 
@@ -13,7 +13,7 @@ whose one op returns that export as JSON.
 | `/agents/…`       | the [agent export](#tools.docs.agents.agent_export) of the tree, rendered live                  |
 | `/`               | a redirect to `/docs/`                                                   |
 
-The API is JSON over HTTP: each request and response body is one JSON object. No op of the
+The API is JSON over HTTP: each request and response body is one JSON object. No call of the
 server reads or writes CBOR.
 
 <rule id="address" refs="system.server">
@@ -27,13 +27,13 @@ server reads or writes CBOR.
 </rule>
 
 <rule id="unknown_op" refs="system.server">
-<if>a request under `/api/` matches no op</if>
+<if>a request under `/api/` matches no route of the API's HTTP binding</if>
 <must>answer it with no op</must>
-<then>the server routes only the ops the API declares</then>
+<then>the server routes only the calls its binding exposes</then>
 </rule>
 
 <rule id="json_wire" refs="system.server">
-<must>read and write every op's request and response body as JSON, with `Content-Type: application/json`, and an error as `{"error": message, "code": id}` with the error's HTTP status</must>
+<must>read and write every call's request and response body as JSON, with `Content-Type: application/json`, and an error as `{"error": message, "code": id}` with the error's HTTP status</must>
 </rule>
 
 <rule id="compressed_assets" refs="system.server">
@@ -72,9 +72,9 @@ server reads or writes CBOR.
 <then>a reader's browser keeps the theme between pages and refetches a page only when it changed</then>
 </rule>
 
-## Ops {#ops}
+## Calls {#ops}
 
-What the server does for the op of [the server API](#tools.server_api.spec_server) beyond what its page says.
+What the server does for the call of [the server API](#tools.server_api.spec_server) beyond what its page says.
 
 <rule id="client_state" refs="system.server">
 <must_not>keep a client's settings or state, such as its open files, its layout or its theme</must_not>
@@ -88,5 +88,5 @@ What the server does for the op of [the server API](#tools.server_api.spec_serve
 ## API {#api}
 
 The server's API is a spec like any other: [`spec_server`](#tools.server_api.spec_server), with its types and its
-errors beside it, in a folder that checks on its own. The server's handlers are generated
-from it.
+errors beside it, and its HTTP binding, `spec_server_http`, in a folder that checks on its own. The
+server's handlers are generated from the binding's routes.

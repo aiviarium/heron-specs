@@ -7,7 +7,7 @@ name in every lens, so a link can switch lens and open the same node.
 
 <term id="page_node">
 A node that gets a page of its own: a section or a documented [folder scope](#language.core_format.mounts.folder_scope) less than
-`depth` levels down, `2` unless the [site block](#tools.docs.extending.site_block) sets it; at any depth, an api, an op, a type
+`depth` levels down, `2` unless the [site block](#tools.docs.extending.site_block) sets it; at any depth, a service, a call, a type
 declaration of the tree, a part, a command, a use case, a screen, an
 [authored page](#language.markup.authored_pages.authored_page), and a kind or an annotation of a [schema package](#tools.docs.reference.schema_package).
 </term>
@@ -15,7 +15,7 @@ declaration of the tree, a part, a command, a use case, a screen, an
 <term id="site_area">
 A top-level part of the site with its own navigation tree: each [declared area](#tools.docs.site.declared_area), in the
 order the [site block](#tools.docs.extending.site_block) writes them; Docs, the top-level pages none of them holds; and
-Reference when the tree has an api, a type, a command or a [schema package](#tools.docs.reference.schema_package). Each is
+Reference when the tree has a service, a type, a command or a [schema package](#tools.docs.reference.schema_package). Each is
 offered as a tab in the top bar, but the areas of the [area switcher](#tools.docs.site.area_switcher) and Reference, which is
 offered as a link with the [site pages](#tools.docs.site.site_page) at the bottom of every sidebar.
 </term>

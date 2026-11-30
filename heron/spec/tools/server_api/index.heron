@@ -2,7 +2,7 @@ import("std/http@2")
 
 include("./types.heron", "./errors.heron")
 
-| The API `heron serve` publishes beside the spec browser: one op, JSON over HTTP, that returns
+| The API `heron serve` publishes beside the spec browser: one call, JSON over HTTP, that returns
 | the tree's [agent export](#tools.docs.agents.agent_export).
 
 @display("Heron server API")

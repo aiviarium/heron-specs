@@ -44,7 +44,7 @@ params_are_particular: rule($author) {
 | run up or across the [layers](#heron.language.specifications.layers.layer) and never come back to where they start.
 
 references_in_constructor: rule($author) {
-  should {{ write a node's [hard references](#heron.language.specifications.layers.references.hard_reference) in its constructor, after its main positional parameters, as `rule(desk, self_service)`, `command("heron check", checks_tree)` and `op(Refund, refund_window)`, and write them with `@touch` only on a kind whose constructor takes none, as a type }}
+  should {{ write a node's [hard references](#heron.language.specifications.layers.references.hard_reference) in its constructor, after its main positional parameters, as `rule(desk, self_service)`, `command("heron check", checks_tree)` and `call(Refund, refund_window)`, and write them with `@touch` only on a kind whose constructor takes none, as a type }}
   then {{ `@touch` is still allowed on any kind, beside or instead of the constructor's references, for an author who prefers to split them out; a reference is never in both }}
 }
 
@@ -65,7 +65,7 @@ required_is_parameter: rule($author) {
 
 layer_placement: rule($author) {
   must {{ place each statement in the [layer](#heron.language.specifications.layers.layer) its test puts it in: what the people it's for want is intent, what the product guarantees at its boundary in the domain's words is the specification, and the exact bytes, flags, fields or screens of the boundary are the contract }}
-  then {{ an HTTP status, a field name or a flag in a rule's text belongs in the contract, as an error, an op or a command }}
+  then {{ an HTTP status, a field name or a flag in a rule's text belongs in the contract, as an error, a call or a command }}
 }
 
 one_canonical_way: rule($author) {

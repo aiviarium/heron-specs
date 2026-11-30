@@ -1,7 +1,7 @@
 @display("Schema page")
 schema_page: screen(route = "/_schema.html", tools.docs.screens.schema_page.one_page) {
   | The landing page of the [schema reference](#tools.docs.reference.schema_reference): what goes inside what, then the kinds,
-  | annotations and flags of each [schema package](#tools.docs.reference.schema_package). The top bar and the sidebar are the [op page](#tools.docs.screens.op_page)'s.
+  | annotations and flags of each [schema package](#tools.docs.reference.schema_package). The top bar and the sidebar are the [call page](#tools.docs.screens.op_page)'s.
 
   containment: region(tools.docs.screens.schema_page.containment.tree_shown, tools.docs.screens.schema_page.containment.tree_entries) {
     | The [containment tree](#tools.docs.reference.containment_tree), under the heading What goes inside what.

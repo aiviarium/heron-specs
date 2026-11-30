@@ -195,6 +195,7 @@ never completes.
 
 <rule id="rename_by_path" refs="system.language_server">
 <must>rename a node by its path: replace the node's name at its declaration and at every reference to it in the workspace, in one workspace edit</must>
+<then>renaming a call or notification renames the entries of its bindings named after it too, and renaming an entry renames the call and every other binding's entry, since an entry's name is a reference to its call</then>
 </rule>
 
 <rule id="rename_refused" refs="system.language_server">
@@ -233,7 +234,7 @@ The legend's token types are `namespace`, `type`, `class`, `enum`, `interface`, 
 ## Symbols {#symbols}
 
 <rule id="document_symbols" refs="system.language_server">
-<must>answer with the file's named nodes as a tree, each with its kind or type as detail and a symbol kind: `Class` for a kind, `Enum`, `Interface`, `Struct` for a type, function for a func, task or op, property for a value and namespace for a heading or section</must>
+<must>answer with the file's named nodes as a tree, each with its kind or type as detail and a symbol kind: `Class` for a kind, `Enum`, `Interface`, `Struct` for a type, function for a func, task, call or notification, property for a value and namespace for a heading or section</must>
 </rule>
 
 ## Folding {#folding}
