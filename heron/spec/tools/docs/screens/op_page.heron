@@ -189,7 +189,7 @@ op_page: screen(route = "/<api>.<op>.html") {
 
       errors_by_code: rule(system.docs_generator) {
         while {{ the binding picked is gRPC, Connect, JSON-RPC or Sparrow }}
-        must {{ list the errors the call throws keyed by the binding's code, the gRPC code's name, the Connect code with its HTTP status, the JSON-RPC integer, or the Sparrow core code or sigil with its number, each with its title with every `{field}` marked, its fields and what causes it, as a list rather than a [table](#heron.language.markup.components.table) }}
+        must {{ list the errors the call throws keyed by the binding's code, the gRPC code's name, the Connect code with its HTTP status, the JSON-RPC integer, or the Sparrow core code or sigil with its number, each with its title with every `{field}` marked, its fields, what causes it and its prose, as the HTTP responses show it, as a list rather than a [table](#heron.language.markup.components.table) }}
       }
 
       streams_shown: rule(system.docs_generator) {

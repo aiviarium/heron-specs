@@ -61,7 +61,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="area_switcher_shown" refs="system.docs_generator">
 <while>a page is in an area of the [area switcher](#tools.docs.site.area_switcher)</while>
-<must>show the switcher at the top of the sidebar, above the navigation tree, as the page's area with its icon, which opens to the list of the switcher's areas, each a plain link to its area's first page with its icon, its title and the first sentence of its node's prose, the current one marked, that works without a script</must>
+<must>show the switcher at the top of the sidebar, above the navigation tree, as the page's area with its icon, which opens to the list of the switcher's areas, each a plain link to its area's first page with its icon, its title and its description, as the [declared area](#tools.docs.site.declared_area) says, the current one marked, that works without a script</must>
 <then>a site that documents more than one product lets a reader pick one and see only its navigation</then>
 </rule>
 
@@ -72,8 +72,14 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="nav_children_aligned" refs="system.docs_generator">
 <while>an entry of the navigation's tree shows an icon, or keeps an icon's space</while>
-<must>start each entry of its branch, at the entry's own icon where it shows one, else at its text, where its own text starts, after the icon and the gap beside it, with no guide line</must>
-<then>an entry's children, which mostly have no icon, read as its own, and the tree doesn't step further right than its labels</then>
+<must>start the text of each entry of its branch where its own text starts, after the icon and the gap beside it, and draw the branch's guide line down the middle of the icon's [column](#heron.language.grammar.lexical.column)</must>
+<then>an entry's children, which don't show icons, start at its label's text and still read as its own</then>
+</rule>
+
+<rule id="nav_children_nested" refs="system.docs_generator">
+<while>an entry of the navigation's tree doesn't show an icon or keep an icon's space, as a sub-item doesn't</while>
+<must>start the text of each entry of its branch an icon and its gap right of its own text, and draw the branch's guide line where the middle of an icon would stand at the start of its text</must>
+<then>each level below the first steps right by the same amount, with its guide, and a deep tree reads as nested</then>
 </rule>
 
 <rule id="nav_tree_keyboard" refs="system.docs_generator">
@@ -119,6 +125,12 @@ and a right [column](#heron.language.grammar.lexical.column).
 <while>a script runs and the page is served over HTTP</while>
 <must>show a page that a link, the search or going back or forward leads to within the same lens's site in place: fetch it and swap in its top bar and frame in one step, without loading a new document, and update the address, the title and the history, while every link stays a plain link that works without a script</must>
 <then>moving between pages never shows a blank or light canvas between two pages, in any browser</then>
+</rule>
+
+<rule id="page_focus_in_place" refs="system.docs_generator">
+<when>a page is shown in place</when>
+<must>move the focus to the page's main [column](#heron.language.grammar.lexical.column), as a load leaves it, and draw no focus ring around it, whether the link was followed by the pointer or the keyboard</must>
+<then>a screen reader and the next Tab start at the new page, and focus rings stay on controls and links</then>
 </rule>
 
 <rule id="page_transitions" refs="system.docs_generator">

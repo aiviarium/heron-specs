@@ -63,7 +63,7 @@ api_page: screen(route = "/<api>.html") {
     | The types and errors the service's calls name.
 
     types_listed: rule(system.docs_generator) {
-      must {{ list the types and the errors the service's calls name, directly or through the fields of other types, each linked to its page with the first sentence of its docs }}
+      must {{ list the types and the errors the service's calls name, directly or through the fields of other types, each by its code name, an error's as a type's, linked to its page with the first sentence of its docs }}
     }
   }
 }

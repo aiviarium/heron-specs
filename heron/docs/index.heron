@@ -29,6 +29,7 @@ site {
     area(heron.guide)
     area(heron.actors, heron.system) {
       title = "Actors and system"
+      description = "The people, programs and agents around Heron, and the parts of the system its rules name."
     }
   }
   group("Specification") {
