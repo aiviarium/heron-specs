@@ -25,7 +25,7 @@ site: feature {
   }
 
   area_in_docs: rule(system.checker) {
-    must {{ accept `area(node, more…)` in a [site block](#tools.docs.extending.site_block) or a `group`, its `node` and each of `more` a reference to a node of the tree, flagged `<tab>` or `<menu>`, the flags of the group `placement`, or neither, with an optional `title` and `icon` }}
+    must {{ accept `area(node, more…)` in a [site block](#tools.docs.extending.site_block) or a `group`, its `node` and each of `more` a reference to a node of the tree, flagged `<tab>` or `<menu>`, the flags of the group `placement`, or neither, with an optional `title`, `icon` and `description`, each a string }}
   }
 
   group_in_docs: rule(system.checker) {

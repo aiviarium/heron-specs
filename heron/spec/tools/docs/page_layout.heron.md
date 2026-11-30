@@ -61,7 +61,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="area_switcher_shown" refs="system.docs_generator">
 <while>a page is in an area of the [area switcher](#tools.docs.site.area_switcher)</while>
-<must>show the switcher at the top of the sidebar, above the navigation tree, as the page's area with its icon, which opens to the list of the switcher's areas, each a plain link to its area's first page with its icon, its title and the first sentence of its node's prose, the current one marked, that works without a script</must>
+<must>show the switcher at the top of the sidebar, above the navigation tree, as the page's area with its icon, which opens to the list of the switcher's areas, each a plain link to its area's first page with its icon, its title and its description, as the [declared area](#tools.docs.site.declared_area) says, the current one marked, that works without a script</must>
 <then>a site that documents more than one product lets a reader pick one and see only its navigation</then>
 </rule>
 

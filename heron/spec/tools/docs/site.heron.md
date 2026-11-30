@@ -23,7 +23,8 @@ offered as a link with the [site pages](#tools.docs.site.site_page) at the botto
 <term id="declared_area">
 `area(node, more…)` in the [site block](#tools.docs.extending.site_block) or in an [area group](#tools.docs.site.area_group), `std/site`'s kind for one or more top-level nodes of the tree that
 get a [site area](#tools.docs.site.site_area) of their own, titled with its `title`, else with its first node's [display name](#language.core_format.naming.display_name), and marked with the icon its `icon` names, else the one its first node's
-`@icon` names. Its flag says where an area outside a group is offered: `<tab>`, the default, as a tab in the top
+`@icon` names, and described in the menus that offer it by its `description`, else by the first sentence of its first
+node's prose. Its flag says where an area outside a group is offered: `<tab>`, the default, as a tab in the top
 bar, or `<menu>`, in the [area switcher](#tools.docs.site.area_switcher).
 </term>
 
@@ -34,8 +35,8 @@ bar, or `<menu>`, in the [area switcher](#tools.docs.site.area_switcher).
 
 <term id="area_switcher">
 The control at the top of the sidebar, after Fumadocs's product selection, that lists the
-[declared areas](#tools.docs.site.declared_area) flagged `<menu>`, each with its icon, its title and the first sentence of
-its node's prose, and shows the one the page is in.
+[declared areas](#tools.docs.site.declared_area) flagged `<menu>`, each with its icon, its title and its description, and
+shows the one the page is in.
 </term>
 
 <term id="site_page">
@@ -101,8 +102,14 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 
 <rule id="group_entry" refs="system.docs_generator">
 <while>the lens keeps pages in more than one area of an [area group](#tools.docs.site.area_group)</while>
-<must>offer the group as one entry of the top bar, in the place of its first area, titled with its `title`, which opens to a menu of its areas in the order written, each a plain link to its area's first page with the area's icon, its title and the first sentence of its first node's prose, that works without a script; mark the entry and the area the page is in as current; and close the menu on a click outside it or on Escape</must>
+<must>offer the group as one entry of the top bar, in the place of its first area, titled with its `title`, which opens to a menu of its areas in the order written, each a plain link to its area's first page with the area's icon, its title and its description, that works without a script; mark the entry and the area the page is in as current; and close the menu on a click outside it or on Escape</must>
 <then>a site's top bar keeps one entry per group, as Learn, Docs and Specification, whatever the number of areas in each</then>
+</rule>
+
+<rule id="area_description" refs="system.docs_generator">
+<must>describe a [declared area](#tools.docs.site.declared_area) in an [area group](#tools.docs.site.area_group)'s menu and in the [area switcher](#tools.docs.site.area_switcher) by its `description` where it sets one, as written, else by the first sentence of its first node's prose</must>
+<then>an area whose first node opens with a sentence about itself, rather than the area, reads right in the menu</then>
+<example>`area(overview, encoding, session) { description = "The core protocol: sessions, calls and the wire." }` reads so in the Specification menu, not as the overview's first sentence</example>
 </rule>
 
 <rule id="group_of_one" refs="system.docs_generator">
