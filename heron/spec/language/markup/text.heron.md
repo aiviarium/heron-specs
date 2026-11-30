@@ -31,3 +31,8 @@ The prose view keeps the words and masks the code.
 <must>render a fenced block as a code block titled by its info string, holding its lines with their common indentation, and the space after a `|` prefix, removed</must>
 <then>`$`, `<`, `[` and `}}` inside a fence are text, which lets a fence show Heron, JSON or shell exactly as written</then>
 </rule>
+
+<rule id="fenced_code_highlighted" refs="system.docs_generator">
+<must>colour a fenced block by its info string: `heron`, `macro.heron` and `fragment.heron` by Heron's own tokens, with an unmarked block that reads as Heron; `cddl` by the comments, strings, numbers, types, control operators and tags of CDDL; any other language [Chroma](https://github.com/alecthomas/chroma) has a lexer for, found by the language's name, its other names or its file extension, as `go`, `ts`, `json`, `sh`, `yaml`, `toml`, `html`, `css`, `python`, `rust` or `protobuf`, by the tokens of that lexer; each token by the syntax colour of its role among keyword, string, number, type, annotation, comment, name and punctuation; and leave `text`, and an info string Chroma has no lexer for, plain</must>
+<then>a code block in any common language takes its colours from the theme's syntax tokens, in the dark theme and the light one, as Heron does</then>
+</rule>
