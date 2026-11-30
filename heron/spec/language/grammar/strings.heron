@@ -52,7 +52,7 @@ strings: section {
     insert_calls: rule(system.parser) {
       must {{ read a list directly after a path insert as the call's arguments only when it parses as an argument list without errors or parameters }}
       then {{ a list with errors or parameters stays text, with the `(` that opens it }}
-      example {{ `$schema(T)`: a call; `get_$name(@path id: Int)` in a template: the insert `$name`, then text }}
+      example {{ `$schema(T)`: a call; `get_$name(id: Int)` in a template: the insert `$name`, then text }}
     }
 
     insert_fallback_linear: rule(system.parser) {
@@ -68,7 +68,7 @@ strings: section {
     template_inserts: rule(system.parser) {
       while {{ the file is a [template file](#language.core_format.files.template_file) }}
       must {{ read an insert where a name, a segment of a path or a value stands as part of that path, with no arguments of its own, and the names and inserts of a segment with nothing between them as one segment }}
-      then {{ `rule($author)`, `${name}_count: Int` and `get_$name(@path id: Int): op(${name.pascal})` parse as the source they fill in, with no errors; in any other file they're errors }}
+      then {{ `rule($author)`, `${name}_count: Int` and `get_$name(id: Int): call(${name.pascal})` parse as the source they fill in, with no errors; in any other file they're errors }}
     }
   }
 

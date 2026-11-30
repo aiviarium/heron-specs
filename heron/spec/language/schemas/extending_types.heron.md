@@ -1,28 +1,39 @@
 # Example: extending std/types from std/http {#extending_types}
 
 Part of `std/types` infers its members: a type's body accepts `member`, a kind with
-`typed = true`, so `amount: Money?` doesn't need a kind written. `std/http` then attaches its
-flags and annotations to `std/types`' kinds from its own side, and an api that imports
-both reads as one vocabulary.
+`typed = true`, so `amount: Money?` doesn't need a kind written. `std/http` then declares
+a binding kind whose entries are named after the calls of a `std/types` service, with
+`entries_from` and `accept(binding = …)`, so a service and its binding read as one
+vocabulary while the service stays free of HTTP.
 
 <example id="std_types_schema" @display="Part of std/types">
 ```heron
 // Part of std/types: members are inferred, and their : holds a type.
-types: package(version = "1.0") {
+types: package(version = "2.0") {
   type: kind {
     accept(kind = member, infer = true)
   }
 
   member: kind(typed = true)
 
-  op(returns?: Any): kind {
+  service: kind {
+    accept(prose)
+    accept(kind = call)
+    accept(kind = notification)
+  }
+
+  call(returns?: Any): kind {
     accept(prose)
     accept(kind = example)
   }
 
-  // An example sets its op's parameters as fields and states the outcome,
+  notification: kind {
+    accept(prose)
+  }
+
+  // An example sets its call's parameters as fields and states the outcome,
   // or is only text, as in example {{ … }}.
-  example: kind(fields_from = op, modes = [structure]) {
+  example: kind(fields_from = call, modes = [structure]) {
     accept(prose)
     accept(binding = returns, max = 1)
     accept(binding = throws, max = 1)
@@ -33,23 +44,29 @@ types: package(version = "1.0") {
 
 <example id="std_http_schema" @display="std/http">
 ```heron
-import("std/schema@1", "std/types@1")
+import("std/schema@1", "std/types@2")
 
-http: package(version = "1.0", requires = ["std/types@1"]) {
-  get: flag(group = "method", on = [http])
-  post: flag(group = "method", on = [http])
-  put: flag(group = "method", on = [http])
-  patch: flag(group = "method", on = [http])
-  delete: flag(group = "method", on = [http])
+http: package(version = "2.0", requires = ["std/types@2"]) {
+  /// Binds a service's calls to routes: each entry is named after a call
+  /// and says its method and route, as get_note = get("/notes/:id").
+  binding(service: Ref(types.service), base_path?: String): kind(entries_from = service) {
+    accept(binding = types.call, kind = route)
+  }
 
-  /// The base path of an api, or the method flag and path of an op,
-  /// with path parameters written :name.
-  http(path?: String, base_path?: String): annotation(on = [types.api, types.op])
+  /// A method and route, with path parameters written :name.
+  route(path: String): kind
 
-  path: annotation(on = [types.param])
-  query: annotation(on = [types.param])
-  header(name?: String): annotation(on = [types.param])
-  body: annotation(on = [types.param])
+  get: kind(extends = route)
+  post: kind(extends = route)
+  put: kind(extends = route)
+  patch: kind(extends = route)
+  delete: kind(extends = route)
+
+  // Placements, named arguments of an entry that name a parameter.
+  path: kind
+  query: kind
+  header(name?: String): kind
+  body: kind
 }
 ```
 </example>

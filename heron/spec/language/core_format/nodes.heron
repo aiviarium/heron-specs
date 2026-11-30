@@ -92,7 +92,7 @@ nodes: section {
     optional_before_references: rule(system.checker) {
       while {{ an optional parameter that takes no reference comes before a variadic one that takes references }}
       must {{ pass over the optional parameter with a positional argument that's a path that doesn't name a type, which fills the references instead }}
-      example {{ `op(Refund, refund_window)` returns a `Refund` and references `refund_window`, and `op(refund_window)` only references it }}
+      example {{ `call(Refund, refund_window)` returns a `Refund` and references `refund_window`, and `call(refund_window)` only references it }}
     }
 
     argument_errors: rule(system.checker) {
@@ -113,6 +113,12 @@ nodes: section {
     when {{ a parameter is flagged `<variadic>` }}
     must {{ accept any number of positional arguments for it, each of the parameter's type, or one list of them }}
     example {{ `type(Audited, Owned)` and `type([Audited, Owned])`: the same }}
+  }
+
+  named_variadic_params: rule(system.checker) {
+    when {{ a variadic parameter is also flagged `<named>`, as `values<variadic, named>: Any` }}
+    must {{ accept for it `name = value` pairs as well as positional values, one form or the other in one call, and report a call that mixes them }}
+    example {{ `enum("info", "warning")` and `enum(low = 1, high = 9)` fill the one parameter of the argument form of `enum` }}
   }
 
   flags: section {
@@ -169,7 +175,7 @@ nodes: section {
     ambiguous_annotations: rule(system.checker) {
       if {{ an annotation's name is unqualified and more than one package the file imports declares an annotation of that name }}
       must {{ report ambiguous annotation, naming each package's qualified form }}
-      then {{ `@reserved` in a file that imports `std/proto` and `std/sparrow` is written `@proto.reserved` or `@sparrow.reserved` }}
+      then {{ `@weight` in a file that imports two packages that each declare it, `scoring` and `billing`, is written `@scoring.weight` or `@billing.weight` }}
     }
 
     core_annotations_win: rule(system.checker) {
