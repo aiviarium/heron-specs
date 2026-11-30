@@ -25,6 +25,10 @@ rm -rf "$work"
 test -f "$out/index.html"
 echo "pages: /"
 
+# Sparrow's site stays as the root site mounted it.
+test -f "$out/sparrow/index.html"
+echo "pages: /sparrow/"
+
 # Heron's site is replaced by its build with every released version.
 rm -rf "${out:?}/heron"
 mkdir -p "$out/heron"
