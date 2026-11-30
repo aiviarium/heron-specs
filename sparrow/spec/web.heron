@@ -406,7 +406,7 @@ web_module: format(cbor.codec, WebModule) {
   }
 }
 
-/// The connect endpoint (#web.connect): it trades the host's HTTP login for a
+/// The [connect endpoint](#web.connect): it trades the host's HTTP login for a
 /// ticket.
 sparrow_connect: service {
   /// Answers a first request with a ticket, the endpoints and the schema
@@ -465,7 +465,7 @@ HostApiTooOld: error(426) {
   title = "The client's host API is below the host's minimum."
 }
 
-/// The schema and module resources (#web.resources), each named by its hash,
+/// The [schema and module resources](#web.resources), each named by its hash,
 /// base64url without padding.
 sparrow_resources: service {
   /// A schema, `immutable` for a year, and `private` when it differs per user.
@@ -482,7 +482,7 @@ sparrow_resources_http: http.binding(sparrow_resources) {
   get_module_file = get("/sparrow/mods/:file")
 }
 
-/// The service of facet 1, `sparrow.web` (#web.modules.web_facet).
+/// The service of [facet 1](#web.modules.web_facet), `sparrow.web`.
 sparrow_web: service {
   /// A module the client skipped: its `id`, its `version` and a reason.
   module_rejected(module: List(String)): notification
