@@ -89,12 +89,13 @@ a message of its parameters alone, without a
 <must>report transport annotation at it, naming what a binding writes in its place</must>
 <then>each one is an entry of a binding, a [placement](#language.apis.params.param_placement), or a statement in a binding's body that names its target, as `field(Parcel.id, 1)`, `code(ParcelNotFound, NOT_FOUND)` or `server("https://parcels.example.com")`</then>
 <example>`@path id: String` reports `@path binds the contract to a transport, which a binding does now: place the parameter in its http.binding entry, as id = path()`</example>
+<example>`@sparrow.sparse` on `Note` reports `@sparrow.sparse binds the contract to a transport, which a binding does now: write sparse(Note) in a sparrow.facet`; `@tag` and `@sparrow.id` report that a facet numbers them in the order written</example>
 </rule>
 
 <rule id="contract_migration" refs="system.linter">
 <if>a tree imports `std/types@1` and declares an `api` or an `op`</if>
 <should>report contract migration at each one, with one fix for the whole tree that `heron fix` applies</should>
-<then>the fix moves the imports of `std/types`, `std/apis` and the transport packages to their 2.0, writes `service` for `api`, `call(T)` for `op(T)`, `call` for `op(Null)`, and for `op()` a `notification` where it's one today, bound over JSON-RPC or Sparrow and not gRPC, and a `call` otherwise; it removes the transport annotations and writes each api's bindings right after it, named `<api>_http`, `<api>_grpc`, `<api>_rpc`, `<api>_ws` and `<api>_sparrow`, with the annotations on types, members and errors as statements of the first binding of their transport</then>
+<then>the fix moves the imports of `std/types`, `std/apis` and the transport packages to their 2.0, writes `service` for `api`, `call(T)` for `op(T)`, `call` for `op(Null)`, and for `op()` a `notification` where it's one today, bound over JSON-RPC or Sparrow and not gRPC, and a `call` otherwise; it removes the transport annotations and writes each api's bindings right after it, named `<api>_http`, `<api>_grpc`, `<api>_rpc`, `<api>_ws` and `<api>_sparrow`, with the annotations on types, members and errors as statements of the first binding of their transport; a facet's entries follow the method ids the annotations gave, and their tags, TypeIds, reserved and retired ids go, since a v2 facet takes them in the order written</then>
 <example>`@field(1) id: String` on a member of `Parcel` becomes `field(Parcel.id, 1)` in `parcels_grpc`</example>
 </rule>
 
