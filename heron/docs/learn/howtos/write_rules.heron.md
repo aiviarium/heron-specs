@@ -48,7 +48,7 @@ refunds: feature(self_service) {
 </step>
 
 <step id="check_it">
-Run ${cli.check.name}, then ${cli.lint.name}: the lints ask you to link a term where
+Run ${tools.cli.check.name}, then ${tools.cli.lint.name}: the lints ask you to link a term where
 prose uses it, and flag weak words such as "should" in a `must`.
 
 <tip>`heron lint -fix` applies the fixes that are no guess, such as wrapping a node's name

@@ -16,7 +16,8 @@ declaration of the tree, a part, a command, a use case, a screen, an
 A top-level part of the site with its own navigation tree: each [declared area](#tools.docs.site.declared_area), in the
 order the [site block](#tools.docs.extending.site_block) writes them; Docs, the top-level pages none of them holds; and
 Reference when the tree has an api, a type, a command or a [schema package](#tools.docs.reference.schema_package). Each is
-offered as a tab in the top bar, but the areas of the [area switcher](#tools.docs.site.area_switcher).
+offered as a tab in the top bar, but the areas of the [area switcher](#tools.docs.site.area_switcher) and Reference, which is
+offered as a link with the [site pages](#tools.docs.site.site_page) at the bottom of every sidebar.
 </term>
 
 <term id="declared_area">
@@ -103,6 +104,12 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <rule id="no_empty_slots" refs="system.docs_generator">
 <must_not>show, in a [table](#language.markup.components.table), a heading whose cells are empty in every row, or a badge, label or icon slot with nothing in it</must_not>
 <instead>leave out the heading with its cells, or the slot, so no page shows space where the tree states nothing</instead>
+</rule>
+
+<rule id="reference_link" refs="system.docs_generator">
+<while>the site has a Reference [site area](#tools.docs.site.site_area)</while>
+<must>offer it as the first entry of the [site pages](#tools.docs.site.site_page)' group at the bottom of every sidebar, linking its first page and marked current on its pages, and not as a tab in the top bar</must>
+<then>the top bar's tabs are the areas a reader reads through, and what a reader looks up sits beside the features, errors and glossary</then>
 </rule>
 
 <rule id="area_order" refs="system.docs_generator">

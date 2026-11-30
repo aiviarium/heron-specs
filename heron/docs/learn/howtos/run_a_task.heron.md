@@ -16,7 +16,7 @@ greet(name: String = "world"): task do {
 </step>
 
 <step id="run_it">
-Run ${cli.run.name} with the task's path and its parameters as options, as
+Run ${tools.cli.run.name} with the task's path and its parameters as options, as
 `heron run greet --name Ada`. The task's options come after its path, and the
 command's own, such as `--json`, before it.
 </step>

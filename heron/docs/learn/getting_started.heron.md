@@ -5,7 +5,7 @@ minutes and four steps.
 <step id="install">
 Heron is one command, `heron`, with the checker, the formatter, the linter, the task
 runner, the docs generator and the language server in it. [Install it](#learn.howtos.install),
-then run ${cli.help.name}: it lists the commands you have.
+then run ${tools.cli.help.name}: it lists the commands you have.
 </step>
 
 <step id="first_file">
@@ -34,14 +34,14 @@ checkout: section {
 </step>
 
 <step id="check">
-Run ${cli.check.name} in the folder. It is silent and exits with status 0: the
+Run ${tools.cli.check.name} in the folder. It is silent and exits with status 0: the
 tree checks. Now change `rule(shopper)` to `rule(shoper)` and run it again. It prints one
 line, the file, line and [column](#heron.language.grammar.lexical.column), then the message ${language.core_format.naming.errors.unknown_name.title}
 with the closest name it found, and exits with status 1. Put the name back.
 </step>
 
 <step id="docs">
-Run ${cli.generate.name} with the target `docs`. It writes the documentation site under `.heron/docs/`;
+Run ${tools.cli.generate.name} with the target `docs`. It writes the documentation site under `.heron/docs/`;
 open `.heron/docs/index.html` in a browser. The pages are plain files, so they open
 from disk and can be published on any static host.
 

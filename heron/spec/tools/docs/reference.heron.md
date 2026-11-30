@@ -25,7 +25,7 @@ category's name.
 
 <rule id="reference_parts" refs="system.docs_generator">
 <must>gather the Reference [site area](#tools.docs.site.site_area)'s navigation in three parts, each under a heading of its own and only where it has a page: `API`, the pages of the api, op and type nodes; `Schema`, the pages of the [schema reference](#tools.docs.reference.schema_reference); and `CLI`, the pages of the tree's commands</must>
-<then>the pages of the API reference keep their look and their place in its part, and the tab of the [site area](#tools.docs.site.site_area) is titled Reference</then>
+<then>the pages of the API reference keep their look and their place in its part, and the link to the [site area](#tools.docs.site.site_area) is titled Reference</then>
 </rule>
 
 <rule id="commands_in_reference" refs="system.docs_generator">
