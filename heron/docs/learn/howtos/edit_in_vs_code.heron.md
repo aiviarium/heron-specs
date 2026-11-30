@@ -20,7 +20,7 @@ cursor as its docs page shows it, and follows as you type and move.
 </step>
 
 <step id="read_the_site">
-To read the whole site as it stands, run ${cli.serve.name} in the tree's folder and open the
+To read the whole site as it stands, run ${tools.cli.serve.name} in the tree's folder and open the
 address it prints. Reload a page to see your latest edits.
 </step>
 </howto>

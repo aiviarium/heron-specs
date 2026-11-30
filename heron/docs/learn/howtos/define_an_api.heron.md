@@ -55,8 +55,8 @@ pets: api {
 </step>
 
 <step id="check_and_publish">
-Run ${cli.check.name}: an example with a field the op doesn't take, or a value of the
-wrong type, is an error. Then run ${cli.generate.name} with the target `docs`; the
+Run ${tools.cli.check.name}: an example with a field the op doesn't take, or a value of the
+wrong type, is an error. Then run ${tools.cli.generate.name} with the target `docs`; the
 op's page shows each example as a `curl` call, a Heron call and the raw request,
 with its response.
 </step>

@@ -12,15 +12,10 @@ heron: package(version = "0.6.0", sealed = true) {
   include = [
     "./guide.heron.md",
     "./language/",
-    "./cli/",
     "./tools/",
     "./actors.heron",
     "./system.heron",
   ]
-
-  @display("CLI")
-  @icon("terminal")
-  cli: feature(cli.scriptable, actors.author) {}
 
   @icon("wrench")
   tools: feature(tools.tools_agree, actors.author) {}

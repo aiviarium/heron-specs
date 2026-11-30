@@ -34,7 +34,7 @@ never changes the wire. Each method's [request](#heron.language.apis.grpc.reques
 Give each error its HTTP status, as `error(404)`: the code it uses on every other
 binding is [derived](#heron.language.specifications.contract.codes.derived_code) from it, as
 `NOT_FOUND` for gRPC and Connect and -32004 for JSON-RPC. Only where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't
-fit, override it with `@proto.status(…)` or `@jsonrpc.code(…)`. ${cli.lint.name} warns about
+fit, override it with `@proto.status(…)` or `@jsonrpc.code(…)`. ${tools.cli.lint.name} warns about
 an override that sets the code its status derives anyway.
 </step>
 
@@ -90,7 +90,7 @@ ParcelNotFound: error(404) {
 </step>
 
 <step id="generate_descriptions">
-Run ${cli.check.name}, then ${cli.generate.name} with the target `docs` for the site, `proto`
+Run ${tools.cli.check.name}, then ${tools.cli.generate.name} with the target `docs` for the site, `proto`
 for the `.proto` files under `.heron/proto/`, which `buf` and `protoc` read, and
 `openrpc` for an OpenRPC document of the JSON-RPC methods under `.heron/openrpc/`. The
 generated files are never read back: the api is their one source.

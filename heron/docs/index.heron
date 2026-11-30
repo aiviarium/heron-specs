@@ -25,7 +25,6 @@ site {
   lenses = [user, contributor, explore]
   area(heron_docs.learn)
   area(heron.language)
-  area(heron.cli)
   area(heron.tools)
   area(heron.guide)
 }

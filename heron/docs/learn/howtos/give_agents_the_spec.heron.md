@@ -1,6 +1,6 @@
 <howto id="give_agents_the_spec" @display="Give an agent your spec">
 An agent that builds or reviews your system reads the spec as plain files sized for
-it: an index it loads first, then the one file its task needs. ${cli.generate.name} writes
+it: an index it loads first, then the one file its task needs. ${tools.cli.generate.name} writes
 those files from the same tree as your docs, so they never drift from it.
 
 <step id="write_the_export">

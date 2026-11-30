@@ -1,4 +1,5 @@
 include = [
+  "./cli/",
   "./lsp.heron.md",
   "./lsp_api/",
   "./vscode/",
@@ -12,6 +13,10 @@ include = [
   "./openrpc.heron.md",
   "./sparrow.heron.md",
 ]
+
+@display("CLI")
+@icon("terminal")
+cli: feature(cli.scriptable, actors.author) {}
 
 @display("Server API")
 server_api {}
