@@ -71,7 +71,7 @@ sparrow: feature {
 
     facet_services: rule(system.checker) {
       must {{ bind each `service(…)` block of a `sparrow.facet` to a [service](#language.apis.sparrow.sparrow_service) of the facet, and each call or notification its entries name to a method of it }}
-      then {{ a facet exposes what its blocks list, and one facet may hold the services of several contracts }}
+      then {{ a facet exposes what its blocks list, and one facet may contain the services of more than one contract }}
     }
 
     facet_names: rule(system.checker) {

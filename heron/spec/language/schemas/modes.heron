@@ -35,7 +35,7 @@ modes: section {
   structure_only: rule(system.linter) {
     while {{ a kind is declared with `modes = [structure]` }}
     should {{ report a tag that names it as structure-only tag }}
-    example {{ `std/types` declares `example: kind(fields_from = op, modes = [structure])`, so `<example>` in prose is reported }}
+    example {{ `std/spec` declares `example(…): kind(fields_from = types.call, …)` in the structure mode, so `<example>` in prose is reported }}
   }
 
   tag_names_kind: rule(system.linter) {

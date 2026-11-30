@@ -2,7 +2,7 @@
 http: feature {
   | Binds services to HTTP, with server-sent events for streamed results.
   |
-  | Its surface is declared in `std/http/package.heron`, at 2.0. Its binding kind,
+  | Its surface is declared in `std/http/package.heron`, at 2.0. Its [binding kind](#language.apis.transports.binding_kind),
   | [`binding`](#http.binding), its route entries, `get`, `post`, `put`, `patch` and `delete`,
   | and its placements, `path()`, `query()`, `header(name)` and `body()`, are in the
   | [schema reference](#tools.docs.reference.schema_reference), and they're specified in

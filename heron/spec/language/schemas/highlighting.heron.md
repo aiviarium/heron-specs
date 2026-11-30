@@ -30,8 +30,8 @@ injection.
 | a type or a primitive   | `type`        | as above                                |
 | an annotation           | `decorator`   | as above                                |
 | a flag                  | `modifier`    | as above                                |
-| a func, task, op, macro or [hook](#language.scripting.code.hook) | `function` | as above                         |
-| a section, package or api | `namespace` | as above                                |
+| a func, task, call, notification, macro or [hook](#language.scripting.code.hook) | `function` | as above                         |
+| a section, package or service | `namespace` | as above                                |
 | a variant of an enum    | `enumMember`  | as above                                |
 | a name being declared   | its class     | `declaration`                           |
 | words in `///` lines    | `comment`     | `documentation`                         |

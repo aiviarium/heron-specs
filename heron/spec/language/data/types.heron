@@ -22,7 +22,7 @@ types: section {
   }}
 
   literal_type: term {{
-    `Literal(v)`, the type of the one value `v`: a member of this type always holds `v`, is
+    `Literal(v)`, the type of the one value `v`: a member of this type is always `v`, is
     written on the wire and is never set by hand, as `kind: Literal("refund")`.
   }}
 

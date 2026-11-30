@@ -5,7 +5,7 @@ params: section {
   | written as a placement in the binding's entry for the call, as
   | `get_note = get("/notes/:id", tenant = header("Tenant"))`, never read from the
   | parameter's name: a parameter named `body` is just a parameter. Each binding places the
-  | parameters its own way, so one parameter travels in a header over HTTP and as metadata
+  | parameters its own way, so one parameter is sent in a header over HTTP and as metadata
   | over gRPC.
   |
   | | Placement        | Package       | The value is sent                                    |
@@ -23,10 +23,11 @@ params: section {
     Where a transport puts a parameter's value in a request: in the path, the query, a
     header or the body for HTTP, a numbered field of the [request message](#language.apis.grpc.request_message) or the metadata
     for gRPC, or a member of `params` for JSON-RPC. It's
-    stated by a [placement](#language.apis.params.placement) in the binding's entry, or by the binding kind's default.
+    stated by a [placement](#language.apis.params.param_placement) in the binding's entry, or by the default of the binding's kind.
   }}
 
-  placement: term {{
+  @display("Parameter placement")
+  param_placement: term {{
     A named argument of a [binding entry](#language.apis.transports.binding_entry) that
     names a parameter of the call, whose value is a kind of the binding's package called
     for it, as `tenant = header("Tenant")` in an entry of an `http.binding`.

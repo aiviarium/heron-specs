@@ -5,12 +5,12 @@ contract: section {
   | It's still a requirement, never a design: it pins what a consumer relies on and nothing
   | inside. The entry names the rules and use case steps it exists for in its constructor. An
   | error is a result, and its prose links the rule that says when
-  | it's reported, and it never names who reports it. The raiser names the error instead: an op's
+  | it's reported, and it never names who reports it. The raiser names the error instead: a call's
   | or a command's `@throws`, a command holding it, or the subject of the rule it links.
   |
   | | Surface                     | Entry                                | Inputs                    | Outcomes                    |
   | | --------------------------- | ------------------------------------ | ------------------------- | --------------------------- |
-  | | an API, `api`               | `op`                                 | params                    | responses, keyed by status  |
+  | | an API, `service`           | `call`, `notification`               | params                    | responses, keyed by status  |
   | | a command line              | `command(name)`                      | params: arguments and `@option`s | exit statuses, as errors |
   | | an app, `screen(route)`     | `region`                             | what the reader enters    | what it shows, and errors   |
   | | a language, `std/grammar`   | `production`, `token`                | the text                  | the tree, and errors        |
@@ -25,7 +25,7 @@ contract: section {
   surface_entry: term {{
     One entry of a surface, the same parts on every surface: a stable name, typed inputs,
     outcomes keyed by result, of which errors are some, named examples, a `deprecated` flag
-    and its links. An `op`, a `command`, a `screen`'s region and a grammar's production are
+    and its links. A `call`, a `notification`, a `command`, a `screen`'s region and a grammar's production are
     entries.
   }}
 
@@ -47,22 +47,22 @@ contract: section {
     How one surface reports an error. Its status, the HTTP status, with its `status_text`, is
     the one every error has: the [derived codes](#language.specifications.contract.codes.derived_code)
     of the other [surfaces](#heron.tools.docs.design_system.surfaces) follow from it, its gRPC and [Sparrow code](#heron.language.apis.sparrow.status_codes.sparrow_code), its JSON-RPC code and its
-    exit status, and an override annotation sets one where the [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit:
-    `@proto.status`, `@sparrow.status`, `@jsonrpc.code` or `@exit`, which stand on errors
-    alone. As a diagnostic it's reported with its severity at its site, and on a screen at the
+    exit status, and an override sets one where the [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit:
+    a binding's `code(…)` statement, as `code(NotFound, NOT_FOUND)` in a `proto.service`,
+    for that binding alone, or `@exit` on the error for a command line. As a diagnostic it's reported with its severity at its site, and on a screen at the
     field it's shown at.
   }}
 
   example_kind: term {{
     `example(scenario) {{ … }}`, a concrete case with its exact inputs and outputs,
     pinning only what the contract guarantees, the one kind of example: a rule's
-    `example {{ … }}` child is a key or boundary case of that rule, and an op's sets the op's
+    `example {{ … }}` child is a key or boundary case of that rule, and a call's sets the call's
     parameters as fields and its outcome as `returns` or `throws`.
   }}
 
   command_kind: term {{
-    `name(params): command("heron check") { … }`, an entry of a command line, declared as an
-    op is. Each parameter is an input: a positional argument in the order written, or, marked
+    `name(params): command("heron check") { … }`, an entry of a command line, declared as a
+    call is. Each parameter is an input: a positional argument in the order written, or, marked
     `@option(short, env, value)`, a named option, `--dry-run` for `dry_run`; `?` or a default
     makes it optional and `<variadic>` repeats it. Its body lists the errors it exits with, or
     `@throws` names them, its examples and its subcommands, and its usage line is derived from
@@ -70,12 +70,12 @@ contract: section {
   }}
 
   screen_kind: term {{
-    `name: screen(route = "/docs/<op>") { … }`, a view of an app and its regions, each
+    `name: screen(route = "/docs/<call>") { … }`, a view of an app and its regions, each
     region holding what it shows and the regions inside it.
   }}
 
   contract_layer: rule(system.checker) {
-    must {{ give `error`, `example`, `command`, `screen`, `region`, `api`, `op` and the kinds of `std/types` and `std/grammar` the `CONTRACT` [layer](#language.specifications.layers.layer) }}
+    must {{ give `error`, `example`, `command`, `screen`, `region`, `service`, `call`, `notification` and the kinds of `std/types` and `std/grammar` the `CONTRACT` [layer](#language.specifications.layers.layer) }}
   }
 
   placeholders_declared: rule(system.checker) {
@@ -123,25 +123,26 @@ contract: section {
   }
 
   error_view: rule(system.docs_generator) {
-    must {{ show an error as an entry of its section's list: its id and its title with each `{name}` marked on one line, its projections, its related message and, outside a command, who reports it, derived from the subject of a rule its prose links or from an op that throws it, as one line of facts, and its prose; and list it on the Errors page, grouped by id, with a link to its anchor }}
+    must {{ show an error as an entry of its section's list: its id and its title with each `{name}` marked on one line, its projections, its related message and, outside a command, who reports it, derived from the subject of a rule its prose links or from a call that throws it, as one line of facts, and its prose; and list it on the Errors page, grouped by id, with a link to its anchor }}
   }
 
   errors_on_surfaces: rule(system.docs_generator) {
-    must {{ show on each [surface entry](#heron.language.specifications.contract.surface_entry) the errors it reports with their projection there: an op's with their status and their codes on its RPC bindings, a command's with their exit status, each code the effective one, derived or set by an override }}
+    must {{ show on each [surface entry](#heron.language.specifications.contract.surface_entry) the errors it reports with their projection there: a call's with their status and their codes on the RPC bindings that expose it, a command's with their exit status, each code the effective one, derived or set by an override }}
   }
 
   codes: section {
     | An error's status is its HTTP status, and the code it's reported with on every other
     | surface is derived from it by the rules below. An error states one code and every
-    | binding agrees. Where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit, an override annotation of the surface
-    | sets one: `@proto.status` for gRPC and Connect, `@sparrow.status` for Sparrow,
-    | `@jsonrpc.code` for JSON-RPC and `@exit` for a command line.
+    | binding agrees. Where a [derived code](#heron.language.specifications.contract.codes.derived_code) doesn't fit, an override
+    | sets one: a `code(…)` statement of a `proto.service` for gRPC and Connect, of a
+    | `sparrow.facet` for Sparrow and of a `jsonrpc.binding` for JSON-RPC, each for that
+    | binding alone, and `@exit` on the error for a command line.
 
     derived_code: term {{
       The code an error is reported with on a surface that doesn't speak HTTP, derived from
       its status: its [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code), its Sparrow core status code, its JSON-RPC code or its exit
       status. Its effective code on a surface is the derived one, or the one an override
-      annotation sets.
+      sets.
     }}
 
     status_text: rule {
@@ -173,7 +174,7 @@ contract: section {
     | | anything else | `UNKNOWN`             | `unknown`             |
 
     grpc_derived: rule {
-      must {{ report an error over gRPC and Connect with the [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code) the [table](#heron.language.markup.components.table) gives its status, and over Sparrow with the core status code of the same row, unless its `@proto.status` or `@sparrow.status` sets one }}
+      must {{ report an error over gRPC and Connect with the [gRPC code](#heron.language.apis.grpc.status_codes.grpc_code) the [table](#heron.language.markup.components.table) gives its status, and over Sparrow with the core status code of the same row, unless the binding's `code(…)` statement for it sets one }}
       example {{ `error(404)` is `NOT_FOUND` over gRPC and `not_found` over Sparrow, and `error(422)` is `FAILED_PRECONDITION` and `failed_precondition` }}
     }
 
@@ -185,7 +186,7 @@ contract: section {
     | | anything else | -32603, internal error               |
 
     jsonrpc_derived: rule {
-      must {{ report an error over JSON-RPC with the code the [table](#heron.language.markup.components.table) gives its status, unless its `@jsonrpc.code` sets one }}
+      must {{ report an error over JSON-RPC with the code the [table](#heron.language.markup.components.table) gives its status, unless the binding's `code(…)` statement for it sets one }}
       example {{ `error(404)` is -32004, `error(429)` is -32029 and `error(500)` is -32603 }}
       then {{ a client error maps into the server range, -32000 to -32099, which JSON-RPC leaves to the server }}
     }
@@ -201,14 +202,15 @@ contract: section {
     }
 
     redundant_override: rule(system.linter) {
-      if {{ an override annotation, `@proto.status`, `@sparrow.status`, `@jsonrpc.code` or `@exit`, sets the code its error's status derives }}
-      should {{ report redundant code at the annotation }}
-      then {{ a fix offered with it removes the annotation }}
+      if {{ an override, a binding's `code(…)` statement or an error's `@exit`, sets the code its error's status derives }}
+      should {{ report redundant code at it }}
+      then {{ a fix offered with it removes the statement or the annotation }}
+      example {{ `code(ParcelNotFound, NOT_FOUND)` in a `proto.service`, for `ParcelNotFound: error(404)`, reports "this sets NOT_FOUND, the code ParcelNotFound's status derives; leave it out" }}
     }
 
     effective_codes_shown: rule(system.docs_generator) {
       must {{ show an error's status with its text, and its effective code wherever it's reported, as a fact marked derived or explicit }}
-      example {{ an error with the status 404 thrown by an op bound to gRPC shows "gRPC `NOT_FOUND`, derived" }}
+      example {{ an error with the status 404 thrown by a call a `proto.service` exposes shows "gRPC `NOT_FOUND`, derived" }}
     }
   }
 
@@ -231,8 +233,8 @@ contract: section {
 
     @display("Redundant code")
     redundant_code: error<warning>(422, id = "redundant-code") {
-      title = "{annotation} sets {code}, the code {error}'s status derives; leave it out"
-      annotation: String
+      title = "{override} sets {code}, the code {error}'s status derives; leave it out"
+      override: String
       code: String
       error: String
       | Reported as [codes.redundant_override] says.
@@ -250,7 +252,7 @@ contract: section {
   @display("An error on two surfaces")
   contract_example: example {
     | ```heron
-    | import("std/doc@1", "std/types@1", "std/apis@1", "std/http@1")
+    | import("std/doc@1", "std/types@2")
     |
     | desk: part {{ The support console. }}
     |

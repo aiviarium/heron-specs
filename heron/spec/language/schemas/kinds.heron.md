@@ -42,7 +42,9 @@ the package's last path segment, as `doc: package(version = "1.0")` in `std/doc`
 
 <section id="declaring">
 A kind is declared like any node: its name, its parameters in `( )`, then `: kind`
-with the kind's own arguments, then a body of `accept` entries and typed members.
+with the kind's own arguments, then a body of `accept` entries and typed members. A
+variadic parameter flagged `<named>`, as `values<variadic, named>: Any` in the argument form
+of `enum`, takes `name = value` pairs as well as positional values.
 
 <rule id="kind_params" refs="system.checker">
 <must>read a kind's parameters as the arguments its instances take, checked as the [parameters and arguments](#language.core_format.nodes.params_and_args) of any call</must>
@@ -111,7 +113,7 @@ with the kind's own arguments, then a body of `accept` entries and typed members
 <rule id="entries_from" refs="system.checker">
 <while>a kind is declared with `entries_from = p`, naming one of its own `Ref` parameters</while>
 <must>read each entry of an instance's body, `name = value`, as named after a member of the node its argument `p` references, of a kind one of its `accept(binding = …)` lines lists, checked and highlighted as a reference to that member, with its value of the kind that line's `kind` gives, and report unknown entry at a name that's no such member</must>
-<then>an entry and its member rename together, and a binding never names a call its service doesn't have</then>
+<then>an entry and its member rename together</then>
 <example>`std/http` declares `binding(service: Ref(types.service), …): kind(entries_from = service)` with `accept(binding = types.call, kind = route)`, so `get_note = get("/notes/:id")` in `notes_http: http.binding(notes)` names the call `notes.get_note`</example>
 </rule>
 </section>

@@ -2,9 +2,9 @@
 
 Part of `std/types` infers its members: a type's body accepts `member`, a kind with
 `typed = true`, so `amount: Money?` doesn't need a kind written. `std/http` then declares
-a binding kind whose entries are named after the calls of a `std/types` service, with
+a kind of binding whose entries are named after the calls of a `std/types` service, with
 `entries_from` and `accept(binding = …)`, so a service and its binding read as one
-vocabulary while the service stays free of HTTP.
+vocabulary while HTTP is written in the binding.
 
 <example id="std_types_schema" @display="Part of std/types">
 ```heron

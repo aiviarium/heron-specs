@@ -16,8 +16,8 @@ written.
 <term id="cross_cutting_annotation">
 An annotation on a call or its service that isn't the call's errors or references:
 `@throws`, `@touch`, `@see`, `@display`, `@doc` and `@lint` are the call's own, and every
-other annotation is cross-cutting. How a call travels is never an annotation: its
-[bindings](#language.apis.transports.binding_kind) say it.
+other annotation is cross-cutting. A call's
+[bindings](#language.apis.transports.binding_kind) say how it's sent.
 </term>
 
 <rule id="service_annotations_apply" refs="system.docs_generator">

@@ -36,7 +36,7 @@ traceability: section {
     | | ---------------------------------------------------------- | -------------------- | --------- |
     | | a goal or quality nothing serves                           | `heron lint`         | warning   |
     | | a rule or use case that references no goal or quality, in no area with goals, and a rule with no rationale either | `heron lint` | warning |
-    | | an entry that implements nothing, or an error whose prose links no rule and that no command or op holds or throws | `heron lint` | warning |
+    | | an entry that implements nothing, or an error whose prose links no rule and that no command or call holds or throws | `heron lint` | warning |
     | | a `Fails.` extension that no error's prose links           | `heron lint`         | warning   |
     | | a reference that points down                               | `heron check`        | error     |
     |
@@ -54,7 +54,7 @@ traceability: section {
     }
 
     orphan_entry: rule(system.linter) {
-      if {{ a [surface entry](#heron.language.specifications.contract.surface_entry) implements nothing and nothing in its surface implements anything either, or an error's prose links no rule or step and no command holds it and no op or api throws it }}
+      if {{ a [surface entry](#heron.language.specifications.contract.surface_entry) implements nothing and nothing in its surface implements anything either, or an error's prose links no rule or step and no command holds it and no call or service throws it }}
       should {{ report orphan entry at it }}
     }
 

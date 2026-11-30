@@ -1,8 +1,8 @@
 # Services and calls {#apis_and_ops}
 
 A service describes calls and notifications, never a transport. Its calls take ordinary
-parameters and return ordinary types, and the binding kinds of transport packages expose
-them over a protocol. One service can have bindings for several protocols at once. A
+parameters and return ordinary types, and bindings, of kinds that transport packages
+declare, expose them over a protocol. One service can have bindings for several protocols at once. A
 service with no bindings is a plain interface in the language, whose calls become methods
 in generated code. `service`, `call`, `notification` and `example` are kinds of
 `std/types`, so a file that writes them imports `std/types@2`.
@@ -28,14 +28,15 @@ applies to all of its calls, as `@throws` above a service does. With
 An exchange that is answered: `create_refund(request: RefundRequest): call(Refund)`. Its
 parameters are its inputs and its first argument is its
 [result type](#language.apis.responses.result_type), short for `call(returns = Refund)`.
-A call written `call`, with no result type, is answered with nothing once it's done. A
+A call written `call`, without one, is answered with nothing once it's done. A
 call stands in a service, or alone at any level of a file.
 </term>
 
 <term id="notification_kind">
 A message that is sent and never answered: `log_view(id: String): notification`. The
-sender learns nothing back, neither that it arrived nor that it failed, so a notification
-has no result type, no errors and no streamed parameter, whatever transport carries it.
+sender doesn't learn whether it arrived or failed, so on every transport a notification is
+a message of its parameters alone, without a
+[result type](#language.apis.responses.result_type), errors or streamed parameters.
 </term>
 
 <rule id="service_body" refs="system.checker">
@@ -60,7 +61,7 @@ has no result type, no errors and no streamed parameter, whatever transport carr
 
 <rule id="notification_no_result" refs="system.checker">
 <must>read a notification's arguments as its references alone, so a type written as its first argument is reported as a reference of the wrong kind</must>
-<example>`log_view(id: String): notification(View)` reports "View is a type, and a notification references only a rule, a use case or its step, a part, a lifecycle or a transition"</example>
+<example>`log_view(id: String): notification(View)` reports `View` as a type where a notification takes references</example>
 </rule>
 
 <rule id="notification_throws_nothing" refs="system.checker">
@@ -73,21 +74,21 @@ has no result type, no errors and no streamed parameter, whatever transport carr
 <rule id="notification_no_stream" refs="system.checker">
 <if>a parameter of a notification is a `Stream(T)`</if>
 <must>report notification stream at the parameter</must>
-<example>`log(lines: Stream(String)): notification` reports "log is a notification, a single message, so lines can't be a stream: make it a call"</example>
+<example>`log(lines: Stream(String)): notification` reports `log is a notification, a single message, so lines can't be a stream: make it a call`</example>
 </rule>
 
 <rule id="implements_conformance" refs="system.checker">
 <while>a service names another in `implements`</while>
 <must>read it as having every call and notification of the other, with the same parameters, result and errors, when its body declares none, and else report implements mismatch at the service for each one it leaves out and at each one it declares differently</must>
 <example>a service `z` that implements `x` and declares some of `x`'s calls but not `m` reports "z implements x but doesn't declare m: declare every call and notification of it, or none to take them as they are"</example>
-<example>`z.a(id: Int)` where `x.a` takes `id: String` reports "z.a differs from x.a, which z implements: it takes (id: Int), not (id: String)"</example>
+<example>`z.a(id: Int)` where `x.a` takes `id: String` reports `z.a differs from x.a, which z implements: it takes (id: Int), not (id: String)`</example>
 </rule>
 
 <rule id="transport_annotations_reported" refs="system.checker">
 <if>an annotation that bound a contract to a transport before `std/types@2`, `@http`, `@path`, `@query`, `@header`, `@body`, `@proto`, `@field`, `@metadata`, `@proto.status`, `@proto.reserved`, `@jsonrpc`, `@params`, `@jsonrpc.code`, `@sparrow`, `@tag`, `@id`, `@sigil`, `@sparse`, `@retired`, `@sparrow.status`, `@ws` or `@server`, is written on a service, call, notification, parameter, type, member or error</if>
 <must>report transport annotation at it, naming what a binding writes in its place</must>
-<then>each one is an entry of a binding, a [placement](#language.apis.params.placement), or a statement in a binding's body that names its target, as `field(Parcel.id, 1)`, `code(ParcelNotFound, NOT_FOUND)` or `server("https://parcels.example.com")`</then>
-<example>`@path id: String` reports "@path binds the contract to a transport, which a binding does now: place the parameter in its http.binding entry, as id = path()"</example>
+<then>each one is an entry of a binding, a [placement](#language.apis.params.param_placement), or a statement in a binding's body that names its target, as `field(Parcel.id, 1)`, `code(ParcelNotFound, NOT_FOUND)` or `server("https://parcels.example.com")`</then>
+<example>`@path id: String` reports `@path binds the contract to a transport, which a binding does now: place the parameter in its http.binding entry, as id = path()`</example>
 </rule>
 
 <rule id="contract_migration" refs="system.linter">
@@ -99,7 +100,7 @@ has no result type, no errors and no streamed parameter, whatever transport carr
 
 <rule id="calls_called_by_parameters" refs="system.interpreter">
 <must>call a call by its parameters, as a func is called, through a binding that exposes it</must>
-<then>`payments_http.create_refund(request = RefundRequest(…))` is sent over HTTP, and `payments.create_refund(…)` through the one binding of the run that exposes it, failing when several do</then>
+<then>`payments_http.create_refund(request = RefundRequest(…))` is sent over HTTP, and `payments.create_refund(…)` through the one binding of the run that exposes it, failing when more than one does</then>
 </rule>
 
 <rule id="calls_as_methods" refs="system.generator">
