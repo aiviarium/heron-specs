@@ -1,10 +1,10 @@
-include = [
+include(
   "./facet.heron",
   "./configuration.heron",
   "./document.heron",
   "./watching.heron",
   "./interface.heron",
-]
+)
 
 @display("Configured at run time")
 run_time_configuration: goal {{

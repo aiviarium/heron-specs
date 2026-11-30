@@ -1,4 +1,4 @@
-include = [
+include(
   "./runtime.heron",
   "./overridable_parts.heron",
   "./kit.heron",
@@ -6,7 +6,7 @@ include = [
   "./navigation.heron",
   "./shell_choice.heron",
   "./server_driven.heron",
-]
+)
 
 @display("Looks right in any shell")
 any_shell: goal {{

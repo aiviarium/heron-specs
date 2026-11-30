@@ -1,17 +1,17 @@
-import = [
+import(
   "std/schema@1",
   "std/types@1",
   "std/doc@1",
   "std/site@1",
   "../../heron/spec/",
   "../../authoring/spec/",
-]
+)
 
 // Ported from github.com/aiviarium/sparrow at commit
 // 6b3e74758a4c8d053de7e412280f11f03d915f64: spec/core.md, spec/hub-admin.md,
 // spec/ui.md and spec/reference-server.md. Moving the pin is a change of its own.
 sparrow: package(version = "2.0.0-draft", sealed = true) {
-  include = [
+  include(
     "./overview.heron",
     "./encoding.heron",
     "./streams.heron",
@@ -29,7 +29,7 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
     "./guide.heron.md",
     "./actors.heron",
     "./parts.heron",
-  ]
+  )
 
   @display("Hub Administration")
   @icon("settings")
