@@ -51,11 +51,16 @@ design_system: section {
     }
 
     compact_sizes: rule(system.docs_generator) {
-      must {{ size controls at 24, 28 and 32 px, rows at 28 px, and the top bar at 44 px; give marks and inline code a radius of 4 px, controls 6 px, cards and code 8 px and overlays 10 px; and keep every spacing step on a 4 px grid }}
+      must {{ size controls at 24, 28 and 32 px, rows at 28 px, and the top bar at 48 px; give marks and inline code a radius of 4 px, controls 6 px, cards and code 8 px and overlays 10 px; and keep every spacing step on a 4 px grid }}
     }
 
     type_scale: rule(system.docs_generator) {
       must {{ set the interface at 13 px, docs prose at 15 px growing with the window to 17 px with lines of about 72 to 90 characters, code, paths, identifiers, field names and numbers in the mono at 12.5 px, and group labels at 11 px }}
+    }
+
+    own_faces: rule(system.docs_generator) {
+      must {{ include the faces the tokens name, Inter for the interface and prose and JetBrains Mono for code, with the built-in theme, each under its license kept beside it }}
+      then {{ every reader sees the docs in the same type, whatever fonts their system has }}
     }
 
     quiet_motion: rule(system.docs_generator) {
