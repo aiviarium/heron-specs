@@ -8,7 +8,6 @@ import(
   "std/sparrow@2",
   "std/doc@1",
   "std/site@1",
-  "../../authoring/spec/",
 )
 
 // Ported from github.com/aiviarium/sparrow at commit
@@ -32,7 +31,6 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
     "./config_document.heron",
     "./ui/",
     "./reference_server.heron",
-    "./guide.heron.md",
     "./actors.heron",
     "./parts.heron",
   )
@@ -44,10 +42,6 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
   @display("UI")
   @icon("layout-grid")
   ui: feature(ui.any_shell) {}
-
-  guide {
-    authoring.rules(author = actors.author, implementer = actors.implementer)
-  }
 
   @display("Self-describing")
   self_describing: goal {{
