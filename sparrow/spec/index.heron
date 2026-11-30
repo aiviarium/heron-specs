@@ -1,6 +1,8 @@
 import(
   "std/schema@1",
   "std/types@2",
+  "std/apis@2",
+  "std/cbor@1",
   "std/doc@1",
   "std/site@1",
   "../../authoring/spec/",
@@ -23,6 +25,7 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
     "./security.heron",
     "./decisions.heron",
     "./hub_admin/",
+    "./config_document.heron",
     "./ui/",
     "./reference_server.heron",
     "./guide.heron.md",
