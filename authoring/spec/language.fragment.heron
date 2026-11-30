@@ -1,75 +1,75 @@
-| How a spec uses the language's markup, data, APIs, [schemas](#heron.language.schemas.kinds.schema) and code.
+| How a spec uses the language's markup, data, APIs, schemas and code.
 
 markup: section {
-  markdown_not_carried: rule($author) {
+  markdown_not_carried: rule(author) {
     must_not {{ write `# Heading` in `|` lines or a `{{ }}` body, `[^1]` footnotes, `$…$` math or raw HTML }}
     instead {{ use a section, `<footnote>`, `<math>` or a component }}
   }
 
-  sections_are_structure: rule($author) {
-    must_not {{ give prose outside a [prose file](#heron.language.core_format.prose_layer.prose_file) headings of its own }}
-    instead {{ title a part with a section node, whose [display name](#heron.language.core_format.naming.display_name) is its heading and whose nesting sets the level }}
+  sections_are_structure: rule(author) {
+    must_not {{ give prose outside a prose file headings of its own }}
+    instead {{ title a part with a section node, whose display name is its heading and whose nesting sets the level }}
   }
 
-  heron_fence_title: rule($author) {
+  heron_fence_title: rule(author) {
     should {{ fence code with three backticks, and use `~~~` only for a fence inside a fenced example whose own fence uses backticks }}
   }
 
-  terms_are_nodes: rule($author) {
+  terms_are_nodes: rule(author) {
     must {{ declare a term as a node, `dispute: term =| …`, never as a tag }}
     then {{ a link to it, `[dispute](#dispute)`, shows as a defined term, and the glossary finds it }}
   }
 
-  requirements_not_markup: rule($author) {
+  requirements_not_markup: rule(author) {
     must_not {{ write a rule's conditions, outcome and examples as markup in its text }}
     instead {{ write them as the rule's child nodes, which the docs render as one sentence }}
   }
 }
 
 data: section {
-  stable_tags: rule($author) {
-    should {{ write a variant in a union's body, `name: Type`, where its [tag](#heron.language.data.types.variant_tag) must stay the same when its type is renamed }}
+  stable_tags: rule(author) {
+    should {{ write a variant in a union's body, `name: Type`, where its tag must stay the same when its type is renamed }}
   }
 
-  encodings_keep_types: rule($author) {
+  encodings_keep_types: rule(author) {
     must_not {{ let an encoding package's annotations change the types they annotate }}
     then {{ one model encodes to every format }}
   }
 }
 
 apis: section {
-  colon_path_params: rule($author) {
-    must {{ write a [path parameter](#heron.language.apis.params.path_parameter) in a route as `:name`, with the parameter's name }}
+  colon_path_params: rule(author) {
+    must {{ write a path parameter in a route as `:name`, with the parameter's name }}
   }
 
-  declared_in_packages: rule($author) {
+  declared_in_packages: rule(author) {
     should {{ declare a cross-cutting concern as an annotation `on = [types.api, types.op]` in a package of the system, and put it on the api when it holds for every op }}
   }
 
-  qualified_codes: rule($author) {
+  qualified_codes: rule(author) {
     while {{ a file imports more than one of `std/proto`, `std/jsonrpc` and `std/sparrow` }}
-    must {{ write each override of an [RPC code](#heron.language.apis.rpc.rpc_code) qualified by its package, as `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` and `@sparrow.status(not_found)`, and the same for `@proto.reserved` and `@sparrow.reserved`, since an unqualified `@status` or `@reserved` is ambiguous between the [annotations](#heron.language.core_format.nodes.annotations.annotation_term) of those packages }}
+    must {{ write each override of an RPC code qualified by its package, as `@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` and `@sparrow.status(not_found)`, and the same for `@proto.reserved` and `@sparrow.reserved`, since an unqualified `@status` or `@reserved` is ambiguous between the annotations of those packages }}
   }
 }
 
 schemas: section {
-  builtin_categories: rule($author) {
+  builtin_categories: rule(author) {
     should_not {{ put a kind in `schema.flow` or `schema.phrasing` }}
     instead {{ put block kinds in `doc.block` and inline kinds in `doc.inline`, which every documentation body accepts }}
   }
 
-  package_requires: rule($author) {
+  package_requires: rule(author) {
     must {{ list in `requires` every package whose kinds or types the package's declarations use, by name and major version, and import the same packages in the file }}
     example {{ `tech: package(version = "1.0", requires = ["std/doc@1"])` }}
   }
 }
 
 scripting: section {
-  func_macro_process: rule($author) {
-    should {{ use a func for a value, a macro for repeated source, and a program that [`std/process`](#heron.language.scripting.processes_and_files) runs for anything that needs a real language }}
+  func_macro_process: rule(author) {
+    should {{ use a func for a value, a macro for repeated source, and a program that `std/process` runs for anything that needs a real language }}
   }
 
-  short_code: rule($author) {
+  short_code: rule(author) {
     should {{ keep a block to calls, with parsing, data processing, real control flow and long pipelines in a program or script that `run` calls, and system behaviour in an op }}
   }
 }

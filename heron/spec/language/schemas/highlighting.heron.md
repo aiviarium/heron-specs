@@ -30,7 +30,8 @@ injection.
 | a type or a primitive   | `type`        | as above                                |
 | an annotation           | `decorator`   | as above                                |
 | a flag                  | `modifier`    | as above                                |
-| a func, task, op, macro or [hook](#language.scripting.code.hook) | `function` | as above                         |
+| a func, task, op or [hook](#language.scripting.code.hook) | `function` | as above                         |
+| a fragment or macro     | `macro`       | as above                                |
 | a section, package or api | `namespace` | as above                                |
 | a variant of an enum    | `enumMember`  | as above                                |
 | a name being declared   | its class     | `declaration`                           |
@@ -47,6 +48,11 @@ injection.
 <rule id="token_override" refs="system.language_server">
 <while>a kind, flag, annotation or language is declared with `@highlight(token = t)`</while>
 <should>give the names that resolve to it the token type `t` instead of the table's</should>
+</rule>
+
+<rule id="kind_token" refs="system.language_server">
+<while>a kind is declared with `@highlight(token = t)`</while>
+<should>give the names that resolve to a node of that kind the token type `t` too, so an invocation of a fragment or a macro, `kit.probes()`, reads as `macro`</should>
 </rule>
 
 <rule id="injection" refs="system.language_server">

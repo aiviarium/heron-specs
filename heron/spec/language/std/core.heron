@@ -9,13 +9,14 @@ core: feature {
   | [Doc lines](#language.core_format.prose_layer.doc_lines), [display names](#language.core_format.naming.display_name),
   | [icons](#tools.docs.icons), [Responses and errors](#language.apis.responses),
   | [repeated import](#language.core_format.imports.packages.repeated_import),
-  | [Funcs and templates](#language.scripting.funcs_and_templates), [Macros](#language.scripting.funcs_and_templates.macros),
-  | where `macro(source?: String)` takes the [template file](#language.core_format.files.template_file) that holds a macro's whole template,
+  | [Fragments, funcs and macros](#language.schemas.funcs_and_templates), [Macros](#language.schemas.funcs_and_templates.macros),
+  | where `macro(on?: List(Ref(kind)), source?: String)` lists the kinds of body a macro may be invoked in, as
+  | [Fragments](#language.schemas.funcs_and_templates.fragments.macro_on) says, and takes the [template file](#language.core_format.files.template_file) that holds its whole template,
   | and [Tasks](#language.scripting.tasks). Its values and types are specified where their behaviour is:
   |
   | | Export                   | Specified in                                               |
   | | ------------------------ | ---------------------------------------------------------- |
-  | | `emit`, `heron`          | [Macros](#language.scripting.funcs_and_templates.macros)   |
+  | | `emit`, `heron`          | [Macros](#language.schemas.funcs_and_templates.macros)     |
   | | `clock`, `Clock`, `log`  | [Calls](#language.scripting.code.calls)                    |
   | | `attempt`                | [Failures](#language.scripting.code.failures)              |
   | | `ParseError`             | [Conversions](#language.scripting.code.values.conversions) |
