@@ -72,7 +72,7 @@ A file with one concern of its folder, as one section, one feature or one comman
 </rule>
 
 <rule id="site_theme" refs="heron.actors.author">
-<must>set the site block's `theme` to `./theme`, the [theme package](#heron.tools.docs.extending.theme_package) beside the docs tree's [entry point](#heron.language.core_format.files.entry_point) that holds Heron's lockup as its logo, in both of its versions</must>
+<must>set the site block's `theme` to `./theme`, the [theme package](#heron.tools.docs.extending.theme_package) beside the docs tree's [entry point](#heron.language.core_format.files.entry_point) that holds the project's lockup as its logo, in both of its versions</must>
 <then>the spec's site is titled with the lockup, and a user's site keeps the generator's own mark</then>
 </rule>
 
