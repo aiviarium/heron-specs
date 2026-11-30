@@ -139,48 +139,16 @@ session: feature(sparrow.self_describing, sparrow.neutral_core) {
 
   @display("Handshake messages")
   messages: section {
-    // port: format (handshake)
-    | ```cddl
-    | Hello = [0,
-    |   versions:       [+ uint],          ; protocol versions the client speaks, preferred first
-    |   caps:           caps,
-    |   auth:           auth / null,
-    |   known_schema:   bstr / null,       ; hash of the server schema the client has cached
-    |   client_schema:  [2, hash: bstr, schema: schema] / null,  ; the client's callable services, inline
-    |   params:         params,            ; limits the client imposes on the server
-    |   optimistic:     bool
-    | ]
-    |
-    | Welcome = [1,
-    |   version:        uint,              ; chosen protocol version
-    |   caps:           caps,              ; capabilities both peers support
-    |   session_id:     bstr,              ; 16 random bytes, for logs and auth refresh
-    |   props:          { * tstr => any }, ; server properties and configuration
-    |   server_schema:  schema-offer,
-    |   params:         params             ; limits the server imposes on the client
-    | ]
-    |
-    | Ready = [2, schema_hash: bstr]
-    |
-    | auth = [scheme: tstr, credentials: any]   ; e.g. ["bearer", "<ticket>"]
-    | caps = { * tstr => any }                    ; e.g. {"datagrams": true}
-    |
-    | schema-offer =
-    |     [0, hash: bstr]                              ; Unchanged: use the cached schema
-    |   / [1, hash: bstr, from: bstr, delta: delta]    ; Delta from the schema the client named
-    |   / [2, hash: bstr, schema: schema]              ; Full schema inline
-    |   / [3, hash: bstr, location: tstr]              ; Fetch out of band (profile-defined, e.g. an HTTP URL)
-    |
-    | params = {
-    |   ? maxMessageSize:       uint,  ; default 1048576
-    |   ? maxInlineBytes:       uint,  ; default 65536
-    |   ? maxConcurrentCalls:   uint,  ; default 100
-    |   ? maxStreams:           uint,  ; leased streams the peer may open (defaults below)
-    |   ? sharedCredit:         uint,  ; initial credit per call on the shared lane, bytes; default 65536
-    |   ? leaseCredit:          uint,  ; initial credit per call on a leased stream, bytes; default 1048576
-    |   ? idleTimeoutMs:        uint   ; default 30000
-    | }
-    | ```
+    | The [`handshake`](#handshake) format states `Hello`, `Welcome` and `Ready`. `Hello`
+    | lists the protocol versions the client speaks, preferred first, and the list is never
+    | empty; `Welcome` names the chosen one and the capabilities both peers support. A
+    | `Welcome.session_id` is 16 random bytes, for logs and auth refresh. The server offers
+    | its schema as unchanged (use the cached one), as a delta from the schema the client
+    | named, in full, or at a location to fetch out of band, defined by the profile (an HTTP
+    | URL, for example). An `auth` is a scheme and its credentials, such as
+    | `["bearer", "<ticket>"]`, and `caps` map a capability to its value, such as
+    | `{"datagrams": true}`. Every key of `params` may be left out and has the default the
+    | format gives it.
     |
     | Each peer's `params` are the limits it imposes on the other, like QUIC transport
     | parameters: `Hello.params` bind the server and `Welcome.params` bind the client. The
@@ -248,17 +216,18 @@ session: feature(sparrow.self_describing, sparrow.neutral_core) {
 
   @display("Control messages")
   control: section {
-    | | Kind | Message                                                                              | Direction | Purpose                                                                         |
-    | | ---- | ------------------------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------- |
-    | | 3    | `SchemaUpdate [3, epoch, hash, delta]`                                               | either    | The sender's own schema changed ([hashes, epochs and deltas](#schema.canonical_form)). |
-    | | 4    | `SchemaAck [4, epoch]`                                                               | either    | The sender has applied the peer's schema up to this epoch.                      |
-    | | 5    | `AuthRefresh [5, auth]`                                                              | C→S       | Present a fresh credential for the same principal.                              |
-    | | 6    | `AuthStatus [6, status, expires_at: timestamp / null]`                               | S→C       | Result of a refresh, or a warning that the session credential expires soon.     |
-    | | 7    | `Ping [7, nonce: uint]`                                                              | either    | Liveness check.                                                                 |
-    | | 8    | `Pong [8, nonce: uint]`                                                              | either    | Reply to `Ping`.                                                                |
-    | | 9    | `GoAway [9, status, reason: tstr, retry_after_ms / null, versions: [* uint] / null]` | either    | Graceful shutdown ([shutdown](#session.shutdown)).                              |
+    | | Kind | Message        | Direction | Purpose                                                                                |
+    | | ---- | -------------- | --------- | -------------------------------------------------------------------------------------- |
+    | | 3    | `SchemaUpdate` | either    | The sender's own schema changed ([hashes, epochs and deltas](#schema.canonical_form)). |
+    | | 4    | `SchemaAck`    | either    | The sender has applied the peer's schema up to this epoch.                             |
+    | | 5    | `AuthRefresh`  | C→S       | Present a fresh credential for the same principal.                                     |
+    | | 6    | `AuthStatus`   | S→C       | Result of a refresh, or a warning that the session credential expires soon.            |
+    | | 7    | `Ping`         | either    | Liveness check.                                                                        |
+    | | 8    | `Pong`         | either    | Reply to `Ping`.                                                                       |
+    | | 9    | `GoAway`       | either    | Graceful shutdown ([shutdown](#session.shutdown)).                                     |
     |
-    // port: format (control messages)
+    | The [`control_messages`](#control_messages) format states each layout. `status` is a
+    | status sigil.
 
     goaway_fixed: rule {
       must {{ keep the layout of `GoAway` fixed across all protocol versions }}
@@ -354,5 +323,163 @@ session: feature(sparrow.self_describing, sparrow.neutral_core) {
     reconnect_backoff: rule(parts.client) {
       should {{ reconnect with exponential backoff and jitter, starting around 500 ms and capped around 30 s }}
     }
+  }
+}
+
+/// The three messages that open a session.
+handshake: format(cbor.codec, Hello, Welcome, Ready) {
+  cbor.keys(camel)
+
+  @cbor.array
+  Hello: type {
+    kind: Literal(0)
+    /// Protocol versions the client speaks, preferred first; never empty.
+    versions: List(u64)
+    caps: Caps
+    auth: Auth | Null
+    /// Hash of the server schema the client has cached.
+    known_schema: Bytes | Null
+    /// The client's callable services, inline.
+    client_schema: FullSchema | Null
+    /// Limits the client imposes on the server.
+    params: Params
+    optimistic: Bool
+  }
+
+  @cbor.array
+  Welcome: type {
+    kind: Literal(1)
+    /// The chosen protocol version.
+    version: u64
+    /// Capabilities both peers support.
+    caps: Caps
+    /// 16 random bytes, for logs and auth refresh.
+    session_id: Bytes
+    /// Server properties and configuration.
+    props: Map(String, Any)
+    server_schema: SchemaOffer
+    /// Limits the server imposes on the client.
+    params: Params
+  }
+
+  @cbor.array
+  Ready: type {
+    kind: Literal(2)
+    schema_hash: Bytes
+  }
+
+  /// Such as `["bearer", "<ticket>"]`.
+  @cbor.array
+  Auth: type {
+    scheme: String
+    credentials: Any
+  }
+
+  /// Such as `{"datagrams": true}`.
+  Caps = Map(String, Any)
+
+  SchemaOffer: union<untagged>(Unchanged, SchemaDelta, FullSchema, SchemaLocation)
+
+  /// Use the cached schema.
+  @cbor.array
+  Unchanged: type {
+    offer: Literal(0)
+    hash: Bytes
+  }
+
+  /// A delta from the schema the client named.
+  @cbor.array
+  SchemaDelta: type {
+    offer: Literal(1)
+    hash: Bytes
+    from: Bytes
+    delta: schema_document.Delta
+  }
+
+  /// The full schema, inline.
+  @cbor.array
+  FullSchema: type {
+    offer: Literal(2)
+    hash: Bytes
+    schema: schema_document.Schema
+  }
+
+  /// Fetch out of band, as the profile defines (an HTTP URL, for example).
+  @cbor.array
+  SchemaLocation: type {
+    offer: Literal(3)
+    hash: Bytes
+    location: String
+  }
+
+  Params: type {
+    /// Default 1048576.
+    max_message_size?: u64
+    /// Default 65536.
+    max_inline_bytes?: u64
+    /// Default 100.
+    max_concurrent_calls?: u64
+    /// Leased streams the peer may open; 16 in Welcome and 4 in Hello when left out.
+    max_streams?: u64
+    /// Initial credit per call on the shared lane, in bytes; default 65536.
+    shared_credit?: u64
+    /// Initial credit per call on a leased stream, in bytes; default 1048576.
+    lease_credit?: u64
+    /// Default 30000.
+    idle_timeout_ms?: u64
+  }
+}
+
+/// The control messages either peer may send once the session is open.
+control_messages: format(cbor.codec, ControlMessage) {
+  ControlMessage: union<untagged>(SchemaUpdate, SchemaAck, AuthRefresh, AuthStatus, Ping, Pong, GoAway)
+
+  @cbor.array
+  SchemaUpdate: type {
+    kind: Literal(3)
+    epoch: u64
+    hash: Bytes
+    delta: schema_document.Delta
+  }
+
+  @cbor.array
+  SchemaAck: type {
+    kind: Literal(4)
+    epoch: u64
+  }
+
+  @cbor.array
+  AuthRefresh: type {
+    kind: Literal(5)
+    auth: handshake.Auth
+  }
+
+  @cbor.array
+  AuthStatus: type {
+    kind: Literal(6)
+    status: u64
+    expires_at: Timestamp | Null
+  }
+
+  @cbor.array
+  Ping: type {
+    kind: Literal(7)
+    nonce: u64
+  }
+
+  @cbor.array
+  Pong: type {
+    kind: Literal(8)
+    nonce: u64
+  }
+
+  /// Its layout stays the same in every protocol version.
+  @cbor.array
+  GoAway: type {
+    kind: Literal(9)
+    status: u64
+    reason: String
+    retry_after_ms: u64 | Null
+    versions: List(u64) | Null
   }
 }
