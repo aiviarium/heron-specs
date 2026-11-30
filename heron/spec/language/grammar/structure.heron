@@ -87,9 +87,9 @@ structure: section {
     }
 
     entry_block: rule(system.parser) {
-      must {{ read a `{` on the line of a `Set` whose value is a call, after the call, as a structure body of the `Set` }}
-      then {{ a [binding entry](#language.apis.transports.binding_entry) holds statements of its own, as `create_label = post("/parcels") { returns(…) }` }}
-      example {{ `x = a {` ends at `a` and reports the `{`, since `a` isn't a call }}
+      must {{ read a `{` on the line of a `Set` whose value is a call or a path, after the value, as a structure body of the `Set` }}
+      then {{ a [binding entry](#language.apis.transports.binding_entry) holds statements of its own, as `create_label = post("/parcels") { returns(…) }`, and a facet's entry as `Note = struct { removed(…) }` }}
+      example {{ `x = 1 {` ends at `1` and reports the `{`, since `1` is neither a call nor a path }}
     }
 
     let_shape: rule(system.parser) {

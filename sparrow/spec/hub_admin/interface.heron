@@ -3,13 +3,14 @@ interface: section {
   | The types and methods below make up the interface `sparrow.hub.admin` v1. An `optional`
   | field has flag 0x1 and its plain type; `list<T>` is `[0, T]` and `map<K, V>` is
   | `[1, K, V]`. Test vectors published with the spec give its canonical encoding and
-  | interface hash.
+  | interface hash. The [`admin`](#admin) service states the interface as a contract, and
+  | [`hub_admin_v1`](#hub_admin_v1), its `sparrow.interface` binding, gives every id the tables
+  | give.
 
   interface_document: rule {
     must {{ name the interface document `sparrow.hub.admin` with version `1.0.0`, carrying no annotations, with methods that list no errors, since every error they use is a core code }}
   }
 
-  // port: interface (sparrow.hub.admin v1: a service contract with a sparrow.interface binding)
   types: section {
     | | TypeId | Name              | Kind   | Fields or values (tag: name type)                                                                                     |
     | | ------ | ----------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
@@ -41,9 +42,9 @@ interface: section {
       must {{ list in a `Problem.path` the keys from the document root to the problem, using the field names of [the document](#hub_admin.document) and a union's variant name as one more key, with byte-string map keys as lowercase hex }}
       example {{ `["nodes", "acme.charts", "link", "dial", "pin"]` }}
     }
+
   }
 
-  // port: interface (sparrow.hub.admin v1: a service contract with a sparrow.interface binding)
   methods: section {
     | One service, 0 `Admin`:
     |

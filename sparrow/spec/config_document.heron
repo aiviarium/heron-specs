@@ -1,38 +1,7 @@
-// The hub-admin config document, which [the document](#hub_admin.document) describes.
+// The hub-admin config document, which [the document](#hub_admin.document) describes. Its
+// types are the admin contract's, in hub_admin/contract.heron.
 /// The desired-state document a controller commits.
 config_document: format(cbor.codec, Config) {
   cbor.keys(camel)
   cbor.deterministic()
-
-  Config: type {
-    nodes: Map(String, NodeConfig)
-    /// Interface hash to preferred facet.
-    defaults?: Map(Bytes, String)
-    /// Hub-specific settings, each a CBOR document.
-    extensions?: Map(String, Bytes)
-  }
-
-  NodeConfig: type {
-    link: Link
-    /// The node is another hub (Hub Profile, section 10.8).
-    peer?: Bool
-    /// True when left out.
-    enabled?: Bool
-    extensions?: Map(String, Bytes)
-  }
-
-  Link: union {
-    /// The hub dials the node.
-    dial: Dial
-    /// The node dials in and presents this secret.
-    credential: String
-  }
-
-  Dial: type {
-    url: String
-    /// SHA-256 of the node's SubjectPublicKeyInfo.
-    pin: Bytes
-    /// What the hub presents as ["link", credential].
-    credential: String
-  }
 }

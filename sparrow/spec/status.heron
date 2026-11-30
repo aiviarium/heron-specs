@@ -33,7 +33,8 @@ status: feature(sparrow.neutral_core) {
     | | 21    | `going_away`          | Peer is shutting down (`GoAway`).                                        | Yes, on a new session         |
     | | 22    | `message_too_large`   | Exceeded `maxMessageSize`.                                               | No                            |
     |
-    // port: enum (status codes; std/sparrow keeps a copy checked against this table)
+    | [`StatusCode`](#StatusCode) states the table as a constant enum; `std/sparrow`'s `Code`
+    | is a copy of it, and heron's tests check the two agree.
 
     @display("Core status code")
     core_code: term {{
@@ -94,3 +95,30 @@ status: feature(sparrow.neutral_core) {
     }
   }
 }
+
+/// The core status codes, numbered as [the table](#status.codes) numbers them.
+StatusCode: types.enum(
+  ok = 0,
+  cancelled = 1,
+  unknown = 2,
+  invalid_argument = 3,
+  deadline_exceeded = 4,
+  not_found = 5,
+  already_exists = 6,
+  permission_denied = 7,
+  resource_exhausted = 8,
+  failed_precondition = 9,
+  aborted = 10,
+  out_of_range = 11,
+  unimplemented = 12,
+  internal = 13,
+  unavailable = 14,
+  data_loss = 15,
+  unauthenticated = 16,
+  protocol_error = 17,
+  schema_mismatch = 18,
+  unsupported_version = 19,
+  not_ready = 20,
+  going_away = 21,
+  message_too_large = 22,
+)

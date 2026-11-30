@@ -44,7 +44,9 @@ web: feature(sparrow.browser_compatible) {
     | host is configured with ([modules and the host API](#web.modules)).
     | `serverCertificateHashes`, when not `null`, is a list of base64url SHA-256 hashes of
     | certificates the client may pin.
-    // port: interface (the /sparrow/connect HTTP endpoint)
+    |
+    | [`sparrow_connect`](#sparrow_connect) states the endpoint as a contract and
+    | [`sparrow_connect_http`](#sparrow_connect_http) binds it to HTTP.
 
     base64url_hashes: rule(parts.host) {
       must {{ write hashes in JSON and in URLs (the `{hash}` of [schema and module resources](#web.resources)) as base64url without padding }}
@@ -134,7 +136,9 @@ web: feature(sparrow.browser_compatible) {
     | Since a hash never changes meaning, Service Workers and CDNs can cache these forever.
     | Schemas that vary by permission (a user who cannot see the admin plugin gets a schema
     | without it) have different hashes, so caching stays correct.
-    // port: interface (the schema and module HTTP resources)
+    |
+    | [`sparrow_resources`](#sparrow_resources) states the resources as a contract and
+    | [`sparrow_resources_http`](#sparrow_resources_http) binds them to HTTP.
 
     resource_caching: rule(parts.host) {
       must {{ serve the resources with the content types and caching the table gives }}
@@ -213,7 +217,9 @@ web: feature(sparrow.browser_compatible) {
       (`[0, 6]`) holding the module's `id`, its `version` and a reason, and whose output is
       `unit`.
     }}
-    // port: interface (facet 1 sparrow.web as a service with a sparrow.interface binding)
+
+    | [`sparrow_web`](#sparrow_web) states the facet's service as a contract, and
+    | [`sparrow_web_facet`](#sparrow_web_facet), a `sparrow.interface` binding, gives its ids.
 
     web_facet_included: rule(parts.server) {
       must {{ include [facet 1, `sparrow.web`](#web.modules.web_facet), exactly, when it implements the web profile }}
@@ -397,5 +403,93 @@ web_module: format(cbor.codec, WebModule) {
   Signature: type {
     key_id: Bytes
     signature: Bytes
+  }
+}
+
+/// The connect endpoint (#web.connect): it trades the host's HTTP login for a
+/// ticket.
+sparrow_connect: service {
+  /// Answers a first request with a ticket, the endpoints and the schema
+  /// hash, and a refresh with only a new ticket.
+  @throws(LoginRequired, HostApiTooOld)
+  connect(request: ConnectRequest): call(ConnectResponse)
+}
+
+sparrow_connect_http: http.binding(sparrow_connect, encodings = [json.codec]) {
+  json.keys(camel)
+
+  connect = post("/sparrow/connect", request = body())
+}
+
+ConnectRequest: type {
+  client?: ClientInfo
+  /// The schema hash of the client's snapshot, base64url.
+  known_schema_hash?: String
+  refresh?: Refresh
+}
+
+ClientInfo: type {
+  name: String
+  version: String
+  host_api: String
+}
+
+Refresh: type {
+  /// The URL of the endpoint the client is connected to.
+  endpoint: String
+}
+
+ConnectResponse: type {
+  ticket: String
+  ticket_expires_at?: Timestamp
+  session_expires_at?: Timestamp
+  endpoints?: Endpoints
+  protocol_versions?: List(Int)
+  /// base64url without padding.
+  schema_hash?: String
+  schema_url?: String
+  /// base64url SHA-256 hashes of certificates the client may pin.
+  server_certificate_hashes?: List(String) | Null
+}
+
+Endpoints: type {
+  webtransport?: String
+  websocket?: String
+}
+
+LoginRequired: error(401) {
+  title = "Log in again."
+}
+
+HostApiTooOld: error(426) {
+  title = "The client's host API is below the host's minimum."
+}
+
+/// The schema and module resources (#web.resources), each named by its hash,
+/// base64url without padding.
+sparrow_resources: service {
+  /// A schema, `immutable` for a year, and `private` when it differs per user.
+  get_schema(hash: String): call(Bytes)
+
+  /// A module as `{hash}.js`, `text/javascript`, or an asset (CSS, WASM,
+  /// images) as `{hash}.{ext}`, with the content type of its extension; each
+  /// `immutable` for a year, and `public` only when every user may load it.
+  get_module_file(file: String): call(Bytes)
+}
+
+sparrow_resources_http: http.binding(sparrow_resources) {
+  get_schema      = get("/sparrow/schema/:hash", produces = "application/cbor")
+  get_module_file = get("/sparrow/mods/:file")
+}
+
+/// The service of facet 1, `sparrow.web` (#web.modules.web_facet).
+sparrow_web: service {
+  /// A module the client skipped: its `id`, its `version` and a reason.
+  module_rejected(module: List(String)): notification
+}
+
+sparrow_web_facet: sparrow.interface("sparrow.web", version = "1.0.0", case = camel) {
+  service(sparrow_web, id = 0, name = "Client") {
+    module_rejected = notification<unwrap>(0)
   }
 }
