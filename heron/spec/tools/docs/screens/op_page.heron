@@ -191,7 +191,7 @@ op_page: screen(route = "/<api>.<op>.html") {
 
     rpc_example_forms: rule(system.docs_generator) {
       while {{ the binding picked is gRPC, Connect, JSON-RPC or Sparrow }}
-      must {{ show each [op example](#language.apis.examples.op_example) as its request and its response in JSON, a stream's as the ordered messages of each direction, and as calls: `grpcurl` and `buf curl` for gRPC, `curl` with JSON and a Connect client in TS for Connect, the request's envelope, with `curl` where it's framed for HTTP, for JSON-RPC, and for Sparrow a call of Sparrow's TS `Session` over its WebSocket binding, by the facet's name and the method as `Service.method`, answered with its result, its items or a `SparrowError` with its status, message and details }}
+      must {{ show each [op example](#language.apis.examples.call_example) as its request and its response in JSON, a stream's as the ordered messages of each direction, and as calls: `grpcurl` and `buf curl` for gRPC, `curl` with JSON and a Connect client in TS for Connect, the request's envelope, with `curl` where it's framed for HTTP, for JSON-RPC, and for Sparrow a call of Sparrow's TS `Session` over its WebSocket binding, by the facet's name and the method as `Service.method`, answered with its result, its items or a `SparrowError` with its status, message and details }}
     }
 
     rpc_try_it: rule(system.docs_generator) {

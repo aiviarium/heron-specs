@@ -1,8 +1,12 @@
 @display("Sparrow")
 sparrow: feature {
-  | `@sparrow("acme.parcels")` of `std/sparrow` on an api binds it to a service of a Sparrow
-  | RPC [facet](#language.apis.sparrow.sparrow_facet), each of its ops to a method, and every
-  | type the methods use, directly or through other types, to a type definition of the facet. Sparrow is a CBOR protocol
+  | A `sparrow.facet("acme.parcels")` of `std/sparrow` is one Sparrow RPC
+  | [facet](#language.apis.sparrow.sparrow_facet): each of its `service(parcels) { … }` blocks
+  | binds a service to a service of the facet, each entry of the block a call or notification
+  | to a method, and every type the methods use, directly or through other types, to a type
+  | definition of the facet. The facet's `tag(…)`, `type_id(…)`, `sigil(…)`, `sparse(…)`,
+  | `reserved(…)`, `retired(…)` and `code(…)` statements number what the order would otherwise
+  | number and set codes. Sparrow is a CBOR protocol
   | whose payloads are read by numbers alone: a call names its facet and method by id, a
   | struct is an array by field tag, an enum value is a sigil. The projection is fixed by
   | the rules below. The docs, `heron generate sparrow` and a server built on Sparrow's
@@ -11,88 +15,92 @@ sparrow: feature {
   @display("Facet")
   sparrow_facet: term {{
     A self-contained unit of what a Sparrow peer publishes, with its own types, services, methods and
-    sigils: the apis whose `@sparrow` names it, as `acme.parcels`. A facet has a name, a
-    version, as `1.0.0`, and an id of 16 or more, and its hash is Sparrow's facet hash of
+    sigils: one `sparrow.facet` node, as `sparrow.facet("acme.parcels", version = "1.0.0", id = 16)`.
+    A facet has a name, a version, as `1.0.0`, and an id of 16 or more, and its hash is Sparrow's facet hash of
     its canonical CBOR.
   }}
 
   @display("Sparrow service")
   sparrow_service: term {{
-    An api bound by `@sparrow`: a service of its [facet](#language.apis.sparrow.sparrow_facet), with a name and an id.
+    A service bound by a `service(…)` block of a `sparrow.facet`: a service of its [facet](#language.apis.sparrow.sparrow_facet), with a name and an id.
   }}
 
   @display("Sparrow method")
   sparrow_method: term {{
-    An op of a [Sparrow service](#language.apis.sparrow.sparrow_service): a method of the
+    A call or notification an entry of a [Sparrow service](#language.apis.sparrow.sparrow_service) names: a method of the
     facet, called by the facet's id and its method id, with one input, one output, the
     error sigils it may return and its flags.
   }}
 
   @display("Input struct")
   input_struct: term {{
-    The struct a [Sparrow method](#language.apis.sparrow.sparrow_method) takes, `<Op>Input`,
-    made from the op's parameters, as `GetParcelInput` for `get_parcel`.
+    The struct a [Sparrow method](#language.apis.sparrow.sparrow_method) takes, `<Call>Input`,
+    made from the call's parameters, as `GetParcelInput` for `get_parcel`.
   }}
 
   @display("Tag")
   sparrow_tag: term {{
-    A struct field's slot, or a union variant's tag, on the Sparrow wire: `@tag(4)` of
-    `std/sparrow` on a member, a parameter or a variant, or the tag
+    A struct field's slot, or a union variant's tag, on the Sparrow wire: a
+    `tag(Parcel.status, 4)` statement of the facet for a member or a variant, an `id = tag(4)`
+    placement in a method's entry for a parameter, or the tag
     [declaration order](#language.apis.sparrow.numbering.auto_tags) gives it.
   }}
 
   @display("TypeId")
   type_id: term {{
     A type definition's id in its facet: 0 to 31 are Sparrow's built-in types, and a facet's
-    own types are 64 and up, by `@id(64)` of `std/sparrow` or in the order they appear in the methods.
+    own types are 64 and up, by a `type_id(Chart, 64)` statement of the facet or in the order they appear in the methods.
   }}
 
   @display("Sigil")
   sparrow_sigil: term {{
     An enum value or an error code of a facet, by id: 0 to 31 are Sparrow's core status codes,
-    and a facet's own are 64 and up, by `@sigil(80)` of `std/sparrow` or in the order they appear.
+    and a facet's own are 64 and up, by a `sigil(UnknownChart, 80)` statement of the facet or in the order they appear.
   }}
 
   @display("Sparrow notification")
   sparrow_notification: term {{
-    A [Sparrow method](#language.apis.sparrow.sparrow_method) whose op has no [result type](#language.apis.responses.result_type) and no streamed parameter: flagged as a notification, sent with call id 0 and never answered.
+    A [notification](#language.apis.apis_and_ops.notification_kind) bound by a `notification(id)` entry of a [Sparrow service](#language.apis.sparrow.sparrow_service): a [Sparrow method](#language.apis.sparrow.sparrow_method) flagged as a notification, sent with call id 0 and never answered.
   }}
 
   facets: section {
-    facet_ops: rule(system.checker) {
-      must {{ bind every op of an api that has `@sparrow` to a method of its [service](#language.apis.sparrow.sparrow_service), and report sparrow outside a facet at an op's `@sparrow` when its api has none }}
-    }
+    | A facet's arguments name it and give its version and id, a `service(…)` block's name
+    | its service and give its id, and each entry's `method(…)` or `notification(…)` gives a
+    | method's id, name and hints, so each is written once, in its place; they're checked as
+    | any kind's arguments are.
 
-    sparrow_arguments: rule(system.checker) {
-      must {{ report Sparrow argument misplaced at `facet`, `version`, `facet_id` or `service` in an op's `@sparrow`, and at `method`, `idempotent` or `shared` in an api's }}
+    facet_services: rule(system.checker) {
+      must {{ bind each `service(…)` block of a `sparrow.facet` to a [service](#language.apis.sparrow.sparrow_service) of the facet, and each call or notification its entries name to a method of it }}
+      then {{ a facet exposes what its blocks list, and one facet may hold the services of several contracts }}
     }
 
     facet_names: rule(system.checker) {
-      must {{ name the facet by `@sparrow`'s `facet`, or else by the api's name in lower case with each `_` as `-`, and report invalid facet name where it doesn't match `[a-z0-9-]+(\.[a-z0-9-]+)*` }}
-      example {{ `@sparrow("Acme_Parcels")` reports "Acme_Parcels isn't a valid facet name: write lower-case words, digits and hyphens joined by dots, as acme.parcels" }}
+      must {{ name the facet by its first argument, and report invalid facet name where it doesn't match `[a-z0-9-]+(\.[a-z0-9-]+)*` }}
+      example {{ `sparrow.facet("Acme_Parcels")` reports "Acme_Parcels isn't a valid facet name: write lower-case words, digits and hyphens joined by dots, as acme.parcels" }}
     }
 
-    shared_facets: rule(system.checker) {
-      must {{ make the apis whose `@sparrow` names one facet services of that one facet, at the `version` they set, `1.0.0` where none sets one, and report invalid facet version at a `version` that isn't numbers joined by dots, and facet version conflict at one that differs from the facet's first api's }}
-      then {{ one plugin publishes all its services in one facet }}
+    facet_once: rule(system.checker) {
+      must {{ declare each facet by one `sparrow.facet` node, at the `version` it sets, `1.0.0` where it sets none, and report facet declared twice at a second node with the same name, and invalid facet version at a `version` that isn't numbers joined by dots }}
+      then {{ one plugin publishes all its services in one facet, its `service(…)` blocks side by side }}
+      example {{ a second `g: sparrow.facet("acme.parcels")` beside `f` reports "g is facet acme.parcels, which f already is: a facet is declared once" }}
     }
 
     facet_ids: rule(system.checker) {
-      must {{ give each facet the `facet_id` its apis set, or else the lowest id from 16 that no other facet has, in the order the facets are first declared, and report facet id reserved at one below 16, facet id conflict where two apis of one facet set different ids, and duplicate facet id where two facets have one }}
+      must {{ give each facet the `id` its `sparrow.facet` sets, or else the lowest id from 16 that no other facet has, in the order the facets are declared, and report facet id reserved at one below 16, and duplicate facet id where two facets have one }}
     }
 
     service_names: rule {
-      must {{ name a service by `@sparrow`'s `service`, or else by the api's name in upper camel case, and give it the `id` its api's `@sparrow` sets, or else the lowest free id from 0 in its facet }}
-      example {{ `parcels: api` is the service `Parcels` }}
+      must {{ name a service by its block's `name`, or else by the bound service's name in upper camel case, and give it the `id` its block sets, or else the lowest free id from 0 in its facet }}
+      example {{ `service(parcels)` for `parcels: service` is the service `Parcels` }}
     }
 
     method_names: rule {
-      must {{ name a method by its op's `@sparrow(method = …)`, or else by the op's name in lower camel case }}
+      must {{ name a method by its entry's `name`, or else by the call's or notification's name in lower camel case }}
       example {{ `get_parcel` is `getParcel` }}
     }
 
     method_ids: rule(system.checker) {
-      must {{ give a method the `id` its op's `@sparrow` sets, or else the lowest id from 0 that no method of the facet has or retires, in the order the ops are written, and report duplicate Sparrow id where two methods of a facet, or two of its services, have one id }}
+      must {{ give a method the id its entry's `method(id)` or `notification(id)` sets, or else the lowest id from 0 that no method of the facet has or retires, in the order the entries are written, and report duplicate Sparrow id where two methods of a facet, or two of its services, have one id }}
       then {{ a method id is unique in its facet, whichever service holds it }}
     }
 
@@ -103,30 +111,25 @@ sparrow: feature {
 
   calls: section {
     call_shapes: rule {
-      must {{ give a method as its input `unit` for an op with no parameters, `[3, T]` for one streamed parameter, and else its [input struct](#language.apis.sparrow.input_struct), and as its output `[3, T]` for a streamed result, `unit` for no result or a `Null` one, and else the result's type, with the flags `0x8` and `0x10` for a streamed input and output }}
-      example {{ `navigate(positions: Stream(Position)): op(Stream(Instruction))` takes `stream<Position>`, returns `stream<Instruction>` and has both End flags }}
+      must {{ give a method as its input `unit` for a call with no parameters, `[3, T]` for one streamed parameter, and else its [input struct](#language.apis.sparrow.input_struct), and as its output `[3, T]` for a streamed result, `unit` for a call with no result or a notification, and else the result's type, with the flags `0x8` and `0x10` for a streamed input and output }}
+      example {{ `navigate(positions: Stream(Position)): call(Stream(Instruction))` takes `stream<Position>`, returns `stream<Instruction>` and has both End flags }}
     }
 
     input_fields: rule {
-      must {{ make the [input struct](#language.apis.sparrow.input_struct) from the op's parameters in the order written, each a field named after its parameter, optional where the parameter is, tagged as a struct's fields are, and named with the service's name before it where a type the facet uses already has the name }}
+      must {{ make the [input struct](#language.apis.sparrow.input_struct) from the call's parameters in the order written, each a field named after its parameter, optional where the parameter is, tagged as a struct's fields are, and named with the service's name before it where a type the facet uses already has the name }}
     }
 
     client_stream_alone: rule(system.checker) {
-      if {{ an op takes a streamed parameter and another parameter }}
+      if {{ a call takes a streamed parameter and another parameter }}
       must {{ report Sparrow stream with fields at the other parameter }}
     }
 
     notifications: rule {
-      must {{ flag a [notification](#language.apis.sparrow.sparrow_notification) `0x2`, with the output `unit`, and answer an op with a `Null` result with `unit` instead }}
-    }
-
-    notifications_throw_nothing: rule(system.checker) {
-      if {{ a [notification](#language.apis.sparrow.sparrow_notification) declares errors with `@throws`, its own or its api's }}
-      must {{ report throwing notification at the `@throws` }}
+      must {{ flag a [notification](#language.apis.sparrow.sparrow_notification) entry's method `0x2`, with the output `unit`, sent with call id 0, and answer a call with no result with `unit` }}
     }
 
     method_hints: rule {
-      while {{ an op's `@sparrow` sets `idempotent` or `shared` }}
+      while {{ a method's entry is flagged `<idempotent>` or `<shared>`, as `method<idempotent>(0)` }}
       must {{ flag its method `0x1`, safe to retry, or `0x4`, its result shareable between callers }}
     }
   }
@@ -162,29 +165,29 @@ sparrow: feature {
     }
 
     sparse_structs: rule {
-      while {{ a record has `@sparse` of `std/sparrow` }}
+      while {{ the facet has a `sparse(…)` statement for a record }}
       must {{ flag its struct sparse, so it's encoded as a map from tag to value }}
     }
 
     unmappable_types: rule(system.checker) {
-      if {{ a type a method reaches has no Sparrow form: a union expression other than `T | Null`, an interface, or a `Stream` other than an op's whole parameter or result }}
+      if {{ a type a method reaches has no Sparrow form: a union expression other than `T | Null`, an interface, or a `Stream` other than a call's whole parameter or result }}
       must {{ report that the type has no Sparrow mapping, saying why }}
     }
   }
 
   numbering: section {
-    | A struct's fields are tagged by their `@tag` or, where none has one, from 0 in the order
-    | written. A facet's types, sigils, services and methods take the ids their annotations
-    | give, and the rest the lowest free ids in the order they appear. A deployed facet
-    | writes its ids, and lists what it removed in `@retired`.
+    | A struct's fields are tagged by the facet's `tag(…)` statements or, where none has one,
+    | from 0 in the order written. A facet's types, sigils, services and methods take the ids
+    | its statements and entries give, and the rest the lowest free ids in the order they
+    | appear. A deployed facet writes its ids, and lists what it removed in `retired(…)`.
 
     auto_tags: rule {
-      must {{ tag a struct's fields or a union's variants by their `@tag(n)`, or, where none of them carries one, 0, 1, 2 and on in the order written, skipping the tags the type's `@reserved` of `std/sparrow` names }}
-      example {{ a type with `@reserved(1)` and the fields `id` and `status` tags them 0 and 2 }}
+      must {{ tag a struct's fields or a union's variants by the facet's `tag(…)` statements for them, or, where none of them has one, 0, 1, 2 and on in the order written, skipping the tags the facet's `reserved(…)` for the type names }}
+      example {{ a type with `reserved(Chart, 1)` and the fields `id` and `status` tags them 0 and 2 }}
     }
 
     all_or_none_tags: rule(system.checker) {
-      if {{ some fields of a struct carry `@tag` and others don't }}
+      if {{ the facet tags some fields of a struct with `tag(…)` and not others }}
       must {{ report mixed tags at the first field without one }}
     }
 
@@ -199,16 +202,16 @@ sparrow: feature {
     }
 
     reserved_tags: rule(system.checker) {
-      if {{ a field's tag is one its type's `@reserved` names }}
+      if {{ a field's tag is one the facet's `reserved(…)` for its type names }}
       must {{ report reserved tag at it }}
     }
 
     type_ids: rule(system.checker) {
-      must {{ give a type the [TypeId](#language.apis.sparrow.type_id) its `@id` sets, or else the lowest one from 64 that no type of the facet has or retires, in the order they appear in the methods, and report TypeId out of range at an `@id` below 64, duplicate Sparrow id where two types of a facet have one, and generic TypeId at an `@id` on a [generic type](#language.data.types.generic_type) }}
+      must {{ give a type the [TypeId](#language.apis.sparrow.type_id) the facet's `type_id(…)` statement for it sets, or else the lowest one from 64 that no type of the facet has or retires, in the order they appear in the methods, and report TypeId out of range at a `type_id(…)` below 64, duplicate Sparrow id where two types of a facet have one, and generic TypeId at a `type_id(…)` for a [generic type](#language.data.types.generic_type) }}
     }
 
     sigil_ids: rule(system.checker) {
-      must {{ give an enum value or an error's [sigil](#language.apis.sparrow.sparrow_sigil) the id its `@sigil` sets, or else the lowest one from 64 that no sigil of the facet has or retires, in the order they appear, and report sigil out of range at a `@sigil` below 64, mixed sigils where some values of an enum carry `@sigil` and others don't, and duplicate Sparrow id where two sigils have one }}
+      must {{ give an enum value or an error's [sigil](#language.apis.sparrow.sparrow_sigil) the id the facet's `sigil(…)` statement for it sets, or else the lowest one from 64 that no sigil of the facet has or retires, in the order they appear, and report sigil out of range at a `sigil(…)` below 64, mixed sigils where the facet gives some values of an enum a `sigil(…)` and not others, and duplicate Sparrow id where two sigils have one }}
     }
 
     id_bound: rule(system.checker) {
@@ -218,11 +221,11 @@ sparrow: feature {
     }
 
     retired_ids: rule(system.checker) {
-      must {{ list the ids an api's `@retired` names, by space, in its facet's `retired`, never assign them, and report retired id at a type, sigil, service or method that has one }}
+      must {{ list the ids the facet's `retired(…)` statements name, by space, in its `retired`, never assign them, and report retired id at a type, sigil, service or method that has one }}
     }
 
     implicit_ids: rule(system.linter) {
-      if {{ a type of the tree or an op has no id of its own while other types or methods of its facet do }}
+      if {{ a type of the tree has no `type_id(…)`, or an entry no id in its `method(…)`, while other types or methods of its facet do }}
       should {{ report implicit Sparrow id at it, with the id the order gives it }}
       then {{ a facet's ids are written all or none, so an earlier type never shifts them }}
     }
@@ -235,12 +238,12 @@ sparrow: feature {
       core status codes from `cancelled` to `unauthenticated`, `std/sparrow`'s `Code` enum,
       which are gRPC's with the same numbers, the one its status
       [derives](#language.specifications.contract.codes.grpc_derived) or the one
-      `@status(not_found)` of `std/sparrow` sets. The protocol's own codes, from
+      `code(UnknownChart, not_found)` statement of the facet sets. The protocol's own codes, from
       `protocol_error` up, are the transport's to send.
     }}
 
     core_codes: rule {
-      while {{ an error has a [Sparrow code](#language.apis.sparrow.status_codes.sparrow_code) and no `@sigil` }}
+      while {{ an error has a [Sparrow code](#language.apis.sparrow.status_codes.sparrow_code) and no `sigil(…)` }}
       must {{ leave it out of the `errors` of the methods that throw it, since a core code doesn't need an entry in any method's `errors`, and define the error's struct, of its members, the inherited ones included, for its details }}
     }
 
@@ -251,14 +254,15 @@ sparrow: feature {
     }
 
     error_sigils: rule {
-      while {{ a method throws an error that has `@sigil` }}
+      while {{ a method throws an error the facet gives a `sigil(…)` }}
       must {{ give the error a [sigil](#language.apis.sparrow.sparrow_sigil) of kind 1, an error code, named after it, and list it in the method's `errors` }}
-      then {{ a client tells an error of the api from every other by its sigil }}
+      then {{ a client tells an error of the facet from every other by its sigil }}
     }
 
     code_or_sigil: rule(system.checker) {
-      if {{ an error has both `@status` and `@sigil` of `std/sparrow`, its own or inherited }}
-      must {{ report code and sigil at the `@sigil` }}
+      if {{ the facet gives an error both a `code(…)` and a `sigil(…)`, for it or for an error it extends }}
+      must {{ report code and sigil at the `sigil(…)` }}
+      example {{ `code(E, not_found)` and `sigil(E, 80)` report "E has a core code, code(not_found), and a sigil of its own: give it one or the other" }}
     }
   }
 
@@ -313,21 +317,6 @@ sparrow: feature {
   }
 
   errors: section {
-    @display("Sparrow outside a facet")
-    sparrow_outside_facet: error(422, id = "sparrow") {
-      title = "{op} carries @sparrow, but its api isn't bound to a Sparrow facet"
-      op: String
-      | Reported as [language.apis.sparrow.facets.facet_ops] says.
-    }
-
-    @display("Sparrow argument misplaced")
-    sparrow_argument_misplaced: error(422, id = "sparrow") {
-      title = "@sparrow on {kind} doesn't take {argument}"
-      kind: String
-      argument: String
-      | Reported as [language.apis.sparrow.facets.sparrow_arguments] says.
-    }
-
     @display("Invalid facet name")
     invalid_facet_name: error(422, id = "sparrow") {
       title = "{name} isn't a valid facet name: write lower-case words, digits and hyphens joined by dots, as acme.parcels"
@@ -339,19 +328,17 @@ sparrow: feature {
     invalid_facet_version: error(422, id = "sparrow") {
       title = "{version} isn't a version: write numbers joined by dots, as 1.2.0"
       version: String
-      | Reported as [language.apis.sparrow.facets.shared_facets] says.
+      | Reported as [language.apis.sparrow.facets.facet_once] says.
     }
 
-    @display("Facet version conflict")
-    facet_version_conflict: error(422, id = "sparrow") {
-      title = "{api} puts facet {facet} at version {version}, which {other} puts at {first}"
-      related = "the api that sets the facet's version first"
-      api: String
+    @display("Facet declared twice")
+    facet_declared_twice: error(422, id = "sparrow") {
+      title = "{node} is facet {facet}, which {other} already is: a facet is declared once"
+      related = "the node that declares the facet first"
+      node: String
       facet: String
-      version: String
       other: String
-      first: String
-      | Reported as [language.apis.sparrow.facets.shared_facets] says.
+      | Reported as [language.apis.sparrow.facets.facet_once] says.
     }
 
     @display("Facet id reserved")
@@ -359,16 +346,6 @@ sparrow: feature {
       title = "{id} can't be the id of facet {facet}: 0 to 15 are Sparrow's own"
       id: String
       facet: String
-      | Reported as [language.apis.sparrow.facets.facet_ids] says.
-    }
-
-    @display("Facet id conflict")
-    facet_id_conflict: error(422, id = "sparrow-id") {
-      title = "{api} gives facet {facet} the id {id}, which it already has as {first}"
-      api: String
-      facet: String
-      id: String
-      first: String
       | Reported as [language.apis.sparrow.facets.facet_ids] says.
     }
 
@@ -414,23 +391,15 @@ sparrow: feature {
 
     @display("Sparrow stream with fields")
     sparrow_stream_with_fields: error(422, id = "sparrow") {
-      title = "{op} streams from the client, so {param} has no place in its call"
-      op: String
+      title = "{call} streams from the client, so {param} has no place in its call"
+      call: String
       param: String
       | Reported as [language.apis.sparrow.calls.client_stream_alone] says.
     }
 
-    @display("Throwing notification")
-    sparrow_notification_throws: error(422, id = "sparrow") {
-      title = "{op} is a notification, which is never answered, so it can't throw {error}"
-      op: String
-      error: String
-      | Reported as [language.apis.sparrow.calls.notifications_throw_nothing] says.
-    }
-
     @display("Mixed tags")
     mixed_tags: error(422, id = "sparrow-id") {
-      title = "{type} tags some fields with @tag and not {field}: tag all of them or none"
+      title = "{type} tags some fields with tag(…) and not {field}: tag all of them or none"
       type: String
       field: String
       | Reported as [language.apis.sparrow.numbering.all_or_none_tags] says.
@@ -474,7 +443,7 @@ sparrow: feature {
 
     @display("Generic TypeId")
     generic_type_id: error(422, id = "sparrow-id") {
-      title = "{type} is generic, and each of its instances is a type of its own: @sparrow.id can't number them"
+      title = "{type} is generic, and each of its instances is a type of its own: type_id(…) can't number them"
       type: String
       | Reported as [language.apis.sparrow.numbering.type_ids] says.
     }
@@ -489,7 +458,7 @@ sparrow: feature {
 
     @display("Mixed sigils")
     mixed_sigils: error(422, id = "sparrow-id") {
-      title = "{enum} gives some values a @sigil and not {value}: give all of them one or none"
+      title = "{enum} gives some values a sigil(…) and not {value}: give all of them one or none"
       enum: String
       value: String
       | Reported as [language.apis.sparrow.numbering.sigil_ids] says.
@@ -514,7 +483,7 @@ sparrow: feature {
 
     @display("Code and sigil")
     code_and_sigil: error(422, id = "sparrow") {
-      title = "{error} has a core code, @sparrow.status({code}), and a sigil of its own: give it one or the other"
+      title = "{error} has a core code, code({code}), and a sigil of its own: give it one or the other"
       error: String
       code: String
       | Reported as [language.apis.sparrow.status_codes.code_or_sigil] says.
@@ -522,14 +491,16 @@ sparrow: feature {
 
     @display("Implicit Sparrow id")
     implicit_sparrow_id: error<warning>(422, id = "sparrow-id") {
-      title = "{name} has no {annotation} while other {kind} of facet {facet} do: its {space}, {id}, follows the order {order}"
+      title = "{name} has no {statement} while other {kind} of facet {facet} do: its {space}, {id}, follows the order {order}"
       name: String
-      annotation: String
+      statement: String
       kind: String
       facet: String
       space: String
       id: String
       order: String
+      | The statement is `type_id(…)` for a type and `id in its method(…)` for a method, whose
+      | id follows the order the entries are written.
       | Reported as [language.apis.sparrow.numbering.implicit_ids] says.
     }
   }

@@ -18,7 +18,7 @@ annotations: section {
   }
 
   annotation_on_params: rule(system.linter) {
-    while {{ an annotation stands on a parameter, as `get_one(@path id: String): op` }}
+    while {{ an annotation stands on a parameter, as `get_one(@sensitive id: String): call` }}
     should {{ report annotation on a parameter unless its `on` names a kind of typed members that parameters are, such as `types.param` }}
   }
 
@@ -34,7 +34,7 @@ annotations: section {
       kind: String
       kinds: String
       | On a node with no kind, the kind reads "this node".
-      | Reported as [language.apis.params.location_placement], [language.core_format.nodes.annotations.annotation_placement] and [language.schemas.annotations.annotation_on] say.
+      | Reported as [language.core_format.nodes.annotations.annotation_placement] and [language.schemas.annotations.annotation_on] say.
     }
 
     annotation_on_param: error<warning>(422, id = "annotation-placement") {

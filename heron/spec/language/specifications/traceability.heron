@@ -7,7 +7,7 @@ traceability: section {
 
   coverage: term {{
     What a requirement, a section, a [passage](#language.specifications.context.passage)
-    or an op is covered by: scenarios, reviews, [op examples](#language.apis.examples.op_example)
+    or an op is covered by: scenarios, reviews, [op examples](#language.apis.examples.call_example)
     and measurements, through `@covers`.
   }}
 

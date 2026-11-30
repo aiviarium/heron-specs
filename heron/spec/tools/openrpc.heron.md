@@ -9,7 +9,7 @@ demand, which the OpenRPC playground, its client generators and its mock servers
 </rule>
 
 <rule id="openrpc_methods" refs="system.generator">
-<must>describe each method by its wire name with its params, by name or by position as its [params structure](#language.apis.jsonrpc.params_structure) says and a `@params` record's fields as the params, its result, none for a [notification](#language.apis.jsonrpc.jsonrpc_notification), its errors with their codes and messages, and its [examples](#language.apis.examples.op_example) as pairings of params and result</must>
+<must>describe each method by its wire name with its params, by name or by position as its [params structure](#language.apis.jsonrpc.params_structure) says and a `@params` record's fields as the params, its result, none for a [notification](#language.apis.jsonrpc.jsonrpc_notification), its errors with their codes and messages, and its [examples](#language.apis.examples.call_example) as pairings of params and result</must>
 </rule>
 
 <rule id="openrpc_schemas" refs="system.generator">
