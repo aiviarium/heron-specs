@@ -223,7 +223,7 @@ layers: section {
     | }
     |
     | payments_http: http.binding(payments) {
-    |   create_refund = post("/refunds")
+    |   create_refund = post("/refunds", amount = query())
     | }
     | ```
   }
