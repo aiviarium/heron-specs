@@ -70,7 +70,13 @@ icons: section {
 
     nav_no_kind_icons: rule(system.docs_generator) {
       must_not {{ show the icon of a node's kind in an entry of the navigation but an authored page's }}
-      then {{ a feature, a section and the like show an icon in the navigation only where `@icon` sets one, and a deep tree reads as its names }}
+      then {{ below the top level, a feature, a section and the like show an icon in the navigation only where `@icon` sets one, and a deep tree reads as its names }}
+    }
+
+    nav_top_level_icons: rule(system.docs_generator) {
+      while {{ a top-level entry of a [site area](#tools.docs.site.site_area)'s navigation doesn't show an icon of its own, its node's or its page type's }}
+      must {{ show before its name `files` when it has entries below it, and `file-text` when it has none }}
+      then {{ every name of the top level starts at the same place, and the guides of its branches line up under the icons }}
     }
 
     nav_icons_aligned: rule(system.docs_generator) {
