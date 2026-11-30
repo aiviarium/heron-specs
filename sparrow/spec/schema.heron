@@ -81,32 +81,15 @@ schema: feature(sparrow.self_describing) {
 
   @display("Document layout")
   document: section {
-    // port: format (schema_document)
-    | ```cddl
-    | schema = [
-    |   format:      2,
-    |   name:        tstr,             ; e.g. "sparrow.host"
-    |   version:     tstr,             ; informative
-    |   facets:      [* facet / facet-ref],
-    |   annotations: annotations
-    | ]
-    |
-    | facet-ref = [id: uint, name: tstr, same_as: uint]  ; the definition of facet same_as, under this id and name
-    |
-    | facet = [
-    |   id:          uint,
-    |   name:        tstr,             ; unique within the schema, e.g. "acme.charts"
-    |   version:     tstr,             ; semver of the facet
-    |   types:       [* type-def],
-    |   services:    [* service-def],
-    |   sigils:      [* sigil-def],
-    |   implements:  bstr / null,      ; hash of the interface this facet implements (section 6.5)
-    |   retired:     [* [space: uint, id: uint]],  ; space: 0 type, 1 service, 2 method, 3 sigil
-    |   annotations: annotations
-    | ]
-    |
-    | annotations = { * tstr => any }  ; profile-defined metadata; unknown keys MUST be ignored
-    | ```
+    | The [`schema_document`](#schema_document) format states the document. `Schema` holds
+    | the format number 2, the schema's name (such as `"sparrow.host"`), an informative
+    | version, its facets and its annotations. An entry of `facets` is a `Facet` or a
+    | `FacetRef`, which stands for the definition of facet `same_as` under an ID and name of
+    | its own. A facet's name is unique within the schema and its version is semver;
+    | `implements` holds the hash of the interface it implements
+    | ([sigils and interfaces](#schema.interfaces)); `retired` lists `[space, id]` pairs, space
+    | 0 a type, 1 a service, 2 a method and 3 a sigil. Annotations are profile-defined
+    | metadata.
     |
     | A schema that lists one definition many times, such as a hub's schema with the same
     | plugin on many nodes, carries it once.
@@ -162,33 +145,16 @@ schema: feature(sparrow.self_describing) {
     |
     | Type references compose built-in and user types:
     |
-    // port: format (schema_document)
-    | ```cddl
-    | type-ref = uint                                 ; a TypeId
-    |          / [0, type-ref]                        ; list
-    |          / [1, key: type-ref, value: type-ref]  ; map
-    |          / [2, type-ref]                        ; optional (nullable)
-    |          / [3, type-ref]                        ; stream of values: only as a method's whole input or output
-    |          / [4]                                  ; byte stream (section 7.8)
-    | ```
+    | A `TypeRef` is a TypeId, or one of `[0, T]` list, `[1, K, V]` map, `[2, T]` optional
+    | (nullable), `[3, T]` stream of values, only as a method's whole input or output, and
+    | `[4]` byte stream ([byte streams](#rpc.byte_streams)).
     |
     | User-defined types:
     |
-    // port: format (schema_document)
-    | ```cddl
-    | type-def =
-    |     [0, id, name, fields: [* field], flags: uint, annotations]  ; struct (flag 0x1 = sparse)
-    |   / [1, id, name, values: [* sigil-id], annotations]             ; enum
-    |   / [2, id, name, variants: [* variant], annotations]            ; union
-    |   / [3, id, name, target: type-ref, annotations]                 ; alias (named, same encoding)
-    |
-    | field   = [tag: uint, name: tstr, type: type-ref, flags: uint, annotations]
-    |           ; flags: 0x1 optional, 0x2 deprecated, 0x4 removed
-    | variant = [tag: uint, name: tstr, type: type-ref, flags: uint, annotations]
-    |           ; flags: 0x4 removed
-    | id      = uint
-    | name    = tstr   ; dot-separated, e.g. "PanelConfig"
-    | ```
+    | A `TypeDef` is a struct (`[0, …]`, flag 0x1 sparse), an enum (`[1, …]`, its values
+    | sigil IDs), a union (`[2, …]`) or an alias (`[3, …]`: named, the same encoding as its
+    | target). Names are dot-separated, such as `"PanelConfig"`. A field's flags are 0x1
+    | optional, 0x2 deprecated and 0x4 removed; a variant's flag is 0x4 removed.
 
     @display("Tombstone")
     tombstone: term {{
@@ -219,21 +185,11 @@ schema: feature(sparrow.self_describing) {
 
   @display("Services and methods")
   services: section {
-    // port: format (schema_document)
-    | ```cddl
-    | service-def = [id: uint, name: tstr, methods: [* method-def], annotations]
-    |
-    | method-def = [
-    |   id:      uint,          ; MethodId, unique within the facet
-    |   name:    tstr,          ; e.g. "openPanel"
-    |   input:   type-ref,      ; [3, T] = client stream, [4] = byte stream
-    |   output:  type-ref,      ; [3, T] = server stream, [4] = byte stream
-    |   errors:  [* sigil-id],  ; error codes this method may return, beyond the core set
-    |   flags:   uint,          ; 0x1 idempotent, 0x2 notification, 0x4 shared,
-    |                           ; 0x8 input ends with End, 0x10 output ends with End
-    |   annotations
-    | ]
-    | ```
+    | A `ServiceDef` holds its methods. A `MethodDef`'s ID is unique within the facet; its
+    | name is like `"openPanel"`; `[3, T]` as its input is a client stream and as its output
+    | a server stream, and `[4]` a byte stream; `errors` lists the error codes it may return
+    | beyond the core set; its flags are 0x1 idempotent, 0x2 notification, 0x4 shared, 0x8
+    | input ends with `End` and 0x10 output ends with `End`.
     |
     | The call shape follows from the types: plain input and output is unary, and `[3, T]` on
     | either side makes that side a stream. Flags 0x8 and 0x10 say whether each half of a call
@@ -266,10 +222,7 @@ schema: feature(sparrow.self_describing) {
 
   @display("Sigils and interfaces")
   interfaces: section {
-    // port: format (schema_document)
-    | ```cddl
-    | sigil-def = [id: uint, name: tstr, kind: uint, annotations]  ; kind: 0 enum value, 1 error code, 2 symbol
-    | ```
+    | A `SigilDef`'s kind is 0 for an enum value, 1 for an error code and 2 for a symbol.
     |
     | Every enum value, error code and interned symbol is a sigil.
     |
@@ -277,10 +230,7 @@ schema: feature(sparrow.self_describing) {
     | implement, such as an extension point every chart plugin provides. A node that implements
     | several publishes one facet for each.
     |
-    // port: format (schema_document)
-    | ```cddl
-    | interface = [name: tstr, version: tstr, types: [* type-def], services: [* service-def], sigils: [* sigil-def]]
-    | ```
+    | An `Interface` holds a name, a version, and its types, services and sigils.
     |
     | The check is a byte comparison, and names, documentation and annotations such as access
     | hints stay free.
@@ -395,15 +345,10 @@ schema: feature(sparrow.self_describing) {
     }
 
     deltas: section {
-      // port: format (schema_document)
-      | ```cddl
-      | delta = [* delta-op]
-      | delta-op =
-      |     [0, facet / facet-ref]  ; add a facet, or replace the facet with the same ID
-      |   / [1, facet_id: uint]     ; remove a facet
-      |   / [2, annotations]        ; replace top-level annotations
-      |   / [3, version: tstr]      ; replace the version string
-      | ```
+      | A `Delta` is a list of operations: `[0, facet]` adds a facet, given in full or as a
+      | reference, or replaces the facet with the same ID; `[1, facet_id]` removes a facet;
+      | `[2, annotations]` replaces the top-level annotations; `[3, version]` replaces the
+      | version string.
 
       ops_in_order: rule(parts.peer) {
         must {{ apply the operations of a delta in order }}
@@ -516,5 +461,224 @@ schema: feature(sparrow.self_describing) {
     unknown_values: rule(parts.peer) {
       must {{ handle enum values and union variants it does not know }}
     }
+  }
+}
+
+/// Facets, interfaces and deltas in canonical form, the input to every hash.
+schema_document: format(cbor.codec, Schema, Facet, Interface, Delta) {
+  cbor.deterministic()
+
+  /// Profile-defined metadata; unknown keys are ignored.
+  Annotations = Map(String, Any)
+
+  @cbor.array
+  Schema: type {
+    format: Literal(2)
+    name: String
+    /// Informative.
+    version: String
+    facets: List(Facet | FacetRef)
+    annotations: Annotations
+  }
+
+  /// The definition of facet `same_as`, under this ID and name.
+  @cbor.array
+  FacetRef: type {
+    id: u64
+    name: String
+    same_as: u64
+  }
+
+  @cbor.array
+  Facet: type {
+    id: u64
+    /// Unique within the schema.
+    name: String
+    /// Semver of the facet.
+    version: String
+    types: List(TypeDef)
+    services: List(ServiceDef)
+    sigils: List(SigilDef)
+    /// Hash of the interface this facet implements.
+    implements: Bytes | Null
+    retired: List(Retired)
+    annotations: Annotations
+  }
+
+  @cbor.array
+  Retired: type {
+    /// 0 type, 1 service, 2 method, 3 sigil.
+    space: u64
+    id: u64
+  }
+
+  /// A TypeId, or a list, map, optional, stream or byte stream of type references.
+  TypeRef: union<untagged>(u64, ListRef, MapRef, OptionalRef, StreamRef, ByteStreamRef)
+
+  @cbor.array
+  ListRef: type {
+    kind: Literal(0)
+    item: TypeRef
+  }
+
+  @cbor.array
+  MapRef: type {
+    kind: Literal(1)
+    key: TypeRef
+    value: TypeRef
+  }
+
+  /// Nullable.
+  @cbor.array
+  OptionalRef: type {
+    kind: Literal(2)
+    item: TypeRef
+  }
+
+  /// Only as a method's whole input or output.
+  @cbor.array
+  StreamRef: type {
+    kind: Literal(3)
+    item: TypeRef
+  }
+
+  @cbor.array
+  ByteStreamRef: type {
+    kind: Literal(4)
+  }
+
+  TypeDef: union<untagged>(StructDef, EnumDef, UnionDef, AliasDef)
+
+  @cbor.array
+  StructDef: type {
+    kind: Literal(0)
+    id: u64
+    name: String
+    fields: List(Field)
+    /// 0x1 sparse.
+    flags: u64
+    annotations: Annotations
+  }
+
+  @cbor.array
+  EnumDef: type {
+    kind: Literal(1)
+    id: u64
+    name: String
+    /// Sigil IDs.
+    values: List(u64)
+    annotations: Annotations
+  }
+
+  @cbor.array
+  UnionDef: type {
+    kind: Literal(2)
+    id: u64
+    name: String
+    variants: List(Variant)
+    annotations: Annotations
+  }
+
+  /// Named, with the same encoding as its target.
+  @cbor.array
+  AliasDef: type {
+    kind: Literal(3)
+    id: u64
+    name: String
+    target: TypeRef
+    annotations: Annotations
+  }
+
+  @cbor.array
+  Field: type {
+    tag: u64
+    name: String
+    type: TypeRef
+    /// 0x1 optional, 0x2 deprecated, 0x4 removed.
+    flags: u64
+    annotations: Annotations
+  }
+
+  @cbor.array
+  Variant: type {
+    tag: u64
+    name: String
+    type: TypeRef
+    /// 0x4 removed.
+    flags: u64
+    annotations: Annotations
+  }
+
+  @cbor.array
+  ServiceDef: type {
+    id: u64
+    name: String
+    methods: List(MethodDef)
+    annotations: Annotations
+  }
+
+  @cbor.array
+  MethodDef: type {
+    /// MethodId, unique within the facet.
+    id: u64
+    name: String
+    /// [3, T] a client stream, [4] a byte stream.
+    input: TypeRef
+    /// [3, T] a server stream, [4] a byte stream.
+    output: TypeRef
+    /// Error codes this method may return, beyond the core set.
+    errors: List(u64)
+    /// 0x1 idempotent, 0x2 notification, 0x4 shared, 0x8 input ends with End, 0x10 output ends with End.
+    flags: u64
+    annotations: Annotations
+  }
+
+  @cbor.array
+  SigilDef: type {
+    id: u64
+    name: String
+    /// 0 enum value, 1 error code, 2 symbol.
+    kind: u64
+    annotations: Annotations
+  }
+
+  @cbor.array
+  Interface: type {
+    name: String
+    version: String
+    types: List(TypeDef)
+    services: List(ServiceDef)
+    sigils: List(SigilDef)
+  }
+
+  Delta = List(DeltaOp)
+
+  DeltaOp: union<untagged>(AddFacet, RemoveFacet, SetAnnotations, SetVersion)
+
+  /// Adds a facet, or replaces the facet with the same ID.
+  @cbor.array
+  AddFacet: type {
+    op: Literal(0)
+    facet: Facet | FacetRef
+  }
+
+  @cbor.array
+  RemoveFacet: type {
+    op: Literal(1)
+    facet_id: u64
+  }
+
+  /// Replaces the top-level annotations.
+  @cbor.array
+  SetAnnotations: type {
+    op: Literal(2)
+    annotations: Annotations
+  }
+
+  /// Replaces the version string.
+  @cbor.array
+  SetVersion: type {
+    op: Literal(3)
+    version: String
   }
 }
