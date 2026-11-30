@@ -1,0 +1,30 @@
+watching: section {
+  | `watch` streams the hub's state. A controller whose watch was ended starts a new one,
+  | which begins with a snapshot again.
+
+  watch_start: rule(parts.hub) {
+    must {{ send as the first event of a watch a full `Snapshot`, followed by one `NodeEvent` for each configured node with its current state }}
+  }
+
+  watch_order: rule(parts.hub) {
+    must {{ then send every `RevisionEvent` and `NodeEvent` in the order they happen, a `NodeEvent`'s `revision` being the revision applied when it was sent }}
+    then {{ since every change to a node's configuration ends its session at once, a `connected` event with revision R shows the node is up under R }}
+  }
+
+  after_revision: rule(parts.hub) {
+    when {{ a revision R has been applied }}
+    must {{ send a `NodeEvent` for every configured node, and report a node that R disables `disabled` until it is enabled again }}
+  }
+
+  removed_node_event: rule(parts.hub) {
+    must {{ send one `NodeEvent` with state `removed` for a node that a revision removes, and not report it again }}
+  }
+
+  offline_message: rule(parts.hub) {
+    must {{ give in an `offline` event's `message` the last connection failure, such as a pin mismatch or a refused facet }}
+  }
+
+  slow_watch: rule(parts.hub) {
+    may {{ end a watch that falls too far behind with `Error(resource_exhausted)` }}
+  }
+}

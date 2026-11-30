@@ -1,0 +1,27 @@
+include = [
+  "./runtime.heron",
+  "./overridable_parts.heron",
+  "./kit.heron",
+  "./fields.heron",
+  "./navigation.heron",
+  "./shell_choice.heron",
+  "./server_driven.heron",
+]
+
+@display("Looks right in any shell")
+any_shell: goal {{
+  A web module draws its own UI with Solid without knowing which shell it runs in: the
+  client's built-in fallback, a design system such as nocturne, or a product's own shell. It
+  looks right in any shell, and a shell can restyle or replace anything a module draws.
+}}
+
+| Sparrow UI, the `sparrow.ui` v1 part of the browser client's host API that web modules
+| draw their UI through: a companion to the core specification
+| ([modules and the host API](#web.modules)). It gives modules a small set of named,
+| overridable building blocks ([parts](#ui.overridable_parts)) and a shell-neutral model of
+| [places, views and navigation](#ui.navigation).
+|
+| Only two things here reach the wire: the `ui.*` schema annotations
+| ([from the schema](#ui.fields.from_schema)) and the top-level annotation `web.ui.shell`
+| ([choosing the shell](#ui.shell_choice)). Everything else is the client's host API: it is
+| versioned with `hostApi`, and adding this contract is a minor version.

@@ -1,5 +1,6 @@
 import = [
   "./heron/spec/",
   "./heron/docs/",
+  "./sparrow/spec/",
   "./authoring/spec/",
 ]
