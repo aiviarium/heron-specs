@@ -154,20 +154,11 @@ web: feature(sparrow.browser_compatible) {
     | Each facet declares the client modules it ships in its own `web.modules` annotation, so a
     | module arrives and leaves with its facet. The client gathers them from all facets:
     |
-    // port: format (web-module)
-    | ```cddl
-    | web-module = {
-    |   id:        tstr,            ; "acme.charts"
-    |   version:   tstr,            ; semver
-    |   hash:      bstr,            ; schema hash format: 0x01 || SHA-256 of the file
-    |   url:       tstr,            ; usually /sparrow/mods/{hash}.js
-    |   deps:      [* tstr],        ; module ids that must load first
-    |   hostApi:   tstr,            ; semver range, e.g. "^3.1"
-    |   ? assets:  [* {path: tstr, hash: bstr}],
-    |   ? load:    "eager" / "lazy",
-    |   sig:       [key_id: bstr, signature: bstr]   ; section 9.5
-    | }
-    | ```
+    | the [`web_module`](#web_module) format states each entry of the list. A module's `id`
+    | is like `"acme.charts"`, its `version` is semver, its `url` is usually
+    | `/sparrow/mods/{hash}.js`, `deps` lists the modules that must load first, and `hostApi`
+    | is a semver range such as `"^3.1"`. Its `hash` is in the schema hash format,
+    | `0x01 || SHA-256` of the file, and `sig` is its signature ([module signing](#web.signing)).
     |
     | A module is an ES module whose default export is a factory:
     |
@@ -372,5 +363,39 @@ web: feature(sparrow.browser_compatible) {
       should {{ serve `/sparrow/mods/*` from the snapshot store with a Service Worker, so modules load offline }}
       then {{ the Service Worker is a cache, not a security boundary, because a hard reload bypasses it }}
     }
+  }
+}
+
+/// An entry of a facet's `web.modules` annotation.
+web_module: format(cbor.codec, WebModule) {
+  cbor.keys(camel)
+
+  WebModule: type {
+    /// Such as "acme.charts".
+    id: String
+    /// Semver.
+    version: String
+    /// The schema hash format: 0x01 || SHA-256 of the file.
+    hash: Bytes
+    /// Usually /sparrow/mods/{hash}.js.
+    url: String
+    /// Module IDs that must load first.
+    deps: List(String)
+    /// A semver range, such as "^3.1".
+    host_api: String
+    assets?: List(Asset)
+    load?: Literal("eager") | Literal("lazy")
+    sig: Signature
+  }
+
+  Asset: type {
+    path: String
+    hash: Bytes
+  }
+
+  @cbor.array
+  Signature: type {
+    key_id: Bytes
+    signature: Bytes
   }
 }

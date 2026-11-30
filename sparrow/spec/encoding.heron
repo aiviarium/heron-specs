@@ -90,7 +90,7 @@ encoding: feature(sparrow.compact) {
     | Each message is a CBOR array whose first element is the
     | [message kind](#encoding.envelope.message_kind).
     |
-    // port: format
+    // Stays CDDL: a kind followed by any number of fields has no form a format can state.
     | ```cddl
     | message = [kind: uint, * field]
     | ```
