@@ -226,6 +226,11 @@ sparrow: feature {
       must {{ give each `symbol("acme.red")` statement a kind-2 sigil of the facet }}
     }
 
+    deprecated_fields: rule {
+      while {{ a member of a record is flagged `deprecated`, as `label<deprecated>?: String` }}
+      must {{ flag its field 0x2 }}
+    }
+
     unmappable_types: rule(system.checker) {
       if {{ a type a method reaches has no Sparrow form: a union expression other than `T | Null`, an interface, or a `Stream` other than a call's whole parameter or result }}
       must {{ report that the type has no Sparrow mapping, saying why }}
