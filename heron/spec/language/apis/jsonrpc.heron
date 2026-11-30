@@ -134,21 +134,25 @@ jsonrpc: feature {
   @display("A language server in JSON-RPC")
   jsonrpc_example: example {
     | ```heron
-    | import("std/types@1", "std/jsonrpc@1", "std/json@1")
+    | import("std/types@2", "std/jsonrpc@2", "std/json@1")
     |
     | // The language server protocol's own framing, with each method's params as one
     | // record, its fields named in lower camel case, as textDocument.
-    | @jsonrpc(framing = content_length)
     | @keys(camel)
-    | language_server: api {
-    |   @jsonrpc("textDocument/hover")
+    | language_server: service {
     |   @throws(ContentModified)
-    |   hover(@params p: HoverParams): op(Hover)
+    |   hover(p: HoverParams): call(Hover)
     |
     |   // A request answered with null, and a notification, which is never answered.
-    |   shutdown(): op(Null)
-    |   @jsonrpc("textDocument/didOpen")
-    |   did_open(@params p: DidOpenParams): op
+    |   shutdown(): call
+    |   did_open(p: DidOpenParams): notification
+    | }
+    |
+    | language_server_rpc: jsonrpc.binding<all_calls>(language_server, framing = content_length) {
+    |   hover = method("textDocument/hover", p = params())
+    |   did_open = notification("textDocument/didOpen", p = params())
+    |
+    |   code(ContentModified, -32801)
     | }
     |
     | Position: type {
@@ -170,7 +174,6 @@ jsonrpc: feature {
     |   text: String
     | }
     |
-    | @code(-32801)
     | ContentModified: error(409) {
     |   title = "The document changed while the request ran."
     | }

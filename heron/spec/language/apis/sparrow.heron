@@ -265,42 +265,47 @@ sparrow: feature {
   @display("A facet with written ids")
   sparrow_example: example {
     | ```heron
-    | import("std/types@1", "std/sparrow@1")
+    | import("std/types@2", "std/sparrow@2")
     |
     | // One facet, its ids written so they stay put as it grows.
-    | @sparrow("acme.charts", version = "1.2.0", facet_id = 40)
-    | @retired(methods = [2])
-    | charts: api {
-    |   @sparrow(id = 0, idempotent = true)
+    | charts: service {
     |   @throws(UnknownChart)
-    |   get_chart(id: String): op(Chart)
+    |   get_chart(id: String): call(Chart)
     |
-    |   @sparrow(id = 1, shared = true)
-    |   watch(id: String): op(Stream(Chart))
+    |   watch(id: String): call(Stream(Chart))
     | }
     |
-    | @id(64)
-    | @reserved(2)
+    | charts_sparrow: sparrow.facet("acme.charts", version = "1.2.0", id = 40) {
+    |   service(charts) {
+    |     get_chart = method<idempotent>(0)
+    |     watch = method<shared>(1)
+    |   }
+    |   retired(methods = [2])
+    |
+    |   type_id(Chart, 64)
+    |   reserved(Chart, 2)
+    |   tag(Chart.id, 0)
+    |   tag(Chart.kind, 1)
+    |   tag(Chart.title, 3)
+    |   type_id(ChartKind, 65)
+    |   sigil(ChartKind.bar, 64)
+    |   sigil(ChartKind.line, 65)
+    |   type_id(UnknownChart, 66)
+    |   sigil(UnknownChart, 80)
+    | }
+    |
     | Chart: type {
-    |   @tag(0)
     |   id: String
-    |   @tag(1)
     |   kind: ChartKind
-    |   @tag(3)
     |   title?: String
     | }
     |
-    | @id(65)
     | ChartKind: enum {
-    |   @sigil(64)
     |   bar: Self
-    |   @sigil(65)
     |   line: Self
     | }
     |
     | // Answered with a sigil of its own rather than not_found.
-    | @id(66)
-    | @sigil(80)
     | UnknownChart: error(404) {
     |   title = "No chart has this id."
     | }

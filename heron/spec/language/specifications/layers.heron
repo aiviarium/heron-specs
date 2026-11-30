@@ -203,7 +203,7 @@ layers: section {
   @display("A goal, a rule and the op that implements it")
   layers_example: example {
     | ```heron
-    | import("std/doc@1", "std/types@1", "std/apis@1", "std/http@1")
+    | import("std/doc@1", "std/types@2", "std/apis@2", "std/http@2")
     |
     | self_service: goal(measure = "Most refunds need no support ticket.") {{
     |   Customers fix a wrong charge themselves.
@@ -218,9 +218,12 @@ layers: section {
     |   must {{ refund the amount asked for }}
     | }
     |
-    | payments: api {
-    |   @http<post>("/refunds")
-    |   create_refund(amount: Int): op(Int, refund_in_window)
+    | payments: service {
+    |   create_refund(amount: Int): call(Int, refund_in_window)
+    | }
+    |
+    | payments_http: http.binding(payments) {
+    |   create_refund = post("/refunds")
     | }
     | ```
   }

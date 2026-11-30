@@ -52,14 +52,11 @@ its inputs and its first argument is its [result type](#language.apis.responses.
 
 <example id="apis_example" @display="The payments api">
 ```heron
-import("std/types@1", "std/http@1", "std/proto@1", "std/ws@1")
+import("std/types@2", "std/http@2", "std/proto@2", "std/ws@2")
 
-@http(base_path = "/v1")
-@proto(package = "acme.payments.v1")
-payments: api {
-  @http<post>("/refunds")
+payments: service {
   @throws(RefundError)
-  create_refund(@body request: RefundRequest): op(Refund) {
+  create_refund(request: RefundRequest): call(Refund) {
     | Creates a refund for a captured payment, subject to the [refund window](#window).
 
     partial_refund: example {
@@ -73,26 +70,36 @@ payments: api {
     }
   }
 
-  @http<get>("/payments/:payment_id/refunds")
-  list_refunds(@path payment_id: String, @query cursor?: String): op(Page(Refund))
+  list_refunds(payment_id: String, cursor?: String): call(Page(Refund))
 
-  @http<patch>("/refunds/:id")
-  update_refund(@path id: String, @body changes: Patch(RefundRequest)): op(Refund)
+  update_refund(id: String, changes: Patch(RefundRequest)): call(Refund)
 
   // One op, three protocols: server-sent events over HTTP, messages over a
   // WebSocket, and a server stream over gRPC.
-  @http<get>("/payments/:payment_id/refunds/events")
-  @ws("/payments/:payment_id/events")
-  watch(@path payment_id: String): op(Stream(RefundEvent))
+  watch(payment_id: String): call(Stream(RefundEvent))
 
   // Streams both ways: a WebSocket here, a bidirectional stream over gRPC.
-  @ws("/support/chat")
-  support_chat(messages: Stream(ChatMessage)): op(Stream(ChatMessage))
+  support_chat(messages: Stream(ChatMessage)): call(Stream(ChatMessage))
+}
+
+payments_http: http.binding(payments, base_path = "/v1") {
+  create_refund = post("/refunds", request = body())
+  list_refunds = get("/payments/:payment_id/refunds", payment_id = path(), cursor = query())
+  update_refund = patch("/refunds/:id", id = path(), changes = body())
+  watch = get("/payments/:payment_id/refunds/events", payment_id = path())
+}
+
+payments_ws: ws.socket(payments) {
+  watch = message(path = "/payments/:payment_id/events")
+  support_chat = message(path = "/support/chat")
+}
+
+payments_grpc: proto.service<all_calls>(payments, "acme.payments.v1") {
 }
 
 // No bindings: an in-language interface whose ops are methods.
-ledger: api {
-  balance(payment_id: String): op(Money)
+ledger: service {
+  balance(payment_id: String): call(Money)
 }
 ```
 </example>

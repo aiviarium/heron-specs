@@ -179,7 +179,7 @@ requirements: section {
   @display("The refund window")
   specifications_example: example {
     | ```heron
-    | import("std/doc@1", "std/types@1", "std/apis@1", "std/http@1")
+    | import("std/doc@1", "std/types@2", "std/apis@2", "std/http@2")
     |
     | self_service: goal {{ Customers fix a wrong charge themselves. }}
     |
@@ -233,8 +233,8 @@ requirements: section {
     |   }
     | }
     |
-    | payments: api {
-    |   create_refund(amount: Int): op(Payment, refund_window.late_rejected) {{
+    | payments: service {
+    |   create_refund(amount: Int): call(Payment, refund_window.late_rejected) {{
     |     Creates a refund for a captured payment, subject to the [refund window](#refund_window).
     |   }}
     | }

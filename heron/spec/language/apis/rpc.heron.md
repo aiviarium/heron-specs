@@ -56,26 +56,38 @@ written once for every binding, and more than once for more than one server.
 
 <example id="rpc_example" @display="The parcels api">
 ```heron
-import("std/types@1", "std/apis@1", "std/http@1", "std/proto@1", "std/jsonrpc@1")
+import("std/types@2", "std/apis@2", "std/http@2", "std/proto@2", "std/jsonrpc@2")
 
-@server("https://parcels.example.com")
-@http(base_path = "/v1")
-@proto("acme.parcels.v1", protocols = [grpc, connect])
-parcels: api {
+parcels: service {
   // Unary, over HTTP, gRPC, Connect and JSON-RPC at once.
-  @http<get>("/parcels/:id")
-  @jsonrpc("parcels.get")
-  @proto(idempotency = no_side_effects)
   @throws(ParcelNotFound)
-  get_parcel(@path id: String, @header("Tenant") tenant?: String): op(Parcel)
+  get_parcel(id: String, tenant?: String): call(Parcel)
 
   // Server streaming: server-sent events over HTTP, a server stream over gRPC.
-  @http<get>("/parcels/:id/events")
-  watch_parcel(@path id: String): op(Stream(ParcelEvent))
+  watch_parcel(id: String): call(Stream(ParcelEvent))
 
   // Client streaming and bidirectional: gRPC and Connect alone.
-  upload_scans(scans: Stream(Scan)): op(ScanSummary)
-  navigate(positions: Stream(Position)): op(Stream(Instruction))
+  upload_scans(scans: Stream(Scan)): call(ScanSummary)
+  navigate(positions: Stream(Position)): call(Stream(Instruction))
+}
+
+parcels_http: http.binding(parcels, base_path = "/v1") {
+  server("https://parcels.example.com")
+
+  get_parcel = get("/parcels/:id", id = path(), tenant = header("Tenant"))
+  watch_parcel = get("/parcels/:id/events", id = path())
+}
+
+parcels_grpc: proto.service<all_calls>(parcels, "acme.parcels.v1", protocols = [grpc, connect]) {
+  server("https://parcels.example.com")
+
+  get_parcel = method(idempotency = no_side_effects)
+}
+
+parcels_rpc: jsonrpc.binding(parcels) {
+  server("https://parcels.example.com")
+
+  get_parcel = method("parcels.get")
 }
 
 Parcel: type {

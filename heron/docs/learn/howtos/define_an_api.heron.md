@@ -20,7 +20,7 @@ Give the op an `example` per case a reader needs to see: its parameters by name,
 
 <example id="pets_api" @display="An API with examples">
 ```heron
-import("std/types@1", "std/http@1")
+import("std/types@2", "std/http@2")
 
 Pet: type {
   id: String
@@ -32,11 +32,9 @@ PetNotFound: error(404) {
   id: String
 }
 
-@http(base_path = "/v1")
-pets: api {
-  @http<get>("/pets/:id")
+pets: service {
   @throws(PetNotFound)
-  get_pet(@path id: String): op(Pet) {
+  get_pet(id: String): call(Pet) {
     | Returns one pet by its id.
 
     found: example {
@@ -49,6 +47,10 @@ pets: api {
       throws = PetNotFound(id = "p9")
     }
   }
+}
+
+pets_http: http.binding(pets, base_path = "/v1") {
+  get_pet = get("/pets/:id", id = path())
 }
 ```
 </example>
