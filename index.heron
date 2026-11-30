@@ -1,5 +1,7 @@
 import(
   "./heron/spec/",
   "./heron/docs/",
+  "./sparrow/spec/",
+  "./sparrow/docs/",
   "./authoring/spec/",
 )

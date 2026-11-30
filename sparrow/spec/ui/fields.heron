@@ -1,0 +1,122 @@
+fields: section {
+  @display("FieldSpec")
+  field_spec: section {
+    | ```ts
+    | type FieldSpec = {
+    |   key: string; kind: string; title?: string; help?: string; placeholder?: string;
+    |   required?: boolean; readOnly?: boolean; min?: number; max?: number; step?: number; maxLength?: number;
+    |   unit?: string; mono?: boolean; format?: string;
+    |   options?: { value: string; label?: string; tone?: Tone }[]; segmented?: boolean; slider?: boolean;
+    |   stored?: boolean   // a secret that is already set: its control shows that instead of a value
+    | }
+    | ```
+
+    @display("FieldSpec")
+    field_spec: term {{
+      A description of one value for display and editing.
+    }}
+  }
+
+  kinds: section {
+    | Each kind is a part `sparrow.field.<kind>@1` with props
+    | `{ id, spec, value, onChange(value), invalid? }`. The fallback draws these kinds:
+    |
+    | | Kind       | Value               | Control                                                                                                                 |
+    | | ---------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+    | | `text`     | string              | one line; `mono` uses a monospace font                                                                                  |
+    | | `longtext` | string              | several lines                                                                                                           |
+    | | `number`   | number              | number input; `slider` draws a range between `min` and `max`                                                            |
+    | | `bytes`    | number of bytes     | a number typed in MiB, GiB or TiB, with the unit beside it                                                              |
+    | | `boolean`  | boolean             | a switch                                                                                                                |
+    | | `enum`     | string              | a select drawn by the kit, with "None" (or the `placeholder`) first unless `required`; `segmented` draws a segmented control |
+    | | `secret`   | string              | a password input; `stored` shows that a value is set                                                                    |
+    | | `date`     | string `YYYY-MM-DD` | date input                                                                                                              |
+    | | `datetime` | Date                | local date and time input                                                                                               |
+    | | `tags`     | string[]            | text split at commas                                                                                                    |
+    | | `json`     | any                 | JSON text, checked as it is typed                                                                                       |
+
+    fallback_kinds: rule(parts.web_client) {
+      must {{ draw the kinds of the table in its fallback, and draw a kind that has no part as `json`, or as `text` when the value is a string }}
+    }
+
+    new_kinds: rule(parts.shell) {
+      may {{ add kinds by overriding `sparrow.field.<kind>@1` for new kinds }}
+    }
+
+    reserved_kinds: rule {
+      must {{ keep the kinds `currency`, `ref`, `richtext` and `vector` reserved for later versions of this document }}
+    }
+  }
+
+  @display("From the schema")
+  from_schema: section {
+    | | Schema type          | Kind                                                               |
+    | | -------------------- | ------------------------------------------------------------------ |
+    | | `bool`               | `boolean`                                                          |
+    | | `int`, `uint`        | `number`, `step` 1                                                 |
+    | | `float32`, `float64` | `number`                                                           |
+    | | `string`             | `text` (`longtext` with `ui.multiline`, `secret` with `ui.secret`) |
+    | | `timestamp`          | `datetime`                                                         |
+    | | `uuid`               | `text`, `mono`                                                     |
+    | | enum                 | `enum`, its values as options                                      |
+    | | `[0, string]`        | `tags`                                                             |
+    | | anything else        | `json`                                                             |
+    |
+    | These field annotations refine the result:
+    |
+    | | Annotation                    | Value  | Sets                                                 |
+    | | ----------------------------- | ------ | ---------------------------------------------------- |
+    | | `ui.label`                    | text   | `title` (default: the field name, split into words)  |
+    | | `ui.help`                     | text   | `help`                                               |
+    | | `ui.placeholder`              | text   | `placeholder`                                        |
+    | | `ui.kind`                     | text   | `kind`, overriding the table above                   |
+    | | `ui.multiline`                | bool   | `kind: "longtext"`                                   |
+    | | `ui.secret`                   | bool   | `kind: "secret"`                                     |
+    | | `ui.maxLength`                | uint   | `maxLength`                                          |
+    | | `ui.min`, `ui.max`, `ui.step` | number | `min`, `max`, `step`                                 |
+    | | `ui.unit`                     | text   | `unit`                                               |
+    | | `ui.mono`                     | bool   | `mono`                                               |
+    | | `ui.format`                   | text   | `format`                                             |
+    | | `ui.readOnly`                 | bool   | `readOnly`                                           |
+    | | `ui.hidden`                   | bool   | leaves the field out                                 |
+
+    fields_for: rule(parts.web_client) {
+      must {{ make `fieldsFor(facet, type)` turn a struct type into FieldSpecs, one per field that is not removed and not annotated `ui.hidden`, in tag order, with the kind the table gives, and a field marked deprecated read-only }}
+    }
+
+    required_fields: rule(parts.web_client) {
+      must {{ make an optional field (`[2, T]` or the optional flag) not required, and every other field required, except a `bool` }}
+    }
+
+    codec_values: rule(parts.web_client) {
+      must {{ produce form values in the codec's JS representation (`ts/src/value.ts`), so `Codec.encode` takes them as they are }}
+    }
+
+    annotations_refine: rule(parts.web_client) {
+      must {{ refine the FieldSpecs by the field annotations of the table, ignoring a value of the wrong type }}
+    }
+
+    other_annotations: rule(parts.web_client) {
+      must {{ take, on an enum value's sigil, `ui.label` as the option's label and `ui.tone` as its tone, and, on a type, service or method, `ui.label` and `ui.icon` as its name for display }}
+    }
+  }
+
+  form: section {
+    | `sparrow.form@1` takes `fields: FieldSpec[]`, `value?`,
+    | `onSubmit(value): void | Promise<void>`, `submit?` (button label),
+    | `problems?: Record<key, string>` and `onChange?(value)`.
+
+    form_fields: rule(parts.web_client) {
+      must {{ draw each field of a form through `sparrow.field@1` around `sparrow.field.<kind>@1` }}
+    }
+
+    form_validation: rule(parts.web_client) {
+      must {{ check each field with `validate(fields, value)` before `onSubmit`: `required`, `min`/`max`, `maxLength` and JSON syntax, showing each problem under its field, and not submit while there are any }}
+    }
+
+    form_submitting: rule(parts.web_client) {
+      while {{ `onSubmit` runs }}
+      must {{ show the submit button busy, and when it throws, show the error's message above the button and the `problems` passed in per field }}
+    }
+  }
+}
