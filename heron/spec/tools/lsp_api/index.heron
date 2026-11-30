@@ -1,17 +1,15 @@
-import("std/jsonrpc@1")
+import("std/jsonrpc@2")
 
 | The requests [the language server](#system.language_server) answers beyond the language
 | server protocol's own, described as the JSON-RPC methods they are, with the protocol's
 | `Content-Length` framing. The [extensions](#tools.lsp.extensions) say what they do.
 
 @display("Heron language server")
-@jsonrpc(framing = content_length)
-language_server: api {
+language_server: service {
   | The methods a client sends `heron lsp` beside the protocol's.
 
-  @jsonrpc("heron/source")
   @throws(errors.no_file)
-  source(@params request: SourceParams): op(SourceText, tools.lsp.extensions.source_request, tools.lsp.extensions.source_request_otherwise) {
+  source(request: SourceParams): call(SourceText, tools.lsp.extensions.source_request, tools.lsp.extensions.source_request_otherwise) {
     | A file's current text by its URI, such as a standard package's embedded file, which an
     | editor opens read-only.
 
@@ -26,9 +24,8 @@ language_server: api {
     }
   }
 
-  @jsonrpc("heron/preview")
   @throws(errors.no_file)
-  preview(@params request: PreviewParams): op(PreviewPage, tools.lsp.extensions.preview_request, tools.lsp.extensions.preview_request_otherwise) {
+  preview(request: PreviewParams): call(PreviewPage, tools.lsp.extensions.preview_request, tools.lsp.extensions.preview_request_otherwise) {
     | The node at a position of an open document rendered as its docs page shows it, from the
     | text as typed, which an editor shows beside the code.
 
@@ -37,6 +34,13 @@ language_server: api {
       returns = PreviewPage(path = "pets.adopt", html = "Adopt a pet once its owner signs.")
     }
   }
+}
+
+language_server_rpc: jsonrpc.binding<all_calls>(language_server, framing = content_length) {
+  source = method("heron/source", request = params())
+  preview = method("heron/preview", request = params())
+
+  code(errors.no_file, -32602)
 }
 
 /// What `heron/preview` asks for.
@@ -81,7 +85,6 @@ SourceText: type {
 }
 
 errors: section {
-  @code(-32602)
   no_file: error(404, id = "lsp.NO_FILE") {
     title = "no file {uri}"
     uri: String

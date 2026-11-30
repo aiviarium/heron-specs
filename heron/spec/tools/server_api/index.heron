@@ -1,4 +1,4 @@
-import("std/http@1")
+import("std/http@2")
 
 include("./types.heron", "./errors.heron")
 
@@ -6,14 +6,16 @@ include("./types.heron", "./errors.heron")
 | the tree's [agent export](#tools.docs.agents.agent_export).
 
 @display("Heron server API")
-@http(base_path = "/api/v1")
-spec_server: api {
-  | The server's one op.
+spec_server: service {
+  | The server's one call.
 
-  @http<get>("/agents")
   @throws(no_such_file)
-  agent_export(@query path?: String): op(GeneratedFiles, tools.server.ops.agent_export_op) {
+  agent_export(path?: String): call(GeneratedFiles, tools.server.ops.agent_export_op) {
     | The tree's [agent export](#tools.docs.agents.agent_export) as `heron generate agents` writes it: every file, or the one at
     | `path`, as `INDEX.md`.
   }
+}
+
+spec_server_http: http.binding(spec_server, base_path = "/api/v1") {
+  agent_export = get("/agents", path = query())
 }
