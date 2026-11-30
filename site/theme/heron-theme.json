@@ -13,5 +13,8 @@
   "icon": "aiviarium-16.svg",
   "iconLight": "aiviarium-16-light.svg",
   "lockup": "lockup-aiviarium.svg",
-  "lockupLight": "lockup-aiviarium-light.svg"
+  "lockupLight": "lockup-aiviarium-light.svg",
+  "css": [
+    "./flair.css"
+  ]
 }

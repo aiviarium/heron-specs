@@ -6,5 +6,8 @@
   "icon": "heron-16.svg",
   "iconLight": "heron-16-light.svg",
   "lockup": "lockup-heron.svg",
-  "lockupLight": "lockup-heron-light.svg"
+  "lockupLight": "lockup-heron-light.svg",
+  "css": [
+    "./flair.css"
+  ]
 }
