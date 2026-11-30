@@ -72,8 +72,8 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="nav_children_aligned" refs="system.docs_generator">
 <while>an entry of the navigation's tree shows an icon, or keeps an icon's space</while>
-<must>start the text of the entries of its branch where its own text starts, after the icon and the gap beside it, with no guide line</must>
-<then>an entry's children, which have no icon, read as its own, and the tree doesn't step further right than its labels</then>
+<must>start each entry of its branch, at the entry's own icon where it shows one, else at its text, where its own text starts, after the icon and the gap beside it, with no guide line</must>
+<then>an entry's children, which mostly have no icon, read as its own, and the tree doesn't step further right than its labels</then>
 </rule>
 
 <rule id="nav_tree_keyboard" refs="system.docs_generator">
