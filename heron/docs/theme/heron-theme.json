@@ -1,4 +1,5 @@
 {
+  "extends": "heron:flair",
   "tokens": "./tokens.json",
   "logo": "lockup-heron-text.svg",
   "logoLight": "lockup-heron-text-light.svg",
@@ -6,8 +7,5 @@
   "icon": "heron-16.svg",
   "iconLight": "heron-16-light.svg",
   "lockup": "lockup-heron.svg",
-  "lockupLight": "lockup-heron-light.svg",
-  "css": [
-    "./flair.css"
-  ]
+  "lockupLight": "lockup-heron-light.svg"
 }
