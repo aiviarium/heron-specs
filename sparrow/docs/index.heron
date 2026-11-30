@@ -41,9 +41,12 @@ site {
   area(sparrow_docs.learn)
   group("Docs") {
     area(sparrow.hub_admin)
-    area(sparrow.reference_server)
+    area(sparrow.reference_server) {
+      description = "How the Go reference hub, sparrow hub, is built and configured: a design note beside the spec, not part of it."
+    }
     area(sparrow.actors, sparrow.parts) {
       title = "Actors and parts"
+      description = "The people and agents who write or build from this spec, and the parties its rules bind."
     }
   }
   group("Specification") {
@@ -59,6 +62,7 @@ site {
       sparrow.decisions,
     ) {
       title = "Core protocol"
+      description = "What every peer speaks: encoding, streams, sessions, schemas, calls, status codes and security, with the decisions behind them."
     }
     area(sparrow.web)
     area(sparrow.hub)
