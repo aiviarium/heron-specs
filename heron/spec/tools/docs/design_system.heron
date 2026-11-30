@@ -115,7 +115,13 @@ design_system: section {
     }
 
     project_colour_never_fills: rule(actors.implementer) {
-      must_not {{ fill a button, card, callout, code block or cell with the [project colour](#tools.docs.design_system.project_colour) }}
+      must_not {{ fill a button, card, callout, code block or cell with the [project colour](#tools.docs.design_system.project_colour) at full strength }}
+      instead {{ mark the current item, a callout or a step's number with a faint, translucent tint of the colour it's marked in, its text or icon in that colour }}
+    }
+
+    fills_over_outlines: rule(actors.implementer) {
+      must_not {{ draw an outline around a field, a select, an icon button, the current item of a list or a step's number }}
+      instead {{ give it a grey fill or a tint, and keep outlines for code blocks, [tables](#heron.language.markup.components.table), overlays and the links to other pages that sit as tiles }}
     }
 
     status_colours_mean: rule(actors.implementer) {
