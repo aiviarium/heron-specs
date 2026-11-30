@@ -80,20 +80,20 @@ rpc: feature(sparrow.streaming, sparrow.compact) {
 
   @display("Call messages")
   call_messages: section {
-    | | Kind | Message    | Sent by | Layout                                                                       |
-    | | ---- | ---------- | ------- | ---------------------------------------------------------------------------- |
-    | | 16   | `Request`  | caller  | `[16, call_id, facet_id, method_id, metadata, input]`                        |
-    | | 17   | `Response` | callee  | `[17, call_id, output]` (unary result)                                       |
-    | | 18   | `Item`     | either  | `[18, call_id, value]` (one stream element)                                  |
-    | | 19   | `End`      | either  | `[19, call_id, trailers]` (finishes the sender's half)                       |
-    | | 20   | `Error`    | callee  | `[20, call_id, status: sigil, message: tstr, details: any / null]`           |
-    | | 21   | `Progress` | callee  | `[21, call_id, done: uint, total: uint / null, note: tstr / null]`           |
-    | | 22   | `Headers`  | callee  | `[22, call_id, metadata]` (optional, before the first `Item` or `Bytes`)     |
-    | | 23   | `Cancel`   | caller  | `[23, call_id, status: sigil]`                                               |
-    | | 24   | `Credit`   | either  | `[24, call_id, amount: uint]` (bytes)                                        |
-    | | 25   | `Bytes`    | either  | `[25, call_id, token: uint, data: bstr, fin: bool]`                          |
+    | The [`call_messages`](#call_messages) format states each message's layout.
     |
-    // port: format (call messages)
+    | | Kind | Message    | Sent by | Carries                                                    |
+    | | ---- | ---------- | ------- | ---------------------------------------------------------- |
+    | | 16   | `Request`  | caller  | The method's input and the call's metadata                 |
+    | | 17   | `Response` | callee  | A unary result                                             |
+    | | 18   | `Item`     | either  | One stream element                                         |
+    | | 19   | `End`      | either  | Trailers; it finishes the sender's half                    |
+    | | 20   | `Error`    | callee  | A status sigil, a message and optional details             |
+    | | 21   | `Progress` | callee  | Units done, the total when known, and an optional note     |
+    | | 22   | `Headers`  | callee  | Metadata, optional, before the first `Item` or `Bytes`     |
+    | | 23   | `Cancel`   | caller  | A status sigil                                             |
+    | | 24   | `Credit`   | either  | Bytes of credit                                            |
+    | | 25   | `Bytes`    | either  | A chunk of a byte stream, its token and whether it's last  |
     |
     | `metadata` and `trailers` are `{ * symbol => any }`. Core keys use reserved sigils;
     | applications use their own sigils or text keys.
@@ -323,5 +323,96 @@ rpc: feature(sparrow.streaming, sparrow.compact) {
       should {{ send chunks of at most 16 KiB on the shared lane; on a leased stream a chunk may be as large as `maxMessageSize` allows }}
       then {{ all byte data counts against the call's credit }}
     }
+  }
+}
+
+/// The messages of a call, after the handshake.
+call_messages: format(cbor.codec, Message) {
+  Message: union<untagged>(Request, Response, Item, End, Error, Progress, Headers, Cancel, Credit, ByteChunk)
+
+  /// Core keys are reserved sigils (uint); applications use their own sigils or text keys.
+  Metadata = Map(u64 | String, Any)
+
+  @cbor.array
+  Request: type {
+    kind: Literal(16)
+    call_id: u64
+    facet_id: u64
+    method_id: u64
+    metadata: Metadata
+    input: Any
+  }
+
+  @cbor.array
+  Response: type {
+    kind: Literal(17)
+    call_id: u64
+    output: Any
+  }
+
+  @cbor.array
+  Item: type {
+    kind: Literal(18)
+    call_id: u64
+    value: Any
+  }
+
+  @cbor.array
+  End: type {
+    kind: Literal(19)
+    call_id: u64
+    trailers: Metadata
+  }
+
+  @cbor.array
+  Error: type {
+    kind: Literal(20)
+    call_id: u64
+    /// A status sigil.
+    status: u64
+    message: String
+    details: Any | Null
+  }
+
+  @cbor.array
+  Progress: type {
+    kind: Literal(21)
+    call_id: u64
+    done: u64
+    total: u64 | Null
+    note: String | Null
+  }
+
+  @cbor.array
+  Headers: type {
+    kind: Literal(22)
+    call_id: u64
+    metadata: Metadata
+  }
+
+  @cbor.array
+  Cancel: type {
+    kind: Literal(23)
+    call_id: u64
+    /// A status sigil.
+    status: u64
+  }
+
+  @cbor.array
+  Credit: type {
+    kind: Literal(24)
+    call_id: u64
+    /// Bytes.
+    amount: u64
+  }
+
+  /// The `Bytes` message, named apart from the `Bytes` type it carries.
+  @cbor.array
+  ByteChunk: type {
+    kind: Literal(25)
+    call_id: u64
+    token: u64
+    data: Bytes
+    fin: Bool
   }
 }
