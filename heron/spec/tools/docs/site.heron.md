@@ -139,8 +139,14 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 
 <rule id="reference_link" refs="system.docs_generator">
 <while>the site has a Reference [site area](#tools.docs.site.site_area)</while>
-<must>offer it as the first entry of the [site pages](#tools.docs.site.site_page)' group at the bottom of every sidebar, linking its first page and marked current on its pages, and not as a tab in the top bar</must>
+<must>offer it as the first entry of the [site pages](#tools.docs.site.site_page)' group at the bottom of every sidebar, linking the Reference's own landing page and marked current on its pages, and not as a tab in the top bar</must>
 <then>the top bar's tabs are the areas a reader reads through, and what a reader looks up sits beside the features, errors and glossary</then>
+</rule>
+
+<rule id="reference_landing" refs="system.docs_generator">
+<while>the site has a Reference [site area](#tools.docs.site.site_area)</while>
+<must>give it a page of its own, titled Reference, that opens it in every lens: each of its parts, the API, the [schema](#heron.language.schemas.kinds.schema) reference and the commands, under a heading where it has more than one, and each group of a part as a card linking to its first page, with the first sentence of a node's group's prose, or the names of the pages in a gathering group, as Errors or Bindings; and link that page from the breadcrumb of every other page of the Reference</must>
+<then>the Reference link opens an overview of what can be looked up, not the first service's page</then>
 </rule>
 
 <rule id="area_order" refs="system.docs_generator">

@@ -127,6 +127,12 @@ and a right [column](#heron.language.grammar.lexical.column).
 <then>moving between pages never shows a blank or light canvas between two pages, in any browser</then>
 </rule>
 
+<rule id="page_focus_in_place" refs="system.docs_generator">
+<when>a page is shown in place</when>
+<must>move the focus to the page's main [column](#heron.language.grammar.lexical.column), as a load leaves it, and draw no focus ring around it, whether the link was followed by the pointer or the keyboard</must>
+<then>a screen reader and the next Tab start at the new page, and focus rings stay on controls and links</then>
+</rule>
+
 <rule id="page_transitions" refs="system.docs_generator">
 <while>the reader allows motion</while>
 <must>move between pages of a site with a view transition that keeps the top bar and the navigation in place, where the browser supports one, a same-document transition for a page shown in place and a cross-document one for a page loaded whole</must>
