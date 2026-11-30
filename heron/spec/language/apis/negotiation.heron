@@ -139,7 +139,7 @@ negotiation: section {
   @display("One report, four representations")
   negotiation_example: example {
     | ```heron
-    | import("std/types@2", "std/http@2", "std/json@1")
+    | import("std/types@2", "std/http@2", "std/json@1", "std/cbor@1")
     |
     | reports: service {
     |   @throws(ReportNotFound)
@@ -155,7 +155,7 @@ negotiation: section {
     |   export_report_pdf(id: String): call(Bytes)
     | }
     |
-    | reports_http: http.binding(reports, base_path = "/v1", encodings = [json.codec]) {
+    | reports_http: http.binding(reports, base_path = "/v1", encodings = [json.codec, cbor.codec]) {
     |   server("https://reports.example.com")
     |
     |   get_report             = get("/reports/:id")
