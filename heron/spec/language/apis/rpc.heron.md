@@ -1,28 +1,29 @@
 # RPC bindings {#rpc}
 
-An RPC binding exposes an op as a method of a service. The op remains the contract, with its
+An RPC binding exposes a call as a method of a service. The call remains the contract, with its
 parameters, its [result type](#language.apis.responses.result_type) and its errors
-written once, and the binding says only how a call is sent. `std/proto` binds an api to a
-gRPC service, served over gRPC, gRPC-Web or Connect, as [gRPC and Connect](#language.apis.grpc)
-specifies, `std/jsonrpc` binds an api or single ops to JSON-RPC 2.0 methods, as
-[JSON-RPC](#language.apis.jsonrpc) does, and `std/sparrow` binds an api to a service of a
-[Sparrow facet](#language.apis.sparrow.sparrow_facet), as [Sparrow](#language.apis.sparrow) does. One op may have an HTTP route,
-a gRPC method, a method of JSON-RPC and a [Sparrow method](#language.apis.sparrow.sparrow_method) at once, and it's still one op with
-one page in the docs.
+written once, and the binding says only how it's sent. A `proto.service` of `std/proto` binds a
+service to a gRPC service, served over gRPC, gRPC-Web or Connect, as [gRPC and Connect](#language.apis.grpc)
+specifies, a `jsonrpc.binding` of `std/jsonrpc` binds its calls and notifications to JSON-RPC 2.0
+methods and notifications, as [JSON-RPC](#language.apis.jsonrpc) does, and a `sparrow.facet` of
+`std/sparrow` binds it to a service of a [Sparrow facet](#language.apis.sparrow.sparrow_facet), as
+[Sparrow](#language.apis.sparrow) does. One call may have an HTTP route, a gRPC method, a method of
+JSON-RPC and a [Sparrow method](#language.apis.sparrow.sparrow_method) at once, each in a binding of
+its own, and it's still one call with one page in the docs.
 
-The [parcels example](#language.apis.rpc.rpc_example) binds one api to HTTP, gRPC and
-Connect, with one op also served over JSON-RPC, and streams in all four ways; the example
+The [parcels example](#language.apis.rpc.rpc_example) binds one service to HTTP, gRPC and
+Connect, with one call also served over JSON-RPC, and streams in all four ways; the example
 in the repository binds it to a [Sparrow facet](#language.apis.sparrow.sparrow_facet) too.
 
 <term id="rpc_method" @display="RPC method">
-An op as an RPC binding exposes it: its name on the wire, the request it takes, the
-response it returns and the errors it fails with, each projected from the op's
+A call as an RPC binding exposes it: its name on the wire, the request it takes, the
+response it returns and the errors it fails with, each projected from the call's
 parameters, its [result type](#language.apis.responses.result_type) and its `@throws`.
 </term>
 
 <term id="streaming_kind">
 How an [RPC method](#language.apis.rpc.rpc_method) streams, read from where `Stream(T)`
-stands in the op: unary with no stream, server streaming for a streamed result, client
+stands in the call: unary with no stream, server streaming for a streamed result, client
 streaming for a streamed parameter, and bidirectional for both.
 </term>
 
@@ -30,19 +31,21 @@ streaming for a streamed parameter, and bidirectional for both.
 An error's code on an RPC binding: a gRPC status code, a JSON-RPC error code or a Sparrow
 core status code, each [derived](#language.specifications.contract.codes.derived_code) from
 its status. The error has one identity on every binding. Where the [derived code](#heron.language.specifications.contract.codes.derived_code)
-doesn't fit, an override of the binding's package sets it on the error:
-`@proto.status(NOT_FOUND)`, `@jsonrpc.code(-32004)` or `@sparrow.status(not_found)`. An
-error that extends another inherits its overrides.
+doesn't fit, a `code(…)` statement of the binding sets it for that binding alone:
+`code(ParcelNotFound, NOT_FOUND)` in a `proto.service`, `code(ParcelNotFound, -32004)` in a
+`jsonrpc.binding` or `code(ParcelNotFound, not_found)` in a `sparrow.facet`. An error that
+extends another inherits the codes a binding sets for its parent.
 </term>
 
 <term id="server_url" @display="Server URL">
-Where an api is served: `@server("https://parcels.example.com")` of `std/apis`, on the api,
-written once for every binding, and more than once for more than one server.
+Where a binding is served: a `server("https://parcels.example.com")` statement of
+`std/apis` in the binding's body, more than one for more than one server. Each binding has
+its own, so each transport has its own servers.
 </term>
 
 <rule id="streaming_kinds" refs="system.checker">
-<must>give each op the [streaming kind](#language.apis.rpc.streaming_kind) its `Stream(T)` parameters and result make, whatever binds it</must>
-<example>`navigate(positions: Stream(Position)): op(Stream(Instruction))` is bidirectional, and `upload_scans(scans: Stream(Scan)): op(ScanSummary)` is client streaming</example>
+<must>give each call the [streaming kind](#language.apis.rpc.streaming_kind) its `Stream(T)` parameters and result make, whatever binds it</must>
+<example>`navigate(positions: Stream(Position)): call(Stream(Instruction))` is bidirectional, and `upload_scans(scans: Stream(Scan)): call(ScanSummary)` is client streaming</example>
 </rule>
 
 <rule id="stream_example_values" refs="system.checker">
@@ -51,31 +54,43 @@ written once for every binding, and more than once for more than one server.
 </rule>
 
 <rule id="servers_shown" refs="system.docs_generator">
-<must>show an api's [server URLs](#language.apis.rpc.server_url) on its page, and write the first in its request examples and fill it into Try it in place of `$BASE_URL`</must>
+<must>show each binding's [server URLs](#language.apis.rpc.server_url) on the page of its service, beside the binding, and write the first server of the binding an example is shown through in its request and fill it into Try it in place of `$BASE_URL`</must>
 </rule>
 
-<example id="rpc_example" @display="The parcels api">
+<example id="rpc_example" @display="The parcels service">
 ```heron
-import = ["std/types@1", "std/apis@1", "std/http@1", "std/proto@1", "std/jsonrpc@1"]
+import("std/types@2", "std/apis@2", "std/http@2", "std/proto@2", "std/jsonrpc@2")
 
-@server("https://parcels.example.com")
-@http(base_path = "/v1")
-@proto("acme.parcels.v1", protocols = [grpc, connect])
-parcels: api {
+parcels: service {
   // Unary, over HTTP, gRPC, Connect and JSON-RPC at once.
-  @http<get>("/parcels/:id")
-  @jsonrpc("parcels.get")
-  @proto(idempotency = no_side_effects)
   @throws(ParcelNotFound)
-  get_parcel(@path id: String, @header("Tenant") tenant?: String): op(Parcel)
+  get_parcel(id: String, tenant?: String): call(Parcel)
 
   // Server streaming: server-sent events over HTTP, a server stream over gRPC.
-  @http<get>("/parcels/:id/events")
-  watch_parcel(@path id: String): op(Stream(ParcelEvent))
+  watch_parcel(id: String): call(Stream(ParcelEvent))
 
   // Client streaming and bidirectional: gRPC and Connect alone.
-  upload_scans(scans: Stream(Scan)): op(ScanSummary)
-  navigate(positions: Stream(Position)): op(Stream(Instruction))
+  upload_scans(scans: Stream(Scan)): call(ScanSummary)
+  navigate(positions: Stream(Position)): call(Stream(Instruction))
+}
+
+parcels_http: http.binding(parcels, base_path = "/v1") {
+  server("https://parcels.example.com")
+
+  get_parcel = get("/parcels/:id", id = path(), tenant = header("Tenant"))
+  watch_parcel = get("/parcels/:id/events", id = path())
+}
+
+parcels_grpc: proto.service<all_calls>(parcels, "acme.parcels.v1", protocols = [grpc, connect]) {
+  server("https://parcels.example.com")
+
+  get_parcel = method(idempotency = no_side_effects)
+}
+
+parcels_rpc: jsonrpc.binding(parcels) {
+  server("https://parcels.example.com")
+
+  get_parcel = method("parcels.get")
 }
 
 Parcel: type {

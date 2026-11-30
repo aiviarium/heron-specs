@@ -10,7 +10,7 @@ layers: section {
   | | --------------- | ---------------------------------------------- | -------------------------------------------------------------- |
   | | `INTENT`        | why the product exists, who it's for, what for | `goal`, `actor`, `persona`, `nongoal`, `assumption`, `quality`  |
   | | `SPECIFICATION` | what must hold, from outside, in domain words  | `rule`, `part`, `term`, `scenario`, `usecase`                   |
-  | | `CONTRACT`      | the exact technical contract                   | `op` and `api`, `command`, `screen`, `error`, `example`, types  |
+  | | `CONTRACT`      | the exact technical contract                   | `service`, `call`, `notification`, `command`, `screen`, `error`, `example`, types  |
   |
   | References run up or across: a lower node names the higher node it exists for, and the docs
   | walk them in reverse to show, under each node, the nodes that reference it, by their kind.
@@ -50,7 +50,7 @@ layers: section {
   references_point_up: rule(system.checker) {
     if {{ a node's [layer reference](#language.specifications.layers.layer_reference) names a node in a lower [layer](#language.specifications.layers.layer) than its own }}
     must {{ report the reference as an error at it }}
-    then {{ a contract entry may name a rule or a goal, and a rule a goal, while no goal names a rule and no rule names an error or an op }}
+    then {{ a contract entry may name a rule or a goal, and a rule a goal, while no goal names a rule and no rule names an error or a call }}
     rationale {{ A higher [layer](#language.specifications.layers.layer) remains true when the [layers](#language.specifications.layers.layer) below it change, so it never depends on them. }}
   }
 
@@ -117,7 +117,7 @@ layers: section {
     | | `scenario(…)`, an outcome scenario            | one rule, use case, step or extension                                  | the case it describes                            |
     | | `scenario(…)`, a quality scenario             | the quality                                                            | what it measures                                 |
     | | `example(…)`                                  | one outcome scenario                                                   | the case it pins down                            |
-    | | `op(result?, …)`, `command(name, …)`, `screen(route?, …)`, `api(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what an op performs |
+    | | `call(result?, …)`, `notification(…)`, `command(name, …)`, `screen(route?, …)`, `service(…)`, `region(…)`, `grammar(…)`, `production(…)`, `token(…)` | the kinds in `spec.touchable`: rules, use cases, steps, extensions, parts, [lifecycles](#heron.language.specifications.lifecycles.lifecycle) and transitions | what it carries out; a transition, what a call performs |
     | | `@touch(…)` on a type, an enum, a union, an interface or an error | the kinds in `spec.touchable`                      | what it carries out                              |
     | | `@see(…)` on any node                         | any node but a term                                                    | what it's about                                  |
 
@@ -139,7 +139,7 @@ layers: section {
       custom kind can widen or narrow what its nodes reference. `std/spec` declares
       `touchable`, the category of the spec kinds a contract surface carries out, which its
       `rule`, `usecase`, `part`, `states` and `transition` join, and which
-      `std/types`'s ops and apis and `std/grammar`'s kinds reference; and
+      `std/types`'s calls, notifications and services and `std/grammar`'s kinds reference; and
       [motivation](#language.specifications.intent.motivation), the category `goal` and
       `quality` join, which its feature, rule and use case reference. The docs and the language server show a category on a list by its
       name, linked to it, never as the kinds in it.
@@ -153,7 +153,7 @@ layers: section {
 
     op_result_first: rule(system.checker) {
       must {{ read an op's first positional argument as its [result type](#heron.language.apis.responses.result_type) when it names a type, and as its first reference otherwise, and accept the type by name too, as `returns = Order` }}
-      example {{ `op(Order, place_order.3)` returns an `Order` and carries out step 3 of `place_order`; `op(place_order.3)` returns nothing }}
+      example {{ `call(Order, place_order.3)` returns an `Order` and carries out step 3 of `place_order`; `call(place_order.3)` returns nothing }}
     }
 
     term_not_referenced: rule(system.checker) {
@@ -181,7 +181,7 @@ layers: section {
 
     touch_annotation: rule(system.checker) {
       must {{ accept `@touch(targets…)` on a node of any kind and read its targets as [hard references](#language.specifications.layers.references.hard_reference) of the node, checked against its kind's [reference kind list](#language.specifications.layers.references.reference_kind_list), and on a kind with no list against the kinds in `spec.touchable`, reading a target written `usecase.2` or `usecase.2a` as that step or extension of the use case }}
-      example {{ `@touch(refund_window) Refund: type { … }` and `@touch(refund_window) create(): op(Refund)` are accepted; `@touch(self_service)` above a type is reported }}
+      example {{ `@touch(refund_window) Refund: type { … }` and `@touch(refund_window) create(): call(Refund)` are accepted; `@touch(self_service)` above a type is reported }}
     }
 
     listed_twice: rule(system.checker) {
@@ -200,10 +200,10 @@ layers: section {
     }
   }
 
-  @display("A goal, a rule and the op that implements it")
+  @display("A goal, a rule and the call that implements it")
   layers_example: example {
     | ```heron
-    | import = ["std/doc@1", "std/types@1", "std/apis@1", "std/http@1"]
+    | import("std/doc@1", "std/types@2", "std/apis@2", "std/http@2")
     |
     | self_service: goal(measure = "Most refunds need no support ticket.") {{
     |   Customers fix a wrong charge themselves.
@@ -218,9 +218,12 @@ layers: section {
     |   must {{ refund the amount asked for }}
     | }
     |
-    | payments: api {
-    |   @http<post>("/refunds")
-    |   create_refund(amount: Int): op(Int, refund_in_window)
+    | payments: service {
+    |   create_refund(amount: Int): call(Int, refund_in_window)
+    | }
+    |
+    | payments_http: http.binding(payments) {
+    |   create_refund = post("/refunds", amount = query())
     | }
     | ```
   }
@@ -233,7 +236,7 @@ layers: section {
       kind: String
       to: String
       from: String
-      | A goal linking a rule, or a rule linking an op or an error. The fix is a reference on the lower node, in its constructor or `@touch`, or else a link to the rule in the error's prose.
+      | A goal linking a rule, or a rule linking a call or an error. The fix is a reference on the lower node, in its constructor or `@touch`, or else a link to the rule in the error's prose.
       | Reported as [layers.references_point_up] says.
     }
 

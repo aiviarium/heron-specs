@@ -8,7 +8,7 @@ declaring a lens of the same name.
 
 <example id="standard_lens_declarations" @display="The standard lenses">
 ```heron
-import = ["std/doc@1", "std/types@1", "std/grammar@1", "std/site@1"]
+import("std/doc@1", "std/types@2", "std/grammar@1", "std/site@1")
 
 user: lens {
   title = "User"

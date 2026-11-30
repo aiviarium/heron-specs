@@ -1,0 +1,23 @@
+@display("The document")
+document: section {
+  | The [`config_document`](#config_document) format states the document: a map
+  | from node ID to node, the preferred facet per interface hash, and the hub's own
+  | extensions. Each node's link is a union: the hub dials the node, or the node dials in
+  | and presents a credential. A dial's `pin` is the SHA-256 of the node's
+  | SubjectPublicKeyInfo, and its `credential` names what the hub presents as
+  | `["link", credential]`. Node IDs, facet names and secret names are text, with the
+  | grammar the rules below check.
+  |
+  | Defaults are preferences, not checked against live facets: where the named facet is not
+  | visible to a session or does not implement the interface, the hub uses its own choice
+  | ([composition](#hub.composition)).
+
+  valid_document: rule(parts.hub) {
+    must {{ count a document as valid only when every node ID follows the node-ID grammar and is not reserved ([node links](#hub.node_links)); every referenced secret exists; every `Dial.url` is an `https` (WebTransport) or `wss` (WebSocket) URL and every `pin` is 32 bytes; every `defaults` key is a 33-byte interface hash and every value a syntactically valid facet name; and every `extensions` key is one the hub supports, with valid contents }}
+  }
+
+  distinct_credentials: rule(parts.hub) {
+    must {{ require every secret named by a link to be named once in the document, and the values of all those secrets to be pairwise distinct, reporting a clash at each node after the first in node-ID order }}
+    then {{ no credential presented to one party can be replayed to another }}
+  }
+}

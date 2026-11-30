@@ -1,0 +1,11 @@
+@display("Choosing the shell")
+shell_choice: section {
+  | `web.ui.shell` is a top-level annotation because client-wide settings come from the hub,
+  | never from a facet. A shell module typically mounts into the element its host offers it
+  | and mounts the overlay outlet there.
+
+  shell_annotation: rule(parts.web_client) {
+    must {{ give shell rank ([ownership](#ui.overridable_parts.ownership)) to the module whose `id` the top-level schema annotation `web.ui.shell` names, and without it, only to the client's own code }}
+  }
+
+}

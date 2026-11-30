@@ -4,7 +4,7 @@ Pages share one frame, after Fumadocs: the top bar, the navigation, the page
 and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="frame" refs="system.docs_generator">
-<must>lay out a page as a top bar with the logo, the tabs of the [site areas](#tools.docs.site.site_area), the lens switcher, search with its shortcut, the version switch and the theme switch; on the left the [area switcher](#tools.docs.site.area_switcher), on a page of one of its areas, above the navigation tree of its [site area](#tools.docs.site.site_area); a breadcrumb and the page in the middle; and on the right the page's outline, above an op's examples on a page that has them, sticky as the page scrolls</must>
+<must>lay out a page as a top bar with the logo, the tabs of the [site areas](#tools.docs.site.site_area), the lens switcher, search with its shortcut, the version switch and the theme switch; on the left the [area switcher](#tools.docs.site.area_switcher), on a page of one of its areas, above the navigation tree of its [site area](#tools.docs.site.site_area); a breadcrumb and the page in the middle; and on the right the page's outline, above a call's examples on a page that has them, sticky as the page scrolls</must>
 </rule>
 
 <rule id="default_mark" refs="system.docs_generator">
@@ -34,7 +34,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 </rule>
 
 <rule id="outline_first" refs="system.docs_generator">
-<while>the right [column](#heron.language.grammar.lexical.column) contains more than the page's outline, such as an op's request and response examples</while>
+<while>the right [column](#heron.language.grammar.lexical.column) contains more than the page's outline, such as a call's request and response examples</while>
 <must>show the outline first in the [column](#heron.language.grammar.lexical.column)</must>
 <then>the reader finds where they are on the page in the same place on every page, whatever stands beside it</then>
 </rule>
@@ -100,7 +100,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="frame_uses_window" refs="system.docs_generator">
 <while>the window is wider than 1180 px</while>
-<must>lay the frame out as three [columns](#heron.language.grammar.lexical.column) inside the window's width, up to a maximum of 1920 px and centred beyond it: the navigation at the frame's left edge, the right [column](#heron.language.grammar.lexical.column) at its right edge, each as wide on every page at any window width, the right one whether it has an outline, an outline above an op's examples, the examples alone or nothing; and the page in the space between them, at one width that depends only on the window, clamped between about 560 and 760 px, centred in that space</must>
+<must>lay the frame out as three [columns](#heron.language.grammar.lexical.column) inside the window's width, up to a maximum of 1920 px and centred beyond it: the navigation at the frame's left edge, the right [column](#heron.language.grammar.lexical.column) at its right edge, each as wide on every page at any window width, the right one whether it has an outline, an outline above a call's examples, the examples alone or nothing; and the page in the space between them, at one width that depends only on the window, clamped between about 560 and 760 px, centred in that space</must>
 <then>the content has the same width and the same x on every page at any window width, so moving between pages never changes it, and the room on either side of it is equal</then>
 </rule>
 

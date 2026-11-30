@@ -2,7 +2,7 @@
 kind_page: screen(route = "/_schema.<kind>.html") {
   | A kind's page in the [schema reference](#tools.docs.reference.schema_reference), after the element pages of MDN: what the
   | kind is, how it's written, where it goes, what it holds, and a working example of it. The
-  | top bar and the sidebar are the [op page](#tools.docs.screens.op_page)'s.
+  | top bar and the sidebar are the [call page](#tools.docs.screens.op_page)'s.
 
   lead: region(tools.docs.screens.kind_page.lead.kind_title, tools.docs.screens.kind_page.lead.both_forms) {
     | The title, the first sentence of the kind's docs and how a node of it is written.
@@ -47,7 +47,7 @@ kind_page: screen(route = "/_schema.<kind>.html") {
 
   parameters: region(tools.docs.screens.kind_page.parameters.kind_params, tools.docs.screens.kind_page.parameters.kind_fields) {
     kind_params: rule(system.docs_generator) {
-      must {{ show the kind's parameters under Parameters as the op page shows an op's, with their types, whether each is required, their defaults and their docs }}
+      must {{ show the kind's parameters under Parameters as the call page shows a call's, with their types, whether each is required, their defaults and their docs }}
     }
 
     kind_fields: rule(system.docs_generator) {

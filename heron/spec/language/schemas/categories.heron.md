@@ -29,7 +29,7 @@ once, a callout and an inline kind.
 
 <example id="std_doc_schema" @display="Example: std/doc">
 ```heron
-import = ["std/schema@1"]
+import("std/schema@1")
 
 // An excerpt: the full component list is on the Markup tab.
 doc: package(version = "1.0") {

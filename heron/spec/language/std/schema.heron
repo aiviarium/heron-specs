@@ -8,7 +8,11 @@ schema: feature {
   | [Declaring kinds](#language.schemas.kinds.declaring), [Accept](#language.schemas.accept),
   | [Categories](#language.schemas.categories), [Flags](#language.schemas.flags),
   | [Annotations](#language.schemas.annotations), [Overloads](#language.schemas.overloads) and
-  | [Highlighting](#language.schemas.highlighting). Its types are specified where their behaviour is:
+  | [Highlighting](#language.schemas.highlighting). The `fragment` kind and `expects` are specified in
+  | [Fragments](#language.schemas.funcs_and_templates.fragments), with the [fragment file](#language.core_format.files.fragment_file) a fragment's
+  | `source` names. The `directive` flag and the `import` and
+  | `include` kinds it marks are specified in [Directives](#language.core_format.imports.directives).
+  | Its types are specified where their behaviour is:
   |
   | | Export                  | Specified in                                                                                                |
   | | ----------------------- | ----------------------------------------------------------------------------------------------------------- |

@@ -1,25 +1,62 @@
 # Sparrow {#sparrow}
 
-An extra for outside tooling, like [Protobuf](#tools.proto): the tree's [Sparrow facets](#language.apis.sparrow.sparrow_facet),
-generated on demand, as the canonical CBOR a Sparrow peer publishes and hashes, so a server
-built on Sparrow's reference library serves a Heron api as it's described, and a client checks it
-against the facet hash the docs show. Every name, id and tag in them is the one
-[Sparrow](#language.apis.sparrow) gives.
+An extra for outside tooling, like [Protobuf](#tools.proto): the tree's [Sparrow facets](#language.apis.sparrow.sparrow_facet)
+and [interfaces](#language.apis.sparrow.sparrow_interface), generated on demand, as the canonical
+CBOR a Sparrow peer publishes and hashes, so a server built on Sparrow's reference library serves a
+Heron service as its facet binds it, and a client checks it against the facet hash the docs show.
+Every name, id and tag in them is the one [Sparrow](#language.apis.sparrow) gives.
 
 <rule id="sparrow_target" refs="system.generator">
-<must>write, for `heron generate sparrow`, each facet of the tree as `.heron/sparrow/<facet>.sparrow`, the facet's canonical CBOR, beside `<facet>.json`, and every facet together, as Sparrow's `schema` document, as `schema.sparrow` and `schema.json`</must>
-<example>`acme.parcels` is written to `.heron/sparrow/acme.parcels.sparrow`</example>
+<must>write, for `heron generate sparrow`, each `sparrow.facet` of the tree as `.heron/sparrow/<facet>.sparrow`, the facet's canonical CBOR, beside `<facet>.json`, each `sparrow.interface` as `<interface>.interface.sparrow` and `<interface>.interface.json`, and every facet together, as Sparrow's `schema` document, as `schema.sparrow` and `schema.json`</must>
+<example>`acme.notes` is written to `.heron/sparrow/acme.notes.sparrow`</example>
 </rule>
 
 <rule id="sparrow_contents" refs="system.generator">
-<must>write each `.sparrow` file in Sparrow's Core Deterministic encoding of the canonical facet, or of the canonical `schema` document, without the self-described CBOR tag, and the file's bytes decode to the facet and hash to the facet hash the docs show</must>
+<must>write each `.sparrow` file in Sparrow's Core Deterministic encoding of the canonical facet, interface or `schema` document, without the self-described CBOR tag, and the file's bytes decode to it and hash to the hash the docs show</must>
 </rule>
 
 <rule id="sparrow_json" refs="system.generator">
-<must>write each facet's JSON as its id, name, version and facet hash in hex, its services with their methods' ids, shapes, inputs, outputs, error sigils and flags, its types by TypeId with their fields by tag, its sigils and its retired ids, and `schema.json` as the document's name, version and hash in hex and its facets with their hashes</must>
+<must>write each facet's or interface's JSON as its name, version and hash in hex, its services with their methods' ids, shapes, inputs, outputs, error sigils and flags, its types by TypeId with their fields by tag, [tombstones](#language.apis.sparrow.tombstone) marked, its sigils and its retired ids, and `schema.json` as the document's name, version and hash in hex and its facets with their ids and hashes</must>
+</rule>
+
+<rule id="sparrow_lock" refs="system.generator">
+<must>write `sparrow.lock` beside the tree's entry file, adding each facet's JSON where the lock has no entry for its version, and keeping an entry while the facet's version stays the same, as [releases](#language.apis.sparrow.releases) says</must>
+<then>committed with the tree, the lock records what peers of each released version read, and the checker compares the facet with it</then>
 </rule>
 
 <rule id="sparrow_extra" refs="system.generator">
-<must_not>generate the files unless asked for their target, or read them back</must_not>
+<must_not>generate the files unless asked for their target, or read them back, apart from `sparrow.lock`, which the checker reads</must_not>
 <then>the tree stays the one source of the facet</then>
 </rule>
+
+<example id="sparrow_lock_example">
+
+The lock after generating the notes facet of [the example](#language.apis.sparrow.sparrow_example),
+cut to one type and one method:
+
+```json
+{
+  "//": "Written by heron generate sparrow: each facet as released, which the checker compares the facet with. A facet's entry is kept while its version stays the same.",
+  "facets": [
+    {
+      "name": "acme.notes",
+      "version": "1.0.0",
+      "hash": "01…",
+      "services": [
+        {"id": 0, "name": "Notes", "methods": [
+          {"id": 0, "name": "getNote", "shape": "unary", "input": "GetNoteInput", "output": "Note", "errors": [64], "flags": ["idempotent"]}
+        ]}
+      ],
+      "types": [
+        {"id": 64, "kind": "struct", "name": "Note", "fields": [
+          {"tag": 0, "name": "id", "type": "string"},
+          {"tag": 3, "name": "pinned", "type": "bool", "optional": true, "removed": true}
+        ]}
+      ],
+      "sigils": [{"id": 64, "name": "NoteNotFound", "kind": "error"}]
+    }
+  ]
+}
+```
+
+</example>

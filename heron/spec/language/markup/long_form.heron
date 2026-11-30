@@ -22,7 +22,7 @@ long_form: section {
   markup_prose_file: example {
     | ```heron.md
     | ~~~heron
-    | import = ["std/doc@1"]
+    | import("std/doc@1")
     | ~~~
     |
     | # Refund guide {#refund_guide}
@@ -79,7 +79,7 @@ long_form: section {
     | because fenced code is verbatim.
     |
     | ```heron
-    | import = ["std/doc@1"]
+    | import("std/doc@1")
     |
     | refund_guide: section {
     |   | How support issues a refund from the console. Every refund follows

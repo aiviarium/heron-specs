@@ -1,18 +1,18 @@
-@display("Examples on ops")
+@display("Examples on calls")
 examples: section {
-  | An op's examples are what a reader looks at first and what a check runs. Each one sets
-  | the op's parameters and states the outcome next to them. The same node is
+  | A call's examples are what a reader looks at first and what a check runs. Each one sets
+  | the call's parameters and states the outcome next to them. The same node is
   | documentation, a mock response and a contract check.
 
-  op_example: term {{
-    A named [example](#language.specifications.contract.example_kind) node in an op's body,
-    the one kind of example `std/spec` declares: inside an op it takes its fields from the op,
-    setting the op's parameters, such as `request = …`, and stating the outcome beside them,
-    `returns = …` or `throws = …`. An example may also be only prose, `told: example {{ … }}`.
+  call_example: term {{
+    A named [example](#language.specifications.contract.example_kind) node in the body of a call
+    or a notification, the one kind of example `std/spec` declares: inside a call it takes its
+    fields from the call, setting the call's parameters, such as `request = …`, and stating the outcome beside them,
+    `returns = …` or `throws = …`. A notification's examples set its parameters alone. An example may also be only prose, `told: example {{ … }}`.
   }}
 
   example_fields: rule(system.checker) {
-    must {{ check an example's fields as the op's parameters, against their types }}
+    must {{ check an example's fields as the call's parameters, against their types }}
     example {{ `other = 1` in an example of `put(thing: Thing)` reports "store.put.e (a example) has no field other", and `thing = 1` reports "expected Thing, got a number" }}
   }
 
@@ -26,15 +26,15 @@ examples: section {
   }
 
   outcome_types: rule(system.checker) {
-    must {{ check `returns` against the op's [result type](#language.apis.responses.result_type) and `throws` against the errors the op and its api declare with `@throws` }}
+    must {{ check `returns` against the call's [result type](#language.apis.responses.result_type) and `throws` against the errors the call and its service declare with `@throws` }}
   }
 
   examples_rendered: rule(system.docs_generator) {
-    must {{ show each example of an op as its request, written as a `curl` call, a Heron call and the raw HTTP request when the op is bound to HTTP, and its response with the status of its outcome }}
+    must {{ show each example of a call as its request, written as a `curl` call, a Heron call through a binding and the raw HTTP request when an HTTP binding exposes the call, and its response with the status of its outcome }}
   }
 
   examples_checked: rule(system.generator) {
-    must {{ put [op examples](#language.apis.examples.op_example) into generated OpenAPI, serve them as mock responses, and run them against a running service as contract checks }}
+    must {{ put [call examples](#language.apis.examples.call_example) into generated OpenAPI, serve them as mock responses, and run them against a running service as contract checks }}
   }
 
   errors: section {
@@ -43,7 +43,7 @@ examples: section {
       title = "{example} states both returns and throws; an example has one outcome"
       related = "the other outcome"
       example: String
-      | An [op example](#language.apis.examples.op_example) that both returns a value and throws an error.
+      | A [call example](#language.apis.examples.call_example) that both returns a value and throws an error.
       | Reported as [language.apis.examples.one_outcome] says.
     }
   }

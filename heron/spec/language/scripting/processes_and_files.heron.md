@@ -111,7 +111,7 @@ says how a value is made safe there.
 
 <example id="scripting_processes" @display="Seeding and exporting">
 ```heron
-import = ["std/process@1", "std/files@1", "std/json@1"]
+import("std/process@1", "std/files@1", "std/json@1")
 
 seed_pets(count: Int, status: PetStatus): func(List(Pet)) do {
   let out = run(

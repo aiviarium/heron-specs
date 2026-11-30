@@ -1,0 +1,27 @@
+@display("The facet")
+facet: section {
+  | Authorization policy (who may call what) is hub-specific. It lives in the document's
+  | `extensions`, so confirmation and rollback cover it like everything else.
+
+  @display("Bootstrap administrator")
+  bootstrap_administrator: term {{
+    A principal the hub's static configuration names that is always allowed every method of
+    the `sparrow.hub.admin` facet. No configuration document can take that away.
+  }}
+
+  admin_facet: rule(parts.hub) {
+    must {{ publish a facet named `sparrow.hub.admin`, version `1.0.0`, that implements the [interface](#hub_admin.interface), with a facet ID of its choice that stays stable ([composition](#hub.composition)) }}
+  }
+
+  authorized_methods: rule(parts.hub) {
+    must {{ authorize every method of the facet like any other call ([authorization](#hub.authorization)), and give every method the hint annotation `"sparrow.level": "manage"` }}
+  }
+
+  bootstrap: rule(parts.hub) {
+    must {{ name at least one [bootstrap administrator](#hub_admin.facet.bootstrap_administrator) in its static configuration }}
+  }
+
+  policy_in_extensions: rule(parts.hub) {
+    must {{ keep its authorization policy in the document's `extensions` }}
+  }
+}

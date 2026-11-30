@@ -59,7 +59,7 @@ structure: section {
     | | `path<flags>(list)?: Type = value`      | `Value`      |
     | | `path<flags>(args) body` or `= value`   | `Invoke`     |
     | | `path.{ … }`                            | `Scope`      |
-    | | `path = value`                          | `Set`        |
+    | | `path = value`, or `path = call(args) { … }` | `Set`   |
     | | `path {{ text }}`                       | `TextNode`   |
     | | `path { … }` or `path do { … }`         | `Enter`      |
     | | `path`                                  | `Invoke`     |
@@ -84,6 +84,12 @@ structure: section {
 
     enter_shape: rule(system.parser) {
       must {{ read a bare path by what follows it: `.{` as a `Scope`, `=` as a `Set`, `{{` as a `TextNode`, and `{` or `do {` as an `Enter` }}
+    }
+
+    entry_block: rule(system.parser) {
+      must {{ read a `{` on the line of a `Set` whose value is a call or a path, after the value, as a structure body of the `Set` }}
+      then {{ a [binding entry](#language.apis.transports.binding_entry) holds statements of its own, as `create_label = post("/parcels") { returns(…) }`, and a facet's entry as `Note = struct { removed(…) }` }}
+      example {{ `x = 1 {` ends at `1` and reports the `{`, since `1` is neither a call nor a path }}
     }
 
     let_shape: rule(system.parser) {
@@ -167,7 +173,7 @@ structure: section {
     /// A call of a kind, a macro or a func.
     Invoke: production(language.grammar.structure.member_shapes.invoke_shape) {{ Doc? Annotation* Path Flags? Args? Body? Eq? Expr? }}
     /// Sets a field that exists.
-    Set: production(language.grammar.structure.member_shapes.enter_shape, language.grammar.structure.modes.prose_after_eq) {{ Doc? Annotation* Path Eq Expr }}
+    Set: production(language.grammar.structure.member_shapes.enter_shape, language.grammar.structure.member_shapes.entry_block, language.grammar.structure.modes.prose_after_eq) {{ Doc? Annotation* Path Eq Expr StructBody? }}
     /// Binds a local.
     Let: production(language.grammar.structure.member_shapes.let_shape) {{ Doc? KwLet Ident Colon? Type? Eq Expr }}
     /// The node's code.

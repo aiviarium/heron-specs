@@ -1,8 +1,8 @@
-include = [
+include(
   "./getting_started.heron.md",
   "./howtos/",
   "./concepts/",
-]
+)
 
 @display("How-to guides")
 @icon("signpost")

@@ -6,29 +6,30 @@ streams: section {
   | server, client and bidirectional streams.
 
   stream_type: term {{
-    `Stream(T)`, from `std/types`: values of `T` sent one after another. As an op's result
-    the server streams them, as a parameter the client does, and as both the op is a
-    two-way exchange.
+    `Stream(T)`, from `std/types`: values of `T` sent one after another. As a call's result
+    the server streams them, as a parameter the client does, and as both the call is a
+    two-way exchange. A notification is one message, so it never streams.
   }}
 
   @display("WebSocket")
   ws_socket: term {{
-    A WebSocket opened at a path by `@ws(path)` of `std/ws`, on an api for all of its ops or
-    on one op. Each op becomes a message type on the socket.
+    A WebSocket opened at a path by a `ws.socket(service, path)` binding of `std/ws`. Each
+    call or notification its entries name becomes a message type on the socket, or on a
+    socket of its own where its `message(path)` gives one.
   }}
 
   stream_directions: rule(system.docs_generator) {
-    while {{ an op streams its result, a parameter or both }}
+    while {{ a call streams its result, a parameter or both }}
     must {{ show its messages by direction, client to server for a streamed parameter and server to client for a streamed result, framed as server-sent events over HTTP, as WebSocket messages on a socket, and as stream messages of the method over gRPC and Connect }}
   }
 
-  op_socket_overrides: rule(system.docs_generator) {
-    while {{ both an op and its api carry `@ws` }}
-    must {{ open the op's socket at the op's path }}
+  message_path_overrides: rule(system.docs_generator) {
+    while {{ an entry of a `ws.socket` sets `message(path = …)` }}
+    must {{ open that call's socket at the entry's path rather than the socket's }}
   }
 
   no_streamed_http_params: rule(system.checker) {
-    if {{ an op bound only to `std/http` takes a streamed parameter }}
+    if {{ a call exposed only by `http.binding`s takes a streamed parameter }}
     must {{ report streamed parameter over HTTP at the parameter }}
     then {{ server-sent events send only results, and a client stream needs a socket or gRPC }}
   }
@@ -36,10 +37,10 @@ streams: section {
   errors: section {
     @display("Streamed parameter over HTTP")
     streamed_http_param: error(422, id = "stream") {
-      title = "{op} is bound only to HTTP, which can't stream {param} from the client"
-      op: String
+      title = "{call} is bound only to HTTP, which can't stream {param} from the client"
+      call: String
       param: String
-      | A `Stream(T)` parameter on an op with no binding that streams from the client.
+      | A `Stream(T)` parameter of a call with no binding that streams from the client.
       | Reported as [language.apis.streams.no_streamed_http_params] says.
     }
   }

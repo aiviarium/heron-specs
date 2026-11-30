@@ -1,23 +1,23 @@
 @display("API page")
 api_page: screen(route = "/<api>.html") {
-  | An api's landing page in the API reference: what it is, how it travels on the wire, and
-  | every op grouped by the surface it belongs to, one line each. A reader finds an op
-  | without opening each one. The top bar and the sidebar are the [op page](#tools.docs.screens.op_page)'s.
+  | A service's landing page in the API reference: what it is, how it travels on the wire, and
+  | every call grouped by the surface it belongs to, one line each. A reader finds a call
+  | without opening each one. The top bar and the sidebar are the [call page](#tools.docs.screens.op_page)'s.
 
   lead: region(tools.docs.screens.api_page.lead.api_facts) {
-    | The api's prose, its base path and its wire format.
+    | The service's prose, its base path and its wire format.
 
     api_facts: rule(system.docs_generator) {
-      must {{ show the api's prose, its base path, and its wire format: JSON bodies over HTTP, streams as server-sent events and sockets as websocket frames }}
+      must {{ show the service's prose, its base path, and its wire format: JSON bodies over HTTP, streams as server-sent events and sockets as websocket frames }}
     }
   }
 
   service: region(tools.docs.screens.api_page.service.service_lead, tools.docs.screens.api_page.service.methods_grouped, tools.docs.screens.api_page.service.signature_each, tools.docs.screens.api_page.service.facts_by_binding) {
-    | An api bound to a gRPC service, to JSON-RPC or to a [Sparrow facet](#language.apis.sparrow.sparrow_facet) reads as a service: its
+    | A service a `proto.service`, a `jsonrpc.binding` or a [Sparrow facet](#language.apis.sparrow.sparrow_facet) binds reads as an RPC service: its
     | name, its protocols, and its methods by their signatures.
 
     service_lead: rule(system.docs_generator) {
-      while {{ an api is bound by `std/proto`, `std/jsonrpc` or `std/sparrow` }}
+      while {{ a service has a binding of `std/proto`, `std/jsonrpc` or `std/sparrow` }}
       must {{ show the service's fully qualified name with a copy button, the [protocols](#language.apis.grpc.proto_protocol) it's served over, its JSON-RPC [framing](#language.apis.jsonrpc.jsonrpc_framing) and encoding, whether it takes batches, its Sparrow [facet](#language.apis.sparrow.sparrow_facet) with its id, version, facet hash and retired ids and its service with its id, and its [server URLs](#language.apis.rpc.server_url) }}
     }
 
@@ -26,8 +26,8 @@ api_page: screen(route = "/<api>.html") {
     }
 
     methods_grouped: rule(system.docs_generator) {
-      while {{ an api is bound by `std/proto`, `std/jsonrpc` or `std/sparrow` }}
-      must {{ group a gRPC service's methods by [streaming kind](#language.apis.rpc.streaming_kind), unary first, a Sparrow service's the same way, with its [notifications](#language.apis.sparrow.sparrow_notification) last, and a JSON-RPC api's by the part of the method's name before its first `/` or `.`, [notifications](#language.apis.jsonrpc.jsonrpc_notification) last }}
+      while {{ a service has a binding of `std/proto`, `std/jsonrpc` or `std/sparrow` }}
+      must {{ group a gRPC service's methods by [streaming kind](#language.apis.rpc.streaming_kind), unary first, a Sparrow service's the same way, with its [notifications](#language.apis.sparrow.sparrow_notification) last, and a JSON-RPC service's by the part of the method's name before its first `/` or `.`, [notifications](#language.apis.jsonrpc.jsonrpc_notification) last }}
     }
 
     signature_each: rule(system.docs_generator) {
@@ -36,28 +36,34 @@ api_page: screen(route = "/<api>.html") {
     }
 
     both_indexes: rule(system.docs_generator) {
-      while {{ an api has more than one binding }}
+      while {{ a service has more than one binding }}
       must {{ show each binding's index under the binding switch, one binding at a time }}
     }
   }
 
-  ops: region(tools.docs.screens.api_page.ops.ops_grouped, tools.docs.screens.api_page.ops.one_line_each) {
-    | The ops, grouped.
+  ops: region(tools.docs.screens.api_page.ops.ops_grouped, tools.docs.screens.api_page.ops.one_line_each, tools.docs.screens.api_page.ops.negotiated_grid) {
+    | The calls, grouped.
 
     ops_grouped: rule(system.docs_generator) {
-      must {{ group the api's ops by the first segment of their path after the base path, each group in the order its first op is written }}
+      must {{ group the service's calls by the first segment of their path after the base path, each group in the order its first call is written }}
     }
 
     one_line_each: rule(system.docs_generator) {
-      must {{ show each op on one row: its method, its path, its [display name](#language.core_format.naming.display_name) linked to its page, the first sentence of its prose, and a mark when it's deprecated }}
+      must {{ show each call on one row: its method, its path, its [display name](#language.core_format.naming.display_name) linked to its page, the first sentence of its prose, and a mark when it's deprecated }}
+    }
+
+    negotiated_grid: rule(system.docs_generator) {
+      while {{ calls share a [negotiated route](#language.apis.negotiation.negotiated_route) }}
+      must {{ show the route once, on one row with its method and path, as a grid of request media type by response media type, each cell linking to the call that answers it, an empty cell where none does, then the route's errors: its calls' and its `406` and `415` }}
+      example {{ `GET /v1/notes/:id` once: `application/json` from `get_note`, `text/markdown` from `render_markdown`, `text/html` from `render_html`, and `406` listed }}
     }
   }
 
   types: region(tools.docs.screens.api_page.types.types_listed) {
-    | The types and errors the api's ops name.
+    | The types and errors the service's calls name.
 
     types_listed: rule(system.docs_generator) {
-      must {{ list the types and the errors the api's ops name, directly or through the fields of other types, each linked to its page with the first sentence of its docs }}
+      must {{ list the types and the errors the service's calls name, directly or through the fields of other types, each linked to its page with the first sentence of its docs }}
     }
   }
 }

@@ -53,7 +53,7 @@ and an `if` expression chooses a value, as in
 
 <example id="data_configuration" @display="Configuration">
 ```heron
-import = ["std/ci@1"]
+import("std/ci@1")
 
 let default_retries = 2
 
@@ -74,8 +74,8 @@ ci.timeout = "20m"
 <example id="data_layering" @display="Layering a second file">
 ```heron
 // ci/local.heron
-import = ["std/ci@1", "std/env@1"]
-include = ["./base.heron"]
+import("std/ci@1", "std/env@1")
+include("./base.heron")
 
 ci.retries.develop = 5
 ci.branches.append(BranchPolicy(branch = `work/*`, tests = optional, where = local))

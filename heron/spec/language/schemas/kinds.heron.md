@@ -42,7 +42,9 @@ the package's last path segment, as `doc: package(version = "1.0")` in `std/doc`
 
 <section id="declaring">
 A kind is declared like any node: its name, its parameters in `( )`, then `: kind`
-with the kind's own arguments, then a body of `accept` entries and typed members.
+with the kind's own arguments, then a body of `accept` entries and typed members. A
+variadic parameter flagged `<named>`, as `values<variadic, named>: Any` in the argument form
+of `enum`, takes `name = value` pairs as well as positional values.
 
 <rule id="kind_params" refs="system.checker">
 <must>read a kind's parameters as the arguments its instances take, checked as the [parameters and arguments](#language.core_format.nodes.params_and_args) of any call</must>
@@ -71,6 +73,7 @@ with the kind's own arguments, then a body of `accept` entries and typed members
 | `typed`       | `Bool`               | `false` | The kind's instances are typed members: the expression after `:` is a type                |
 | `args_from`   | `Ref(kind)`          | none    | Instances take the parameters of the nearest enclosing node of that kind as arguments     |
 | `fields_from` | `Ref(kind)`          | none    | Instances take the parameters of the nearest enclosing node of that kind as fields        |
+| `entries_from` | the name of a `Ref` parameter | none | The body's entries are named after members of the node that argument references, as a binding's are |
 | `modes`       | `List(Mode)`         | all     | The [modes](#language.schemas.modes.parse_mode) the kind stands in                        |
 | `references`  | `List(Ref(Any))`     | none    | The kinds, and categories of kinds, the instances' [hard references](#language.specifications.layers.references.hard_reference) may name, as the [reference kind list](#language.specifications.layers.references.reference_kind_list) says |
 
@@ -104,7 +107,14 @@ with the kind's own arguments, then a body of `accept` entries and typed members
 <rule id="fields_from" refs="system.checker">
 <while>a kind is declared with `fields_from = k`</while>
 <must>accept as fields of an instance the parameters of its nearest enclosing node of kind `k`, each with its parameter's type</must>
-<example>`std/types` declares `example: kind(fields_from = op)`, so an example under `get_pet(pet_id: Int): op` sets `pet_id`</example>
+<example>`std/spec` declares `example(…): kind(fields_from = types.call)`, so an example under `get_pet(pet_id: Int): call(Pet)` sets `pet_id`</example>
+</rule>
+
+<rule id="entries_from" refs="system.checker">
+<while>a kind is declared with `entries_from = p`, naming one of its own `Ref` parameters</while>
+<must>read each entry of an instance's body, `name = value`, as named after a member of the node its argument `p` references, of a kind one of its `accept(binding = …)` lines lists, checked and highlighted as a reference to that member, with its value of the kind that line's `kind` gives, and report unknown entry at a name that's no such member</must>
+<then>an entry and its member rename together</then>
+<example>`std/http` declares `binding(service: Ref(types.service), …): kind(entries_from = service)` with `accept(binding = types.call, kind = route)`, so `get_note = get("/notes/:id")` in `notes_http: http.binding(notes)` names the call `notes.get_note`</example>
 </rule>
 </section>
 
@@ -133,9 +143,9 @@ annotation. `args_from = scenario` makes `case(days_ago = 31)` check against
 
 <example id="std_scenarios_schema" @display="Example: std/scenarios">
 ```heron
-import = ["std/schema@1", "std/doc@1", "std/types@1"]
+import("std/schema@1", "std/doc@1", "std/types@2")
 
-scenarios: package(version = "1.0", requires = ["std/doc@1", "std/types@1"]) {
+scenarios: package(version = "1.0", requires = ["std/doc@1", "std/types@2"]) {
   slow: flag(on = [case])
   skip: flag(on = [case])
   generate: flag(on = [verification])

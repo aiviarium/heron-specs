@@ -16,10 +16,11 @@ generate(
   ///
   /// And those run only when they're named, for outside tooling:
   ///
-  /// - `asyncapi` writes an [AsyncAPI](#tools.asyncapi) document of each api, under `.heron/asyncapi/`.
+  /// - `asyncapi` writes an [AsyncAPI](#tools.asyncapi) document of each service with HTTP or WebSocket bindings, under `.heron/asyncapi/`.
   /// - `proto` writes the [`.proto` files](#tools.proto) of the tree's gRPC services, under `.heron/proto/`.
-  /// - `openrpc` writes an [OpenRPC](#tools.openrpc) document of each api with JSON-RPC methods, under `.heron/openrpc/`.
+  /// - `openrpc` writes an [OpenRPC](#tools.openrpc) document of each JSON-RPC binding, under `.heron/openrpc/`.
   /// - `sparrow` writes each [Sparrow facet](#tools.sparrow) of the tree as canonical CBOR with a JSON rendering, and all of them as one Sparrow `schema` document, under `.heron/sparrow/`.
+  /// - `cddl` writes each [format](#language.data.formats.format_kind) of the tree as a CDDL file, `.heron/cddl/‹format›.cddl`, as [CDDL](#language.data.formats.cddl) says.
   targets<variadic>?: String,
 ): command("heron generate", cli.generate.block_only_for_all, cli.generate.unknown_target) {
   | Checks the tree and runs the adapters of the generation targets asked for, or of every
@@ -45,7 +46,7 @@ generate(
   }
 
   on_request_targets: rule(system.generator) {
-    must_not {{ run a target that runs on request alone, as `asyncapi`, `proto`, `openrpc` and `sparrow` do, unless it's named }}
+    must_not {{ run a target that runs on request alone, as `asyncapi`, `proto`, `openrpc`, `sparrow` and `cddl` do, unless it's named }}
     example {{ `heron generate` writes the TS types, the docs and the [agent export](#tools.docs.agents.agent_export), and `heron generate proto` the `.proto` files alone }}
   }
 
@@ -53,6 +54,11 @@ generate(
     when {{ `--pack` is given }}
     must {{ run the `agents` target alone, writing the export and the [context pack](#tools.docs.agents.context_pack) of the node the id names, and fail naming the id, as `no node ‹id› in the tree`, when it names none }}
     example {{ `heron generate --pack language.apis` writes `.heron/agents/packs/language.apis.md` beside the export }}
+  }
+
+  cddl_target: rule(system.generator) {
+    must {{ write one file per format of the tree, by the format's name, with the rules [CDDL](#language.data.formats.cddl) gives }}
+    example {{ `heron generate cddl` for a tree with the formats `wire` and `config_document` writes `.heron/cddl/wire.cddl` and `.heron/cddl/config_document.cddl` }}
   }
 
   block_only_for_all: rule(system.generator) {

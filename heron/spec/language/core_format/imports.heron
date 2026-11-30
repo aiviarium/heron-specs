@@ -1,12 +1,13 @@
 imports: section {
-  | `include` joins a tree's own files to it; `import` makes packages and helper files
-  | visible without making them part of it. Both are set at a file's root or in a scope,
-  | and both take a list of plain strings.
+  | `include(…)` joins a tree's own files to it; `import(…)` makes packages and helper files
+  | visible without making them part of it. Both are [directives](#language.core_format.imports.directives.directive_term):
+  | calls the loader acts on when it reads a file, before any name resolves, at a file's root
+  | or in a scoped body, each with plain strings as its entries.
 
   include_term: term {{
     How a tree's own files join it. At a file's root an included file's nodes join that
-    root flat; inside a scope, `refunds.{ include = […] }`, they're mounted under
-    `refunds` and see its names. `include = ["./refunds/"]` [mounts](#language.core_format.mounts.mount) the folder's
+    root flat; inside a scope, `refunds.{ include("./refunds/*.heron") }`, they're mounted under
+    `refunds` and see its names. `include("./refunds/")` [mounts](#language.core_format.mounts.mount) the folder's
     `index.heron` under a node named after the folder, and entries can be globs,
     `"./refunds/**/*.heron"`, with `"!./refunds/draft.heron"` excluding one.
   }}
@@ -17,6 +18,52 @@ imports: section {
     rendered, generated or reachable by path, except a package's nodes flagged
     `<export>`.
   }}
+
+  directives: section {
+    | `std/schema` declares `import` and `include` as kinds flagged `<directive>`, for docs,
+    | hover and signature help, but the loader knows them without it: `std/schema` is itself
+    | loaded through them.
+
+    directive_term: term {{
+      A call the loader acts on before anything is checked, as `import("std/doc@1")` or
+      `include("./model.heron")`. Its node is replaced by what it does and leaves the tree.
+    }}
+
+    directive_calls: rule(system.checker) {
+      must {{ read a directive call when its file is loaded, before names resolve, taking each positional argument as an entry }}
+    }
+
+    directive_entries: rule(system.checker) {
+      if {{ an argument of a directive isn't a plain string literal, being interpolated or not a string }}
+      must {{ report it as a wrong argument and skip the entry }}
+    }
+
+    directives_leave_the_tree: rule(system.checker) {
+      must_not {{ keep a directive's node as a member of the body it stands in }}
+      instead {{ replace it by what it does: imported names become visible, and included files are mounted }}
+      then {{ docs, [coverage](#language.specifications.traceability.coverage) and lints never see a directive, and `payments.import` names nothing }}
+    }
+
+    directives_add_up: rule(system.checker) {
+      must {{ add up the directive calls of one body in the order they're written, that order across calls being the include order }}
+    }
+
+    directive_bodies: rule(system.checker) {
+      if {{ a directive stands anywhere but a file's root, a package's body or a scoped body such as `refunds.{ … }` }}
+      must {{ report a directive outside a file body, and do nothing for it }}
+    }
+
+    import_as: rule(system.checker) {
+      must {{ make an import written with `as` visible under that name alone, as the package node of the package or the root of a helper file without one, and report one with `as` that has more or fewer than one entry }}
+      example {{ `import("./people/", as = staff)` makes `staff.ann` name the node `ann` of `people/index.heron` }}
+    }
+
+    deprecated_directives: rule(system.checker) {
+      when {{ a file sets `import` or `include` to a list, the form before directives were calls }}
+      must {{ read it as the call with the same entries, and warn that it's deprecated with a fix that rewrites it into the call }}
+      then {{ `heron fix` moves a tree across, and the old form is accepted for one minor version }}
+    }
+  }
 
   includes: section {
     include_order: rule(system.checker) {
@@ -118,7 +165,7 @@ imports: section {
     @display("A sealed package")
     sealed_package_example: example {
       | ```heron
-      | import = ["std/schema@1", "std/doc@1"]
+      | import("std/schema@1", "std/doc@1")
       |
       | shop: package(version = "0.2.0", sealed = true) {
       |   shopper: actor {{ Someone who buys from the shop. }}
@@ -134,6 +181,34 @@ imports: section {
   }
 
   errors: section {
+    @display("Directive outside a file body")
+    directive_outside: error(422, id = "directive") {
+      title = "{directive} stands only in a file body: at a file's root, in a package's body or in a scoped body such as refunds.{ … }"
+      directive: String
+      | ‹directive› is `include` or `import`.
+      | Reported as [language.core_format.imports.directives.directive_bodies] says.
+    }
+
+    not_plain: error(422, id = "type") {
+      title = "{directive} entries are plain strings, without interpolation"
+      directive: String
+      | An entry with an interpolation in it. An argument that isn't a string is reported as
+      | `expected String`, as any argument of the wrong type is.
+      | Reported as [language.core_format.imports.directives.directive_entries] says.
+    }
+
+    as_takes_one: error(422, id = "directive") {
+      title = "an import with as takes exactly one entry"
+      | Reported as [language.core_format.imports.directives.import_as] says.
+    }
+
+    deprecated_directive: error<warning>(422, id = "deprecated-directive") {
+      title = "{directive} = […] is deprecated: write {directive}(…)"
+      directive: String
+      | Its fix rewrites the list into the call's arguments.
+      | Reported as [language.core_format.imports.directives.deprecated_directives] says.
+    }
+
     @display("Sealed")
     sealed_node: error(422, id = "sealed") {
       title = "{path} is in the sealed package {package}: nothing outside it may amend, scope or set into its nodes; import it and refer to them instead"

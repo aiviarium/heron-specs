@@ -1,4 +1,4 @@
-include = [
+include(
   "./client.heron.md",
   "./languages.heron.md",
   "./preview.heron.md",
@@ -6,7 +6,7 @@ include = [
   "./package.heron.md",
   "./fixing.heron.md",
   "./errors.heron",
-]
+)
 
 | [The editor extension](#system.editor_extension) brings Heron to VS Code and the editors built on it,
 | such as Cursor and VSCodium. It's a client of [the language server](#system.language_server):

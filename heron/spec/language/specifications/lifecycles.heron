@@ -16,9 +16,9 @@ lifecycles: section {
   }}
 
   performs_annotation: term {{
-    `capture(id: String): op(Payment, payment_lifecycle.captured)`, an op's
+    `capture(id: String): call(Payment, payment_lifecycle.captured)`, a call's
     [hard reference](#language.specifications.layers.references.hard_reference) to a transition
-    it may cause: an op that references a transition performs it.
+    it may cause: a call that references a transition performs it.
   }}
 
   transition_variants: rule(system.checker) {
@@ -31,8 +31,8 @@ lifecycles: section {
   }
 
   lifecycle_view: rule(system.docs_generator) {
-    must {{ show a [lifecycle](#language.specifications.lifecycles.lifecycle) as a diagram of its states and transitions, with a [table](#heron.language.markup.components.table) beside it of each transition's name, its from and to states and the ops that perform it }}
-    then {{ a transition without an op that performs it shows "No op" in the [table](#heron.language.markup.components.table) }}
+    must {{ show a [lifecycle](#language.specifications.lifecycles.lifecycle) as a diagram of its states and transitions, with a [table](#heron.language.markup.components.table) beside it of each transition's name, its from and to states and the calls that perform it }}
+    then {{ a transition without a call that performs it shows "No call" in the [table](#heron.language.markup.components.table) }}
   }
 
   lifecycle_field_enum: rule(system.checker) {
@@ -42,11 +42,11 @@ lifecycles: section {
 
   closed_model: rule(system.interpreter) {
     when {{ a run observes a change of a modelled field }}
-    must {{ fail the check of the run unless the change is a transition the op performing it references }}
+    must {{ fail the check of the run unless the change is a transition the call performing it references }}
   }
 
   lifecycle_lints: rule(system.linter) {
-    should {{ report incomplete [lifecycle](#heron.language.specifications.lifecycles.lifecycle) for a state with no way in or out, a transition without an op that performs it, and an op that changes the field without referencing a transition }}
+    should {{ report incomplete [lifecycle](#heron.language.specifications.lifecycles.lifecycle) for a state with no way in or out, a transition without a call that performs it, and a call that changes the field without referencing a transition }}
   }
 
   errors: section {
@@ -63,7 +63,7 @@ lifecycles: section {
       title = "{state} of {lifecycle} can't be reached"
       state: String
       lifecycle: String
-      | A state, transition or op the [lifecycle](#language.specifications.lifecycles.lifecycle) doesn't connect; the message names which.
+      | A state, transition or call the [lifecycle](#language.specifications.lifecycles.lifecycle) doesn't connect; the message names which.
       | Reported as [language.specifications.lifecycles.lifecycle_lints] says.
     }
   }

@@ -1,7 +1,8 @@
 @display("Types, enums and unions")
 types: section {
   | `std/types` declares the kinds data is modelled with: `type`, `enum`, `union`,
-  | `interface` and `error`. [The refunds model](#language.data.types.data_types) shows
+  | `interface` and `error`, and the types `Literal(v)` and `Uuid` beside `Timestamp`,
+  | `Duration`, `Money`, `Patch` and `Stream`. [The refunds model](#language.data.types.data_types) shows
   | each of them. How a package declares kinds of its own is under [schemas](#language.schemas.extending_types).
 
   type_kind: term {{
@@ -14,7 +15,20 @@ types: section {
     A closed set of values. Its parameters are the constructor for its values, and each
     variant is a named node of the enum's own type: `CAPTURED: Self(label = "Captured")`,
     or `NAME: Self` without values. `Self` is canonical, and the enum's own name is
-    accepted too.
+    accepted too. An enum of constants is written with its values as arguments and no
+    body: names alone, `enum("info", "warning", "error")`, each value written as its name,
+    or names with the constant each stands for, `enum(low = 1, high = 9)`, all texts or all
+    integers. Values are referenced the same way in every form, as `Level.warning`.
+  }}
+
+  literal_type: term {{
+    `Literal(v)`, the type of the one value `v`: a member of this type is always `v`, is
+    written on the wire and is never set by hand, as `kind: Literal("refund")`.
+  }}
+
+  uuid_type: term {{
+    `Uuid`, a universally unique identifier (RFC 9562), written as its 36 characters, as
+    `"0b8e6a2c-5f4d-4c3a-9e1b-7d2f8a6c4e10"`.
   }}
 
   error_type: term {{
@@ -22,7 +36,7 @@ types: section {
     reports: `RefundError: error(422) { … }`, its HTTP status first, with its message as
     its `title` and the values it has as members. It's a type like any other, valid
     wherever a type is, as a member's type, a parameter's, in `List(…)`, in a union, as an
-    op's result or as an example's `throws`. The [contract](#language.specifications.contract.error_kind) gives its identity and
+    call's result or as an example's `throws`. The [contract](#language.specifications.contract.error_kind) gives its identity and
     codes.
   }}
 
@@ -69,8 +83,15 @@ types: section {
   patch_type: term {{
     `Patch(T)`, which makes every member of `T` optional, for updates: an absent member
     is left unchanged and `null` clears it, as in
-    `update_refund(id: String, changes: Patch(RefundRequest)): op(Refund)`.
+    `update_refund(id: String, changes: Patch(RefundRequest)): call(Refund)`.
   }}
+
+  literal_fixed: rule(system.checker) {
+    if {{ a constructor call or a [record value](#language.data.values.record_value) sets a member of a `Literal(v)` type }}
+    must {{ report it, since the member always has the value `v` }}
+    then {{ a record built without it has `v`, and an encoding writes `v` on the wire }}
+    example {{ `T(kind = 16, a = 1)` for `kind: Literal(16)` reports "kind is Literal(16), which always holds 16: it's never set by hand" }}
+  }
 
   closed_records: rule(system.checker) {
     if {{ a constructor call or a [record value](#language.data.values.record_value) sets a member its type doesn't declare }}
@@ -152,7 +173,7 @@ types: section {
 
   codegen: rule(system.generator) {
     must {{ generate each format from what its package defines: OpenAPI from `std/http`, [`JSON Schema`](https://json-schema.org) from the types alone }}
-    then {{ scenarios use the same definitions, so an op call in a step is typed end to end }}
+    then {{ scenarios use the same definitions, so a call in a step is typed end to end }}
   }
 
   errors: section {
@@ -217,7 +238,7 @@ types: section {
   @display("Types, errors and unions")
   data_types: example {
     | ```heron
-    | import = ["std/doc@1", "std/types@1", "std/http@1", "std/proto@1"]
+    | import("std/doc@1", "std/types@2")
     |
     | Audited: interface {
     |   created_at: Timestamp
@@ -256,6 +277,11 @@ types: section {
     |   /// Paid out of the customer's balance.
     |   wallet: Wallet
     | }
+    |
+    | // Values written as their names, and values that stand for constants.
+    | RefundReason: enum("duplicate", "fraudulent", "requested")
+    |
+    | Priority: enum(low = 1, normal = 5, high = 9)
     |
     | Page(T: Any): type {
     |   items: List(T)

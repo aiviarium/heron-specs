@@ -10,7 +10,7 @@
 | | A behaviour                       | a `rule(subject, goal)` with one strength and its conditions        |
 | | A limit with an outside reason    | a `rule` with its `rationale`                                       |
 | | A party inside that rules bind    | a `part`, at the package top                                        |
-| | A [lifecycle](#heron.language.specifications.lifecycles.lifecycle)                       | `states` and `transition`                                           |
+| | A lifecycle                       | `states` and `transition`                                           |
 | | A word                            | a `term`, once, where its domain is                                 |
 | | An interaction                    | a `usecase` with its numbered steps and extensions                  |
 | | A case of a rule                  | a `scenario(rule)`                                                   |
@@ -21,39 +21,39 @@
 | | A screen                          | a `screen` of nested `region` nodes                                 |
 | | An example a reader can run       | an `example` with a complete code block                             |
 
-behaviour_in_kinds: rule($author) {
+behaviour_in_kinds: rule(author) {
   must_not {{ state a behaviour in prose alone }}
   instead {{ state it as a rule, a use case step or a transition, with the prose around it giving the reasons }}
 }
 
-rules_name_subject: rule($author) {
+rules_name_subject: rule(author) {
   should {{ name the subject of a rule, an actor or a part, as its first reference, wherever the rule doesn't bind the system as a whole }}
 }
 
-params_are_particular: rule($author) {
+params_are_particular: rule(author) {
   must {{ declare as a kind's parameters the properties particular to that kind, as its variadic references, after its main positional parameters, what its nodes state a fact about, and as an annotation only a value more than one kind shares, as the projections of one surface }}
   then {{ a reference has no name of its own: `rule(desk, checkout)` binds the part `desk` and serves the goal `checkout` because of the kinds they are }}
 }
 
 | The references of a spec follow four principles. Terms are vocabulary: a node mentions a term
-| in its prose, through a [short link](#heron.language.markup.links.short_link), and never references it. A reference is hard or soft:
-| a hard one is what a node states a fact about or carries out, counted by [coverage](#heron.language.specifications.traceability.coverage) and the gap
+| in its prose, through a short link, and never references it. A reference is hard or soft:
+| a hard one is what a node states a fact about or carries out, counted by coverage and the gap
 | checks, and each one means what the kind it names makes it mean. A rule is a leaf that references
 | its subject, the goals and qualities it serves and the assumptions it relies on, and never
-| another rule, in its signature or its prose. References, the [short links](#heron.language.markup.links.short_link) in prose included,
-| run up or across the [layers](#heron.language.specifications.layers.layer) and never come back to where they start.
+| another rule, in its signature or its prose. References, the short links in prose included,
+| run up or across the layers and never come back to where they start.
 
-references_in_constructor: rule($author) {
-  should {{ write a node's [hard references](#heron.language.specifications.layers.references.hard_reference) in its constructor, after its main positional parameters, as `rule(desk, self_service)`, `command("heron check", checks_tree)` and `op(Refund, refund_window)`, and write them with `@touch` only on a kind whose constructor takes none, as a type }}
+references_in_constructor: rule(author) {
+  should {{ write a node's hard references in its constructor, after its main positional parameters, as `rule(desk, self_service)`, `command("heron check", checks_tree)` and `call(Refund, refund_window)`, and write them with `@touch` only on a kind whose constructor takes none, as a type }}
   then {{ `@touch` is still allowed on any kind, beside or instead of the constructor's references, for an author who prefers to split them out; a reference is never in both }}
 }
 
-soft_references_rare: rule($author) {
-  should {{ link what a node is about in its prose, and write `@see`, a [soft reference](#heron.language.specifications.layers.references.soft_reference), only for a reference the prose can't express }}
-  example {{ `@see(refund_window)` above `Refund: type { … }` lists the type under "See also" on the rule's page, and [coverage](#heron.language.specifications.traceability.coverage) doesn't count it }}
+soft_references_rare: rule(author) {
+  should {{ link what a node is about in its prose, and write `@see`, a soft reference, only for a reference the prose can't express }}
+  example {{ `@see(refund_window)` above `Refund: type { … }` lists the type under "See also" on the rule's page, and coverage doesn't count it }}
 }
 
-required_is_parameter: rule($author) {
+required_is_parameter: rule(author) {
   must {{ declare a required property as a parameter and never as an annotation, with the required parameters first, so a node can give them positionally }}
   example {{ `error(409, id = "refund.WINDOW_EXPIRED")` gives the required status first, positionally, and the optional id by name }}
 }
@@ -63,27 +63,27 @@ required_is_parameter: rule($author) {
 | raiser as its subject. The spec kinds and their annotations are part of the core. A spec
 | imports `std/doc` for its sections and nothing for its features, terms, rules and errors.
 
-layer_placement: rule($author) {
-  must {{ place each statement in the [layer](#heron.language.specifications.layers.layer) its test puts it in: what the people it's for want is intent, what the product guarantees at its boundary in the domain's words is the specification, and the exact bytes, flags, fields or screens of the boundary are the contract }}
-  then {{ an HTTP status, a field name or a flag in a rule's text belongs in the contract, as an error, an op or a command }}
+layer_placement: rule(author) {
+  must {{ place each statement in the layer its test puts it in: what the people it's for want is intent, what the product guarantees at its boundary in the domain's words is the specification, and the exact bytes, flags, fields or screens of the boundary are the contract }}
+  then {{ an HTTP status, a field name or a flag in a rule's text belongs in the contract, as an error, a call or a command }}
 }
 
-one_canonical_way: rule($author) {
+one_canonical_way: rule(author) {
   must {{ write each concept in the one core kind for it, and declare a kind of a package's own only for a concept the core kinds don't cover, extending the core kind it's closest to }}
 }
 
-examples_complete: rule($author) {
+examples_complete: rule(author) {
   must {{ write every code block of an `example` as a complete tree or file, so an implementation can extract the examples as its parser and checker fixtures }}
 }
 
-no_small_tables: rule($author) {
-  must_not {{ write a [table](#heron.language.markup.components.table) in prose with one [column](#heron.language.grammar.lexical.column) or fewer than three rows below its header }}
-  instead {{ write the rows as a list or a sentence, and keep [tables](#heron.language.markup.components.table) for data with [columns](#heron.language.grammar.lexical.column) to compare }}
+no_small_tables: rule(author) {
+  must_not {{ write a table in prose with one column or fewer than three rows below its header }}
+  instead {{ write the rows as a list or a sentence, and keep tables for data with columns to compare }}
 }
 
-facts_inserted: rule($author) {
-  while {{ an [authored page](#heron.language.markup.authored_pages.authored_page) states a fact that a node of the spec records, such as the name of a command, the default of an option or the message of a diagnostic }}
-  must {{ insert it from that node, as `\${cli.serve.addr}`, rather than copy it }}
+facts_inserted: rule(author) {
+  while {{ an authored page states a fact that a node of the spec records, such as the name of a command, the default of an option or the message of a diagnostic }}
+  must {{ insert it from that node, as `${cli.serve.addr}`, rather than copy it }}
 }
 
 named_instances: guidance {{

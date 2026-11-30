@@ -27,5 +27,5 @@ names.
 
 <rule id="extend_from_own_side" refs="system.checker">
 <must>let a package join another package's category with `in`, and attach its flags and annotations to another package's kinds with `on`, valid only where the extending package is in `import`</must>
-<example>`std/http` attaches `@body` and `@path` to `types.param` without touching `std/types`</example>
+<example>`std/http` declares `http.binding`, whose entries name the calls of a `types.service`, and a package of a system's own attaches `@auth` to `types.call`, both without touching `std/types`</example>
 </rule>

@@ -16,7 +16,7 @@ code: section {
 
   thrown_error: term {{
     A failure that code can catch: a value of an [error type](#language.data.types.error_type),
-    raised by a func or op that declares it with `@throws`, such as `ProcessError` from a
+    raised by a func or call that declares it with `@throws`, such as `ProcessError` from a
     process that exits non-zero. It ends each enclosing call until an `attempt(…)` keeps
     it as a value.
   }}
@@ -195,8 +195,8 @@ code: section {
   }
 
   calls: section {
-    | Everything that isn't a binding, a branch or a loop is a call: of a func, a task, an
-    | op, a type or a built-in.
+    | Everything that isn't a binding, a branch or a loop is a call: of a func, a task, a
+    | contract's call, through a binding or its service, a type or a built-in.
 
     argument_binding: rule(system.interpreter) {
       must {{ bind positional arguments to the parameters in order, a `<variadic>` parameter taking the rest or one list, named ones by name, then each parameter left out to its default, evaluated at the call, or null when it's optional }}
@@ -218,7 +218,7 @@ code: section {
     }
 
     uncallable: rule(system.interpreter) {
-      if {{ code calls a node that isn't a func, task, op or type, or calls a macro }}
+      if {{ code calls a node that isn't a func, task, a contract's call or type, or calls a macro }}
       must {{ fail with can't be called }}
       then {{ a macro is invoked in structure, where its source is inserted, never from code }}
     }

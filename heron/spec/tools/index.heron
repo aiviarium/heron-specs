@@ -1,4 +1,4 @@
-include = [
+include(
   "./cli/",
   "./lsp.heron.md",
   "./lsp_api/",
@@ -12,7 +12,7 @@ include = [
   "./proto.heron.md",
   "./openrpc.heron.md",
   "./sparrow.heron.md",
-]
+)
 
 @display("CLI")
 @icon("terminal")

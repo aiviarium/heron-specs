@@ -11,6 +11,7 @@ accept: section {
   | | `accept(code)`                 | a `do` block                                                                        |
   | | `accept(text = T)`             | prose read as text of type `T`, such as `Verbatim`, which takes it exactly as written |
   | | `accept(binding = b)`          | a child bound to `b`, a parameter or result of the kind's `fields_from` node         |
+  | | `accept(binding = k, kind = e)` | in an `entries_from` kind, an entry named after a member of kind `k` of the bound node, its value of kind `e`, as `accept(binding = types.call, kind = method)` |
   | | `max = n` on any entry         | at most `n` of what the entry admits                                                |
 
   child_kinds: rule(system.checker) {

@@ -1,0 +1,21 @@
+runtime: section {
+  | ui-sdk is not part of this contract yet: modules may use it, but a later client may move
+  | it to another major version without a `hostApi` major. Parts
+  | ([parts](#ui.overridable_parts)) are the stable surface.
+
+  shared_libraries: rule(parts.web_client) {
+    must {{ ship Solid 2 (`solid-js`, `@solidjs/web`) and ui-sdk (`@ui-sdk/core`, `@ui-sdk/solid`), and serve them under their package names through the page's import map, and as `host.shared.solid` and `host.shared.solidWeb` }}
+  }
+
+  no_bundled_copies: rule(parts.web_module) {
+    must_not {{ bundle its own copies of Solid or ui-sdk ([modules and the host API](#web.modules)) }}
+  }
+
+  solid_compiler: rule(parts.web_module) {
+    must {{ compile its JSX with Solid's compiler for `@solidjs/web` and import Solid by its bare package names }}
+  }
+
+  ui_entry: rule(parts.web_client) {
+    must {{ offer the contract as the client package's `ui` entry (`@aiviarium/sparrow-client/ui`), where a module gets its handle with `uiFor(host)`, which ties everything it registers to `host.onDispose` }}
+  }
+}

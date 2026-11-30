@@ -1,23 +1,30 @@
 files: section {
   | A tree is read from one file, its [entry point](#language.core_format.files.entry_point), and the files it reaches through
   | `include`. Packages and helper files reached through `import` are seen but aren't part
-  | of the tree, and a [template file](#language.core_format.files.template_file) belongs to the macro that names it.
+  | of the tree, and a [template file](#language.core_format.files.template_file) or a [fragment file](#language.core_format.files.fragment_file) belongs to the macro or fragment that names it.
 
   heron_file: term {{
     A file in the core format, ending in `.heron`, whose root is structure. A file ending
-    in `.heron.md` is a [prose file](#language.core_format.prose_layer.prose_file) instead, and one ending in `.macro.heron` a
-    [template file](#language.core_format.files.template_file).
+    in `.heron.md` is a [prose file](#language.core_format.prose_layer.prose_file) instead, one ending in `.macro.heron` a
+    [template file](#language.core_format.files.template_file), and one ending in `.fragment.heron` a [fragment file](#language.core_format.files.fragment_file).
   }}
 
   template_file: term {{
     A file ending in `.macro.heron` that a macro names as its `source`: the whole file is the
-    macro's [template](#language.scripting.funcs_and_templates.macro_template), as `kinds.macro.heron` for `kinds(author: Ref(actor)): macro(source = "./kinds.macro.heron")`.
+    macro's [template](#language.schemas.funcs_and_templates.macro_template), as `house_rules.macro.heron` for `house_rules(author: Ref(actor)): macro(source = "./house_rules.macro.heron")`.
     It isn't a file of the tree on its own: its nodes join a tree only where the macro is invoked.
   }}
 
+  fragment_file: term {{
+    A file ending in `.fragment.heron` that a [fragment](#language.schemas.funcs_and_templates.fragment_kind) names as its `source`: its top level
+    is the fragment's body, as `rules.fragment.heron` for `rules(author: Ref(actor)): fragment(on = [section], source = "./rules.fragment.heron")`.
+    It's read and checked with the package that declares the fragment, with the fragment's
+    parameters and `context` in scope, and doesn't add nodes of its own: they join a tree only where the fragment is invoked.
+  }}
+
   entry_point: term {{
-    The file a tree starts from. It lists the tree's own files in `include`, in order, and
-    the packages it uses in `import`. `index.heron` at the repository root is the default,
+    The file a tree starts from. It joins the tree's own files with `include(…)`, in order,
+    and names the packages it uses with `import(…)`. `index.heron` at the repository root is the default,
     and settings go in an adjacent `settings.heron` it includes at its end.
   }}
 
@@ -32,14 +39,14 @@ files: section {
   }
 
   file_kinds: rule(system.checker) {
-    must {{ read a file ending in `.heron.md` as a [prose file](#language.core_format.prose_layer.prose_file), a file ending in `.macro.heron` as a [template file](#language.core_format.files.template_file) and any other file as structure }}
+    must {{ read a file ending in `.heron.md` as a [prose file](#language.core_format.prose_layer.prose_file), a file ending in `.macro.heron` as a [template file](#language.core_format.files.template_file), a file ending in `.fragment.heron` as a [fragment file](#language.core_format.files.fragment_file) and any other file as structure }}
     then {{ an editor tells a [template file](#language.core_format.files.template_file) from a tree file by its name alone, since a template's inserts stand where a tree file can't hold them }}
   }
 
   template_files_apart: rule(system.checker) {
-    if {{ `include` names a [template file](#language.core_format.files.template_file), or one is given as the [entry point](#language.core_format.files.entry_point) }}
+    if {{ `include` names a [template file](#language.core_format.files.template_file) or a [fragment file](#language.core_format.files.fragment_file), or one is given as the [entry point](#language.core_format.files.entry_point) }}
     must {{ report not a tree file, and read nothing from it into the tree }}
-    then {{ a pattern in `include` matches no [template file](#language.core_format.files.template_file), so `./*.heron` takes a folder's tree files and leaves the rest to their macros }}
+    then {{ a pattern in `include` matches no [template file](#language.core_format.files.template_file) or [fragment file](#language.core_format.files.fragment_file), so `./*.heron` takes a folder's tree files and leaves the rest to their macros and fragments }}
   }
 
   entry_from_folder: rule(system.checker) {
@@ -62,47 +69,29 @@ files: section {
     should {{ report unreachable file, since nothing checks it }}
   }
 
-  directives: rule(system.checker) {
-    if {{ `include` or `import` is set to anything but a list of plain strings }}
-    must {{ report not a list, or not a plain string at an entry that's interpolated or not a string, and skip the entry }}
-  }
-
   @display("An entry point")
   entry_point_example: example {
     | ```heron
     | // payments/index.heron: the entry point
     | version = "0.3"
     |
-    | import = ["std/doc@1", "std/types@1"]
+    | import("std/doc@1", "std/types@2")
     |
-    | include = [
+    | include(
     |   "./model.heron",
     |   "./api.heron",
     |   "./disputes/",        // follows the folder: disputes/index.heron mounted as disputes
-    | ]
+    | )
     |
     | // The matched files are mounted under refunds and see its names.
     | // std/doc and std/types reach them from here, so they import neither.
     | refunds.{
-    |   include = ["./refunds/*.heron"]
+    |   include("./refunds/*.heron")
     | }
     | ```
   }
 
   errors: section {
-    not_a_list: error(422, id = "directive") {
-      title = "{directive} takes a list of strings"
-      directive: String
-      | ‹directive› is `include` or `import`.
-      | Reported as [language.core_format.files.directives] says.
-    }
-
-    not_plain: error(422, id = "directive") {
-      title = "{directive} entries are plain strings"
-      directive: String
-      | Reported as [language.core_format.files.directives] says.
-    }
-
     not_a_tree_file: error(422, id = "template-file") {
       title = "{file} is a template file: only a macro's source names it, and it's never {use}"
       file: String

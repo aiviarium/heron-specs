@@ -1,4 +1,4 @@
-include = [
+include(
   "./site.heron.md",
   "./publishing.heron.md",
   "./sites.heron.md",
@@ -20,7 +20,7 @@ include = [
   "./audiences.heron",
   "./extending.heron.md",
   "./screens/",
-]
+)
 
 | The docs generator writes two things from a checked tree. One is a documentation site of plain files that
 | work without a server, the same pages `heron serve` shows as the spec browser, so

@@ -1,0 +1,495 @@
+@display("Sparrow Web Profile")
+@icon("globe")
+web: feature(sparrow.browser_compatible) {
+  | The web profile binds the core to browsers: users log in with normal HTTP authentication,
+  | `/connect` trades that login for a short-lived ticket, schemas and modules are cacheable
+  | HTTP resources, and the client keeps a signed offline snapshot. Everything here is
+  | optional for non-browser uses of the core.
+
+  @display("Connect endpoint")
+  connect: section {
+    | `POST /sparrow/connect` uses whatever authentication the host already has: session
+    | cookie, `Authorization` header, OIDC. Because `/connect` returns the schema hash, the
+    | client can compare it with its snapshot and send an optimistic `Hello`
+    | ([optimistic start](#session.optimistic)) without waiting for `Welcome`.
+    |
+    | Request (JSON):
+    |
+    | ```json
+    | {
+    |   "client": { "name": "sparrow-web", "version": "1.4.0", "hostApi": "3.2" },
+    |   "knownSchemaHash": "AbC..."
+    | }
+    | ```
+    |
+    | Response `200`:
+    |
+    | ```json
+    | {
+    |   "ticket": "v4.public.eyJ...",
+    |   "ticketExpiresAt": "2026-11-26T12:00:45Z",
+    |   "sessionExpiresAt": "2026-11-26T20:00:00Z",
+    |   "endpoints": {
+    |     "webtransport": "https://edge-3.example.com/sparrow/wt",
+    |     "websocket": "wss://edge-3.example.com/sparrow/ws"
+    |   },
+    |   "protocolVersions": [2],
+    |   "schemaHash": "AbC...",
+    |   "schemaUrl": "/sparrow/schema/AbC...",
+    |   "serverCertificateHashes": null
+    | }
+    | ```
+    |
+    | `401` means log in again; `426` means the client's `hostApi` is below the minimum the
+    | host is configured with ([modules and the host API](#web.modules)).
+    | `serverCertificateHashes`, when not `null`, is a list of base64url SHA-256 hashes of
+    | certificates the client may pin.
+    |
+    | [`sparrow_connect`](#sparrow_connect) states the endpoint as a contract and
+    | [`sparrow_connect_http`](#sparrow_connect_http) binds it to HTTP.
+
+    base64url_hashes: rule(parts.host) {
+      must {{ write hashes in JSON and in URLs (the `{hash}` of [schema and module resources](#web.resources)) as base64url without padding }}
+    }
+
+    csrf_safe: rule(parts.host) {
+      must {{ require a CSRF-safe request at `/connect`: a JSON body with `Content-Type: application/json` }}
+    }
+
+    origin_refused: rule(parts.host) {
+      if {{ a request to `/connect` has an `Origin` header that names an origin the host does not allow }}
+      must {{ refuse it, whatever its authentication }}
+    }
+
+    refresh_response: rule(parts.host) {
+      must {{ answer a refresh request with only `ticket` }}
+    }
+
+    resources_authenticated: rule(parts.host) {
+      must {{ require the same HTTP authentication as `/connect` for the [schema and module resources](#web.resources), except `public` modules }}
+    }
+  }
+
+  tickets: section {
+    | WebTransport sends no cookies and browsers cannot set headers on WebTransport or
+    | WebSocket, so the ticket has to travel inside the protocol.
+
+    ticket: term {{
+      A short-lived signed token (PASETO `v4.public` or a JWT with EdDSA) that `/connect`
+      returns, so edge servers verify it without calling the host. Its claims are `sub`, `sid`
+      (the login session), `aud`, `iat`, `exp`, `jti`, `sexp` (when the login session ends),
+      and optionally `groups` (a list of group names for the host's authorization).
+    }}
+
+    ticket_in_hello: rule(parts.web_client) {
+      must {{ send the [ticket](#web.tickets.ticket) in `Hello` as `["bearer", ticket]` }}
+    }
+
+    ticket_iat: rule(parts.edge) {
+      must {{ refuse a ticket without `iat` }}
+    }
+
+    ticket_exp: rule(parts.host) {
+      must {{ make a ticket's `exp` no earlier than `iat` and at most 60 s after it }}
+      then {{ `exp` only limits when the ticket may be presented in `Hello` or `AuthRefresh`; the session itself lasts until `sexp` ([authentication during a session](#session.control.authentication)) }}
+    }
+
+    single_use: rule(parts.edge) {
+      must {{ accept a ticket only once, recording its `jti` until `exp` }}
+    }
+
+    ticket_audience: rule(parts.host) {
+      must {{ make a ticket's `aud` name the specific edge instance whose endpoints `/connect` returned, a string the edge chooses (the reference uses its WebTransport URL) }}
+      rationale {{ One edge cannot see another's records of used tickets. }}
+    }
+
+    own_audience: rule(parts.edge) {
+      must {{ accept only tickets whose `aud` is its own }}
+    }
+
+    shared_jti_store: rule(parts.edge) {
+      while {{ several instances share one hostname behind a load balancer }}
+      must {{ share a `jti` store }}
+    }
+
+    refresh: rule(parts.web_client) {
+      must {{ before `sexp`, post `{"refresh": {"endpoint": "<URL of the endpoint it is connected to>"}}` to `/connect` with its normal HTTP authentication, and send the new ticket in `AuthRefresh` }}
+    }
+
+    refreshed_ticket: rule(parts.host) {
+      must {{ answer a refresh with only a new ticket with the same `sub` and `sid` and the current edge as `aud` }}
+    }
+
+    logout: rule(parts.host) {
+      should {{ close live sessions when a user logs out: the host revokes `sid`, and edges send `GoAway(unauthenticated)` }}
+    }
+  }
+
+  @display("Schema and module resources")
+  resources: section {
+    | | Resource                         | Content type       | Caching                                                                                 |
+    | | -------------------------------- | ------------------ | --------------------------------------------------------------------------------------- |
+    | | `GET /sparrow/schema/{hash}`     | `application/cbor` | `immutable`, 1 year. `private` if the schema differs per user.                          |
+    | | `GET /sparrow/mods/{hash}.js`    | `text/javascript`  | `immutable`, 1 year. `public` only if every user may load the module, otherwise `private`. |
+    | | `GET /sparrow/mods/{hash}.{ext}` | by extension       | Assets (CSS, WASM, images), same rules.                                                 |
+    |
+    | Since a hash never changes meaning, Service Workers and CDNs can cache these forever.
+    | Schemas that vary by permission (a user who cannot see the admin plugin gets a schema
+    | without it) have different hashes, so caching stays correct.
+    |
+    | [`sparrow_resources`](#sparrow_resources) states the resources as a contract and
+    | [`sparrow_resources_http`](#sparrow_resources_http) binds them to HTTP.
+
+    resource_caching: rule(parts.host) {
+      must {{ serve the resources with the content types and caching the table gives }}
+    }
+
+    schema_location: rule(parts.server) {
+      may {{ use `Welcome.server_schema = [3, hash, url]` to tell the client to fetch the schema over HTTP }}
+    }
+
+    private_schemas: rule(parts.host) {
+      must {{ serve schemas that vary by permission `private` }}
+    }
+  }
+
+  @display("Modules and the host API")
+  modules: section {
+    | Each facet declares the client modules it ships in its own `web.modules` annotation, so a
+    | module arrives and leaves with its facet. The client gathers them from all facets:
+    |
+    | the [`web_module`](#web_module) format states each entry of the list. A module's `id`
+    | is like `"acme.charts"`, its `version` is semver, its `url` is usually
+    | `/sparrow/mods/{hash}.js`, `deps` lists the modules that must load first, and `hostApi`
+    | is a semver range such as `"^3.1"`. Its `hash` is in the schema hash format,
+    | `0x01 || SHA-256` of the file, and `sig` is its signature ([module signing](#web.signing)).
+    |
+    | A module is an ES module whose default export is a factory:
+    |
+    | ```ts
+    | export default function register(host: HostApi): ModuleInstance
+    | ```
+    |
+    | The browser client's UI contract for modules (overridable parts, field kinds, places,
+    | views and navigation) and the top-level annotation `web.ui.shell` are defined in
+    | [Sparrow UI](#ui).
+
+    no_bundled_runtime: rule(parts.web_module) {
+      must_not {{ bundle its own copy of SolidJS or other shared runtime libraries; it gets them from `host` }}
+      rationale {{ Two copies of Solid would mean two reactive systems that cannot see each other's signals. }}
+    }
+
+    host_api_range: rule(parts.web_client) {
+      must {{ skip any module whose `hostApi` range does not include its own host API version, and report it with the `moduleRejected` notification of facet 1, [`sparrow.web`](#web.modules.web_facet) }}
+    }
+
+    host_api_semver: rule(parts.web_client) {
+      must {{ version its `hostApi`, the client's real compatibility contract, by semver: removing or changing anything in `HostApi` is a major version }}
+    }
+
+    client_configuration: rule(parts.server) {
+      must {{ put configuration for the client (layout, routes, feature flags) in `Welcome.props` or in top-level schema annotations under `web.*`, whose shape the host API defines }}
+    }
+
+    facet_web_annotations: rule(parts.owner) {
+      must {{ put only `web.modules` among a facet's own `web.*` annotations }}
+    }
+
+    malformed_modules: rule(parts.hub) {
+      if {{ a node facet's `web.modules` is malformed or breaks the module-id rule }}
+      must {{ refuse the facet with `GoAway(invalid_argument)` }}
+    }
+
+    module_ids: rule(parts.owner) {
+      must {{ make every module `id` in a facet's `web.modules` equal the facet's name or start with it followed by a dot, ignoring any `<peer-id>/` prefix a hub added ([federation](#hub.federation)), and follow the ASCII grammar of facet names }}
+    }
+
+    other_web_keys: rule(parts.web_client) {
+      must {{ ignore any other `web.*` key in a facet, and read `web.keys`, `web.revoked` and client configuration from top-level schema annotations only }}
+      then {{ a facet cannot change client-wide settings or ship modules under another facet's name }}
+    }
+
+    @display("Facet 1, sparrow.web")
+    web_facet: term {{
+      The facet with ID 1, `sparrow.web`, defined by this spec with version `1.0.0`, no types,
+      sigils, interface, retired IDs or annotations. It has one service, 0 `Client`, with one
+      method, 0 `moduleRejected`: a notification (flag 0x2) whose input is a list of strings
+      (`[0, 6]`) holding the module's `id`, its `version` and a reason, and whose output is
+      `unit`.
+    }}
+
+    | [`sparrow_web`](#sparrow_web) states the facet's service as a contract, and
+    | [`sparrow_web_facet`](#sparrow_web_facet), a `sparrow.interface` binding, gives its ids.
+
+    web_facet_included: rule(parts.server) {
+      must {{ include [facet 1, `sparrow.web`](#web.modules.web_facet), exactly, when it implements the web profile }}
+    }
+  }
+
+  @display("Module signing")
+  signing: section {
+    | Signing protects clients against a compromised plugin publisher, build pipeline, CDN or
+    | module store, and lets one frozen client trust modules from several publishers. It does
+    | not protect against a compromised origin that serves the client shell itself
+    | (`index.html` and the Service Worker), because whoever controls the shell controls the
+    | trusted keys. If that threat is in scope, serve the shell from a separate, locked-down
+    | origin.
+    |
+    | Namespaces limit what each publisher can sign. Once loaded, all modules share one
+    | JavaScript realm, so a module can still affect others unless modules are sandboxed
+    | ([decisions](#decisions)).
+
+    root_keys: rule(parts.web_client) {
+      must {{ embed one or more root public keys in the client build, and never add, replace or remove root keys at runtime }}
+    }
+
+    @display("Publisher certificate")
+    certificate: term {{
+      An entry `[publisher_key, namespace, expires, root_key_id, root_sig]` of the schema
+      annotation `web.keys`. It lets a publisher key sign modules whose `id` starts with
+      `namespace` until `expires`.
+    }}
+
+    namespace_dot: rule(parts.server) {
+      must {{ end a [certificate](#web.signing.certificate)'s namespace with a dot, as `acme.` }}
+    }
+
+    certificate_expiry: rule(parts.web_client) {
+      must {{ check a certificate's expiry when a module is accepted into a snapshot, not each time a stored snapshot boots, and count it valid while the current time is strictly before `expires` }}
+      then {{ an offline client keeps working; when several certificates name the same key, one valid certificate is enough }}
+    }
+
+    namespace_cover: rule(parts.web_client) {
+      must {{ count a namespace as covering a module `id` when the `id`'s UTF-8 bytes start with the namespace's bytes }}
+    }
+
+    module_signature: rule(parts.server) {
+      must {{ give each `web-module` a `sig`, an Ed25519 signature over the canonical CBOR ([canonical encoding](#encoding.canonical)) of the entry without `sig` }}
+    }
+
+    reject_unsigned: rule(parts.web_client) {
+      must {{ reject a module unless its key is a root key, or a certified publisher key whose namespace covers the module `id`, that has not expired and is not revoked }}
+      then {{ the file hashes in the entry then cover every byte }}
+    }
+
+    rollback_protection: rule(parts.web_client) {
+      must {{ record, after a snapshot has booted successfully, the highest version of each module in it, and afterwards reject lower versions, except in the one previous snapshot it keeps for rollback ([offline snapshots](#web.snapshots)) }}
+      then {{ a publisher or operator undoes a bad release by publishing a higher version }}
+    }
+
+    @display("Revocation list")
+    revocation_list: term {{
+      The annotation `web.revoked`: `[seq, [* key_id], root_key_id, root_sig]`.
+    }}
+
+    revocation: rule(parts.web_client) {
+      must {{ keep the [revocation list](#web.signing.revocation_list) with the highest `seq`, signed by a root key, and reject modules signed by any key on it, ignoring an entry that names a root key }}
+      then {{ root keys cannot be revoked this way; replacing a root key takes a new client build }}
+    }
+
+    stored_state: rule(parts.web_client) {
+      must {{ re-verify certificates against the build-embedded root keys every time they are used }}
+      then {{ a module that tampers with stored data cannot add trusted keys; at worst it can erase version and revocation records, which the next verified schema restores }}
+    }
+
+    unsigned_development: rule(parts.web_client) {
+      may {{ accept unsigned modules in a development build, behind an explicit flag that a production build cannot enable }}
+    }
+
+    @display("Signed formats")
+    formats: section {
+      | Signed formats, which the reference test vectors also cover.
+
+      key_format: rule {
+        must {{ use raw 32-byte Ed25519 public keys, with `key_id` the first 16 bytes of SHA-256 of the key, and the `key_id` in a module's `sig` that of the key that signed it, root or publisher }}
+      }
+
+      verdicts: rule(parts.web_client) {
+        must {{ accept a module only if every rule of [module signing](#web.signing) holds }}
+        then {{ the order in which a client checks them does not change the verdict }}
+      }
+
+      signature_domain: rule {
+        must {{ sign the canonical CBOR ([canonical encoding](#encoding.canonical)) of the two-element array `[domain, value]`, where value is the signed array or map without its signature element, with the domain `"sparrow-module-v1"` for a module's `sig`, `"sparrow-cert-v1"` for certificates and `"sparrow-revoked-v1"` for revocation lists }}
+        rationale {{ The domain string keeps one kind of signature from being replayed as another. }}
+      }
+
+      expires_format: rule {
+        must {{ encode `expires` as tag 1 with integer seconds }}
+      }
+
+      module_versions: rule(parts.web_client) {
+        must {{ read module versions as semver 2.0 and compare them by semver precedence, including pre-releases }}
+      }
+    }
+  }
+
+  @display("Offline snapshots")
+  snapshots: section {
+    | A snapshot is everything the client needs to boot without a network. It lives only in
+    | the client's own storage, so its encoding is the client's choice:
+    |
+    | ```text
+    | snapshot = { schemaHash, schema, props, modules: [web-module], files: {hash => bytes}, createdAt }
+    | ```
+    |
+    | 1. **Boot:** load the newest valid snapshot, verify file hashes, load modules, render.
+    | 2. **Connect** in the background (`/connect`, then the session). If the snapshot's schema
+    |    hash is current, nothing more happens.
+    | 3. **Update:** if it differs, download the new schema and missing files, verify hashes and
+    |    the signature, and write a new snapshot in one IndexedDB transaction. A half-written
+    |    snapshot is never used.
+    | 4. **Apply** according to the annotation `web.apply`: `"hot"` (swap modules now),
+    |    `"reload"` (on the next start) or `"prompt"` (ask the user).
+    | 5. **Keep** the previous snapshot until the new one has booted successfully once, so a bad
+    |    update can roll back.
+
+    snapshot_lifecycle: rule(parts.web_client) {
+      must {{ boot, connect, update, apply and keep snapshots as the steps above say, never using a half-written snapshot }}
+    }
+
+    hash_before_run: rule(parts.web_client) {
+      must {{ check a module's bytes against the signed hash before running it, whether they come from the snapshot store or the network }}
+    }
+
+    single_file_modules: rule(parts.web_module) {
+      must {{ be a single-file ES module bundle that imports shared libraries from `host` and fetches assets through the host API, which checks asset hashes }}
+      then {{ modules need no relative imports }}
+    }
+
+    blob_loader: rule(parts.web_client) {
+      should {{ load a module by fetching its bytes, verifying the hash and importing them from a `blob:` URL, which needs `blob:` in `script-src` }}
+    }
+
+    import_map: rule(parts.web_client) {
+      may {{ use an import map with `integrity` metadata instead, but only after a runtime self-test shows the browser enforces it: importing a module whose integrity entry deliberately does not match must fail }}
+    }
+
+    service_worker: rule(parts.web_client) {
+      should {{ serve `/sparrow/mods/*` from the snapshot store with a Service Worker, so modules load offline }}
+      then {{ the Service Worker is a cache, not a security boundary, because a hard reload bypasses it }}
+    }
+  }
+}
+
+/// An entry of a facet's `web.modules` annotation.
+web_module: format(cbor.codec, WebModule) {
+  cbor.keys(camel)
+
+  WebModule: type {
+    /// Such as "acme.charts".
+    id: String
+    /// Semver.
+    version: String
+    /// The schema hash format: 0x01 || SHA-256 of the file.
+    hash: Bytes
+    /// Usually /sparrow/mods/{hash}.js.
+    url: String
+    /// Module IDs that must load first.
+    deps: List(String)
+    /// A semver range, such as "^3.1".
+    host_api: String
+    assets?: List(Asset)
+    load?: Literal("eager") | Literal("lazy")
+    sig: Signature
+  }
+
+  Asset: type {
+    path: String
+    hash: Bytes
+  }
+
+  @cbor.array
+  Signature: type {
+    key_id: Bytes
+    signature: Bytes
+  }
+}
+
+/// The connect endpoint (#web.connect): it trades the host's HTTP login for a
+/// ticket.
+sparrow_connect: service {
+  /// Answers a first request with a ticket, the endpoints and the schema
+  /// hash, and a refresh with only a new ticket.
+  @throws(LoginRequired, HostApiTooOld)
+  connect(request: ConnectRequest): call(ConnectResponse)
+}
+
+sparrow_connect_http: http.binding(sparrow_connect, encodings = [json.codec]) {
+  json.keys(camel)
+
+  connect = post("/sparrow/connect", request = body())
+}
+
+ConnectRequest: type {
+  client?: ClientInfo
+  /// The schema hash of the client's snapshot, base64url.
+  known_schema_hash?: String
+  refresh?: Refresh
+}
+
+ClientInfo: type {
+  name: String
+  version: String
+  host_api: String
+}
+
+Refresh: type {
+  /// The URL of the endpoint the client is connected to.
+  endpoint: String
+}
+
+ConnectResponse: type {
+  ticket: String
+  ticket_expires_at?: Timestamp
+  session_expires_at?: Timestamp
+  endpoints?: Endpoints
+  protocol_versions?: List(Int)
+  /// base64url without padding.
+  schema_hash?: String
+  schema_url?: String
+  /// base64url SHA-256 hashes of certificates the client may pin.
+  server_certificate_hashes?: List(String) | Null
+}
+
+Endpoints: type {
+  webtransport?: String
+  websocket?: String
+}
+
+LoginRequired: error(401) {
+  title = "Log in again."
+}
+
+HostApiTooOld: error(426) {
+  title = "The client's host API is below the host's minimum."
+}
+
+/// The schema and module resources (#web.resources), each named by its hash,
+/// base64url without padding.
+sparrow_resources: service {
+  /// A schema, `immutable` for a year, and `private` when it differs per user.
+  get_schema(hash: String): call(Bytes)
+
+  /// A module as `{hash}.js`, `text/javascript`, or an asset (CSS, WASM,
+  /// images) as `{hash}.{ext}`, with the content type of its extension; each
+  /// `immutable` for a year, and `public` only when every user may load it.
+  get_module_file(file: String): call(Bytes)
+}
+
+sparrow_resources_http: http.binding(sparrow_resources) {
+  get_schema      = get("/sparrow/schema/:hash", produces = "application/cbor")
+  get_module_file = get("/sparrow/mods/:file")
+}
+
+/// The service of facet 1, `sparrow.web` (#web.modules.web_facet).
+sparrow_web: service {
+  /// A module the client skipped: its `id`, its `version` and a reason.
+  module_rejected(module: List(String)): notification
+}
+
+sparrow_web_facet: sparrow.interface("sparrow.web", version = "1.0.0", case = camel) {
+  service(sparrow_web, id = 0, name = "Client") {
+    module_rejected = notification<unwrap>(0)
+  }
+}
