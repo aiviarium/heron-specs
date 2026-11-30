@@ -8,11 +8,11 @@ op_page: screen(route = "/<api>.<op>.html") {
     | switch and the theme switch.
   }
 
-  sidebar: region(tools.docs.screens.op_page.sidebar.apis_by_size, tools.docs.screens.op_page.sidebar.ops_by_resource, tools.docs.screens.op_page.sidebar.types_by_api, tools.docs.screens.op_page.sidebar.methods_follow_binding) {
+  sidebar: region(tools.docs.screens.op_page.sidebar.apis_by_size, tools.docs.screens.op_page.sidebar.ops_by_resource, tools.docs.screens.op_page.sidebar.types_by_api, tools.docs.screens.op_page.sidebar.methods_follow_binding, tools.docs.screens.op_page.sidebar.formats_listed, tools.docs.screens.op_page.sidebar.bindings_listed) {
     | The API reference's navigation: each API's calls, each with its method, or an RPC
     | method's [streaming kind](#language.apis.rpc.streaming_kind), in a fixed-width mono
-    | [column](#heron.language.grammar.lexical.column), then its types in a group that opens,
-    | and the [lifecycles](#language.specifications.lifecycles.lifecycle) and errors.
+    | [column](#heron.language.grammar.lexical.column), then its types and errors in groups that open,
+    | the shared types and errors, the formats with their types, and the bindings.
 
     apis_by_size: rule(system.docs_generator) {
       must {{ list the services by the count of their calls, the highest first, and services with equal counts in the order they're declared }}
@@ -20,7 +20,7 @@ op_page: screen(route = "/<api>.<op>.html") {
     }
 
     ops_by_resource: rule(system.docs_generator) {
-      must {{ list each service's calls under it, in the order written, each with its HTTP method, or for a call bound by RPC alone its [streaming kind](#language.apis.rpc.streaming_kind), and its [display name](#language.core_format.naming.display_name), then the tree's errors as a group of their own }}
+      must {{ list each service's calls under it, in the order written, each with its HTTP method, or for a call bound by RPC alone its [streaming kind](#language.apis.rpc.streaming_kind), and its [display name](#language.core_format.naming.display_name), under the service's own heading linked to its page }}
     }
 
     methods_follow_binding: rule(system.docs_generator) {
@@ -29,8 +29,22 @@ op_page: screen(route = "/<api>.<op>.html") {
     }
 
     types_by_api: rule(system.docs_generator) {
-      must {{ list each service's types right after its calls, under the service's own heading, as a group titled Types that's closed unless the page shown is one of them, each type under the first service that names it, and the types that aren't named by any service under the name of the scope that declares them }}
-      then {{ an HTTP service's types and an RPC service's messages are never listed as one group }}
+      must {{ list right after a service's calls, under its heading, the types only that service names, directly or through the fields of other types, as a group titled Types, and, where the tree has more than one service, the errors only its calls throw as a group titled Errors, each closed unless the page shown is one of them; the types more than one service names, and those no service names that its scope doesn't group, in a group of their own titled Types; and the other errors in a group titled Errors }}
+      then {{ an HTTP service's types and an RPC service's messages are never listed as one group, and a type both name is listed under neither }}
+      example {{ Sparrow's `admin` service lists `Snapshot` and `Problems` under its Types and `StaleBase` under its Errors, and the `StatusCode` enum no service names is under Types }}
+    }
+
+    types_by_scope: rule(system.docs_generator) {
+      must {{ list each type that's named by no service and declared in a scope with a service, a scope other than a package, right after that scope's last service under the scope's [display name](#language.core_format.naming.display_name) }}
+    }
+
+    formats_listed: rule(system.docs_generator) {
+      must {{ list after the types and errors each format as a group under its [display name](#language.core_format.naming.display_name), linked to its page, listing the types its body declares by name }}
+      then {{ a format's own types read as its parts, as `call_messages` as Call messages with `Request` and `Response`, while a contract type keeps the name it's written with, as code names it }}
+    }
+
+    bindings_listed: rule(system.docs_generator) {
+      must {{ list last a group titled Bindings with each binding the tree declares, in the order written: a [Sparrow facet](#language.apis.sparrow.sparrow_facet) or interface once, by its facet name, as `sparrow.hub.admin`, and a binding of another transport by its name, as `parcels_http`, each linked to its page }}
     }
   }
 

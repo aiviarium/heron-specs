@@ -29,6 +29,12 @@ category's name.
 <then>the pages of the API reference keep their look and their place in its part, and the link to the [site area](#tools.docs.site.site_area) is titled Reference</then>
 </rule>
 
+<rule id="subject_contracts" refs="system.docs_generator">
+<while>a [site block](#tools.docs.extending.site_block)'s `subject` names an imported package</while>
+<must>read the services, bindings and formats of the API reference from that package's tree, as from the tree's own</must>
+<then>a project's docs that import its spec, as Sparrow's do, show every call with its bindings, every facet and every format's CDDL</then>
+</rule>
+
 <rule id="commands_in_reference" refs="system.docs_generator">
 <must>list a command's page, its subcommands below it, in the `CLI` part, in the order the tree writes them, and keep the page of the section, feature or [folder scope](#language.core_format.mounts.folder_scope) that holds the commands in the Docs [site area](#tools.docs.site.site_area), linking each of them</must>
 </rule>
@@ -47,7 +53,7 @@ category's name.
 
 <rule id="named_std_loaded" refs="system.docs_generator">
 <must>list a standard package that `schema` names at the major the tree imports, and one the tree doesn't import at its newest major, as `std/types@2`, loaded as an import would load it, never at two majors</must>
-<then>a node link to a kind of a named package, as `[service](#types.service)`, leads to its page whether or not the tree imports the package</then>
+<then>a [node link](#language.markup.links.node_link) to a kind of a named package, as `[service](#types.service)`, leads to its page whether or not the tree imports the package</then>
 </rule>
 
 <rule id="schema_files" refs="system.docs_generator">
