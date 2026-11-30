@@ -51,14 +51,15 @@ sparrow: feature {
   @display("Tag")
   sparrow_tag: term {{
     A struct field's slot, or a union variant's tag, on the Sparrow wire: the place
-    [the order written](#language.apis.sparrow.numbering.auto_tags) gives it, a tombstone
-    included.
+    [the order written](#language.apis.sparrow.numbering.auto_tags) gives it, a
+    [tombstone](#language.apis.sparrow.tombstone) included.
   }}
 
   @display("TypeId")
   type_id: term {{
     A type definition's id in its facet: 0 to 31 are Sparrow's built-in types, and a facet's
-    own types are 64 and up, in the order the tree declares them, then its input structs, or,
+    own types are 64 and up, in the order the tree declares them, then its
+    [input structs](#language.apis.sparrow.input_struct), or,
     in an interface, as its entry writes it, as `Config = struct(64)`.
   }}
 
@@ -162,7 +163,7 @@ sparrow: feature {
 
     unwrap: rule(system.checker) {
       while {{ a method's or notification's entry is flagged `<unwrap>` }}
-      must {{ take its one parameter's type as its whole input, and report nothing to unwrap for a call with no parameters and no single parameter for one with more }}
+      must {{ take its one parameter's type as its whole input, and report nothing to unwrap for a call without parameters and unwrap of parameters for one with two or more }}
       example {{ `commit = method<unwrap>()` for `commit(request: CommitRequest)` takes `CommitRequest` }}
     }
 
@@ -201,19 +202,19 @@ sparrow: feature {
     | | `x?: T`                        | an optional field                         |
     | | `T \| Null`, `T?` in a type    | `optional<T>`                             |
     | | a record, a union, an enum     | a struct, a union, an enum                |
-    | | `Problems = List(Problem)`     | an alias definition                       |
+    | | `Problems = List(Problem)`     | a type definition of kind 3               |
 
     type_mapping: rule {
       must {{ map each type a method reaches to Sparrow by the [table](#heron.language.markup.components.table), and every other type of `std/types`, such as `Money`, to a struct like the tree's own }}
     }
 
     type_defs: rule {
-      must {{ define a record as a struct of its members, an [error type](#language.data.types.error_type) as a struct of its members, the inherited ones included, a union as a union of its variants, an enum as an enum whose values are sigils named `<Enum>.<value>`, an alias as an alias definition of its target, each named as the type, and an instance of a [generic type](#language.data.types.generic_type) or a `Patch(T)`, its fields all optional, named after the type and then its arguments }}
+      must {{ define a record as a struct of its members, an [error type](#language.data.types.error_type) as a struct of its members, the inherited ones included, a union as a union of its variants, an enum as an enum whose values are sigils named `<Enum>.<value>`, a Heron [alias](#language.data.values.alias) as a type definition of kind 3 that names its target, each named as the type, and an instance of a [generic type](#language.data.types.generic_type) or a `Patch(T)`, its fields all optional, named after the type and then its arguments }}
       example {{ `Page(Note)` is the struct `PageNote` }}
     }
 
     entries: rule(system.checker) {
-      must {{ read an entry named after a type, as `Note = struct { … }`, as that type's definition, and report wrong entry kind where the type is another kind in Sparrow and unreached entry where no method reaches the type }}
+      must {{ read an entry named after a type, as `Note = struct { … }`, as that type's definition, and report wrong entry kind where the type is another kind in Sparrow and unreached entry where none of the facet's methods uses the type }}
     }
 
     sparse_structs: rule {
@@ -232,21 +233,21 @@ sparrow: feature {
   }
 
   numbering: section {
-    | Nothing in a facet writes an id. Each follows the order written, and
-    | [tombstones](#language.apis.sparrow.tombstone) keep the slots of what's gone, so a new
+    | A facet leaves every id to the order written, and
+    | [tombstones](#language.apis.sparrow.tombstone) keep the slots of what's gone. A new
     | version adds at the end and keeps the ids its released versions gave.
 
     auto_tags: rule {
-      must {{ tag a struct's fields or a union's variants 0, 1, 2 and on in the order written, each tombstone of its entry in the slot after the member its `after` names }}
+      must {{ tag a struct's fields or a union's variants 0, 1, 2 and on in the order written, each [tombstone](#language.apis.sparrow.tombstone) of its entry in the slot after the member its `after` names }}
       example {{ `removed(pinned?: Bool, after = updated_at)` in `Note = struct { … }` takes the tag after `updated_at`, with flag 0x4 }}
     }
 
     type_ids: rule {
-      must {{ give a facet's types [TypeIds](#language.apis.sparrow.type_id) from 64, after an implemented interface's, in the order the tree declares them, file by file in the order the tree includes them, then its input structs in method order, skipping retired ids }}
+      must {{ give a facet's types [TypeIds](#language.apis.sparrow.type_id) from 64, after an implemented interface's, in the order the tree declares them, file by file in the order the tree includes them, then its [input structs](#language.apis.sparrow.input_struct) in method order, skipping retired ids }}
     }
 
     method_ids: rule {
-      must {{ give a facet's services ids from 0 in the order their blocks are written, and its methods ids from 0 across the facet in the order their entries are written, a tombstone taking its slot }}
+      must {{ give a facet's services ids from 0 in the order their blocks are written, and its methods ids from 0 across the facet in the order their entries are written, a [tombstone](#language.apis.sparrow.tombstone) taking its slot }}
     }
 
     sigil_ids: rule {
@@ -260,12 +261,12 @@ sparrow: feature {
     }
 
     tombstones: rule(system.checker) {
-      must {{ report tombstone still present where the contract still has the field, no member to follow where `after` names no member, and nothing removed where a top-level `removed(…)` names neither a type nor a sigil }}
+      must {{ report [tombstone](#language.apis.sparrow.tombstone) still present where the contract still has the field, no member to follow where `after` doesn't name a member, and nothing removed where a top-level `removed(…)` names neither a type nor a sigil }}
     }
   }
 
   releases: section {
-    | `sparrow.lock`, beside the tree's entry file and committed with it, holds each facet's
+    | `sparrow.lock`, beside the tree's entry file and committed with it, stores each facet's
     | readable form as released. `heron generate sparrow` writes a facet's entry where the lock
     | has none for its version, and keeps it while the version stays the same, so the lock
     | always records the version peers may have.
@@ -276,8 +277,8 @@ sparrow: feature {
 
     release_lint: rule(system.linter) {
       while {{ a facet has an entry in `sparrow.lock` of the same major version }}
-      should {{ report a field the entry has that the facet dropped without a tombstone, a method that moved or was dropped without `removed(…)`, and a type or sigil whose id changed, as moved released id }}
-      example {{ dropping `body` from `Draft` reports "Draft lost body, a field of the released 1.0.0, without a tombstone, so the fields after it would move: keep its slot with removed(body: …, after = title) in Draft = struct { … }" }}
+      should {{ report a field the entry has that the facet dropped without a [tombstone](#language.apis.sparrow.tombstone), a method that moved or was dropped without `removed(…)`, and a type or sigil whose id changed, as moved released id }}
+      example {{ dropping `body` from `Draft` reports `Draft lost body, a field of the released 1.0.0, without a tombstone, so the fields after it would move: keep its slot with removed(body: …, after = title) in Draft = struct { … }` }}
       then {{ a new major version may break the released one, and isn't compared }}
     }
   }
@@ -311,8 +312,8 @@ sparrow: feature {
     }
 
     details_member: rule(system.checker) {
-      if {{ a `code(…)`'s `details` names no member of the error }}
-      must {{ report no details member at it }}
+      if {{ a `code(…)`'s `details` doesn't name a member of the error }}
+      must {{ report missing details member at it }}
     }
 
     error_sigils: rule {
@@ -530,8 +531,8 @@ sparrow: feature {
       | Reported as [language.apis.sparrow.calls.unwrap] says.
     }
 
-    @display("No single parameter")
-    no_single_parameter: error(422, id = "sparrow") {
+    @display("Unwrap of parameters")
+    unwrap_of_parameters: error(422, id = "sparrow") {
       title = "{call} takes {count} parameters, so unwrap has no single parameter to make its input: leave it out for an input struct"
       call: String
       count: String
@@ -604,8 +605,8 @@ sparrow: feature {
       | Reported as [language.apis.sparrow.status_codes.transport_codes] says.
     }
 
-    @display("No details member")
-    no_details_member: error(422, id = "sparrow") {
+    @display("Missing details member")
+    missing_details_member: error(422, id = "sparrow") {
       title = "{error} has no member {member} to send as its details"
       error: String
       member: String
@@ -628,10 +629,10 @@ sparrow: feature {
       version: String
       after: String
       kind: String
-      | For methods it reads "the method order of {service} changed against the released
-      | {version}, so method ids would shift: {method} was method {old} and is {new} now", or
-      | "{service} lost {method}, a method of the released {version}, without removed({method}),
-      | so the methods after it would move".
+      | For methods it reads
+      | `the method order of {service} changed against the released {version}, so method ids would shift: {method} was method {old} and is {new} now`,
+      | or
+      | `{service} lost {method}, a method of the released {version}, without removed({method}), so the methods after it would move`.
       | Reported as [language.apis.sparrow.releases.release_lint] says.
     }
   }

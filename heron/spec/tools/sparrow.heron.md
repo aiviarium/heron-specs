@@ -16,7 +16,7 @@ Every name, id and tag in them is the one [Sparrow](#language.apis.sparrow) give
 </rule>
 
 <rule id="sparrow_json" refs="system.generator">
-<must>write each facet's or interface's JSON as its name, version and hash in hex, its services with their methods' ids, shapes, inputs, outputs, error sigils and flags, its types by TypeId with their fields by tag, tombstones marked, its sigils and its retired ids, and `schema.json` as the document's name, version and hash in hex and its facets with their ids and hashes</must>
+<must>write each facet's or interface's JSON as its name, version and hash in hex, its services with their methods' ids, shapes, inputs, outputs, error sigils and flags, its types by TypeId with their fields by tag, [tombstones](#language.apis.sparrow.tombstone) marked, its sigils and its retired ids, and `schema.json` as the document's name, version and hash in hex and its facets with their ids and hashes</must>
 </rule>
 
 <rule id="sparrow_lock" refs="system.generator">

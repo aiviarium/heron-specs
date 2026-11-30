@@ -183,12 +183,9 @@ hub_admin_v1: sparrow.interface("sparrow.hub.admin", version = "1.0.0", case = c
   NodeState       = enum(79, sigils = [67, 68, 69, 70])
 
   // Core codes only: no error adds a type or a sigil, so the interface
-  // stays exactly types 64 to 79.
+  // stays exactly types 64 to 79. The other errors take the code their
+  // status derives.
   code(StaleBase, aborted)
   code(CommitPending, aborted)
   code(InvalidConfig, failed_precondition, details = problems)
-  code(NotCurrent, not_found)
-  code(SecretExists, already_exists)
-  code(BadSecretName, invalid_argument)
-  code(SecretInUse, failed_precondition)
 }
