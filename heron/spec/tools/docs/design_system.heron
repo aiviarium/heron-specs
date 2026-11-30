@@ -86,6 +86,10 @@ design_system: section {
       must_not {{ set a sentence from the spec in `text-faint`, in `text-decor` or below the docs prose size }}
       instead {{ keep `text-secondary` and the smaller sizes for labels, breadcrumbs, facts lines and captions }}
     }
+
+    facts_kept_in_pairs: rule(system.docs_generator) {
+      must {{ keep each label of a facts line together with its value, wrap the line between facts and never between a label and its value, and wrap a value too long for the line, a hash say, inside its own fact beside its label, with its copy button after its last character }}
+    }
   }
 
   composing: section {
