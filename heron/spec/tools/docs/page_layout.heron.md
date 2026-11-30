@@ -56,7 +56,7 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="area_tabs" refs="system.docs_generator">
 <while>the site has more than one tab</while>
-<must>show in the top bar a tab for each [site area](#tools.docs.site.site_area) in their order, the current one marked, each linking to its area's first page; and one tab for the [area switcher](#tools.docs.site.area_switcher)'s areas, in the place of the first of them, titled with the area the page is in when it's one of them, else with the first</must>
+<must>show in the top bar a tab for each [site area](#tools.docs.site.site_area) in their order, the current one marked, each linking to its area's first page; one entry for each [area group](#tools.docs.site.area_group) that opens a menu of its areas; and one tab for the [area switcher](#tools.docs.site.area_switcher)'s areas, in the place of the first of them, titled with the area the page is in when it's one of them, else with the first</must>
 </rule>
 
 <rule id="area_switcher_shown" refs="system.docs_generator">
@@ -68,6 +68,12 @@ and a right [column](#heron.language.grammar.lexical.column).
 <rule id="nav_tree" refs="system.docs_generator">
 <must>write the navigation of a [site area](#tools.docs.site.site_area) as one tree on every page, in every lens: every page's entry, each branch a disclosure whose label links to its page and whose chevron opens and closes it in place without leaving the page, the current page's ancestors open, so that every entry is a link away without a script</must>
 <then>moving between pages never closes a branch and leaves an entry followed where it was</then>
+</rule>
+
+<rule id="nav_children_aligned" refs="system.docs_generator">
+<while>an entry of the navigation's tree shows an icon, or keeps an icon's space</while>
+<must>start each entry of its branch, at the entry's own icon where it shows one, else at its text, where its own text starts, after the icon and the gap beside it, with no guide line</must>
+<then>an entry's children, which mostly have no icon, read as its own, and the tree doesn't step further right than its labels</then>
 </rule>
 
 <rule id="nav_tree_keyboard" refs="system.docs_generator">

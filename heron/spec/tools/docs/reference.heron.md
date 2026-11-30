@@ -5,8 +5,9 @@ reference, the [schema reference](#tools.docs.reference.schema_reference) and th
 declarations alone, so it can't drift from them.
 
 <term id="schema_package" aliases={["schema package", "schema packages"]}>
-A package that declares a kind, an annotation or a flag, in a tree that imports `std/schema`:
-the tree's own, a package it imports and the core packages its [prelude](#language.core_format.imports.packages.prelude) gives it, as `std/spec`.
+A package that declares a kind, an annotation or a flag and that the [schema reference](#tools.docs.reference.schema_reference) lists:
+the tree's own, the imported package the site presents as its `subject` or an area is on, and the
+packages the [site block](#tools.docs.extending.site_block)'s `schema` names.
 </term>
 
 <term id="schema_reference" aliases={["schema reference"]}>
@@ -28,14 +29,31 @@ category's name.
 <then>the pages of the API reference keep their look and their place in its part, and the link to the [site area](#tools.docs.site.site_area) is titled Reference</then>
 </rule>
 
+<rule id="subject_contracts" refs="system.docs_generator">
+<while>a [site block](#tools.docs.extending.site_block)'s `subject` names an imported package</while>
+<must>read the services, bindings and formats of the API reference from that package's tree, as from the tree's own</must>
+<then>a project's docs that import its spec, as Sparrow's do, show every call with its bindings, every facet and every format's CDDL</then>
+</rule>
+
 <rule id="commands_in_reference" refs="system.docs_generator">
 <must>list a command's page, its subcommands below it, in the `CLI` part, in the order the tree writes them, and keep the page of the section, feature or [folder scope](#language.core_format.mounts.folder_scope) that holds the commands in the Docs [site area](#tools.docs.site.site_area), linking each of them</must>
 </rule>
 
 <rule id="schema_packages_listed" refs="system.docs_generator">
-<while>a tree imports `std/schema` and its [site block](#tools.docs.extending.site_block) doesn't set `reference` to `false`</while>
-<must>write the [schema reference](#tools.docs.reference.schema_reference) for every [schema package](#tools.docs.reference.schema_package) it sees, in the `Schema` part: its landing page first, then each package as a group titled with its import name, as `std/spec`, closed unless the page shown is one of its pages, listing its kinds and then its annotations</must>
+<while>a tree imports `std/schema`, or its [site block](#tools.docs.extending.site_block) sets `schema`, and the block doesn't set `reference` to `false`</while>
+<must>write the [schema reference](#tools.docs.reference.schema_reference) for every [schema package](#tools.docs.reference.schema_package), in the `Schema` part: its landing page first, then each package as a group titled with its import name, as `std/spec`, closed unless the page shown is one of its pages, listing its kinds and then its annotations; the tree's own packages first, then the imported ones `schema` names, the core first, then the standard packages it names that the tree doesn't import</must>
 <then>a tree that declares kinds of its own, as a package of interface elements does, gets the same reference as the standard packages</then>
+</rule>
+
+<rule id="imported_schema_named" refs="system.docs_generator">
+<must>leave out of the [schema reference](#tools.docs.reference.schema_reference) every package the tree imports, the core included, but the one its `subject` names or an area is on, unless the [site block](#tools.docs.extending.site_block)'s `schema` names it: by its import path without the major, as `"std/doc"`, or by a prefix ending in `*`, as `"std/*"`</must>
+<then>a project that writes its spec with Heron's packages documents its own kinds alone, and a site whose subject is the language itself lists every standard package</then>
+<example>Sparrow's site imports `std/schema`, `std/doc` and `std/site` to write its spec and sets no `schema`, so its Reference has no `Schema` part; Heron's site sets `schema = ["std/*"]`</example>
+</rule>
+
+<rule id="named_std_loaded" refs="system.docs_generator">
+<must>list a standard package that `schema` names at the major the tree imports, and one the tree doesn't import at its newest major, as `std/types@2`, loaded as an import would load it, never at two majors</must>
+<then>a [node link](#language.markup.links.node_link) to a kind of a named package, as `[service](#types.service)`, leads to its page whether or not the tree imports the package</then>
 </rule>
 
 <rule id="schema_files" refs="system.docs_generator">

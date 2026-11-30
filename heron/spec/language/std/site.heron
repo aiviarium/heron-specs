@@ -14,7 +14,7 @@ site: feature {
   | | Export                                       | Specified in                                       |
   | | -------------------------------------------- | -------------------------------------------------- |
   | | `LensFormat`, `KindMarks`                    | [lenses](#tools.docs.lenses)                       |
-  | | `area`, `tab`, `menu`                        | [the site](#tools.docs.site)                       |
+  | | `area`, `tab`, `menu`, `group`               | [the site](#tools.docs.site)                       |
   | | `user`, `contributor`, `explore`, `agent`    | [the standard lenses](#tools.docs.standard_lenses) |
   | | `site`, `config`                             | [the docs generator](#tools.docs.extending)        |
   | | `Version`, `Release`, `Change`, `changes`    | [versions](#tools.docs.versions)                   |
@@ -25,7 +25,11 @@ site: feature {
   }
 
   area_in_docs: rule(system.checker) {
-    must {{ accept `area(node)` in a [site block](#tools.docs.extending.site_block), its `node` a reference to a node of the tree, flagged `<tab>` or `<menu>`, the flags of the group `placement`, or neither }}
+    must {{ accept `area(node, more…)` in a [site block](#tools.docs.extending.site_block) or a `group`, its `node` and each of `more` a reference to a node of the tree, flagged `<tab>` or `<menu>`, the flags of the group `placement`, or neither, with an optional `title` and `icon` }}
+  }
+
+  group_in_docs: rule(system.checker) {
+    must {{ accept `group(title)` in a [site block](#tools.docs.extending.site_block), its `title` a string, holding `area` nodes alone }}
   }
 
   lens_mark_from_doc: rule(system.checker) {

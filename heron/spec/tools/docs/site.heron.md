@@ -16,15 +16,20 @@ declaration of the tree, a part, a command, a use case, a screen, an
 A top-level part of the site with its own navigation tree: each [declared area](#tools.docs.site.declared_area), in the
 order the [site block](#tools.docs.extending.site_block) writes them; Docs, the top-level pages none of them holds; and
 Reference when the tree has a service, a type, a command or a [schema package](#tools.docs.reference.schema_package). Each is
-offered as a tab in the top bar, but the areas of the [area switcher](#tools.docs.site.area_switcher) and Reference, which is
+offered as a tab in the top bar, but the areas of an [area group](#tools.docs.site.area_group), offered in its menu, the areas of the [area switcher](#tools.docs.site.area_switcher), and Reference, which is
 offered as a link with the [site pages](#tools.docs.site.site_page) at the bottom of every sidebar.
 </term>
 
 <term id="declared_area">
-`area(node)` in the [site block](#tools.docs.extending.site_block), `std/site`'s kind for a top-level node of the tree that
-gets a [site area](#tools.docs.site.site_area) of its own, titled with the node's [display name](#language.core_format.naming.display_name) and marked with the icon its
-`@icon` names. Its flag says where it's offered: `<tab>`, the default, as a tab in the top
+`area(node, more…)` in the [site block](#tools.docs.extending.site_block) or in an [area group](#tools.docs.site.area_group), `std/site`'s kind for one or more top-level nodes of the tree that
+get a [site area](#tools.docs.site.site_area) of their own, titled with its `title`, else with its first node's [display name](#language.core_format.naming.display_name), and marked with the icon its `icon` names, else the one its first node's
+`@icon` names. Its flag says where an area outside a group is offered: `<tab>`, the default, as a tab in the top
 bar, or `<menu>`, in the [area switcher](#tools.docs.site.area_switcher).
+</term>
+
+<term id="area_group">
+`group(title)` in the [site block](#tools.docs.extending.site_block), `std/site`'s kind for one entry of the top bar that holds the
+[declared areas](#tools.docs.site.declared_area) written in it, as Specification holds a site's Language and Tools.
 </term>
 
 <term id="area_switcher">
@@ -85,6 +90,25 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <rule id="areas_declared" refs="system.docs_generator">
 <must>give each [declared area](#tools.docs.site.declared_area) the pages of its node and of the nodes below it, its node's own page first and the pages below it as the area's top-level entries; give the Docs area every other top-level page; and leave out of a lens every area without a page in the lens</must>
 <then>a site splits its pages into areas by declaring them, and a tree that declares none gets the Docs and Reference areas alone</then>
+</rule>
+
+<rule id="area_of_several_nodes" refs="system.docs_generator">
+<while>a [declared area](#tools.docs.site.declared_area) names more than one node</while>
+<must>give the area the pages of all of them and of the nodes below them, each node's page a top-level entry of its navigation with the pages below it as its branch, in the tree's order</must>
+<then>a site gathers top-level sections into one area, as a protocol's core chapters, without the spec moving them under one node</then>
+<example>`area(overview, encoding, session) { title = "Core protocol" }` is one area with three branches</example>
+</rule>
+
+<rule id="group_entry" refs="system.docs_generator">
+<while>the lens keeps pages in more than one area of an [area group](#tools.docs.site.area_group)</while>
+<must>offer the group as one entry of the top bar, in the place of its first area, titled with its `title`, which opens to a menu of its areas in the order written, each a plain link to its area's first page with the area's icon, its title and the first sentence of its first node's prose, that works without a script; mark the entry and the area the page is in as current; and close the menu on a click outside it or on Escape</must>
+<then>a site's top bar keeps one entry per group, as Learn, Docs and Specification, whatever the number of areas in each</then>
+</rule>
+
+<rule id="group_of_one" refs="system.docs_generator">
+<while>the lens keeps pages in one area of an [area group](#tools.docs.site.area_group) alone</while>
+<must>offer that area as a tab titled with the group's `title`</must>
+<then>a group named Docs reads as Docs in a lens that keeps one of its areas, and opens a menu in a lens that keeps more</then>
 </rule>
 
 <rule id="imported_area" refs="system.docs_generator">
@@ -148,6 +172,48 @@ site {
   area(learn)
   area<tab>(language)
   area<menu>(store)
+}
+```
+</example>
+
+<example id="area_groups">
+```heron
+import("std/doc@1", "std/site@1")
+
+@icon("graduation-cap")
+learn: section {
+  | Pages for people who start with the protocol.
+}
+
+guide: section {
+  | How to run a server.
+}
+
+overview: section {
+  | What the protocol is for.
+}
+
+encoding: section {
+  | How values are written on the wire.
+}
+
+@icon("globe")
+web: section {
+  | The protocol in browsers.
+}
+
+site {
+  area(learn)
+  group("Docs") {
+    area(guide)
+  }
+  group("Specification") {
+    area(overview, encoding) {
+      title = "Core protocol"
+      icon = "layers"
+    }
+    area(web)
+  }
 }
 ```
 </example>

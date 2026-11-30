@@ -39,7 +39,29 @@ site {
   theme = "./theme"
   lenses = [user, contributor, explore]
   area(sparrow_docs.learn)
-  area(sparrow.hub_admin)
-  area(sparrow.ui)
-  area(sparrow.guide)
+  group("Docs") {
+    area(sparrow.hub_admin)
+    area(sparrow.reference_server)
+    area(sparrow.actors, sparrow.parts) {
+      title = "Actors and parts"
+    }
+  }
+  group("Specification") {
+    area(
+      sparrow.overview,
+      sparrow.encoding,
+      sparrow.streams,
+      sparrow.session,
+      sparrow.schema,
+      sparrow.rpc,
+      sparrow.status,
+      sparrow.security,
+      sparrow.decisions,
+    ) {
+      title = "Core protocol"
+    }
+    area(sparrow.web)
+    area(sparrow.hub)
+    area(sparrow.ui)
+  }
 }

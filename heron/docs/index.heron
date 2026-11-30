@@ -22,9 +22,17 @@ site {
   url = "https://aiviarium.helight.dev/heron/"
   depth = 3
   theme = "./theme"
+  schema = ["std/*"]
   lenses = [user, contributor, explore]
   area(heron_docs.learn)
-  area(heron.language)
-  area(heron.tools)
-  area(heron.guide)
+  group("Docs") {
+    area(heron.guide)
+    area(heron.actors, heron.system) {
+      title = "Actors and system"
+    }
+  }
+  group("Specification") {
+    area(heron.language)
+    area(heron.tools)
+  }
 }
