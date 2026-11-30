@@ -52,7 +52,7 @@ its inputs and its first argument is its [result type](#language.apis.responses.
 
 <example id="apis_example" @display="The payments api">
 ```heron
-import = ["std/types@1", "std/http@1", "std/proto@1", "std/ws@1"]
+import("std/types@1", "std/http@1", "std/proto@1", "std/ws@1")
 
 @http(base_path = "/v1")
 @proto(package = "acme.payments.v1")

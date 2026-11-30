@@ -20,7 +20,7 @@ Give the op an `example` per case a reader needs to see: its parameters by name,
 
 <example id="pets_api" @display="An API with examples">
 ```heron
-import = ["std/types@1", "std/http@1"]
+import("std/types@1", "std/http@1")
 
 Pet: type {
   id: String

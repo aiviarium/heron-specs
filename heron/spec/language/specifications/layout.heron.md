@@ -16,11 +16,11 @@ file does, so a tool can load or leave out each part.
 <example id="specifications_feature_layout" @display="A feature's entry file">
 ```heron
 // refunds/index.heron
-include = [
+include(
   "./window.heron",      // refund_window and its requirements
   "./scenarios.heron",
   "./terms.heron",
   "./guidance.heron",
-]
+)
 ```
 </example>

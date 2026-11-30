@@ -1,4 +1,4 @@
-include = [
+include(
   "./core.heron",
   "./schema.heron",
   "./types.heron",
@@ -18,7 +18,7 @@ include = [
   "./process.heron",
   "./files.heron",
   "./impl.heron",
-]
+)
 
 | The standard packages that come with Heron. Each is Heron source under `std/` in the repository, a
 | [feature](#language.specifications.context.feature_kind) here with its purpose and

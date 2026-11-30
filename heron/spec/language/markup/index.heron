@@ -1,4 +1,4 @@
-include = [
+include(
   "./writing.heron.md",
   "./text.heron.md",
   "./links.heron",
@@ -10,7 +10,7 @@ include = [
   "./authored_pages.heron",
   "./lens_marks.heron.md",
   "./prose_view.heron.md",
-]
+)
 
 | Markup is the prose [layer](#heron.language.specifications.layers.layer) of the format, made of Markdown's inline text with links to nodes, `$` inserts and [component tags](#language.markup.tags.component_tag), the `std/doc` components it places, and the projection text linters read. The [grammar](#language.grammar.prose) says how each form is read. This section says what it means.
 

@@ -250,7 +250,7 @@ contract: section {
   @display("An error on two surfaces")
   contract_example: example {
     | ```heron
-    | import = ["std/doc@1", "std/types@1", "std/apis@1", "std/http@1"]
+    | import("std/doc@1", "std/types@1", "std/apis@1", "std/http@1")
     |
     | desk: part {{ The support console. }}
     |

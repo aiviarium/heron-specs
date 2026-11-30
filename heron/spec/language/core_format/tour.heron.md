@@ -4,8 +4,8 @@ Every construct of the core in one file, [the format tour](#language.core_format
 `section`, `term`, `note`, `widget`, `marker`, `task`, the `large` flag and
 `@source` stand for whatever packages define. Reading it line by line:
 
-- `title` and `import` are set on the [implicit root](#language.core_format.files.implicit_root), which is open, and `docs` is a
-  local that never appears in the output.
+- `title` is set on the [implicit root](#language.core_format.files.implicit_root), which is open, `import(…)` makes the
+  packages visible, and `docs` is a local that never appears in the output.
 - `overview` is a section with `|` lines: inline Markdown, a link to `tour_term`, an
   inserted value, an interpolated link and a `note` tag.
 - `gauge` is declared with the `large` kind flag, kind arguments, an annotation and
@@ -18,7 +18,7 @@ Every construct of the core in one file, [the format tour](#language.core_format
 <example id="format_tour" @display="The tour file">
 ```heron
 title = "Format tour"
-import = ["std/doc@1", "acme/widgets@1"]
+import("std/doc@1", "acme/widgets@1")
 
 let docs = "https://example.com/docs"
 

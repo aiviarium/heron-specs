@@ -91,7 +91,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 <while>a [declared area](#tools.docs.site.declared_area) names a node of a package the tree imports, or the package itself</while>
 <must>document that node and the nodes below it as the tree's own: their pages in the area, the docs tree's links to them resolving to those pages, and their terms on the glossary page</must>
 <then>a docs tree kept beside the spec it imports, as `shop/docs/` beside `shop/spec/`, documents the spec without the spec holding a page of its docs, and the rest of an imported package stays out of the site</then>
-<example>`import = ["../spec/"]` with `site { area(shop) }` gives the site a Shop area with a page for each of the spec's sections</example>
+<example>`import("../spec/")` with `site { area(shop) }` gives the site a Shop area with a page for each of the spec's sections</example>
 </rule>
 
 <rule id="site_subject" refs="system.docs_generator">
@@ -127,7 +127,7 @@ diagnostics page, titled as the errors, the glossary and the [gaps page](#langua
 
 <example id="declared_areas">
 ```heron
-import = ["std/doc@1", "std/site@1"]
+import("std/doc@1", "std/site@1")
 
 @icon("graduation-cap")
 learn: section {

@@ -92,7 +92,7 @@ impl: feature {
   @display("Projects")
   impl_projects: example {
     | ```heron
-    | import = ["std/impl@1"]
+    | import("std/impl@1")
     |
     | payments_svc: project(path = "services/payments") {
     |   implements = [payments]
@@ -111,7 +111,7 @@ impl: feature {
   @display("The repository")
   impl_repository: example {
     | ```heron
-    | import = ["std/impl@1"]
+    | import("std/impl@1")
     |
     | project(".") {
     |   toolchain = { node = "22", pnpm = "10" }

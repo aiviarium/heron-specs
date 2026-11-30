@@ -134,7 +134,7 @@ jsonrpc: feature {
   @display("A language server in JSON-RPC")
   jsonrpc_example: example {
     | ```heron
-    | import = ["std/types@1", "std/jsonrpc@1", "std/json@1"]
+    | import("std/types@1", "std/jsonrpc@1", "std/json@1")
     |
     | // The language server protocol's own framing, with each method's params as one
     | // record, its fields named in lower camel case, as textDocument.

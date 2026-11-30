@@ -1,7 +1,7 @@
-import = [
+import(
   "std/schema@1",
   "std/types@1",
-]
+)
 
 authoring: package(version = "0.6.0", sealed = true) {
   /// Writing each statement of a spec in the kind that says it, for whoever

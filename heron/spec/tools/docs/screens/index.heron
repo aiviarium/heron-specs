@@ -1,11 +1,11 @@
-include = [
+include(
   "./api_page.heron",
   "./op_page.heron",
   "./type_page.heron",
   "./schema_page.heron",
   "./kind_page.heron",
   "./annotation_page.heron",
-]
+)
 
 | The reference screens of the docs' Reference are an op page and a type page, with the
 | api page they open from, and the landing page, the kind page and the annotation page of the

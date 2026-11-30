@@ -1,7 +1,8 @@
-include = [
+include(
   "./check.heron",
   "./fmt.heron",
   "./lint.heron",
+  "./fix.heron",
   "./run.heron",
   "./generate.heron",
   "./lsp.heron",
@@ -9,7 +10,7 @@ include = [
   "./dev.heron",
   "./help.heron",
   "./version.heron",
-]
+)
 
 | The `heron` binary's subcommands, one reference each: usage, arguments, options, exit
 | codes and examples. Each is declared as an op is, its parameters its arguments and,
@@ -17,7 +18,7 @@ include = [
 |
 | The commands share their conventions. Options come before the positional arguments and
 | take one dash or two, except `heron run`'s, which take two. No option has a short form
-| or reads an environment variable. `check` and `lint` print diagnostics to standard output, one per
+| or reads an environment variable. `check`, `lint` and `fix` print diagnostics to standard output, one per
 | line, with paths relative to the working folder; `run` and `generate`, which check the
 | tree before they work, print its errors to standard error. Messages about the command
 | itself go to standard error, prefixed with `heron ‹command›:`. Exit status 2 is a usage error, 1 a failure of

@@ -1,4 +1,4 @@
-include = [
+include(
   "./core_format/",
   "./grammar/",
   "./schemas/",
@@ -8,7 +8,7 @@ include = [
   "./specifications/",
   "./scripting/",
   "./std/",
-]
+)
 
 core_format: feature(core_format.readable_tree) {}
 

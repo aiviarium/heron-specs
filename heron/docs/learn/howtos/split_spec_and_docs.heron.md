@@ -20,8 +20,8 @@ for readers stay out of it.
 
 <step id="import_the_spec">
 In `shop/docs/index.heron`, import the spec's folder and give it an
-[area](#heron.tools.docs.site.declared_area) of the site: `import = ["std/site@1",
-"../spec/"]` and `site { area(shop) }`. The spec's sections get pages in
+[area](#heron.tools.docs.site.declared_area) of the site: `import("std/site@1",
+"../spec/")` and `site { area(shop) }`. The spec's sections get pages in
 that area, and the docs tree's links into the spec, as `[checkout](#shop.checkout)`, open
 them, as [imported areas](#heron.tools.docs.site.imported_area) say. An area can also name a part
 of the package, as `area(shop.checkout)`, and leave the rest of it out of the site.

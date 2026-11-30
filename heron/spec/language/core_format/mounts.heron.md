@@ -5,7 +5,7 @@ by its name, put their nodes under that scope. A scope written `name.{ … }` is
 other way to refer to a path from one place.
 
 <term id="mount">
-The node under which the files of a subtree are put: the scope an `include` is set in, or a
+The node under which the files of a subtree are put: the scope an `include(…)` stands in, or a
 node named after a folder included as `"./name/"`. Names declared in the subtree get
 the mount's path as their prefix.
 </term>
@@ -24,7 +24,7 @@ current scope.
 
 <rule id="folder_mounts" refs="system.checker">
 <must>put the `index.heron` of an included folder under a node named after the folder, and the files that index includes under that node</must>
-<example>`include = ["./disputes/"]`: `disputes/index.heron` mounted as `disputes`</example>
+<example>`include("./disputes/")`: `disputes/index.heron` mounted as `disputes`</example>
 </rule>
 
 <rule id="scoped_includes" refs="system.checker">

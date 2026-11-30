@@ -27,7 +27,7 @@ what it's about, with `owner` naming who answers it.
 <example id="specifications_planning" @display="A planning file">
 ```heron
 // planning/refunds.heron
-import = ["../refunds/"]
+import("../refunds/")
 
 open(owner = "cf") {{
   Do partial refunds reset the [refund window](#refunds.refund_window)?

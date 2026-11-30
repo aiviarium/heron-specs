@@ -1,11 +1,11 @@
 // House rules for this repository; not a package. scripts/ci.sh checks it.
 
-import = [
+import(
   "std/doc@1",
   "../heron/spec/",
-]
+)
 
-include = [
+include(
   "./layout.heron.md",
   "./content.heron.md",
-]
+)

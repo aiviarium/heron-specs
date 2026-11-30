@@ -1,4 +1,4 @@
-import = [
+import(
   "std/schema@1",
   "std/types@1",
   "std/doc@1",
@@ -6,16 +6,16 @@ import = [
   "std/lint@1",
   "std/site@1",
   "../../authoring/spec/",
-]
+)
 
 heron: package(version = "0.6.0", sealed = true) {
-  include = [
+  include(
     "./guide.heron.md",
     "./language/",
     "./tools/",
     "./actors.heron",
     "./system.heron",
-  ]
+  )
 
   @icon("wrench")
   tools: feature(tools.tools_agree, actors.author) {}

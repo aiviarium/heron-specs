@@ -56,7 +56,7 @@ written once for every binding, and more than once for more than one server.
 
 <example id="rpc_example" @display="The parcels api">
 ```heron
-import = ["std/types@1", "std/apis@1", "std/http@1", "std/proto@1", "std/jsonrpc@1"]
+import("std/types@1", "std/apis@1", "std/http@1", "std/proto@1", "std/jsonrpc@1")
 
 @server("https://parcels.example.com")
 @http(base_path = "/v1")

@@ -94,7 +94,7 @@ point at when the wording itself must be covered.
 
 <example id="feature_example" @display="A feature and a cross-cutting one">
 ```heron
-import = ["std/doc@1"]
+import("std/doc@1")
 
 self_service: goal {{ Customers fix a wrong charge themselves. }}
 

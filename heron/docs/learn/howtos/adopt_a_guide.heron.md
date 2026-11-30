@@ -25,7 +25,7 @@ invoke it as they invoke Heron's.
 
 <example id="guide_macro" @display="A guide and a spec that adopts it">
 ```heron
-import = ["std/schema@1", "std/doc@1"]
+import("std/schema@1", "std/doc@1")
 
 writer: actor {{ Writes the spec. }}
 

@@ -148,7 +148,7 @@ funcs_and_templates: section {
   @display("A func and a macro")
   scripting_example: example {
     | ```heron
-    | import = ["std/types@1", "std/http@1"]
+    | import("std/types@1", "std/http@1")
     |
     | @throws(StoreError)
     | place(pet: Pet): func(Order) = store.place_order(request = OrderRequest(pet_id = pet.id))
@@ -171,7 +171,7 @@ funcs_and_templates: section {
   @display("A macro from a template file")
   source_example: example {
     | ```heron
-    | import = ["std/types@1", "std/http@1"]
+    | import("std/types@1", "std/http@1")
     |
     | // The template is the whole of resource_ops.macro.heron, beside this file.
     | resource_ops(name: String, path: String): macro(source = "./resource_ops.macro.heron")

@@ -265,7 +265,7 @@ sparrow: feature {
   @display("A facet with written ids")
   sparrow_example: example {
     | ```heron
-    | import = ["std/types@1", "std/sparrow@1"]
+    | import("std/types@1", "std/sparrow@1")
     |
     | // One facet, its ids written so they stay put as it grows.
     | @sparrow("acme.charts", version = "1.2.0", facet_id = 40)

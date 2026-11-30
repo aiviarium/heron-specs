@@ -1,4 +1,4 @@
-include = [
+include(
   "./apis_and_ops.heron.md",
   "./params.heron",
   "./responses.heron",
@@ -10,7 +10,7 @@ include = [
   "./jsonrpc.heron",
   "./sparrow.heron",
   "./examples.heron",
-]
+)
 
 | APIs and their ops, where their parameters travel, what they answer, how they stream, the annotations that cut across them, the transports that send them, their gRPC, Connect, JSON-RPC and Sparrow bindings, and their examples.
 

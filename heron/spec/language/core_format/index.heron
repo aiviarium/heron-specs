@@ -1,4 +1,4 @@
-include = [
+include(
   "./files.heron",
   "./nodes.heron",
   "./naming.heron",
@@ -12,7 +12,7 @@ include = [
   "./prose_layer.heron",
   "./code_layer.heron.md",
   "./tour.heron.md",
-]
+)
 
 | The structured document syntax every [Heron file](#language.core_format.files.heron_file) is written in. It defines no kinds of its own: **Heron**, the specification language, builds on it with packages for types, APIs, rules, scenarios and prompts. Its files end in `.heron` and its tool is the `heron` binary.
 

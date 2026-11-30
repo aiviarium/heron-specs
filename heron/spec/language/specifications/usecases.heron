@@ -140,7 +140,7 @@ usecases: section {
   @display("A use case in a Heron file")
   usecase_example: example {
     | ```heron
-    | import = ["std/doc@1"]
+    | import("std/doc@1")
     |
     | self_service: goal {{ Customers fix a wrong charge themselves. }}
     |

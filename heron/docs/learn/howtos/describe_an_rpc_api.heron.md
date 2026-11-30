@@ -48,7 +48,7 @@ each method's params as one record, marked `@params`, frames its messages with
 
 <example id="rpc_howto_example" @display="One api, four protocols">
 ```heron
-import = ["std/types@1", "std/apis@1", "std/http@1", "std/proto@1", "std/jsonrpc@1"]
+import("std/types@1", "std/apis@1", "std/http@1", "std/proto@1", "std/jsonrpc@1")
 
 @server("https://parcels.example.com")
 @http(base_path = "/v1")

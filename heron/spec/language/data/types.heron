@@ -217,7 +217,7 @@ types: section {
   @display("Types, errors and unions")
   data_types: example {
     | ```heron
-    | import = ["std/doc@1", "std/types@1", "std/http@1", "std/proto@1"]
+    | import("std/doc@1", "std/types@1", "std/http@1", "std/proto@1")
     |
     | Audited: interface {
     |   created_at: Timestamp

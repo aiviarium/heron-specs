@@ -33,7 +33,7 @@ types: package(version = "1.0") {
 
 <example id="std_http_schema" @display="std/http">
 ```heron
-import = ["std/schema@1", "std/types@1"]
+import("std/schema@1", "std/types@1")
 
 http: package(version = "1.0", requires = ["std/types@1"]) {
   get: flag(group = "method", on = [http])

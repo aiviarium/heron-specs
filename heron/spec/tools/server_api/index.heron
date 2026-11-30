@@ -1,6 +1,6 @@
-import = ["std/http@1"]
+import("std/http@1")
 
-include = ["./types.heron", "./errors.heron"]
+include("./types.heron", "./errors.heron")
 
 | The API `heron serve` publishes beside the spec browser: one op, JSON over HTTP, that returns
 | the tree's [agent export](#tools.docs.agents.agent_export).
