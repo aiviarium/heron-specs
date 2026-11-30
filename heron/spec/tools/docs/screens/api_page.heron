@@ -41,7 +41,7 @@ api_page: screen(route = "/<api>.html") {
     }
   }
 
-  ops: region(tools.docs.screens.api_page.ops.ops_grouped, tools.docs.screens.api_page.ops.one_line_each) {
+  ops: region(tools.docs.screens.api_page.ops.ops_grouped, tools.docs.screens.api_page.ops.one_line_each, tools.docs.screens.api_page.ops.negotiated_grid) {
     | The calls, grouped.
 
     ops_grouped: rule(system.docs_generator) {
@@ -50,6 +50,12 @@ api_page: screen(route = "/<api>.html") {
 
     one_line_each: rule(system.docs_generator) {
       must {{ show each call on one row: its method, its path, its [display name](#language.core_format.naming.display_name) linked to its page, the first sentence of its prose, and a mark when it's deprecated }}
+    }
+
+    negotiated_grid: rule(system.docs_generator) {
+      while {{ calls share a [negotiated route](#language.apis.negotiation.negotiated_route) }}
+      must {{ show the route once, on one row with its method and path, as a grid of request media type by response media type, each cell linking to the call that answers it, an empty cell where none does, then the route's errors: its calls' and its `406` and `415` }}
+      example {{ `GET /v1/notes/:id` once: `application/json` from `get_note`, `text/markdown` from `render_markdown`, `text/html` from `render_html`, and `406` listed }}
     }
   }
 

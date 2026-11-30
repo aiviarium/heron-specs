@@ -53,7 +53,7 @@ params: section {
   names_carry_no_location: rule(system.docs_generator) {
     must_not {{ read a parameter's [location](#language.apis.params.param_location) from its name }}
     instead {{ group a call's parameters by their placements in the binding shown, showing a parameter with none among the plain parameters, or as the body when it's the record of an HTTP route }}
-    example {{ `note(id: String, body: String)` with `note = get("/notes/:id")` shows `body` as a plain parameter, not as the request body }}
+    example {{ `note(id: String, body: String)` with `note = get("/notes/:id", body = query())` shows `body` as a query parameter, not as the request body }}
   }
 
   header_name_default: rule(system.docs_generator) {
@@ -68,14 +68,15 @@ params: section {
   }
 
   no_guessed_location: rule(system.checker) {
-    if {{ the default can't place a parameter, or places two parameters in the body }}
+    if {{ neither a placement nor the default places a parameter, or two parameters go in the body }}
     must {{ report unplaced parameter at the entry }}
+    example {{ `import_markdown(text: String)` with `import_markdown = post("/notes")` reports `import_markdown binds text nowhere: place it with path(), query(), header() or body()`, since a `String` isn't a record }}
     then {{ a binding is never a guess }}
   }
 
   route_names_params: rule(system.checker) {
     if {{ a route's `:name` doesn't match a parameter of the call, or a parameter placed with `path()` isn't named in the route }}
-    must {{ report route and parameters disagree at the route }}
+    must {{ report route and parameters disagree at the route, or at the placement }}
   }
 
   errors: section {
