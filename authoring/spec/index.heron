@@ -1,6 +1,6 @@
 import(
   "std/schema@1",
-  "std/types@1",
+  "std/types@2",
   "std/doc@1",
 )
 

@@ -143,9 +143,9 @@ annotation. `args_from = scenario` makes `case(days_ago = 31)` check against
 
 <example id="std_scenarios_schema" @display="Example: std/scenarios">
 ```heron
-import("std/schema@1", "std/doc@1", "std/types@1")
+import("std/schema@1", "std/doc@1", "std/types@2")
 
-scenarios: package(version = "1.0", requires = ["std/doc@1", "std/types@1"]) {
+scenarios: package(version = "1.0", requires = ["std/doc@1", "std/types@2"]) {
   slow: flag(on = [case])
   skip: flag(on = [case])
   generate: flag(on = [verification])
