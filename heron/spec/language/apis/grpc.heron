@@ -55,7 +55,7 @@ grpc: feature {
   service: section {
     | A binding's arguments name the gRPC service, its package and its protocols, and each
     | entry's `method(…)` names a method and sets its options, so each is written once, in
-    | its place; they're checked as any kind's arguments are.
+    | its place. They're checked as any kind's arguments are.
 
     proto_methods: rule(system.checker) {
       must {{ bind each call a `proto.service` lists, or every call of the service when it's flagged `<all_calls>`, to a method of its [service](#language.apis.grpc.proto_service), and report unknown entry at an entry named after a notification }}

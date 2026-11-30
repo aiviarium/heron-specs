@@ -1,10 +1,10 @@
 @display("Fragments, funcs and macros")
 funcs_and_templates: section {
   | A fragment is tree a package declares once for bodies to invoke, a func computes a value,
-  | a macro writes source, and a template is the string a macro writes it from. A fragment is
-  | checked where it's declared, so it's the choice for tree that's the same at every invocation
-  | but for whole arguments; a macro is for source that varies, such as names built from an
-  | argument. [Probes for every service](#language.schemas.funcs_and_templates.fragment_example) and
+  | a macro writes source, and a template is the string a macro writes it from. Fragments are
+  | checked where they're declared, which makes them the choice for tree that's the same at every invocation
+  | but for whole arguments. Source that varies, such as names built from an argument, takes a
+  | macro. [Probes for every service](#language.schemas.funcs_and_templates.fragment_example) and
   | [a fragment from a fragment file](#language.schemas.funcs_and_templates.fragment_file_example) show fragments,
   | [a func and a macro](#language.schemas.funcs_and_templates.scripting_example) one of each of the others, and
   | [a macro from a template file](#language.schemas.funcs_and_templates.source_example) a macro whose template is

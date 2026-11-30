@@ -6,7 +6,7 @@ fix(
   | Checks each [entry point](#language.core_format.files.entry_point), runs every registered
   | lint over it, and applies the first fix of each diagnostic and finding that has one and
   | isn't a suggestion, as [`heron lint --fix`](#heron.tools.cli.lint) does, the checker's
-  | fixes included. That's how a tree moves across a deprecation, such as `import = […]`
+  | fixes included. A tree moves across a deprecation with it, such as `import = […]`
   | becoming [`import(…)`](#language.core_format.imports.directives.deprecated_directives). It writes
   | `heron fix: applied ‹n› fixes` to standard error, and prints the findings whose fix it
   | couldn't apply.
