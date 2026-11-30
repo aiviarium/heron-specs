@@ -75,7 +75,7 @@ lenses: section {
     @display("Declaring a lens")
     declaring_a_lens: example {
       | ```heron
-      | import("std/doc@1", "std/types@1", "std/site@1")
+      | import("std/doc@1", "std/types@2", "std/site@1")
       |
       | /// For the support team: the commands they run and the errors customers meet.
       | support: lens {

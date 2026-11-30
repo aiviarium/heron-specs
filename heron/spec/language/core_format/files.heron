@@ -75,7 +75,7 @@ files: section {
     | // payments/index.heron: the entry point
     | version = "0.3"
     |
-    | import("std/doc@1", "std/types@1")
+    | import("std/doc@1", "std/types@2")
     |
     | include(
     |   "./model.heron",
