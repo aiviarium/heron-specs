@@ -56,11 +56,16 @@ icons: section {
     }
 
     nav_marked_icons: rule(system.docs_generator) {
-      must {{ show before the name of an entry of the navigation, at any depth, the icon its node's own [icon mark](#tools.docs.icons.icon_mark) names }}
+      must {{ show before the name of an entry of the navigation's top level the icon its node's own [icon mark](#tools.docs.icons.icon_mark) names }}
+    }
+
+    nav_no_sub_item_icons: rule(system.docs_generator) {
+      must_not {{ show an icon, or keep an icon's space, before the name of a sub-item of the navigation, an entry of a branch or of a group that opens, at any depth, whatever icon its node or its page type has }}
+      then {{ a sub-item's name starts where its parent's does, and only the top level carries icons }}
     }
 
     nav_page_type_icons: rule(system.docs_generator) {
-      while {{ an entry of the navigation is an [authored page](#language.markup.authored_pages.authored_page) whose node has no [icon mark](#tools.docs.icons.icon_mark) of its own }}
+      while {{ an entry of the navigation's top level is an [authored page](#language.markup.authored_pages.authored_page) whose node has no [icon mark](#tools.docs.icons.icon_mark) of its own }}
       must {{ show before its name the icon of its page type, a tutorial's, a how-to's, a concept's or a guide's, which its page's title shows }}
     }
 
@@ -70,7 +75,7 @@ icons: section {
 
     nav_no_kind_icons: rule(system.docs_generator) {
       must_not {{ show the icon of a node's kind in an entry of the navigation but an authored page's }}
-      then {{ below the top level, a feature, a section and the like show an icon in the navigation only where `@icon` sets one, and a deep tree reads as its names }}
+      then {{ a feature, a section and the like show an icon in the navigation only at the top level where `@icon` sets one, and a deep tree reads as its names }}
     }
 
     nav_top_level_icons: rule(system.docs_generator) {
@@ -80,7 +85,7 @@ icons: section {
     }
 
     nav_icons_aligned: rule(system.docs_generator) {
-      while {{ an entry of a list of the navigation shows an icon }}
+      while {{ an entry of a top-level list of the navigation shows an icon }}
       must {{ leave the space of an icon, of the same size, before the name of each entry of that list that shows none }}
       then {{ the names of one list line up }}
     }
