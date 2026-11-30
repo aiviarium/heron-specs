@@ -61,7 +61,7 @@ icons: section {
 
     nav_no_sub_item_icons: rule(system.docs_generator) {
       must_not {{ show an icon, or keep an icon's space, before the name of a sub-item of the navigation, an entry of a branch or of a group that opens, at any depth, whatever icon its node or its page type has }}
-      then {{ a sub-item's name starts where its parent's does, and only the top level carries icons }}
+      then {{ a sub-item's name starts where its parent's does, and icons stand at the top level alone }}
     }
 
     nav_page_type_icons: rule(system.docs_generator) {

@@ -72,12 +72,12 @@ and a right [column](#heron.language.grammar.lexical.column).
 
 <rule id="nav_children_aligned" refs="system.docs_generator">
 <while>an entry of the navigation's tree shows an icon, or keeps an icon's space</while>
-<must>start the text of each entry of its branch where its own text starts, after the icon and the gap beside it, and draw the branch's guide line down the middle of the icon's column</must>
-<then>an entry's children, which show no icon, line up with its label and still read as its own</then>
+<must>start the text of each entry of its branch where its own text starts, after the icon and the gap beside it, and draw the branch's guide line down the middle of the icon's [column](#heron.language.grammar.lexical.column)</must>
+<then>an entry's children, which don't show icons, start at its label's text and still read as its own</then>
 </rule>
 
 <rule id="nav_children_nested" refs="system.docs_generator">
-<while>an entry of the navigation's tree shows no icon and keeps no icon's space, as a sub-item doesn't</while>
+<while>an entry of the navigation's tree doesn't show an icon or keep an icon's space, as a sub-item doesn't</while>
 <must>start the text of each entry of its branch an icon and its gap right of its own text, and draw the branch's guide line where the middle of an icon would stand at the start of its text</must>
 <then>each level below the first steps right by the same amount, with its guide, and a deep tree reads as nested</then>
 </rule>
