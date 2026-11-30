@@ -5,7 +5,7 @@ once per tree by `std/site`.
 
 <term id="site_block">
 A tree's `site { … }` block from `std/site`: its [theme package](#tools.docs.extending.theme_package), its
-`subject`, its `urls`, its [site URL](#tools.docs.publishing.site_url) and [social image](#tools.docs.publishing.social_image), its `depth`, the `lenses` its site builds, its [mounted sites](#tools.docs.sites.mounted_site), whether it writes the `reference`, its [declared areas](#tools.docs.site.declared_area), a `layout` per group of sections and its `slot`
+`subject`, its `urls`, its [site URL](#tools.docs.publishing.site_url) and [social image](#tools.docs.publishing.social_image), its `depth`, the `lenses` its site builds, its [mounted sites](#tools.docs.sites.mounted_site), whether it writes the `reference`, the imported packages its [schema reference](#tools.docs.reference.schema_reference) lists, its [declared areas](#tools.docs.site.declared_area), a `layout` per group of sections and its `slot`
 nodes.
 </term>
 

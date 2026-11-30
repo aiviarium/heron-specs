@@ -22,6 +22,7 @@ site {
   url = "https://aiviarium.helight.dev/heron/"
   depth = 3
   theme = "./theme"
+  schema = ["std/*"]
   lenses = [user, contributor, explore]
   area(heron_docs.learn)
   area(heron.language)
