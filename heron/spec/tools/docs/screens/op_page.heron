@@ -147,9 +147,19 @@ op_page: screen(route = "/<api>.<op>.html") {
       }
     }
 
+    negotiation: region(tools.docs.screens.op_page.body.negotiation.route_grid) {
+      | The [negotiated route](#language.apis.negotiation.negotiated_route) the call is an entry of.
+
+      route_grid: rule(system.docs_generator) {
+        while {{ the call shares its method and route with other entries of its HTTP binding }}
+        must {{ show, under the heading Content negotiation, the route's grid of request media type by response media type, each cell linking to its call and the call's own cell marked, then the route's errors }}
+        then {{ each call keeps its own page, and the grid leads from one to the others }}
+      }
+    }
+
     responses: region(tools.docs.screens.op_page.body.responses.responses_by_outcome, tools.docs.screens.op_page.body.responses.error_rule_once, tools.docs.screens.op_page.body.responses.streams_shown, tools.docs.screens.op_page.body.responses.errors_by_code) {
       responses_by_outcome: rule(system.docs_generator) {
-        must {{ list the success response first with status 200, then each error the call or its service throws, followed by the errors that extend it, with its status and the rule or condition behind it }}
+        must {{ list the success response first with its entry's status, `200` unless the entry says otherwise, with the entry's own `produces` and the headers its `returns(…)` places, then each error the call or its service throws, followed by the errors that extend it, with its status and the rule or condition behind it, and on a [negotiated route](#language.apis.negotiation.negotiated_route) `NotAcceptable` and `UnsupportedMediaType` as [HTTP negotiation](#language.apis.negotiation) says }}
       }
 
       error_rule_once: rule(system.docs_generator) {
@@ -186,6 +196,11 @@ op_page: screen(route = "/<api>.<op>.html") {
 
     example_forms: rule(system.docs_generator) {
       must {{ show each call example's request as curl against `$BASE_URL`, as a call of the TS client by the call's parameters, and as raw HTTP, all the same request, and its response with its status }}
+    }
+
+    negotiated_headers: rule(system.docs_generator) {
+      must {{ send in the curl and raw HTTP forms, and from Try it, the `Accept` and `Content-Type` a call through the entry sends, its own `produces` as `Accept` and its first `accepts` as `Content-Type`, a body of a media type other than JSON as it is }}
+      example {{ `render_report_markdown`'s curl sends `-H "Accept: text/markdown"`, and `import_labels`'s `Content-Type: text/csv` }}
     }
 
     json_messages: rule(system.docs_generator) {
