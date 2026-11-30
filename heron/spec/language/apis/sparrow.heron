@@ -66,7 +66,7 @@ sparrow: feature {
   facets: section {
     | A facet's arguments name it and give its version and id, a `service(…)` block's name
     | its service and give its id, and each entry's `method(…)` or `notification(…)` gives a
-    | method's id, name and hints, so each is written once, in its place; they're checked as
+    | method's id, name and hints, so each is written once, in its place. They're checked as
     | any kind's arguments are.
 
     facet_services: rule(system.checker) {

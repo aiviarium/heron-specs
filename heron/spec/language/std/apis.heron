@@ -1,6 +1,6 @@
 @display("std/apis")
 apis: feature {
-  | What a service's bindings share: the interface the transports built into `heron` implement, the kind a
+  | A service's bindings share the interface the transports built into `heron` implement, the kind a
   | package declares a transport with, the `server` statement and the `encoding` kind.
   |
   | Its surface is declared in `std/apis/package.heron`, at 2.0, whose types the API reference renders.
