@@ -17,7 +17,7 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="workspace_reported" refs={[system.runtime, durable_sessions]}>
-<must>report a session's workspace as its folder, the root of its git checkout, its branch and commit, and whether the folder is a linked worktree, and report only the folder when it is in no checkout</must>
+<must>report a session's workspace as its folder, the root of its checkout, its branch and commit, and whether the folder is a linked worktree, and report only the folder when it is in no checkout</must>
 </rule>
 
 <rule id="titles_and_labels" refs={[system.runtime, durable_sessions]}>
@@ -26,7 +26,7 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="list_filters" refs={[system.runtime, durable_sessions]}>
-<must>list sessions newest change first, and narrow them by the folder they are in or under, by the git checkout they belong to, by labels they all carry, by provider, by state and by a limit</must>
+<must>list sessions newest change first, and narrow them by the folder they are in or under, by the checkout they belong to, by labels they all carry, by provider, by state and by a limit</must>
 </rule>
 
 <rule id="stop_keeps_history" refs={[system.runtime, durable_sessions]}>

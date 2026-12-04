@@ -34,7 +34,7 @@ Something the agent asks a person and waits for: an approval, questions, free te
 </term>
 
 <term id="workspace">
-The folder a session works in, with the git checkout, branch and commit it belongs to and
+The folder a session works in, with the version-control checkout, branch and commit it belongs to and
 whether it is a linked worktree.
 </term>
 
