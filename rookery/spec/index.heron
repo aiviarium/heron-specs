@@ -3,7 +3,6 @@ import(
   "std/types@2",
   "std/doc@1",
   "std/site@1",
-  "../../authoring/spec/",
   "../../sparrow/spec/",
 )
 
@@ -50,10 +49,6 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
   clients: feature(clients.same_api) {}
 
   setup: feature(setup.no_dead_ends, repeatable_setup) {}
-
-  guide: section {
-    authoring.rules(author = actors.author, implementer = actors.implementer)
-  }
 
   @display("API first")
   api_first: goal(measure = "Every capability the console and the CLI offer is a facet another client can call.") {{

@@ -23,7 +23,8 @@ actors: section {
 
   @lens(contributor)
   author: actor {{
-    Someone who writes or changes the Rookery spec.
+    Someone who writes or changes the Rookery spec, following Heron's
+    [authoring guide](https://aiviarium.helight.dev/heron/guide/).
   }}
 
   @lens(contributor)
