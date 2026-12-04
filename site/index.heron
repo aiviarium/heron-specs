@@ -16,6 +16,9 @@ aiviarium: package(version = "1.0") {
     @display("Rookery's docs")
     rookery_docs: action { href = "rookery/" }
 
+    @display("Crow's docs")
+    crow_docs: action { href = "crow/" }
+
     @display("Source on GitHub")
     source: action { href = "https://github.com/aiviarium/specs" }
   }
@@ -30,4 +33,5 @@ site {
   mount("heron", "../heron/docs/")
   mount("sparrow", "../sparrow/docs/")
   mount("rookery", "../rookery/docs/")
+  mount("crow", "../crow/docs/")
 }

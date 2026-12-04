@@ -1,0 +1,57 @@
+import(
+  "std/schema@1",
+  "std/doc@1",
+  "std/site@1",
+  "../spec/",
+)
+
+crow_docs: package(version = "0.1.0-draft") {
+  include(
+    "./learn/",
+  )
+
+  @display("Crow")
+  front: home {
+    tagline = "An app and app framework on a Sparrow hub, for desktops and phones"
+    | Modules say what exists as data and shells decide how to draw it. Crow carries Rookery's
+    | console and coding agents, with navigation and dashboards people arrange in place.
+
+    @display("Read the overview")
+    overview: action { to = learn.overview }
+
+    @display("Read the spec")
+    read_spec: action { to = crow.principles }
+  }
+
+  @icon("graduation-cap")
+  learn {}
+
+  | The pages for people who read about Crow, and the site that shows them beside the spec.
+}
+
+site {
+  subject = crow
+  urls = "clean"
+  url = "https://aiviarium.helight.dev/crow/"
+  depth = 3
+  theme = "./theme"
+  lenses = [user, contributor, explore]
+  area(crow_docs.learn)
+  group("Specification") {
+    area(crow.principles)
+    area(crow.navigation)
+    area(crow.customisation)
+    area(crow.widgets)
+    area(crow.console)
+    area(crow.documents)
+    area(crow.notifications)
+    area(crow.issues)
+    area(crow.messaging)
+    area(crow.sources)
+    area(crow.agents)
+    area(crow.actors, crow.system) {
+      title = "Actors and parts"
+      description = "The people and agents Crow serves or who build from this spec, and the parts its rules bind."
+    }
+  }
+}

@@ -17,6 +17,7 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | `rookery/docs/`    | Rookery's site                                                            |
 | `rookery/planning/` | Open questions about Rookery's spec, a planning tree that imports it    |
 | `crow/spec/`       | Crow: the app framework, shells, widgets, Rookery console and agent UI    |
+| `crow/docs/`       | Crow's site                                                               |
 | `crow/planning/`   | Open questions about Crow's spec, a planning tree that imports it         |
 | `authoring/spec/`  | The guide to writing a spec, which `heron` adopts                          |
 | `conventions/`     | The house rules for writing the trees here, which ship with none of them  |
