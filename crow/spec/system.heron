@@ -2,7 +2,7 @@
 @icon("blocks")
 system: section {
   | The parts of Crow this spec talks about, each named by the role it plays as seen from
-  | outside. A rule references the part whose behaviour it states; how the parts are built
+  | outside. A rule references the part whose behaviour it states. How the parts are built
   | and split into packages is the implementation's business.
 
   kit: part {{
