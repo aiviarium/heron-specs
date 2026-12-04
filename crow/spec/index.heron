@@ -3,7 +3,6 @@ import(
   "std/types@2",
   "std/doc@1",
   "std/site@1",
-  "../../authoring/spec/",
   "../../sparrow/spec/",
   "../../rookery/spec/",
 )
@@ -44,10 +43,6 @@ crow: package(version = "0.1.0-draft", sealed = true) {
   sources: feature(sources.vcs_neutral_sources) {}
 
   agents: feature(agents.agent_sessions) {}
-
-  guide: section {
-    authoring.rules(author = actors.author, implementer = actors.implementer)
-  }
 
   @display("Shells decide how")
   shells_decide: goal(measure = "A module contributes only semantic nodes, widgets and parts, and renders properly in both the workbench and immersive layouts.") {{
