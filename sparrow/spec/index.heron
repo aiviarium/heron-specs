@@ -11,8 +11,8 @@ import(
 )
 
 // Ported from github.com/aiviarium/sparrow at commit
-// 6b3e74758a4c8d053de7e412280f11f03d915f64: spec/core.md, spec/hub-admin.md,
-// spec/ui.md and spec/reference-server.md. Moving the pin is a change of its own.
+// 3028c7bd8e9714267464e47bb17f1fa1301bc39a: spec/core.md, spec/hub-admin.md and
+// spec/reference-server.md. Moving the pin is a change of its own.
 sparrow: package(version = "2.0.0-draft", sealed = true) {
   include(
     "./overview.heron",
@@ -29,7 +29,6 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
     "./hub_admin/",
     "./hub_admin/contract.heron",
     "./config_document.heron",
-    "./ui/",
     "./reference_server.heron",
     "./actors.heron",
     "./parts.heron",
@@ -38,10 +37,6 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
   @display("Hub Administration")
   @icon("settings")
   hub_admin: feature(hub_admin.run_time_configuration) {}
-
-  @display("UI")
-  @icon("layout-grid")
-  ui: feature(ui.any_shell) {}
 
   @display("Self-describing")
   self_describing: goal {{
@@ -93,9 +88,10 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
   | schema can call services it was never compiled against.
   |
   | Version 2.0.0-draft of the Sparrow spec: the core protocol with the Sparrow Web Profile
-  | and the Sparrow Hub Profile, the companion documents
-  | [Sparrow Hub Administration](#hub_admin) and [Sparrow UI](#ui), and the
+  | and the Sparrow Hub Profile, the companion document
+  | [Sparrow Hub Administration](#hub_admin), and the
   | [design note on the reference server](#reference_server). It defines protocol
-  | version 2. It is ported from commit `6b3e747` of the Sparrow repository
-  | (`6b3e74758a4c8d053de7e412280f11f03d915f64`), whose test vectors go with it.
+  | version 2 and no UI: what modules draw with is the business of each client. It is ported
+  | from commit `3028c7b` of the Sparrow repository
+  | (`3028c7bd8e9714267464e47bb17f1fa1301bc39a`), whose test vectors go with it.
 }

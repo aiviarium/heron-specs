@@ -31,8 +31,7 @@ decisions: section {
     |   Remember the winner per origin.
     | - Solid integration: expose server streams as signals or stores, and calls as async
     |   functions. Keep this binding outside the core library so the protocol stays
-    |   framework-neutral; the client ships Solid and ui-sdk with its UI entry instead
-    |   ([runtime](#ui.runtime)).
+    |   framework-neutral; a client that wants it ships it with its own UI.
   }
 
   @display("Decisions on earlier questions")

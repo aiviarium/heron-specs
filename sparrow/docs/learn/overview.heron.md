@@ -21,13 +21,13 @@ The spec has three layers:
   for browsers, with tickets, cacheable schemas and signed modules, and the
   [Sparrow Hub Profile](#sparrow.hub), where a hub combines the facets of many nodes and
   forwards calls without decoding their payloads.
-- **Companions**: [Sparrow Hub Administration](#sparrow.hub_admin), the interface through which
-  a controller configures any hub, and [Sparrow UI](#sparrow.ui), the host API web modules
-  draw their UI through.
+- **Companion**: [Sparrow Hub Administration](#sparrow.hub_admin), the interface through which
+  a controller configures any hub. Sparrow defines no UI; what web modules draw with is each
+  client's business.
 
 The [design note on the reference server](#sparrow.reference_server) describes how the Go
 hub is built; it is not part of the spec.
 
 **Status: draft.** The spec is a working draft and will change, and so will the test vectors.
-This site follows commit `6b3e747` of the Sparrow repository.
+This site follows commit `3028c7b` of the Sparrow repository.
 </concept>

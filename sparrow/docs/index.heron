@@ -66,6 +66,5 @@ site {
     }
     area(sparrow.web)
     area(sparrow.hub)
-    area(sparrow.ui)
   }
 }

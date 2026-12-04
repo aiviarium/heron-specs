@@ -170,9 +170,9 @@ web: feature(sparrow.browser_compatible) {
     | export default function register(host: HostApi): ModuleInstance
     | ```
     |
-    | The browser client's UI contract for modules (overridable parts, field kinds, places,
-    | views and navigation) and the top-level annotation `web.ui.shell` are defined in
-    | [Sparrow UI](#ui).
+    | This spec defines no UI. What a module draws with, and any further `web.*` annotations
+    | such as a shell choice, are the business of the client and its host API; Crow's is one
+    | such contract.
 
     no_bundled_runtime: rule(parts.web_module) {
       must_not {{ bundle its own copy of SolidJS or other shared runtime libraries; it gets them from `host` }}
@@ -294,6 +294,41 @@ web: feature(sparrow.browser_compatible) {
 
     unsigned_development: rule(parts.web_client) {
       may {{ accept unsigned modules in a development build, behind an explicit flag that a production build cannot enable }}
+    }
+
+    publisher_discovery: rule(parts.host) {
+      may {{ say who signs its modules in its auth discovery document (`GET /sparrow/auth`, JSON), as `"modules": {"publisher": "<name to show>", "keys": ["<hex Ed25519 key>", ...]}` }}
+      then {{ a person deciding whether to trust the hub sees who publishes its modules; the document is a hint, not a trust anchor, since whoever controls the hub controls it }}
+    }
+
+    @display("Trust per hub")
+    trust_per_hub: section {
+      | A client that lets a person add keys at runtime, such as a desktop app rather than a
+      | frozen build, trusts them for one hub only.
+
+      ask_before_trust: rule(parts.web_client) {
+        while {{ it lets a person add keys at runtime }}
+        must {{ ask the person before trusting a key, showing the publisher and the key's fingerprint, its `key_id` in hex }}
+      }
+
+      trust_scoped: rule(parts.web_client) {
+        while {{ it lets a person add keys at runtime }}
+        must {{ scope an accepted key to the modules of that hub: the facets the hub serves directly, or the facets under the `<node>/` prefix a linked hub's facets arrive under }}
+      }
+
+      unadvertised_link_key: rule(parts.web_client) {
+        must {{ refuse a key a connect link carries (`rk`) that the hub does not advertise }}
+      }
+
+      changed_keys: rule(parts.web_client) {
+        when {{ a hub later advertises other keys }}
+        must {{ drop the old trust and ask again rather than accept the new keys }}
+      }
+
+      pasted_key: rule(parts.web_client) {
+        when {{ a person pastes a key to unblock modules }}
+        must {{ check it against the `key_id` those modules name }}
+      }
     }
 
     @display("Signed formats")

@@ -1,7 +1,0 @@
-@display("Server-driven UI (reserved)")
-server_driven: section {
-  | A later version will let a server describe UI as data: a tree of nodes
-  | `{ part, props, children }` that a client-side module renders through the
-  | [parts](#ui.overridable_parts), limited to `sparrow.*` and the parts of the facet that
-  | sent it. Nothing in this version defines that format.
-}
