@@ -1,0 +1,11 @@
+{
+  "extends": "heron:flair",
+  "tokens": "./tokens.json",
+  "logo": "lockup-crow-text.svg",
+  "logoLight": "lockup-crow-text-light.svg",
+  "wordmark": true,
+  "icon": "crow-16.svg",
+  "iconLight": "crow-16-light.svg",
+  "lockup": "lockup-crow-text.svg",
+  "lockupLight": "lockup-crow-text-light.svg"
+}

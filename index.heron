@@ -6,5 +6,6 @@ import(
   "./rookery/spec/",
   "./rookery/docs/",
   "./crow/spec/",
+  "./crow/docs/",
   "./authoring/spec/",
 )
