@@ -27,6 +27,18 @@ actions and the provisioner types it offers.
 <must>refuse an apply that would remove a provisioner that machines still use</must>
 </rule>
 
+<rule id="secrets_sealed" refs="system.server">
+<must>keep the value of each feature configuration field marked secret sealed with the server's key, apart from the profile and its revisions, and forget it when the profile no longer lists the feature or the host is removed</must>
+</rule>
+
+<rule id="secrets_not_returned" refs="system.server">
+<must>answer a read of a profile, one of its revisions, a check or a write with only the names of the secret fields that have a value, in a field added to the feature's use, and never a secret's value, to any caller and at any access level</must>
+</rule>
+
+<rule id="secrets_written" refs="system.server">
+<must>take a secret from a write as text that sets it, empty text that clears it, or an absent field that keeps the value the profile has, ignore the names a caller sends as set, and check a profile that leaves out a secret the host has as having it</must>
+</rule>
+
 <rule id="secrets_delivered" refs="system.server">
-<must>deliver a feature's secret configuration fields with the apply, and keep them out of the host's record and every facet's state</must>
+<must>deliver a feature's secret configuration fields with the apply, from the seal into the feature's task variables over the apply's own request and nowhere else, and keep them out of the host's record, every facet's state, a feature service's `ROOKERY_CONFIG`, and every log, job result and event</must>
 </rule>
