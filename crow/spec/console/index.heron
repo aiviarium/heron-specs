@@ -1,0 +1,12 @@
+include(
+  "./console.heron.md",
+  "./files.heron.md",
+  "./settings.heron.md",
+)
+
+| Crow's Rookery console integration: mounting, workspaces, host files and code editing, and layered settings.
+
+rookery_without_private_api: goal(measure = "Every Rookery administration, host, project, file and settings screen in Crow calls published Rookery Sparrow facets alone.") {{
+  Crow draws Rookery's full console for any hub that publishes it, organising places by
+  domain and adapting automatically to the facets and plugins each hub offers.
+}}

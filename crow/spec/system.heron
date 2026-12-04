@@ -1,0 +1,33 @@
+@lens(contributor)
+@icon("blocks")
+system: section {
+  | The parts of Crow this spec talks about, each named by the role it plays as seen from
+  | outside. A rule references the part whose behaviour it states. Packaging and internal
+  | structure are left to the implementation.
+
+  kit: part {{
+    Crow's shared foundation: the part registry, the navigation and widget models, fields
+    and forms, lists and tables, context menus, overlays, themes and tokens.
+  }}
+
+  shell: part {{
+    The frame that draws the navigation tree, layouts, editor groups, tabs, history, palette
+    and chrome on desktop and phone viewports.
+  }}
+
+  module: part {{
+    A web module or integration running on a Sparrow client that contributes semantic
+    navigation nodes, widgets, panels, commands and overridable parts.
+  }}
+
+  console: part {{
+    Crow's Rookery integration: the console drawn for every `rookery.console` facet,
+    covering hosts, machines, services, projects, files, settings, documents, notifications,
+    issues, messaging and project sources.
+  }}
+
+  agents_ui: part {{
+    Crow's Parrot integration: the sessions, chat, composer, controls and request handling
+    drawn across every machine's `parrot.agents` facet.
+  }}
+}

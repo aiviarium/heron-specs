@@ -1,0 +1,12 @@
+include(
+  "./trees.heron.md",
+  "./editing.heron.md",
+  "./collaboration.heron.md",
+)
+
+| Hierarchical page trees, block editing, wiki links, links back, versions, live presence and offline-safe collaboration.
+
+collaborative_pages: goal(measure = "People organise pages in trees per space and personally, edit together with live presence, and never lose edits written offline.") {{
+  Documents give every person and project a shared tree of rich pages with reliable offline
+  editing, links, links back and version history.
+}}

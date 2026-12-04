@@ -1,0 +1,14 @@
+include(
+  "./nodes.heron.md",
+  "./collections.heron.md",
+  "./shells.heron.md",
+  "./tabs.heron.md",
+  "./keys.heron.md",
+)
+
+| The semantic navigation tree, collections, shell layouts, tabs, history, keyboard ownership and command palette.
+
+one_nav_tree: goal(measure = "Every destination, collection item, page action and panel across all modules is reachable through one shell-drawn tree, one history and one palette.") {{
+  Modules declare where people can go and what they can do as one typed tree of nodes, and
+  every shell draws, searches and navigates that tree consistently.
+}}

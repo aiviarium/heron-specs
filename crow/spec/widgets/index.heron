@@ -1,0 +1,11 @@
+include(
+  "./model.heron.md",
+  "./editing.heron.md",
+)
+
+| The unified widget model for dashboards and widget areas, placement rules, in-place editing and sharing.
+
+one_widget_model: goal(measure = "Home, project overviews and view-local widget areas all run on one widget definition, placement verdict and in-place editor.") {{
+  Modules contribute widgets once as data, and people assemble and configure them in place
+  across dashboards and contextual areas without modules building custom dashboards.
+}}

@@ -1,0 +1,34 @@
+@icon("users")
+actors: section {
+  | The people and agents who use Crow, extend it, write this spec or build from it.
+
+  person: actor {{
+    A human signed in to a Sparrow hub through Crow, on a desktop or a phone.
+  }}
+
+  module_author: actor {{
+    Someone who builds a web module or integration that contributes navigation nodes, parts,
+    widgets, panels or commands to Crow.
+  }}
+
+  shell_author: actor {{
+    Someone who builds a custom shell or theme that draws and restyles Crow's navigation,
+    layouts and parts.
+  }}
+
+  agent: actor<agent> {{
+    A coding agent running through Parrot whose sessions, turns, approvals and questions
+    Crow draws for a person.
+  }}
+
+  @lens(contributor)
+  author: actor {{
+    Someone who writes or changes the Crow spec.
+  }}
+
+  @lens(contributor)
+  implementer: actor<agent> {{
+    An agent, or a person working the same way, that builds or changes a Crow implementation
+    from this spec alone.
+  }}
+}

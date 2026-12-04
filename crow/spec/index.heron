@@ -1,0 +1,96 @@
+import(
+  "std/schema@1",
+  "std/types@2",
+  "std/doc@1",
+  "std/site@1",
+  "../../authoring/spec/",
+  "../../sparrow/spec/",
+  "../../rookery/spec/",
+)
+
+crow: package(version = "0.1.0-draft", sealed = true) {
+  include(
+    "./principles.heron.md",
+    "./navigation/",
+    "./customisation/",
+    "./widgets/",
+    "./console/",
+    "./documents/",
+    "./notifications/",
+    "./issues/",
+    "./messaging/",
+    "./sources/",
+    "./agents/",
+    "./actors.heron",
+    "./system.heron",
+  )
+
+  navigation: feature(navigation.one_nav_tree) {}
+
+  customisation: feature(customisation.arrange_in_place) {}
+
+  widgets: feature(widgets.one_widget_model) {}
+
+  console: feature(console.rookery_without_private_api) {}
+
+  documents: feature(documents.collaborative_pages) {}
+
+  notifications: feature(notifications.timely_inbox) {}
+
+  issues: feature(issues.work_tracking) {}
+
+  messaging: feature(messaging.team_conversations) {}
+
+  sources: feature(sources.vcs_neutral_sources) {}
+
+  agents: feature(agents.agent_sessions) {}
+
+  guide: section {
+    authoring.rules(author = actors.author, implementer = actors.implementer)
+  }
+
+  @display("Shells decide how")
+  shells_decide: goal(measure = "A module contributes only semantic nodes, widgets and parts, and renders properly in both the workbench and immersive layouts.") {{
+    Modules describe what exists as data, and shells decide how to draw and arrange it.
+    Every integration shares one chrome, palette, history and keyboard model.
+  }}
+
+  @display("Quiet UI")
+  quiet_ui: goal(measure = "Views rely on labels, values and indicators for unusual states, without explanatory paragraphs or hover-only actions.") {{
+    The interface stays calm and direct, showing only what matters now and keeping light
+    and dark themes legible through semantic tokens.
+  }}
+
+  @display("Phones are first class")
+  phones_first: goal(measure = "Every core flow works at 375 px width with 44 px touch targets, sheet overlays and no hover-only controls.") {{
+    Crow works as well on a phone as on a wide monitor, switching layout smoothly without
+    dropping state or hiding capabilities.
+  }}
+
+  @display("Arrange in place")
+  arrange_in_place: goal(measure = "Every navigation and dashboard arrangement happens directly on the live UI in an explicit edit mode, never in a checklist dialog.") {{
+    People tailor their navigation and dashboards directly where they use them, with
+    overrides stored as semantic data that survives module updates.
+  }}
+
+  no_custom_protocol: nongoal {{
+    A private backend API beside Sparrow. Crow talks to hubs, Rookery and Parrot strictly
+    through their published Sparrow facets.
+  }}
+
+  no_toggle_checklist_dialog: nongoal {{
+    A settings modal listing every navigation entry or widget as show/hide checkboxes.
+  }}
+
+  no_git_assumption: nongoal {{
+    Treating Git as the only version control model in project sources.
+  }}
+
+  | Crow is the app and app framework on [Sparrow](#sparrow): a kit of overridable parts,
+  | a semantic navigation and widget model, desktop and phone shells, the console for
+  | [Rookery](#rookery), and agent chat for Parrot.
+  |
+  | Version 0.1.0-draft of the Crow spec: what Crow does as seen from its boundary by the
+  | people who use it, the module authors who extend it and the shell authors who draw it.
+  | It doesn't say how Crow is built.
+}

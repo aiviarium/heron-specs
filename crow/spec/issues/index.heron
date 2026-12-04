@@ -1,0 +1,8 @@
+include("./boards.heron.md")
+
+| Project issues, workflow boards, filtering, saved views, comments and live updates.
+
+work_tracking: goal(measure = "Teams track, filter, discuss and rearrange space issues across live boards and lists on both desktop and phone.") {{
+  Issues and boards bring Rookery's keyed project issues into Crow's project workspaces
+  with direct keyboard, mouse and touch board manipulation.
+}}
