@@ -1,7 +1,7 @@
 # The Rookery plugin {#plugin}
 
 <rule id="plugin_in_parrot_repo" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>keep the plugin that installs the service in Parrot's own repository, and give it one feature, `service`, so that a host gets the service by adding the feature to a profile</must>
+<must>keep the plugin that installs the service in Parrot's own repository, and give it a feature, `service`, so that a host gets the service by adding the feature to a profile</must>
 <then>[Rookery](#rookery.applying.features.feature_service) names no agent product, and a new version of Parrot reaches hosts with a new version of the plugin</then>
 </rule>
 
@@ -29,7 +29,7 @@
 </rule>
 
 <rule id="config_fields" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>offer three settings: the `ref` to run, the agents in terminals to offer as `ID=COMMAND`, and whether to offer the [fake provider](#providers.fake.fake_provider); and offer no agent in a terminal and no fake provider unless asked</must>
+<must>offer in the `service` feature three settings: the `ref` to run, the agents in terminals to offer as `ID=COMMAND`, and whether to offer the [fake provider](#providers.fake.fake_provider); and offer no agent in a terminal and no fake provider unless asked</must>
 </rule>
 
 <rule id="host_state_is_agents" refs={[system.service, runs_on_rookery_hosts]}>
