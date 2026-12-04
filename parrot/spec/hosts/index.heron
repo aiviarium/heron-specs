@@ -1,0 +1,11 @@
+include(
+  "./plugin.heron.md",
+  "./terminals.heron.md",
+)
+
+| Rookery hosts: how the service is installed and run on a host, and how it runs agents in a host's terminals.
+
+runs_on_rookery_hosts: goal(measure = "Adding one feature to a host's profile and applying it gives clients that host's Parrot facet with no step by hand, and an agent that has only a screen is a session like any other.") {{
+  A Rookery host has the code and the agent CLIs. The service runs there, as the account the
+  CLIs are signed in as, and Rookery keeps it running.
+}}

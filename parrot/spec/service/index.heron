@@ -1,0 +1,13 @@
+include(
+  "./facet.heron.md",
+  "./connection.heron.md",
+  "./store.heron.md",
+  "./interface.heron.md",
+)
+
+| The service on a machine: its one facet, how it reaches a hub or a parent process, what it keeps, and how its interface grows.
+
+one_facet_per_machine: goal(measure = "A client finds every machine's Parrot service on a hub by one interface hash, and calls it with the principal the hub sets, without any other address or credential.") {{
+  Each machine runs one service that publishes one facet. The hub lists it, authorises calls
+  to it and forwards them, so a client needs only its Sparrow session.
+}}

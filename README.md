@@ -19,6 +19,8 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | `crow/spec/`       | Crow: the app framework, shells, widgets, Rookery console and agent UI    |
 | `crow/docs/`       | Crow's site                                                               |
 | `crow/planning/`   | Open questions about Crow's spec, a planning tree that imports it         |
+| `parrot/spec/`     | Parrot: the agent service, sessions, turns, providers and Rookery hosts   |
+| `parrot/docs/`     | Parrot's site                                                             |
 | `authoring/spec/`  | The guide to writing a spec, which `heron` adopts                          |
 | `conventions/`     | The house rules for writing the trees here, which ship with none of them  |
 

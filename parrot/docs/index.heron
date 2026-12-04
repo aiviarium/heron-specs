@@ -1,0 +1,52 @@
+import(
+  "std/schema@1",
+  "std/doc@1",
+  "std/site@1",
+  "../spec/",
+)
+
+parrot_docs: package(version = "0.1.0-draft") {
+  include(
+    "./learn/",
+  )
+
+  @display("Parrot")
+  front: home {
+    tagline = "One interface to the coding agents on a machine, over a Sparrow hub"
+    | Parrot runs agent CLIs such as Claude Code and Codex where the code is, and gives clients
+    | sessions, turns, items and requests the same way for each of them.
+
+    @display("Read the overview")
+    overview: action { to = learn.overview }
+
+    @display("Read the spec")
+    read_spec: action { to = parrot.principles }
+  }
+
+  @icon("graduation-cap")
+  learn {}
+
+  | The pages for people who read about Parrot, and the site that shows them beside the spec.
+}
+
+site {
+  subject = parrot
+  urls = "clean"
+  url = "https://aiviarium.helight.dev/parrot/"
+  depth = 3
+  theme = "./theme"
+  lenses = [user, contributor, explore]
+  area(parrot_docs.learn)
+  group("Specification") {
+    area(parrot.principles)
+    area(parrot.service)
+    area(parrot.sessions)
+    area(parrot.turns)
+    area(parrot.providers)
+    area(parrot.hosts)
+    area(parrot.actors, parrot.system) {
+      title = "Actors and parts"
+      description = "The people and agents Parrot serves or who build from this spec, and the parts its rules bind."
+    }
+  }
+}

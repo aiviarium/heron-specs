@@ -1,0 +1,30 @@
+@lens(contributor)
+@icon("blocks")
+system: section {
+  | The parts of Parrot this spec talks about, each named by the role it plays as seen from
+  | outside. A rule references the part whose behaviour it states. Packaging and internal
+  | structure are left to the implementation.
+
+  service: part {{
+    The Parrot program on a machine: it serves the facet, connects to a hub or a parent
+    process, and holds the runtime, the store and the providers.
+  }}
+
+  runtime: part {{
+    What the service keeps for every session: ids, states, turns, the prompt queue, requests,
+    sequence numbers and the watchers.
+  }}
+
+  store: part {{
+    The service's durable record of sessions, turns and items.
+  }}
+
+  provider: part {{
+    The translation between one kind of agent CLI and the runtime: the CLI's own protocol or
+    screen on one side, and items, requests and turns on the other.
+  }}
+
+  rookery_plugin: part {{
+    The Rookery plugin that installs the service on hosts and has the host's daemon run it.
+  }}
+}

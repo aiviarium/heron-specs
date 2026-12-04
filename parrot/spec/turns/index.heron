@@ -1,0 +1,12 @@
+include(
+  "./prompts.heron.md",
+  "./items.heron.md",
+  "./requests.heron.md",
+)
+
+| Turns: prompts and how they reach a running agent, the items a conversation holds, and what an agent asks a person.
+
+steerable_turns: goal(measure = "A person can send a prompt at any time, steer or interrupt a running turn where the provider allows it, and answer every request an agent raises, from any client.") {{
+  An agent's work is a stream of items and questions. A client follows it live, adds to it,
+  stops it and answers it, and the service decides what each provider can do.
+}}

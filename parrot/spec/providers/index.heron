@@ -1,0 +1,12 @@
+include(
+  "./contract.heron.md",
+  "./agents.heron.md",
+  "./fake.heron.md",
+)
+
+| Providers: what each one says about its CLI and does for a session, and the agent CLIs Parrot runs.
+
+any_agent_cli: goal(measure = "A client sees every provider the service offers with its status, settings and features, and starts, steers, resumes and attaches sessions on it the same way, so that adding a CLI changes no client.") {{
+  A provider is a translation between one agent CLI and the service's model. The runtime owns
+  everything else, so a new CLI is a new provider and nothing more.
+}}
