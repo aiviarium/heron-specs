@@ -16,6 +16,11 @@ host and reads the screen through [Rookery](#rookery.terminals.trees.profile).
 <must>send a prompt with the profile's `submit` action, and one of several lines with its `submit-paste` action</must>
 </rule>
 
+<rule id="terminal_prompt_shown" refs={[system.provider, runs_on_rookery_hosts]}>
+<must>send the first prompt only once the host's profile reads the agent's prompt, which the profile's `idle` state shows, and fail the prompt saying what the profile reads when it doesn't show within a minute</must>
+<then>a host's agent state, which says idle as soon as the program's output stops, doesn't send a prompt to a screen the profile doesn't recognise yet</then>
+</rule>
+
 <rule id="terminal_state" refs={[system.provider, runs_on_rookery_hosts]}>
 <must>take the session's state from the host's agent state for the terminal, so that `working` is a running turn, and end the turn after the agent has been idle for a moment</must>
 <then>a profile's `idle` between two steps of the agent's work doesn't end a turn early</then>
