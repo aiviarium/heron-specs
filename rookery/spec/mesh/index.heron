@@ -1,0 +1,18 @@
+include(
+  "./certificates.heron.md",
+  "./addresses.heron.md",
+  "./people.heron.md",
+)
+
+| The overlay mesh that links the server, every host and people's machines, with the server
+| as its certificate authority.
+
+reachable_anywhere: goal(measure = "A host behind NAT with only outbound UDP joins and stays reachable.") {{
+  Every machine reaches the hub and the machines it may reach over an encrypted overlay,
+  wherever it is, without a VPN product, open inbound ports or per-person network rules.
+}}
+
+no_network_identity: nongoal {{
+  Using the network as identity. The mesh decides who can reach whom; who someone is and
+  what they may call is decided by Sparrow above it.
+}}

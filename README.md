@@ -11,6 +11,11 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | ------------------ | ------------------------------------------------------------------------- |
 | `heron/spec/`      | The Heron language, product and command line, as a sealed package         |
 | `heron/docs/`      | Heron's site: getting started, the how-tos and the concepts, its theme, and the spec it imports |
+| `sparrow/spec/`    | The Sparrow protocol, its Web and Hub profiles, hub administration and UI   |
+| `sparrow/docs/`    | Sparrow's site                                                            |
+| `rookery/spec/`    | Rookery: hosts, the mesh, the platform, plugins, terminals and projects   |
+| `rookery/docs/`    | Rookery's site                                                            |
+| `rookery/planning/` | Open questions about Rookery's spec, a planning tree that imports it    |
 | `authoring/spec/`  | The guide to writing a spec, which `heron` adopts                          |
 | `conventions/`     | The house rules for writing the trees here, which ship with none of them  |
 

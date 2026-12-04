@@ -1,0 +1,18 @@
+include(
+  "./sessions.heron.md",
+  "./trees.heron.md",
+  "./code.heron.md",
+)
+
+| Terminals and processes on hosts, the labelled trees read from their screens, and editing
+| code where it lives.
+
+terminals_that_last: goal(measure = "A full-screen TUI survives a daemon restart and reattaches with the right screen.") {{
+  People and agents run shells, TUIs and long-running agent CLIs on hosts, watch them from
+  any client and pick them up again later, without anything on the host dropping them.
+}}
+
+screens_agents_read: goal(measure = "An agent finds a TUI's input box and menu by label in every frame.") {{
+  A program can read what a terminal shows as a labelled tree, find things in it and act on
+  them, so a TUI can be driven without scraping text.
+}}

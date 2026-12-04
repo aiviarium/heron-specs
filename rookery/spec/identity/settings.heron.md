@@ -1,0 +1,53 @@
+# Settings {#settings}
+
+A setting is declared by a plugin or by Rookery, with its type, its default and the scopes it
+may be set at. A value is stored for a scope and a subject, and a read resolves a chain of
+layers from the location it is made at.
+
+| Scope        | Subject                  | Who may set it                                  |
+| ------------ | ------------------------ | ----------------------------------------------- |
+| `default`    | none                     | Declared; the namespace's owner may change it   |
+| `deployment` | none                     | The server's configuration, read-only           |
+| `global`     | none                     | Administrators                                  |
+| `host`       | `host:<id>`              | Administrators, or `manage` on the host         |
+| `space`      | `space:<uuid>`           | `manage` on the space                           |
+| `user`       | `user:<sub>`             | That person                                     |
+| `member`     | `user:<sub>@space:<uuid>` | That person, if they can view the space        |
+
+<term id="location">
+Where a read happens: who asks, which space they are in, if any, and which host, if any.
+</term>
+
+<rule id="chain" refs="system.server">
+<must>resolve a setting through the chain `default`, `deployment`, `global`, `host`, each space from the root down to the current one, `user`, `member`, each layer overriding the ones before it, skipping the scopes the setting may not be set at</must>
+<then>personal values win over a project's unless the project locks its value</then>
+</rule>
+
+<rule id="locks" refs="system.server">
+<must>let any layer up to and including `space` lock its value, end the chain at the outermost lock, and refuse writes to the layers after it</must>
+<then>a server lock beats a project lock, and a team enforces its rules over a person's preference</then>
+</rule>
+
+<rule id="merge_modes" refs="system.server">
+<must>replace a structured value as a whole, unless its declaration asks to merge objects or lists per entry, whose entries stay lockable</must>
+</rule>
+
+<rule id="entries_explain" refs="system.server">
+<must>answer a read of a setting with its value, the layer it comes from, every layer of the chain with its value and lock, and the layers the caller may write it at</must>
+</rule>
+
+<rule id="changes_announced" refs="system.server">
+<must>announce every change of a setting with its namespace, key and layer, so clients read it again</must>
+</rule>
+
+<rule id="audited_layers" refs="system.server">
+<must>audit writes at `global`, `host` and `space`</must>
+</rule>
+
+<rule id="secret_settings" refs="system.server">
+<must>seal a setting declared secret and return it only to the plugin that declared it</must>
+</rule>
+
+<rule id="device_layer_stays" refs="system.client">
+<must>keep window and layout state that belongs to one device on that device, never in Rookery's settings</must>
+</rule>

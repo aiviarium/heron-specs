@@ -1,0 +1,39 @@
+# Spaces and projects {#spaces}
+
+<term id="space">
+A grouping with a kind, an owner and grants on `space://<id>`: a person's own space, a
+team, a project, or a kind a plugin contributes.
+</term>
+
+<term id="project">
+A space of the built-in kind `project`, with a short key that never changes, used in
+references such as `ROOK-12`.
+</term>
+
+<term id="team">
+A space of the built-in kind `team`: the shared parent of projects.
+</term>
+
+<rule id="nesting" refs="system.server">
+<must>let a space have one parent, refuse a parent that would make a cycle, and record the parent so grants and settings inherit through it</must>
+</rule>
+
+<rule id="personal_flat" refs="system.server">
+<must>refuse children for a person's own space, and refuse it as anyone's parent</must>
+</rule>
+
+<rule id="project_keys" refs="system.server">
+<must>keep a project's key unique and unchanged for the project's life</must>
+</rule>
+
+<rule id="membership_is_grants" refs="system.server">
+<must>make a space's members its grants, `view` to read, `use` to take part and `manage` to change members and settings, and show inherited grants with the space they come from</must>
+</rule>
+
+<rule id="configuration_as_settings" refs="system.server">
+<must>keep a project's configuration as settings at its `space` scope, and only its identity, name, key, parent and archived state, on the space itself</must>
+</rule>
+
+<rule id="current_space" refs="system.client">
+<must>carry the space it works in with every call it makes for a person, so services and plugins resolve settings and access there</must>
+</rule>

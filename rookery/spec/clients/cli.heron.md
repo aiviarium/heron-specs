@@ -1,0 +1,17 @@
+# The command line {#cli}
+
+<rule id="addressing" refs="system.command_line">
+<must>name hosts by name or [id](#topology.host_id), features as `PLUGIN/FEATURE`, and actions as `PLUGIN/FEATURE.ACTION` with `K=V` arguments, as `rookery run anvil backup/restic.snapshot`, and stream an action's output</must>
+</rule>
+
+<rule id="typed_arguments" refs="system.command_line">
+<must>read `K=V` arguments against the struct type they are for, from the peer's schema or the stored definition, and let the server fill defaults and check the whole value</must>
+</rule>
+
+<rule id="json_from_schema" refs="system.command_line">
+<must>derive `--json` output from the schema by field names, and print a shape of its own only for output no schema describes</must>
+</rule>
+
+<rule id="host_side_linux" refs="system.command_line">
+<must>run on Linux, macOS and Windows, with the commands that set up or run on a host itself on Linux only</must>
+</rule>

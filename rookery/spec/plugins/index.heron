@@ -1,0 +1,13 @@
+include(
+  "./package.heron.md",
+  "./lifecycle.heron.md",
+  "./code.heron.md",
+)
+
+| Plugins: what a plugin is, how it is reviewed, installed, upgraded and removed, and the code
+| it may run.
+
+safe_extension: goal(measure = "A plugin installs only after its permissions and definition were shown and accepted.") {{
+  Anyone can extend Rookery with plugins, and an operator sees exactly what a plugin may do
+  before it does anything.
+}}

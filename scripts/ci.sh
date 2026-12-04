@@ -52,6 +52,18 @@ for p in "${trees[@]}"; do
   (cd "$p" && "$heron" generate docs)
 done
 
+# Planning trees: open questions that import a spec, which never imports them.
+for f in */planning/index.heron; do
+  [ -f "$f" ] || continue
+  p="${f%/index.heron}"
+  step "$p: check"
+  "$heron" check "$p"
+  step "$p: lint"
+  "$heron" lint "$p"
+  step "$p: fmt --check"
+  "$heron" fmt --check "$p"
+done
+
 # The house rules: a tree of their own that no package ships.
 step "conventions: check"
 "$heron" check conventions
