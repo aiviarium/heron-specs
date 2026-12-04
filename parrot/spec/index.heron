@@ -1,0 +1,72 @@
+import(
+  "std/schema@1",
+  "std/types@2",
+  "std/doc@1",
+  "std/site@1",
+  "../../sparrow/spec/",
+  "../../rookery/spec/",
+)
+
+parrot: package(version = "0.1.0-draft", sealed = true) {
+  include(
+    "./principles.heron.md",
+    "./service/",
+    "./sessions/",
+    "./turns/",
+    "./providers/",
+    "./hosts/",
+    "./actors.heron",
+    "./system.heron",
+  )
+
+  service: feature(service.one_facet_per_machine) {}
+
+  sessions: feature(sessions.durable_sessions) {}
+
+  turns: feature(turns.steerable_turns) {}
+
+  providers: feature(providers.any_agent_cli) {}
+
+  hosts: feature(hosts.runs_on_rookery_hosts) {}
+
+  @display("One contract for every agent")
+  one_contract: goal(measure = "A client written against `parrot.agents` runs sessions on every provider the service offers, and offers only what a provider's declared features list.") {{
+    Each agent CLI has its own protocol, transcripts and settings. Parrot translates them into
+    one model of sessions, turns, items and requests, and says what each provider can do.
+  }}
+
+  @display("Clients never have to update")
+  grows_without_breaking: goal(measure = "A client built against any earlier version of the interface within its major version keeps working against a newer service, and a newer client works against an older service.") {{
+    The interface only grows within a major version, so a service and its clients are updated
+    on their own schedules.
+  }}
+
+  @display("Agents run where the code is")
+  agents_where_code_is: goal(measure = "Every session's CLI runs on the machine whose folder it works in, as the account that is signed in to it, and clients reach it only through the service's facet.") {{
+    The service runs beside the code and the agent CLIs. Clients, wherever they are, call it
+    through a Sparrow hub.
+  }}
+
+  no_user_interface: nongoal {{
+    A user interface. Parrot is a service and a typed client library. Other programs draw
+    sessions for people.
+  }}
+
+  no_model_calls: nongoal {{
+    Calling a model itself. Parrot runs the agent CLIs, which hold their own sign-in and
+    settings, and never takes their place.
+  }}
+
+  no_second_protocol: nongoal {{
+    A private API beside Sparrow. Clients call the service's facet, and nothing else.
+  }}
+
+  | Parrot runs coding agents on the machine where the code and the agent CLIs are, and serves
+  | them as one [Sparrow](#sparrow) facet implementing `parrot.agents`. Clients start sessions
+  | in a folder, send prompts, steer or interrupt turns, answer what the agent asks and follow
+  | every change as it streams in.
+  |
+  | Version 0.1.0-draft of the Parrot spec: what Parrot does as seen from its facet by the
+  | programs that call it, the people who answer its requests and the operators who run it. It
+  | doesn't say how Parrot is built.
+}

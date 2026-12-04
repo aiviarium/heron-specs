@@ -1,0 +1,12 @@
+include(
+  "./lifecycle.heron.md",
+  "./records.heron.md",
+  "./watching.heron.md",
+)
+
+| Sessions: starting, stopping and resuming them, the records agent CLIs keep, and following every change.
+
+durable_sessions: goal(measure = "A session keeps its id and its history through stops, resumes and service restarts, and a client that drops its connection catches up from the last sequence number it saw.") {{
+  A session outlives its CLI and the service. A client can leave and come back and finds what
+  it missed, without reading the conversation again.
+}}
