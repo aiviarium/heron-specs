@@ -81,8 +81,8 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
   }}
 
   no_shell: nongoal {{
-    A user interface of its own. Rookery serves facets; clients such as Crow's console draw
-    them.
+    A user interface of its own. Rookery serves facets; separate clients draw any console or
+    application over them.
   }}
 
   no_http_api: nongoal {{

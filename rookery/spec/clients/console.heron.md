@@ -1,7 +1,7 @@
 # The console {#console}
 
-Rookery publishes no web module. Crow's Rookery integration draws the console for every
-`rookery.console` facet it finds, in any shell.
+Rookery publishes no web module. Any client may draw a console for every `rookery.console`
+facet it finds.
 
 <rule id="admin_parity" refs="system.server">
 <must>offer through its facets everything the console administers: people, groups, grants, plugins and sources with their keys, profiles, hosts, machines, provisioners, jobs, audit, mesh invites and revocation</must>

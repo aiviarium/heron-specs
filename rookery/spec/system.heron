@@ -32,7 +32,7 @@ system: section {
   }}
 
   client: part {{
-    Any program that calls Rookery's facets through the hub: the command line, Crow's
-    console, an agent or another service.
+    Any program that calls Rookery's facets through the hub: the command line, a web console,
+    an agent or another service.
   }}
 }

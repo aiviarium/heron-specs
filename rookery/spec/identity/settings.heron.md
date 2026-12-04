@@ -13,14 +13,20 @@ layers from the location it is made at.
 | `space`      | `space:<uuid>`           | `manage` on the space                           |
 | `user`       | `user:<sub>`             | That person                                     |
 | `member`     | `user:<sub>@space:<uuid>` | That person, if they can view the space        |
+| `fixed`      | none                     | The server's configuration, read-only over all  |
 
 <term id="location">
 Where a read happens: who asks, which space they are in, if any, and which host, if any.
 </term>
 
+<term id="client_preference" aliases={["client preference"]}>
+An opaque value stored under `client.<app>.<name>` in the `rookery` namespace for a client's own
+settings, without Rookery declaring the key or knowing which clients exist.
+</term>
+
 <rule id="chain" refs="system.server">
-<must>resolve a setting through the chain `default`, `deployment`, `global`, `host`, each space from the root down to the current one, `user`, `member`, each layer overriding the ones before it, skipping the scopes the setting may not be set at</must>
-<then>personal values win over a project's unless the project locks its value</then>
+<must>resolve a setting through the chain `default`, `deployment`, `global`, `host`, each space from the root down to the current one, `user`, `member`, `fixed`, each layer overriding the ones before it, skipping the scopes the setting may not be set at</must>
+<then>personal values win over a project's unless the project locks its value or the server fixes it</then>
 </rule>
 
 <rule id="locks" refs="system.server">
@@ -46,6 +52,15 @@ Where a read happens: who asks, which space they are in, if any, and which host,
 
 <rule id="secret_settings" refs="system.server">
 <must>seal a setting declared secret and return it only to the plugin that declared it</must>
+</rule>
+
+<rule id="client_preferences" refs="system.server">
+<must>accept any [client preference](#identity.settings.client_preference) key of the form `client.<app>.<name>` (each segment letters, digits, `-` and `_`, up to 200 characters) in the `rookery` namespace at `user`, `space` and `member` scopes without declaring it, resolve it through those scopes as any setting does, and omit it from listings of declared settings</must>
+<then>any client stores per-person and per-space settings without Rookery knowing which clients exist</then>
+</rule>
+
+<rule id="client_preference_limits" refs="system.server">
+<must>store each [client preference](#identity.settings.client_preference) as an opaque structured value capped at 64 KiB, refusing larger values and never interpreting its content</must>
 </rule>
 
 <rule id="device_layer_stays" refs="system.client">
