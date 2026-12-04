@@ -22,5 +22,9 @@
 </rule>
 
 <rule id="uninstall" refs="system.server">
-<must>refuse to uninstall a plugin while a profile lists one of its features, and otherwise remove its grants, record, collections and webhooks and fail its waiting jobs</must>
+<must>refuse to uninstall a plugin while a profile lists one of its features, and otherwise remove its grants, record, collections, webhooks and published interface documents and fail its waiting jobs</must>
+</rule>
+
+<rule id="published_interfaces" refs="system.server">
+<must>publish an installed and enabled plugin's interface documents to the hub so feature services may claim them and clients may look them up, and remove them when the plugin is disabled or uninstalled</must>
 </rule>

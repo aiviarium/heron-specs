@@ -7,7 +7,8 @@ guide, and optionally server and client code.
 
 <term id="definition">
 What evaluating a plugin's definition gives: its features, collections, settings, connection
-types, schedules, webhooks, space kinds and migrations, as Sparrow types and documents.
+types, schedules, webhooks, space kinds, interface documents and migrations, as Sparrow types and
+documents.
 </term>
 
 | Permission     | Allows                                                     |
@@ -36,6 +37,10 @@ types, schedules, webhooks, space kinds and migrations, as Sparrow types and doc
 
 <rule id="typed_contributions" refs="system.server">
 <must>take every configuration, action input and setting a plugin contributes as a Sparrow type, and check values by encoding them with it</must>
+</rule>
+
+<rule id="interface_documents" refs="system.server">
+<must>read any Sparrow interface documents listed in a [definition](#plugins.package.definition) from files inside the plugin's folder during evaluation so they are reviewed with it, allow at most 16 documents per plugin and at most 256 KiB per document, refuse duplicate name-and-version pairs, and refuse any interface named `rookery`, `sparrow` or starting with `rookery.` or `sparrow.`</must>
 </rule>
 
 <rule id="digest" refs="system.server">

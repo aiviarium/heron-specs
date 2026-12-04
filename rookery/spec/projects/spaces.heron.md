@@ -7,11 +7,12 @@ team, a project, or a kind a plugin contributes.
 
 <term id="project">
 A space of the built-in kind `project`, with a short key that never changes, used in
-references such as `ROOK-12`.
+references such as `KITE-12`.
 </term>
 
 <term id="team">
-A space of the built-in kind `team`: the shared parent of projects.
+A space of the built-in kind `team`: the shared parent of projects, which may also hold a key of
+its own.
 </term>
 
 <rule id="nesting" refs="system.server">
@@ -23,7 +24,7 @@ A space of the built-in kind `team`: the shared parent of projects.
 </rule>
 
 <rule id="project_keys" refs="system.server">
-<must>keep a project's key unique and unchanged for the project's life</must>
+<must>give keyed spaces a unique, immutable key of 2 to 10 uppercase letters and digits starting with a letter, and keep personal spaces without a key</must>
 </rule>
 
 <rule id="membership_is_grants" refs="system.server">

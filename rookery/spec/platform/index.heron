@@ -3,6 +3,8 @@ include(
   "./access.heron.md",
   "./secrets.heron.md",
   "./services.heron.md",
+  "./documents.heron.md",
+  "./notifications.heron.md",
 )
 
 | The platform: the shared services Rookery's features, its plugins and other applications

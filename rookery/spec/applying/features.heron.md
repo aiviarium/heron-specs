@@ -25,3 +25,21 @@
 <must>publish `host.<id>.prov.<plugin>.<type>`, after an apply that succeeds, for each type a feature offers that the host has a ready engine for, and no other</must>
 <then>an engine that can't run virtual machines offers none</then>
 </rule>
+
+<term id="feature_service" aliases={["feature service"]}>
+A long-running program declared by a feature that the host daemon runs over standard input and
+output as the Sparrow client, publishing its facets under the host's node while the feature is
+applied.
+</term>
+
+<rule id="feature_service_facets" refs="system.host_daemon">
+<must>run each applied feature's [feature service](#applying.features.feature_service) as its chosen account (`agent` by default, or `root`) over standard input and output, publish each declared facet as `host.<id>.svc.<plugin>.<feature>.<name>` under the host's grants, forward every call with the caller's principal, groups and context as set by the hub, and allow the service to call the host's own facet over the same pipe as its account</must>
+</rule>
+
+<rule id="feature_service_interfaces" refs="system.host_daemon">
+<must>publish a [feature service](#applying.features.feature_service) facet that claims an interface only once the hub holds that interface document, logging any refused claim and continuing with the remaining facets</must>
+</rule>
+
+<rule id="feature_service_lifecycle" refs="system.host_daemon">
+<must>start each [feature service](#applying.features.feature_service) after a successful apply and on daemon restart, withdraw its facets and restart it with backoff from 1 second up to 1 minute when it exits, restart it when an apply changes its command, account, facets or plugin version, and stop its process group with `SIGTERM` then `SIGKILL` after 5 seconds when the feature is no longer applied or the daemon stops</must>
+</rule>

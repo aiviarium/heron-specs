@@ -3,7 +3,7 @@ include(
   "./console.heron.md",
 )
 
-| The clients Rookery comes with or is drawn by: the command line and Crow's console.
+| The clients that call Rookery: the command line and any graphical console.
 
 same_api: goal(measure = "Every console action has a facet call behind it, and scripts get the same JSON as the schema.") {{
   The command line and the console call the same facets any client can, and offer the same
