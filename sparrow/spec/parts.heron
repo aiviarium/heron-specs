@@ -66,9 +66,4 @@ parts: section {
   web_module: part {{
     An ES module a facet ships to web clients, declared in its `web.modules` annotation.
   }}
-
-  shell: part {{
-    Whatever owns the browser client's screen: the client's own code, and the module that the
-    top-level annotation `web.ui.shell` names.
-  }}
 }
