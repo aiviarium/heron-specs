@@ -57,5 +57,5 @@ The agent CLI's own record of a session, such as a transcript file, which the pr
 
 <rule id="no_model_calls_rule" refs={[system.provider, one_contract]}>
 <must_not>call a model or hold a model's credentials</must_not>
-<instead>run the agent CLI, which holds its own sign-in, and report whether it is signed in</instead>
+<instead>run the agent CLI, which holds its own sign-in or is handed a key at its start, and report whether it is signed in</instead>
 </rule>

@@ -34,6 +34,26 @@ other.
 </rule>
 
 <rule id="agents_hold_no_credentials" refs={[system.rookery_plugin, agents_where_code_is]}>
-<must_not>take a CLI's credentials in the feature's config, which a host's records and its clients can read</must_not>
-<instead>leave signing in to [the service](#signin), which runs the CLI's own login</instead>
+<must_not>take a CLI's credentials in a field of the feature's config that Rookery does not mark secret, which a host's records and its clients can read</must_not>
+<instead>take a key only in a field marked secret, which the hub seals, never returns, and hands to the feature's tasks only at apply, or leave signing in to [the service](#signin), which runs the CLI's own login</instead>
+</rule>
+
+<rule id="agent_keys_stay_with_the_account" refs={[system.rookery_plugin, agents_where_code_is]}>
+<must>write each key a task is given where only the agent account can read it, in a file of mode 0600 or the CLI's own credential store filled through the CLI's standard input, and mark every task that reads a key to hide its values from logs and diffs</must>
+<then>a key is on the host only where the agent account's own sign-in would be, and no log, diff or job result shows it</then>
+</rule>
+
+<rule id="agent_keys_not_in_commands" refs={[system.rookery_plugin, agents_where_code_is]}>
+<must_not>put a key in a command's arguments or environment, or in a file that others can read</must_not>
+<instead>give it to the CLI on its standard input, or write it to a file of mode 0600 in a folder of mode 0700</instead>
+</rule>
+
+<rule id="service_hands_keys_at_start" refs={[system.provider, agents_where_code_is]}>
+<must>add the keys of the agent account's key file to the environment of each CLI it starts, reading the file at each start, ignoring a file that others can read, and letting the service's own environment win</must>
+<then>a key given by an apply reaches the next session with no restart, and the service holds none between starts</then>
+</rule>
+
+<rule id="service_keeps_no_keys" refs={[system.provider, agents_where_code_is]}>
+<must_not>keep a key, log it, or return it in any call</must_not>
+<instead>read the key file at each start and hand the CLI its keys</instead>
 </rule>
