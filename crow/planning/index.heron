@@ -1,0 +1,93 @@
+// Open questions about the Crow spec. The spec never imports this tree.
+
+import("../spec/")
+
+@display("Issues: saved views in navigation")
+issues_saved_views_nav: open(owner = "maintainers") {{
+  How should saved views in [issues and boards](#crow.issues.boards) appear inside a
+  project workspace: as folders of the Issues collection, child entries in the left side
+  bar, or a view picker in the page head?
+}}
+
+@display("Issues: cross-project view")
+issues_cross_project: open(owner = "maintainers") {{
+  Should [issues and boards](#crow.issues.boards) offer a root-level view of issues
+  assigned to or subscribed by the person across all projects, or keep issues strictly
+  within each project workspace?
+}}
+
+@display("Issues: quick create and bulk triage")
+issues_inline_triage: open(owner = "maintainers") {{
+  Which inline creation, keyboard triage shortcuts and bulk edit actions should
+  [issues and boards](#crow.issues.boards) offer on lists and board lanes?
+}}
+
+@display("Messaging: navigation placement")
+messaging_placement: open(owner = "maintainers") {{
+  Where should [messaging](#crow.messaging.conversations) sit in navigation: a root
+  Messages view for direct and group conversations beside per-project Channels, or one
+  unified view spanning spaces and direct conversations?
+}}
+
+@display("Messaging: thread presentation")
+messaging_threads_ui: open(owner = "maintainers") {{
+  How should reply threads in [messaging](#crow.messaging.conversations) open in the
+  workbench (in the right side bar as a drill panel, in a split editor group, or inline),
+  and how should they present on phones?
+}}
+
+@display("Messaging: unread and inbox overlap")
+messaging_notifications_overlap: open(owner = "maintainers") {{
+  How should unread badges, toasts and system alerts coordinate between
+  [messaging](#crow.messaging.conversations) and the [notifications inbox](#crow.notifications.inbox)
+  so direct messages and mentions don't alert a person twice?
+}}
+
+@display("Messaging: typing, presence and drafts")
+messaging_presence_drafts: open(owner = "maintainers") {{
+  Should [messaging](#crow.messaging.conversations) show live typing indicators and online
+  presence, and should unsent message drafts persist on the device or on the hub?
+}}
+
+@display("Project sources: multiple repositories per project")
+sources_multi_repo: open(owner = "maintainers") {{
+  How should [project sources](#crow.sources.repositories) represent a project linked to
+  several repositories (including mixed Git and Lore repositories), and pick a default
+  source inside the workspace?
+}}
+
+@display("Project sources: VCS plugin data contract")
+sources_plugin_contract: open(owner = "maintainers") {{
+  What exact data contract should VCS plugins expose to [project sources](#crow.sources.repositories)
+  for capability flags (branches versus streams or paths), lock ownership and actions,
+  change reviews, check runs and schema-described repository actions?
+}}
+
+@display("Project sources: binding checkouts and agents")
+sources_agent_binding: open(owner = "maintainers") {{
+  How should starting an [agent session](#crow.agents.sessions) or opening host files from
+  a [project source](#crow.sources.repositories) select a host checkout, worktree or
+  locked file path?
+}}
+
+@display("Agents: chat widget area")
+agents_chat_widgets: open(owner = "maintainers") {{
+  Should an [agent session](#crow.agents.sessions) chat host an editable
+  [widget area](#crow.widgets.model) beside the transcript and over the composer for
+  context usage, rate limits and expanded approval rows?
+}}
+
+@display("Agents: attachments, mentions and dictation")
+agents_composer_rich_inputs: open(owner = "maintainers") {{
+  Which richer inputs should the [agent composer](#crow.agents.composer) add beyond `/`
+  commands and skills: file and image attachments, voice dictation, and `@` file or person
+  and `$` reference pickers?
+}}
+
+@display("Preferences: device versus hub scope")
+hub_synced_preferences: open(owner = "maintainers") {{
+  Beyond navigation arrangement, widget layouts and document favourites in
+  [persistence](#crow.customisation.persistence), which preferences (such as theme and
+  appearance, table column widths and sorts, recent pages and last-picked agent start
+  defaults) should stay per device versus persist under `client.crow.*` on the hub?
+}}

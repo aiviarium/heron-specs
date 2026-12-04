@@ -1,0 +1,8 @@
+include("./repositories.heron.md")
+
+| Version-control-neutral project sources, centralised repositories with locks, diffs and data-driven plugin actions.
+
+vcs_neutral_sources: goal(measure = "Git repositories, centralised lock-based repositories such as Lore, and plugin-defined source workflows all look native in Crow without Git-only assumptions.") {{
+  Project sources present code, changes, locks, checks and actions from structured plugin
+  data so any version control system fits Crow cleanly.
+}}

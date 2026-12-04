@@ -1,0 +1,11 @@
+include(
+  "./sessions.heron.md",
+  "./composer.heron.md",
+)
+
+| Parrot coding agent sessions across machines, live chat transcripts, composer controls, steering, queueing and answering requests.
+
+agent_sessions: goal(measure = "People start, monitor, steer, queue and answer Parrot coding agents across every connected machine from desktop and phone.") {{
+  Crow draws Parrot's coding agents as one unified sessions directory and live chat
+  experience, scoped globally and inside project workspaces.
+}}

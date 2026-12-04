@@ -1,0 +1,11 @@
+include(
+  "./arrange.heron.md",
+  "./persistence.heron.md",
+)
+
+| In-place navigation customisation, placement rules, semantic overrides and hub-backed persistence.
+
+arrange_in_place: goal(measure = "People rearrange, group, configure and remove navigation entries directly where they sit, and module updates preserve their arrangement.") {{
+  Customisation happens directly on the live navigation through explicit arrange mode and
+  semantic override data rather than checklist dialogs.
+}}

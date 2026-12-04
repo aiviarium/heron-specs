@@ -1,0 +1,11 @@
+include(
+  "./inbox.heron.md",
+  "./preferences.heron.md",
+)
+
+| The notifications inbox, unread badge, live stream, toasts, interactive answers, per-kind mutes and system notifications.
+
+timely_inbox: goal(measure = "Incoming notifications update the inbox badge and surface toasts or system alerts live, and people answer or mute them without leaving Crow.") {{
+  People see what needs their attention across the hub in one quiet inbox, answer prompts
+  directly and control noise per notification kind.
+}}

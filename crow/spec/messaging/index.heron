@@ -1,0 +1,8 @@
+include("./conversations.heron.md")
+
+| Space channels, direct and group conversations, threads, reactions, mentions and live read state.
+
+team_conversations: goal(measure = "People communicate in space channels and direct or group conversations with live updates, threads, mentions and unread tracking.") {{
+  Messaging brings team communication into Crow on top of Rookery's conversations service,
+  sharing Crow's quiet chat, composer and media conventions.
+}}
