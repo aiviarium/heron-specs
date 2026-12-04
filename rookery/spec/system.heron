@@ -1,0 +1,38 @@
+@lens(contributor)
+@icon("blocks")
+system: section {
+  | The parts of Rookery this spec talks about, each named by the role it plays as seen from
+  | outside. A rule references the part whose behaviour it states; how the parts are built
+  | and divided into programs is the implementation's business.
+
+  server: part {{
+    Rookery itself: the node `rookery` of the hub and the hub's controller. It keeps the
+    records, runs the platform's services and jobs, holds the mesh's online certificate
+    authority and is the only writer of the hub's configuration.
+  }}
+
+  hub: part {{
+    The [Sparrow hub](#sparrow.hub) the server deploys and administers. Every client, host and
+    service reaches Rookery through it.
+  }}
+
+  host_daemon: part {{
+    The daemon on every host, the node `host.<id>`: it runs the host's sessions, files,
+    applies, features, provisioners and mesh configuration, as root.
+  }}
+
+  plugin_runtime: part {{
+    Where the server evaluates plugin definitions and runs plugins' server code, holding each
+    plugin to the permissions it declared.
+  }}
+
+  command_line: part {{
+    The `rookery` command: a Sparrow client on a person's machine, and on a host or the server
+    the commands that set that machine up.
+  }}
+
+  client: part {{
+    Any program that calls Rookery's facets through the hub: the command line, Crow's
+    console, an agent or another service.
+  }}
+}

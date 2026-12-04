@@ -1,0 +1,40 @@
+// Open questions about the Rookery spec. The spec never imports this tree.
+
+import("../spec/")
+
+@display("Contracts")
+contracts: open(owner = "maintainers") {{
+  Should the interface documents of Rookery's facets, their methods, types and errors, move
+  into this package as Sparrow facet contracts, so the [topology](#rookery.topology) and each
+  area link the calls that carry them?
+}}
+
+@display("Operations certificates")
+ops_certificates: open(owner = "maintainers") {{
+  When do `ops` certificates and SSH over the mesh, limited to the operations group, replace
+  the public SSH that [break-glass](#rookery.setup.break_glass) relies on?
+}}
+
+@display("Rekeying and rotation")
+rekey: open(owner = "maintainers") {{
+  How does an operator rekey [sealed values](#rookery.platform.secrets.sealed_values) and
+  rotate the mesh's certificate authorities without taking hosts off the mesh?
+}}
+
+@display("Standby state")
+standby_state: open(owner = "maintainers") {{
+  How does a standby that [takes over](#rookery.platform.leadership.takeover_order) get the
+  plugin folders and blobs the previous leader kept on its own disk?
+}}
+
+@display("Edge certificates behind tunnels")
+edge_dns: open(owner = "maintainers") {{
+  Should the [edge](#rookery.mesh.addresses.edge) fetch Let's Encrypt certificates over
+  DNS-01 for edge addresses Let's Encrypt can't reach over HTTP, such as a tailnet address?
+}}
+
+@display("Lighthouse placement")
+lighthouse: open(owner = "maintainers") {{
+  When does the lighthouse move off the control host, which also holds the online
+  certificate authority?
+}}

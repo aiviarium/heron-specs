@@ -3,5 +3,7 @@ import(
   "./heron/docs/",
   "./sparrow/spec/",
   "./sparrow/docs/",
+  "./rookery/spec/",
+  "./rookery/docs/",
   "./authoring/spec/",
 )
