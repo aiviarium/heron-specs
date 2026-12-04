@@ -8,6 +8,10 @@
 <must>read `K=V` arguments against the struct type they are for, from the peer's schema or the stored definition, and let the server fill defaults and check the whole value</must>
 </rule>
 
+<rule id="secrets_not_in_arguments" refs="system.command_line">
+<must>take the value of a secret configuration field from standard input, a line for each secret, or from a prompt without echo, refuse it as an argument, and show a profile's secrets by name as set, never by value</must>
+</rule>
+
 <rule id="json_from_schema" refs="system.command_line">
 <must>derive `--json` output from the schema by field names, and print a shape of its own only for output no schema describes</must>
 </rule>
