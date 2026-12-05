@@ -4,7 +4,7 @@ Parrot has a provider for each of these CLIs, and for any agent that speaks the 
 Protocol.
 
 <rule id="claude_provider" refs={[system.provider, any_agent_cli]}>
-<must>run Claude Code in its programmatic mode with stream-json in and out, partial messages and permission prompts on standard input and output, so that its text, thinking, commands, edits, web access, subagents, to-dos, plan approvals, questions and permission prompts become items and requests; offer the models the CLI lists, the efforts `low` to `max` and its permission modes; resume a session by its id; read the transcripts under its projects folder to discover, attach and follow sessions; and need version 2.1 or later, signed in</must>
+<must>run Claude Code in its programmatic mode with stream-json in and out, partial messages and permission prompts on standard input and output, so that its text, thinking, commands, edits, web access, subagents, to-dos, plan approvals, questions and permission prompts become items and requests; offer the models the CLI lists, the efforts `low` to `max` and its permission modes; resume a session by its id; pass PNG, JPEG, GIF and WebP images, PDFs and text files as content blocks, refuse other files, and keep a prompt's text the last block, where the CLI reads a slash command from; read the transcripts under its projects folder to discover, attach and follow sessions; and need version 2.1 or later, signed in</must>
 </rule>
 
 <rule id="codex_provider" refs={[system.provider, any_agent_cli]}>
@@ -16,7 +16,7 @@ Protocol.
 </rule>
 
 <rule id="opencode_provider" refs={[system.provider, any_agent_cli]}>
-<must>run opencode's server on a loopback port with a random password only the service knows, one server for each session, so that its text, reasoning, commands, edits, searches, to-dos, child sessions and permission requests become items and requests; change the model live; list and read the sessions it keeps through a short-lived server; and need version 1.19 or later</must>
+<must>run opencode's server on a loopback port with a random password only the service knows, one server for each session, so that its text, reasoning, commands, edits, searches, to-dos, child sessions and permission requests become items and requests; change the model and mode live, and take the effort as the model's variant; report `signedOut` when it stores no credential; list and read the sessions it keeps through a short-lived server; and need version 1.19 or later</must>
 <then>an attached opencode session shows what it held when it was attached, and a prompt resumes it</then>
 </rule>
 
