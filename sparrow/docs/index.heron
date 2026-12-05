@@ -41,6 +41,7 @@ site {
   area(sparrow_docs.learn)
   group("Docs") {
     area(sparrow.hub_admin)
+    area(sparrow.directory)
     area(sparrow.reference_server) {
       description = "How the Go reference hub, sparrow hub, is built and configured: a design note beside the spec, not part of it."
     }

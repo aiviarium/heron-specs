@@ -1,8 +1,11 @@
 @display("The document")
 document: section {
   | The [`config_document`](#config_document) format states the document: a map
-  | from node ID to node, the preferred facet per interface hash, and the hub's own
-  | extensions. Each node's link is a union: the hub dials the node, or the node dials in
+  | from node ID to node, the preferred facet per interface hash, the hub's own
+  | extensions, the [grants](#hub.authorization.grant) of the hub administrator, the
+  | [slices](#hub_admin.slices) other controllers manage, and interface documents, each
+  | encoded as [sigils and interfaces](#schema.interfaces) describe, that the hub verifies
+  | `implements` claims against ([composition](#hub.composition)). Each node's link is a union: the hub dials the node, or the node dials in
   | and presents a credential. A dial's `pin` is the SHA-256 of the node's
   | SubjectPublicKeyInfo, and its `credential` names what the hub presents as
   | `["link", credential]`. Node IDs, facet names and secret names are text, with the
@@ -14,6 +17,24 @@ document: section {
 
   valid_document: rule(parts.hub) {
     must {{ count a document as valid only when every node ID follows the node-ID grammar and is not reserved ([node links](#hub.node_links)); every referenced secret exists; every `Dial.url` is an `https` (WebTransport) or `wss` (WebSocket) URL and every `pin` is 32 bytes; every `defaults` key is a 33-byte interface hash and every value a syntactically valid facet name; and every `extensions` key is one the hub supports, with valid contents }}
+  }
+
+  valid_grants: rule(parts.hub) {
+    must {{ count a document valid only when every grant's principal is `*` or a valid [principal](#hub.identity.principal) and its target a valid [target](#hub.authorization.target) }}
+  }
+
+  valid_interfaces: rule(parts.hub) {
+    must {{ count a document valid only when every entry of `interfaces` decodes as a valid interface document }}
+  }
+
+  interface_union: rule(parts.hub) {
+    must {{ verify `implements` claims against the union of the interface documents of its document and of every slice document, besides those it holds by itself }}
+    then {{ each controller brings the documents of the interfaces its nodes implement, and none removes another's }}
+  }
+
+  admitted_stays: rule(parts.hub) {
+    when {{ an interface document leaves the union }}
+    must {{ keep admitted the facets verified against it, and verify the next session of their nodes against the union as it is then }}
   }
 
   distinct_credentials: rule(parts.hub) {

@@ -147,7 +147,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
 
     verify_implements: rule(parts.hub) {
       must {{ verify a facet's `implements` claim ([sigils and interfaces](#schema.interfaces)) against the interface document, and quarantine any facet whose claim fails or names an interface it holds no document for, admitting the node with its valid facets }}
-      then {{ how a hub obtains interface documents is its configuration; clients find every implementation of an interface by reading `implements` in their schema }}
+      then {{ a hub holds the interface documents of its administration ([the document](#hub_admin.document), [slices](#hub_admin.slices)) and any others its configuration gives it; clients find every implementation of an interface by reading `implements` in their schema }}
     }
 
     quarantined_facets: rule(parts.hub) {
@@ -176,7 +176,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     relaying_updates: rule(parts.hub) {
-      when {{ a node's `SchemaUpdate`, a new node session, or a configuration or policy change alters what another session sees }}
+      when {{ a node's `SchemaUpdate`, a new node session, or a change of configuration or grants alters what another session sees }}
       must {{ send each affected session a `SchemaUpdate` and acknowledge a node's `SchemaUpdate` without waiting for downstream sessions to acknowledge theirs }}
       then {{ a slow viewer never stalls a node update or other sessions }}
     }
@@ -202,20 +202,60 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
   }
 
   authorization: section {
-    | The profile defines two decisions and leaves the policy behind them to the hub. How the
-    | hub stores grants and evaluates the two decisions is its own design; a common choice is
-    | grants of `view`, `use` and `manage` on facets. Methods may carry the hint annotation
-    | `"sparrow.level"` (`"use"` or `"manage"`) to help such a policy.
+    | The hub decides every call by grants. A [grant](#hub.authorization.grant) gives a
+    | principal a level on the facets its target names. Levels only add up: a grant can raise
+    | what a principal may do and never lower it, so there are no deny rules. The grants live
+    | in the hub's administration: the hub administrator's own, in
+    | [the document](#hub_admin.document), and those of each
+    | [slice](#hub_admin.slices), whose controller writes grants only on the facets of its
+    | scope. The effective grants are their union.
     |
-    | | Call arrives from                          | Acting principals                                                                       |
-    | | ------------------------------------------ | --------------------------------------------------------------------------------------- |
-    | | A client session                           | The session's authenticated principal, such as `user:<id>`                              |
-    | | A node, without `context`                  | `node:<id>`                                                                             |
-    | | A node, with a valid `context`             | The context's principal and `node:<id>`                                                 |
-    | | A peer hub ([federation](#hub.federation)) | `node:<peer-id>`, and `peer:<peer-id>/<principal>` if the call names a principal         |
+    | | Call arrives from                          | Acting principals                                                                                                  |
+    | | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+    | | A client session                           | The session's authenticated principal, with its groups                                                             |
+    | | A node, without `context`                  | `node:<id>`                                                                                                        |
+    | | A node, with a valid `context`             | `node:<id>`, and the context's principal with the groups kept with the context                                     |
+    | | A peer hub ([federation](#hub.federation)) | `node:<peer-id>`, and, if the call names a principal, the principal [federation](#hub.federation) maps it to       |
     |
-    | Because a node's own principal is always checked, a node can never do more than it may do
-    | itself, even while acting for an administrator.
+    | Nodes and peer hubs are [privileged channels](#hub.authorization.privileged_channel): one
+    | link carries calls that act for many principals. The channel's own principal is the
+    | [ceiling](#hub.authorization.ceiling) of every call it carries, and every acting principal
+    | is checked on its own, so a call succeeds only where both the channel and the caller are
+    | allowed. A node acting for an administrator does no more than the node may do itself,
+    | and a person acting through a peer hub does no more than that peer may. A program that
+    | serves many callers over one link, such as a gateway, is configured as a peer hub that
+    | lists no facets of its own.
+    |
+    | Nothing here depends on where a hub runs. A hub on a laptop, a hub on a server and two
+    | peered hubs decide by the same grants, so an app that runs alone on a local hub behaves
+    | the same once its hub links to another.
+
+    grant: term {{
+      `[principal, target, level]`: the principal, or `*` for every principal (anonymous
+      callers included), gets the level on every facet the target matches.
+    }}
+
+    target: term {{
+      What a grant applies to, matched against a facet's listed name: `*` for every facet; a
+      facet name, such as `acme.notes`; a prefix pattern `<name>.*`, for the facet named
+      `<name>` and every facet whose name starts with `<name>.`; `<link-id>/*` for every facet
+      imported over the link `<link-id>`; or `<link-id>/` followed by a facet name or a prefix
+      pattern, for facets imported over that link, such as from a peer hub
+      ([federation](#hub.federation)).
+    }}
+
+    level: term {{
+      One of `view`, `use` and `manage`, in that order. `view` lists a facet in the
+      principal's schema, `use` also lets it call the facet's methods, and `manage` also the
+      methods marked for managers.
+    }}
+
+    @display("Effective level")
+    effective_level: term {{
+      The highest level among the grants that apply to an acting principal on a facet,
+      together with the [fixed grants](#hub.authorization.fixed_grants), or no level when
+      none applies.
+    }}
 
     visible: term {{
       `visible(principal, facet)`: the decision that the facet appears in the principal's
@@ -232,25 +272,279 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       A principal a call acts for, as the table derives them from where the call arrives.
     }}
 
-    principal: term {{
-      A string of the form `kind:id`, where `kind` is `user`, `group`, `node`, `key` (a program
-      that signed in with a key, named by the key's fingerprint) or `anon` (a caller without a
-      credential, where the hub accepts them), and `id` uses ASCII letters, digits and `.`,
-      `_`, `-`, `@`. A peer principal is `peer:<hub-id>/` followed by a non-peer principal,
-      where `<hub-id>` follows the node-ID grammar.
+    @display("Privileged channel")
+    privileged_channel: term {{
+      A link whose calls act for principals other than the link's own: a node link, whose calls
+      carry a `context`, and a peer hub link, whose calls name a `principal`.
     }}
+
+    ceiling: term {{
+      The principal of a privileged channel, `node:<id>` or `node:<peer-id>`, which is an
+      acting principal of every call the channel carries.
+    }}
+
+    grant_applies: rule(parts.hub) {
+      must {{ apply a grant to an acting principal and a facet only when the grant's target matches the facet's listed name and the grant's principal is `*`, the acting principal itself, or one of the groups the hub holds for it }}
+    }
+
+    prefix_targets: rule(parts.hub) {
+      must {{ match a prefix pattern `<name>.*` against the facet named `<name>` and every facet whose name starts with `<name>.`, and nothing else }}
+      rationale {{ A pattern covers exactly what a node with that ID may publish. }}
+    }
+
+    imported_targets: rule(parts.hub) {
+      must {{ match `*` against every listed name, local or imported, and a target without a `<link-id>/` prefix against local names only }}
+    }
+
+    additive_levels: rule(parts.hub) {
+      must {{ decide by the [effective level](#hub.authorization.effective_level) alone }}
+      then {{ another grant can only raise a level, and the order of grants never matters }}
+    }
+
+    fixed_grants: rule(parts.hub) {
+      must {{ count, besides the grants it holds, `use` for every principal on facet 1 `sparrow.web` ([modules](#web.modules)), and `manage` for each [bootstrap administrator](#hub_admin.facet.bootstrap_administrator) on `sparrow.hub.admin` and on every [slice facet](#hub_admin.slices.slice_facet) }}
+      then {{ no document can lock the bootstrap administrators out of administration }}
+    }
+
+    own_fixed_grants: rule(parts.hub) {
+      may {{ count fixed grants it states for facets of its own that no standard defines, such as an enrollment facet, on those facets only }}
+    }
+
+    visible_level: rule(parts.hub) {
+      must {{ decide that a facet is [visible](#hub.authorization.visible) to a principal when its effective level is `view` or higher }}
+    }
+
+    allowed_level: rule(parts.hub) {
+      must {{ decide that a method is [allowed](#hub.authorization.allowed) when its facet is visible and the effective level is `manage`, or is `use` and the method doesn't carry the annotation `"sparrow.level": "manage"` }}
+    }
+
+    level_hint: rule(parts.owner) {
+      should {{ annotate a method that changes who may do what, or that only administrators call, with `"sparrow.level": "manage"`, and leave the annotation out on every other method }}
+    }
 
     check_every_call: rule(parts.hub) {
       must {{ check every call it receives before handling or forwarding it, each of its [acting principals](#hub.authorization.acting_principal) being [allowed](#hub.authorization.allowed), or answer `Error(permission_denied)` itself }}
+      then {{ a call over a privileged channel succeeds only where its [ceiling](#hub.authorization.ceiling) and its caller are both allowed }}
     }
 
     derived_principals: rule(parts.hub) {
-      must {{ derive principals only from the link and from contexts it issued, and ignore `principal`, `groups` and `context` metadata everywhere else }}
+      must {{ derive principals only from the link, from contexts it issued and from the principal a peer hub names ([federation](#hub.federation)), and ignore `principal`, `groups` and `context` metadata everywhere else }}
+    }
+
+    no_origin_grants: rule(parts.hub) {
+      must_not {{ give a session anything for where it comes from, such as a loopback address, the same machine or a private network, beyond what its principal's grants give }}
+      then {{ a local hub and a server hub decide alike }}
     }
 
     decision_change: rule(parts.hub) {
-      when {{ a decision changes }}
+      when {{ a decision changes, as when a commit or a rollback of the hub's document or of a slice's changes the grants }}
       must {{ send `SchemaUpdate` deltas to the sessions affected and end calls that are no longer allowed: `Error(permission_denied)` toward the caller and `Cancel(permission_denied)` toward the node }}
+    }
+
+    ceiling_bounds_caller: scenario(hub.authorization.check_every_call) {
+      given {{ a peer hub `hub-b` with `use` on `acme.*`, and a person with `manage` on `acme.*` }}
+      when {{ `hub-b` calls a method of `acme.notes` marked for managers on that person's behalf }}
+      then {{ the hub answers `Error(permission_denied)`, since the ceiling `node:hub-b` has only `use` }}
+    }
+
+    caller_bounds_ceiling: scenario(hub.authorization.check_every_call) {
+      given {{ a node `acme.charts` with `manage` on `*`, and a person with no grant on `acme.notes` }}
+      when {{ the node calls `acme.notes` with the context of that person's call }}
+      then {{ the hub answers `Error(permission_denied)`, since the person may not call it }}
+    }
+
+    @display("Canonical cases")
+    cases: section {
+      | The published test vectors ([schema model](#schema.canonical_form.live_updates)) cover
+      | these cases at least. In every table the hub trusts one issuer, with the issuer ID
+      | `login.example.com`, and `<fp>` is the 64 hex digits of a key fingerprint.
+      |
+      | Targets:
+      |
+      | | Target          | Listed name         | Matches |
+      | | --------------- | ------------------- | ------- |
+      | | `*`             | `acme.notes`        | yes     |
+      | | `*`             | `office/acme.notes` | yes     |
+      | | `acme.notes`    | `acme.notes`        | yes     |
+      | | `acme.notes`    | `acme.notes.v2`     | no      |
+      | | `acme.*`        | `acme`              | yes     |
+      | | `acme.*`        | `acme.notes`        | yes     |
+      | | `acme.*`        | `acme-x.notes`      | no      |
+      | | `acme.*`        | `acmes`             | no      |
+      | | `acme.*`        | `office/acme.notes` | no      |
+      | | `office/*`      | `office/acme.notes` | yes     |
+      | | `office/*`      | `acme.notes`        | no      |
+      | | `office/acme.*` | `office/acme.notes` | yes     |
+      |
+      | The targets `acme*`, `*.notes`, `acme.*.x`, `Acme`, `office/` and `a/b/c` are not valid.
+      |
+      | Decisions, with these grants:
+      |
+      | 1. `["user:ada@login.example.com", "acme.notes", "view"]`
+      | 2. `["group:ops@login.example.com", "acme.*", "use"]`
+      | 3. `["*", "acme.public", "use"]`
+      | 4. `["user:bo@login.example.com", "acme.*", "manage"]`
+      |
+      | | Principal                    | Groups                           | Facet          | Method needs | Effective level | Visible | Allowed |
+      | | ---------------------------- | -------------------------------- | -------------- | ------------ | --------------- | ------- | ------- |
+      | | `user:ada@login.example.com` | none                             | `acme.notes`   | `use`        | `view`          | yes     | no      |
+      | | `user:ada@login.example.com` | `group:ops@login.example.com`    | `acme.notes`   | `use`        | `use`           | yes     | yes     |
+      | | `user:ada@login.example.com` | `group:ops@login.example.com`    | `acme.notes`   | `manage`     | `use`           | yes     | no      |
+      | | `user:bo@login.example.com`  | none                             | `acme.notes`   | `manage`     | `manage`        | yes     | yes     |
+      | | `anon:public`                | none                             | `acme.public`  | `use`        | `use`           | yes     | yes     |
+      | | `anon:public`                | none                             | `acme.notes`   | `use`        | none            | no      | no      |
+      | | `user:cy@other.example.com`  | `group:ops@other.example.com`    | `acme.notes`   | `use`        | none            | no      | no      |
+      | | `node:acme.charts`           | none                             | `sparrow.web`  | `use`        | `use`           | yes     | yes     |
+      |
+      | Acting principals of a call from the peer hub `hub-b`:
+      |
+      | | Named principal                | Named groups                                                     | Acting principals                                                                       |
+      | | ------------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+      | | none                           | none                                                             | `node:hub-b`                                                                            |
+      | | `user:ada@login.example.com`   | `group:ops@login.example.com`, `group:ops@other.example.com`     | `node:hub-b`; `user:ada@login.example.com` with `group:ops@login.example.com`           |
+      | | `user:eve@other.example.com`   | `group:ops@other.example.com`                                    | `node:hub-b`; `peer:hub-b/user:eve@other.example.com` with no groups                     |
+      | | `key:<fp>`                     | none                                                             | `node:hub-b`; `key:<fp>`                                                                |
+      | | `anon:public`                  | none                                                             | `node:hub-b`; `peer:hub-b/anon:public`                                                  |
+      | | `node:x`                       | none                                                             | `node:hub-b`; `peer:hub-b/node:x`                                                       |
+      | | `user:local`                   | none                                                             | `node:hub-b`; `peer:hub-b/user:local`                                                   |
+      | | `peer:hub-c/user:x`            | none                                                             | refused with `Error(permission_denied)`                                                 |
+    }
+
+    published_cases: rule {
+      must {{ publish, as a reference implementation, test vectors for principals, subject encoding, targets, grant decisions and the acting principals of calls over privileged channels, covering at least the [canonical cases](#hub.authorization.cases) }}
+    }
+  }
+
+  identity: section {
+    | A principal names who acts. A person is the issuer that vouches for them together with
+    | the subject that issuer gives them, never a subject alone, since a subject is unique only
+    | within its issuer. A hub may trust several issuers. A program that acts for itself signs
+    | in with a key and is named by it. Principals therefore mean the same on every hub that
+    | trusts the same issuers, which is what lets a peer hub pass them on
+    | ([federation](#hub.federation)).
+    |
+    | The [`sparrow_key_credential`](#sparrow_key_credential) format states a key credential:
+    | its five fields, their types and sizes, and the bytes its signature covers.
+
+    principal: term {{
+      A string of the form `kind:id`, where `kind` is `user` (a person), `group`, `node`, `key`
+      (a program that signed in with a key) or `anon` (a caller without a credential, where the
+      hub accepts them), and `id` uses ASCII letters, digits and `.`, `_`, `-`, `@`, `%`, holds
+      `@` at most once, and follows every `%` with two uppercase hex digits. A peer principal
+      is `peer:<hub-id>/` followed by a principal that isn't one, where `<hub-id>` follows the
+      node-ID grammar.
+    }}
+
+    @display("Trusted issuer")
+    trusted_issuer: term {{
+      An identity provider, named by its issuer URL, whose credentials the hub accepts for
+      people, such as an OIDC provider. Each has an [issuer ID](#hub.identity.issuer_id).
+    }}
+
+    @display("Issuer ID")
+    issuer_id: term {{
+      A short name the hub gives a trusted issuer, in the node-ID grammar, such as
+      `login.example.com`.
+    }}
+
+    @display("Recognized identity")
+    recognized_identity: term {{
+      A principal the hub could have authenticated itself: a person principal whose issuer ID
+      names one of its trusted issuers, or a key principal.
+    }}
+
+    @display("Encoded name")
+    encoded_name: term {{
+      A subject or group name with each byte of its UTF-8 outside `A`–`Z`, `a`–`z`, `0`–`9`,
+      `.`, `_` and `-` written as `%` and two uppercase hex digits, so `auth0|5f3c` becomes
+      `auth0%7C5f3c`.
+    }}
+
+    person_principal: rule(parts.hub) {
+      must {{ name a person whom a credential of a trusted issuer authenticates `user:<subject>@<issuer-id>`, with the subject the issuer gives them [encoded](#hub.identity.encoded_name) }}
+    }
+
+    issuer_groups: rule(parts.hub) {
+      must {{ name each group that a trusted issuer's credential names for a person `group:<name>@<issuer-id>`, with the name [encoded](#hub.identity.encoded_name) }}
+      then {{ two issuers' groups of the same name never meet in one grant }}
+    }
+
+    untrusted_issuer: rule(parts.hub) {
+      if {{ a credential comes from an issuer it doesn't trust }}
+      must {{ reject it with `GoAway(unauthenticated)`, or `401` at the [connect endpoint](#web.connect) }}
+    }
+
+    static_principals: rule(parts.hub) {
+      must {{ refuse a principal its own configuration names, such as a bootstrap administrator or a static token, whose `@` suffix is the issuer ID of a trusted issuer }}
+      then {{ only an issuer vouches for its people }}
+    }
+
+    several_issuers: rule(parts.hub) {
+      may {{ trust several issuers, giving each a distinct issuer ID }}
+    }
+
+    issuer_id_choice: rule(parts.hub) {
+      should {{ use the host name of the issuer URL as its issuer ID }}
+    }
+
+    shared_issuer_ids: rule {
+      must {{ give an issuer the same issuer ID on every hub that trusts it, where those hubs are peers }}
+      then {{ a person keeps one principal across peered hubs }}
+    }
+
+    key_principal: rule {
+      must {{ name a program that signs in with an Ed25519 key `key:<fingerprint>`, where the fingerprint is the SHA-256 of the raw 32-byte public key in lowercase hex }}
+    }
+
+    programs_use_keys: rule(parts.client) {
+      should {{ sign in with a key when it is a program acting for itself, rather than with a person's credential or a token shared between programs }}
+    }
+
+    key_credential: rule(parts.client) {
+      must {{ present a key in `Hello` or `AuthRefresh` as `["key", credential]`, with the credentials in the `sparrow_key_credential` format }}
+    }
+
+    key_signature: rule {
+      must {{ sign, for a key credential, the bytes of `"sparrow-key-v1"`, a zero byte, the audience in UTF-8, a zero byte, the signing time as 8 bytes big-endian Unix seconds, the nonce and the public key }}
+    }
+
+    key_audience: rule(parts.client) {
+      must {{ give as a key credential's audience the hub's origin as it dialed it, `https://host:port`, counting `wss://` as `https://` }}
+    }
+
+    key_acceptance: rule(parts.hub) {
+      must {{ accept a key credential only when its signature verifies, its audience names this hub, its signing time is within 2 minutes of its own clock, and it hasn't seen the same signature in that time, and reject any other with `GoAway(unauthenticated)` }}
+    }
+
+    @display("Canonical cases")
+    cases: section {
+      | Principals:
+      |
+      | | Principal                                       | Valid |
+      | | ----------------------------------------------- | ----- |
+      | | `user:248289761001@login.example.com`           | yes   |
+      | | `user:auth0%7C5f3c@login.example.com`           | yes   |
+      | | `group:ops@login.example.com`                   | yes   |
+      | | `key:<fp>`                                      | yes   |
+      | | `peer:hub-b/user:ada@login.example.com`         | yes   |
+      | | `peer:hub-b/peer:hub-c/user:x`                  | no    |
+      | | `user:a\|b@login.example.com`                   | no    |
+      | | `user:jürgen@login.example.com`                 | no    |
+      | | `admin:root`                                    | no    |
+      | | `user:a%2@login.example.com`                    | no    |
+      | | `user:a%2f@login.example.com`                   | no    |
+      | | `user:a@b@login.example.com`                    | no    |
+      |
+      | Subjects and group names of the issuer ID `login.example.com`:
+      |
+      | | Kind  | Subject or name    | Principal                                        |
+      | | ----- | ------------------ | ------------------------------------------------ |
+      | | user  | `248289761001`     | `user:248289761001@login.example.com`            |
+      | | user  | `auth0\|5f3c`      | `user:auth0%7C5f3c@login.example.com`            |
+      | | user  | `ada@example.com`  | `user:ada%40example.com@login.example.com`       |
+      | | user  | `50%`              | `user:50%25@login.example.com`                   |
+      | | user  | `jürgen`           | `user:j%C3%BCrgen@login.example.com`             |
+      | | group | `ops team`         | `group:ops%20team@login.example.com`             |
     }
   }
 
@@ -264,7 +558,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     forwarded_metadata: rule(parts.hub) {
-      must {{ set `context` and `groups` (towards a node that is not a peer hub) and `principal` ([call context](#hub.context)) on a forwarded call, replacing any values the caller sent, and leave `groups` out when it holds none }}
+      must {{ set `context` (towards a node that is not a peer hub), `principal` and `groups` ([call context](#hub.context)) on a forwarded call, replacing any values the caller sent, and leave `groups` out when it holds none }}
     }
 
     forwarded_deadline: rule(parts.hub) {
@@ -322,7 +616,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     groups_key: rule(parts.hub) {
-      must {{ list in `groups` (sigil 38) the group principals (`group:<id>`) it holds for that principal when it forwards the call, such as the groups its credential or identity provider names }}
+      must {{ list in `groups` (sigil 38) the group principals it holds for that principal when it forwards the call, such as the groups its credential's issuer names ([identity](#hub.identity)) }}
       then {{ the node can decide by role without asking the identity provider again; `groups` reflects the hub's view at the time of the call, is not a grant, and the hub has already applied its own policy }}
     }
 
@@ -411,10 +705,17 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | ([node links](#hub.node_links)), and each side publishes the facets it exports in the
     | schema it owns. On top of the node rules, the rules below apply. With the rule against
     | re-export, every call crosses at most one peer link, so routing loops and identity chains
-    | cannot occur.
+    | cannot occur. A peer link is a [privileged channel](#hub.authorization.privileged_channel):
+    | `node:<peer-id>` is the ceiling of every call it carries.
 
     exports: rule(parts.hub) {
-      must {{ export to a peer the facets [visible](#hub.authorization.visible) to `node:<peer-id>` }}
+      must {{ export to a peer the facets [visible](#hub.authorization.visible) to `node:<peer-id>`, except its own `sparrow.hub.*` facets }}
+      then {{ no peer administers another hub through its link }}
+    }
+
+    narrow_peer_grants: rule(parts.controller) {
+      should {{ grant a peer's `node:<peer-id>` only the facets the callers it carries need }}
+      rationale {{ The peer's grants are the ceiling of every call it makes. }}
     }
 
     imported_names: rule(parts.hub) {
@@ -423,7 +724,13 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     peer_principals: rule(parts.hub) {
-      must {{ check both `node:<peer-id>` and `peer:<peer-id>/<principal>` for a call from a peer that names the principal it acts for in `principal` ([authorization](#hub.authorization)) }}
+      when {{ a call from a peer names the principal it acts for in `principal` }}
+      must {{ check `node:<peer-id>` and, beside it, the named principal with those of the named `groups` that carry the same issuer ID, when the named principal is a [recognized identity](#hub.identity.recognized_identity), or else `peer:<peer-id>/<principal>` with no groups ([authorization](#hub.authorization)) }}
+      then {{ a person or a program keeps their own grants across peered hubs, bounded by what the peer may do, and anyone else is a guest whom grants name by the peer }}
+    }
+
+    peer_groups: rule(parts.hub) {
+      must {{ ignore `groups` on a call from a peer that names no principal or names a key principal }}
     }
 
     nested_peers_refused: rule(parts.hub) {
@@ -431,7 +738,8 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     no_peer_chains: rule(parts.hub) {
-      must_not {{ forward a call acting for a `peer:` principal to another peer; such a call fails with `Error(permission_denied)` }}
+      must_not {{ forward to a peer a call that arrived from a peer, or that a node makes with the context of such a call; such a call fails with `Error(permission_denied)` }}
+      rationale {{ The rule follows where a call came from, since a recognized identity carries no `peer:` prefix. }}
     }
 
     no_reexport: rule(parts.hub) {
@@ -462,9 +770,11 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
   out_of_scope: section {
     | Facilities such as storage, jobs, blobs, secrets and events are ordinary facets, provided
     | by the hub or by nodes. Standard contracts for them are interfaces published separately
-    | from this spec, never protocol sections. High availability, spreading one facet over
+    | from this spec, never protocol sections, as [Sparrow Directory](#directory) is for the
+    | names, pictures and groups of principals. High availability, spreading one facet over
     | several nodes, and resumable streams are implementation or application concerns. The
-    | administration interface standardizes only the registration of nodes. The credentials a
+    | administration interface standardizes the registration of nodes, the grants and the
+    | slices other controllers manage. The credentials a
     | hub keeps for its own links are part of its configuration, not a secrets facility. An
     | application that needs to resume passes a cursor in its own methods.
 
@@ -472,5 +782,25 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       must_not {{ install, start or supervise nodes }}
       then {{ a separate system (an orchestrator, a service manager, a person) provisions and runs them, and registers each with the hub: for a node that dials in, the credential it handed the node; for a node the hub dials, its URL and pin and the credential the hub will present to it }}
     }
+  }
+}
+
+/// The credentials of the `key` scheme ([identity](#hub.identity)), presented as
+/// `["key", credentials]` in `Hello` and `AuthRefresh`.
+sparrow_key_credential: format(cbor.codec, KeyCredential) {
+  @cbor.array
+  KeyCredential: type {
+    /// The raw Ed25519 public key, 32 bytes.
+    public_key: Bytes
+    /// When it was signed, in Unix seconds, an unsigned integer.
+    signed_at: u64
+    /// The hub's origin as the client dialed it, such as `https://hub.example.com:7443`.
+    audience: String
+    /// 16 random bytes.
+    nonce: Bytes
+    /// The Ed25519 signature, 64 bytes, over `sparrow-key-v1`, a zero byte, the audience
+    /// in UTF-8, a zero byte, `signed_at` as 8 bytes big-endian, the nonce and the public
+    /// key.
+    signature: Bytes
   }
 }

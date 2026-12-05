@@ -2,6 +2,7 @@ include(
   "./facet.heron",
   "./configuration.heron",
   "./document.heron",
+  "./slices.heron",
   "./watching.heron",
   "./interface.heron",
 )

@@ -125,7 +125,7 @@ configuration: section {
     | administrator) is up to the implementation.
 
     persisted_state: rule(parts.hub) {
-      must {{ persist the last confirmed document with its revision, the highest revision number it has handed out, the stored secrets, its facet-ID table and the last known facets of every node ([composition](#hub.composition), [offline nodes](#hub.offline)) }}
+      must {{ persist the last confirmed document with its revision, the highest revision number it has handed out and the stored secrets, the same for every slice ([slices](#hub_admin.slices)), its facet-ID table and the last known facets of every node ([composition](#hub.composition), [offline nodes](#hub.offline)) }}
     }
 
     high_water_mark: rule(parts.hub) {

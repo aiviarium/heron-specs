@@ -3,17 +3,26 @@ watching: section {
   | which begins with a snapshot again.
 
   watch_start: rule(parts.hub) {
-    must {{ send as the first event of a watch a full `Snapshot`, followed by one `NodeEvent` for each configured node with its current state }}
+    must {{ send as the first event of a watch a full `Snapshot`, followed by one `NodeEvent` for each node the watch reports, with its current state }}
+  }
+
+  reported_nodes: rule(parts.hub) {
+    must {{ report on a watch of `sparrow.hub.admin` every configured node, those of slice documents included, and on a watch of a [slice facet](#hub_admin.slices.slice_facet) the nodes of its slice document only, and its own revisions only on each }}
+  }
+
+  node_event_document: rule(parts.hub) {
+    must {{ name in a `NodeEvent`'s `slice` the slice whose document configures the node, or whose revision removed it, and leave `slice` out for its own document }}
+    then {{ `slice` and `revision` together name the revision a `NodeEvent` reflects, so for a node of a slice document `revision` is the slice's revision }}
   }
 
   watch_order: rule(parts.hub) {
-    must {{ then send every `RevisionEvent` and `NodeEvent` in the order they happen, a `NodeEvent`'s `revision` being the revision applied when it was sent }}
+    must {{ then send every `RevisionEvent` and `NodeEvent` in the order they happen, a `NodeEvent`'s `revision` being the revision of the document that configures the node, or that removed it, applied when it was sent }}
     then {{ since every change to a node's configuration ends its session at once, a `connected` event with revision R shows the node is up under R }}
   }
 
   after_revision: rule(parts.hub) {
     when {{ a revision R has been applied }}
-    must {{ send a `NodeEvent` for every configured node, and report a node that R disables `disabled` until it is enabled again }}
+    must {{ send a `NodeEvent` for every configured node after a revision of its document, and for every node of the slice after a revision of a slice document, and report a node that R disables `disabled` until it is enabled again }}
   }
 
   removed_node_event: rule(parts.hub) {
