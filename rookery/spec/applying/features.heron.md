@@ -1,7 +1,22 @@
 # Feature facets and actions {#features}
 
 <rule id="feature_facets" refs="system.host_daemon">
-<must>publish, after an apply that succeeds, one facet `host.<id>.f.<plugin>.<feature>` per applied feature, implementing `rookery.feature@1` with the feature's state and its actions</must>
+<must>publish, after an apply that succeeds, one facet `host.<id>.f2.<plugin>.<feature>` per applied feature, implementing `rookery.feature@1` with the feature's state, its actions and the types and sigils reachable from those actions, never its `Config`</must>
+<then>configuration changes can't affect wire compatibility, and `.f2.` serves as a one-time cutover from earlier `max+1` numbering after which old `.f.` facets simply disappear as hosts update</then>
+</rule>
+
+<rule id="feature_id_ranges" refs="system.host_daemon">
+<must>assign feature-defined type, sigil, service, method and error IDs from fixed ranges starting at 1000, while `rookery.feature@1` stays below 1000</must>
+<then>growing `rookery.feature@1` never renumbers a feature's own IDs</then>
+</rule>
+
+<rule id="feature_facet_version" refs="system.host_daemon">
+<must>publish each composed feature facet at the plugin's own version, and remove and re-add the facet when a major version change occurs</must>
+<then>a live major upgrade allocates a fresh facet ID rather than failing schema compatibility on the previous major facet</then>
+</rule>
+
+<rule id="discover_by_interface" refs="system.client">
+<must>find feature facets by the `rookery.feature` interface they implement, never by facet name</must>
 </rule>
 
 <rule id="shared_definitions" refs="system.host_daemon">
