@@ -97,6 +97,26 @@ account, and the question stays open until the provider says.
 <then>an unattended run never burns a plan that its terms don't give to automation</then>
 </rule>
 
+<rule id="unattended_runs_on_keys" refs={[system.provider, any_agent_cli]}>
+<must>let a caller mark a session as unattended when it starts, run it on an API key, and fail the start as a failed precondition when the CLI is signed in to a subscription and the caller didn't choose it; accept the choice only from the account's owner, only for a provider whose terms give a subscription to automation, and record who chose it on the session</must>
+<then>an unattended session never runs on a subscription by accident, and the record says who made it</then>
+</rule>
+
+<rule id="unattended_stays_on_keys" refs={[system.provider, any_agent_cli]}>
+<must_not>let an unattended session that began on an API key go on running on a subscription that was signed in to since</must_not>
+<instead>pause its queue and refuse its next prompt as a failed precondition</instead>
+</rule>
+
+<rule id="turns_capped_per_account" refs={[system.provider, any_agent_cli]}>
+<must>run at most a set number of turns at once on one provider's account, four unless the host says otherwise, queue the prompts that would start more in the order they asked, say on the session that it waits, and start each as a turn ends, without a session's own queue passing a session that asked earlier; fail the promotion of a queued prompt at the limit as resource exhausted and leave it queued</must>
+<then>parallel sessions share an account's limits without storming it</then>
+</rule>
+
+<rule id="limit_changes_nothing" refs={[system.provider, any_agent_cli]}>
+<must_not>sign in, sign out, switch accounts or credentials, or retry a turn by itself because a limit or an error was reported</must_not>
+<instead>end the turn with the CLI's error, and leave the next step to a person</instead>
+</rule>
+
 <rule id="honest_identity" refs={[system.provider, any_agent_cli]}>
 <must_not>fake a user agent, a client id or a header, or pass itself off as an official client</must_not>
 <instead>start the CLI as it is, so that every request carries the CLI's own identity</instead>
