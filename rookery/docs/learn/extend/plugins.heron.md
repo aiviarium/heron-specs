@@ -57,7 +57,7 @@ Rookery finds every `plugin.json` up to four levels below a source's root, so on
 | `entry.server`, `entry.client` | The server half and the client half, relative to the folder |
 | `permissions` | What it may do, below |
 
-A manifest with a field Rookery doesn't know is refused. `platform/api/plugindef/plugin.schema.json` in the repository describes it for editors.
+A manifest with a field Rookery doesn't know is refused. `rookery/plugindef/plugin.schema.json` in the repository describes it for editors.
 
 ## Permissions {#permissions}
 
@@ -67,11 +67,10 @@ A manifest with a field Rookery doesn't know is refused. `platform/api/plugindef
 | `jobs` | Run jobs of its own kinds, and call `rookery.jobs` |
 | `secrets:read` | Call `rookery.secrets` |
 | `hosts:view` | See the hosts and their state: `list`, `get`, `getByName` and `watch` of `rookery.hosts` ([Hosts](#learn.extend.host_halves.hosts)) |
-| `people:view` | See the installation's people and groups |
 
 Rookery checks them twice:
 
-- A review refuses a definition that brings something its permissions don't cover. Features need `machines:apply`. A review also refuses a definition that declares collections, settings, kinds of space or `migrateData`, whatever its permissions: Rookery keeps none of them for plugins (`plugins.platform_parts`).
+- A review refuses a definition that brings something its permissions don't cover. Features need `machines:apply`. Evaluating a definition that declares collections, settings, kinds of space or `migrateData` fails, whatever its permissions: Rookery keeps none of them for plugins (`plugins.platform_parts`).
 - Each call of the server half has a token Rookery gave it. Rookery answers `permission_denied` to a call of a facet the permissions don't grant.
 
 These facets keep the plugin's own values, or the people it serves, and don't need a permission:

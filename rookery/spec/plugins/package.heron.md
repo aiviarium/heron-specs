@@ -6,21 +6,16 @@ guide, and optionally server and client code.
 </term>
 
 <term id="definition">
-What evaluating a plugin's definition gives: its features, collections, settings, connection
-types, schedules, webhooks, space kinds, interface documents and migrations, as Sparrow types and
-documents.
+What evaluating a plugin's definition gives: its features, its interface documents and whether
+it migrates its features' config values, as Sparrow types and documents.
 </term>
 
 | Permission     | Allows                                                     |
 | -------------- | ---------------------------------------------------------- |
 | `machines:apply` | Features that are applied to hosts                       |
-| `data`         | Collections and the data service                           |
-| `storage`      | The storage service                                        |
 | `jobs`         | Jobs and job handlers                                      |
-| `webhooks`     | Inbound webhooks                                           |
 | `secrets:read` | Reading secrets                                            |
 | `hosts:view`   | Reading hosts                                              |
-| `people:view`  | Listing people                                             |
 
 <rule id="manifest_checked" refs="system.server">
 <must>refuse a manifest with unknown or malformed fields, and let `requires` name a `rookery` plugin API range and Rookery capabilities such as `plugin-sources` for `rookery_plugin_source_*`</must>
@@ -32,7 +27,11 @@ documents.
 </rule>
 
 <rule id="definition_within_permissions" refs="system.server">
-<must>check a [definition](#plugins.package.definition) against the plugin's permissions, so features need `machines:apply`, collections `data` and webhooks `webhooks`</must>
+<must>check a [definition](#plugins.package.definition) against the plugin's permissions, so features need `machines:apply`</must>
+</rule>
+
+<rule id="no_platform_parts" refs="system.server">
+<must>refuse, while evaluating it, a definition that declares collections, settings or kinds of space, or a `plugin.ts` that exports `migrateData`, whatever the plugin's permissions, with the reason `plugins.platform_parts`</must>
 </rule>
 
 <rule id="permissions_in_words" refs="system.server">

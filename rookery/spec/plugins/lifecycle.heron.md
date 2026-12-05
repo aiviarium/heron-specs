@@ -25,12 +25,8 @@
 <must>check every profile that lists one of its features against the new definition, carry values that no longer fit over with the plugin's migration into a new profile revision, and refuse the upgrade where it has none</must>
 </rule>
 
-<rule id="data_migration" refs="system.server">
-<must>change a plugin's collections only by its data migration's steps, run before the new collections apply, and refuse a change the new definition can't make by adding</must>
-</rule>
-
 <rule id="uninstall" refs="system.server">
-<must>refuse to uninstall a plugin while a profile lists one of its features, and otherwise remove its grants, record, collections, webhooks and published interface documents and fail its waiting jobs</must>
+<must>refuse to uninstall a plugin while a profile lists one of its features, and otherwise remove its grants, record and published interface documents and fail its waiting jobs</must>
 </rule>
 
 <rule id="published_interfaces" refs="system.server">
