@@ -118,7 +118,7 @@ schema: feature(sparrow.self_describing) {
     }
 
     reserved_annotations: rule {
-      must {{ keep annotation keys starting with `sparrow.` reserved for this spec: `sparrow.defaults` and `sparrow.interfaces` ([composition](#hub.composition)) and the hint `sparrow.level` ([authorization](#hub.authorization)) }}
+      must {{ keep annotation keys starting with `sparrow.` reserved for this spec: `sparrow.defaults`, `sparrow.interfaces` and `sparrow.quarantined` ([composition](#hub.composition)) and the hint `sparrow.level` ([authorization](#hub.authorization)) }}
     }
   }
 

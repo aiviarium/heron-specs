@@ -81,11 +81,17 @@ RevisionEvent: type {
 
 RevisionState: enum("pending", "confirmed", "rolled_back")
 
+QuarantinedFacet: type {
+  facet: String
+  reason: String
+}
+
 NodeEvent: type {
   node: String
   revision: u64
   state: NodeState
   message?: String
+  quarantined?: List(QuarantinedFacet)
 }
 
 NodeState: enum("connected", "offline", "disabled", "removed")
@@ -152,7 +158,7 @@ SecretInUse: error(412) {
   title = "The applied or pending document still refers to this secret."
 }
 
-hub_admin_v1: sparrow.interface("sparrow.hub.admin", version = "1.0.0", case = camel) {
+hub_admin_v1: sparrow.interface("sparrow.hub.admin", version = "1.1.0", case = camel) {
   service(admin, id = 0, name = "Admin") {
     get           = method<idempotent>(0)
     validate      = method<idempotent, unwrap>(1)
@@ -179,11 +185,12 @@ hub_admin_v1: sparrow.interface("sparrow.hub.admin", version = "1.0.0", case = c
   Event           = union(75)
   RevisionEvent   = struct(76)
   RevisionState   = enum(77, sigils = [64, 65, 66])
-  NodeEvent       = struct(78)
-  NodeState       = enum(79, sigils = [67, 68, 69, 70])
+  NodeEvent        = struct(78)
+  NodeState        = enum(79, sigils = [67, 68, 69, 70])
+  QuarantinedFacet = struct(80)
 
   // Core codes only: no error adds a type or a sigil, so the interface
-  // stays exactly types 64 to 79. The other errors take the code their
+  // stays exactly types 64 to 80. The other errors take the code their
   // status derives.
   code(StaleBase, aborted)
   code(CommitPending, aborted)
