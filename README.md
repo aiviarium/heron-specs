@@ -13,7 +13,7 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | `heron/docs/`      | Heron's site: getting started, the how-tos and the concepts, its theme, and the spec it imports |
 | `sparrow/spec/`    | The Sparrow protocol, its Web and Hub profiles and hub administration      |
 | `sparrow/docs/`    | Sparrow's site                                                            |
-| `rookery/spec/`    | Rookery: hosts, the mesh, the platform, plugins, terminals and projects   |
+| `rookery/spec/`    | Rookery: hosts, the mesh, its shared services, plugins and terminals      |
 | `rookery/docs/`    | Rookery's site                                                            |
 | `rookery/planning/` | Open questions about Rookery's spec, a planning tree that imports it    |
 | `crow/spec/`       | Crow: the app framework, shells, widgets, Rookery console and agent UI    |
@@ -21,7 +21,7 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | `crow/planning/`   | Open questions about Crow's spec, a planning tree that imports it         |
 | `parrot/spec/`     | Parrot: the agent service, sessions, turns, providers and Rookery hosts   |
 | `parrot/docs/`     | Parrot's site                                                             |
-| `magpie/spec/`     | Magpie: the storage contract of its primitives, for every backend         |
+| `magpie/spec/`     | Magpie: its node and slice, services, projects, people, installs, and the storage contract of its primitives |
 | `authoring/spec/`  | The guide to writing a spec, which `heron` adopts                          |
 | `conventions/`     | The house rules for writing the trees here, which ship with none of them  |
 

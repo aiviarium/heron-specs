@@ -1,6 +1,6 @@
 # Messaging {#messages}
 
-People write to each other in conversations on `rookery.messages`. Unlike durable topics for
+People write to each other in conversations on `magpie.messages`. Unlike durable topics for
 services, conversations carry human discussion with threads, reactions, mentions, attachments, read
 state and retention.
 
@@ -57,7 +57,7 @@ Replies attached to one top-level message of a conversation, one level deep.
 </rule>
 
 <rule id="message_notifications" refs="system.server">
-<must>send notifications through `rookery.notify` for mentions (including newly added mentions on edit), messages in direct and group conversations, and replies in channel threads a person takes part in, sending at most one notification per person per message and never notifying the author or anyone who cannot read the conversation</must>
+<must>send notifications through `magpie.notify` for mentions (including newly added mentions on edit), messages in direct and group conversations, and replies in channel threads a person takes part in, sending at most one notification per person per message and never notifying the author or anyone who cannot read the conversation</must>
 </rule>
 
 <rule id="read_state" refs="system.server">
@@ -77,5 +77,5 @@ Replies attached to one top-level message of a conversation, one level deep.
 </rule>
 
 <rule id="retention" refs="system.server">
-<must>resolve message retention in days from the setting `rookery.messages.retention` where 0 keeps messages forever, using the space's value for channels and the installation's value for direct and group conversations, periodically remove expired messages along with their threads and entity index entries, and report each removal to active watches</must>
+<must>resolve message retention in days from the setting `magpie.messages.retention` where 0 keeps messages forever, using the space's value for channels and the installation's value for direct and group conversations, periodically remove expired messages along with their threads and entity index entries, and report each removal to active watches</must>
 </rule>

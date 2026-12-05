@@ -3,14 +3,27 @@ import(
   "std/types@2",
   "std/doc@1",
   "std/site@1",
+  "../../sparrow/spec/",
 )
 
 magpie: package(version = "0.1.0-draft", sealed = true) {
   include(
+    "./node/",
+    "./services/",
+    "./projects/",
+    "./people/",
     "./storage/",
     "./actors.heron",
     "./system.heron",
   )
+
+  node: feature(node.own_node) {}
+
+  services: feature(services.shared_services) {}
+
+  projects: feature(projects.work_in_projects) {}
+
+  people: feature(people.one_record, people.layered_settings) {}
 
   storage: feature(storage.any_backend, primitives_not_features) {}
 
@@ -38,6 +51,10 @@ magpie: package(version = "0.1.0-draft", sealed = true) {
   | own, kept in Postgres on a server for many people or in SQLite on a single machine, with
   | blob bytes on a filesystem or in S3-compatible storage.
   |
-  | Version 0.1.0-draft of the Magpie spec: what each primitive guarantees about what it keeps,
-  | whatever the backend. It doesn't say how a backend is built.
+  | Magpie is the node `magpie` of a [Sparrow hub](#sparrow.hub). It manages a slice of the hub's
+  | document and shares the hub with whatever else runs there, or installs a hub of its own.
+  |
+  | Version 0.1.0-draft of the Magpie spec: what Magpie does as seen from its boundary, by the
+  | apps and people who call it and the operators who run it, and what each primitive guarantees
+  | about what it keeps, whatever the backend. It doesn't say how Magpie is built.
 }

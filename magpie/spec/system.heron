@@ -10,6 +10,25 @@ system: section {
     against the caller, and runs jobs and upkeep.
   }}
 
+  hub: part {{
+    The [Sparrow hub](#sparrow.hub) Magpie is a node of: one it joins, run by someone else, or
+    one its install sets up. Every client reaches Magpie through it.
+  }}
+
+  replica: part {{
+    The process beside the server that holds open documents for live collaborative editing.
+  }}
+
+  command_line: part {{
+    The `magpie` command: on a server, the commands that install, run and upgrade it; elsewhere,
+    a client of a server's `magpie.server` through the hub.
+  }}
+
+  client: part {{
+    Any program that calls Magpie's facets through the hub: an app, a console, an agent or the
+    command line.
+  }}
+
   backend: part {{
     The database that holds every record of the primitives: Postgres for a server that many
     people share, or SQLite for light mode, local development and a single machine. An

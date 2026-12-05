@@ -2,7 +2,7 @@
 
 <term id="space">
 A grouping with a kind, an owner and grants on `space://<id>`: a person's own space, a
-team, a project, or a kind a plugin contributes.
+team, a project, or a kind an app declares.
 </term>
 
 <term id="project">
@@ -36,5 +36,5 @@ its own.
 </rule>
 
 <rule id="current_space" refs="system.client">
-<must>carry the space it works in with every call it makes for a person, so services and plugins resolve settings and access there</must>
+<must>carry the space it works in with every call it makes for a person, so services and apps resolve settings and access there</must>
 </rule>

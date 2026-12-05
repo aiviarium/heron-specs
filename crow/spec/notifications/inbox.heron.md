@@ -1,6 +1,6 @@
 # Inbox, toasts and answers {#inbox}
 
-Crow renders each person's `rookery.notify` inbox as a leading top-level view, updating
+Crow renders each person's `magpie.notify` inbox as a leading top-level view, updating
 live and letting people answer prompts directly.
 
 <rule id="inbox_view_and_folders" refs={[system.console, notifications.timely_inbox]}>

@@ -1,19 +1,10 @@
 include(
   "./sign_in.heron.md",
-  "./people.heron.md",
-  "./settings.heron.md",
 )
 
-| Who people are, how they sign in and are named, and the settings that follow them through
-| layered scopes.
+| How people sign in, and the identity provider Rookery sets up.
 
-one_identity: goal(measure = "A person has one record, one handle and one admin rule, whatever provider signed them in.") {{
-  Each person has one identity with a profile and a handle to mention them by, signs in
-  through any OIDC provider, and finds the same settings wherever they work.
-}}
-
-layered_settings: goal(measure = "A team locks a value for its projects and a person keeps every preference the team didn't lock.") {{
-  Settings come from layers a person can see and edit: the server, a team, a project,
-  themselves, themselves in a project, a machine. A team can enforce a value without taking
-  away personal preferences.
+one_identity: goal(measure = "A person signs in once, through any OIDC provider, and the hub and Rookery agree on who they are.") {{
+  Each person has one identity, signs in through any OIDC provider, and is known by the same
+  principal and groups to the hub and to Rookery.
 }}

@@ -17,7 +17,6 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
     "./applying/",
     "./plugins/",
     "./machines/",
-    "./projects/",
     "./hub/",
     "./clients/",
     "./setup/",
@@ -40,8 +39,6 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
   plugins: feature(plugins.safe_extension, actors.plugin_author) {}
 
   machines: feature(machines.machines_on_demand) {}
-
-  projects: feature(projects.work_in_projects) {}
 
   hub: feature(hub.owned_hub) {}
 
@@ -91,8 +88,8 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
 
   | Rookery provisions and manages development machines for people and coding agents. It is
   | a node of a [Sparrow hub](#sparrow.hub) that it deploys and administers, the certificate
-  | authority of an overlay mesh that links every machine, and a platform of shared services,
-  | data, documents, jobs, settings and more, that its own features and its plugins build on.
+  | authority of an overlay mesh that links every machine, and the grants, jobs and secrets its
+  | own features and its plugins build on.
   |
   | Version 0.1.0-draft of the Rookery spec: what Rookery does as seen from its boundary, by
   | its operators, its people, its hosts and the clients that call it. It doesn't say how

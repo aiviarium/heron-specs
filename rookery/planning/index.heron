@@ -21,12 +21,6 @@ rekey: open(owner = "maintainers") {{
   rotate the mesh's certificate authorities without taking hosts off the mesh?
 }}
 
-@display("Standby state")
-standby_state: open(owner = "maintainers") {{
-  How does a standby that [takes over](#rookery.platform.leadership.takeover_order) get the
-  plugin folders and blobs the previous leader kept on its own disk?
-}}
-
 @display("Edge certificates behind tunnels")
 edge_dns: open(owner = "maintainers") {{
   Should the [edge](#rookery.mesh.addresses.edge) fetch Let's Encrypt certificates over

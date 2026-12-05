@@ -6,7 +6,7 @@ change it.
 </term>
 
 <rule id="profile" refs="system.server">
-<must>keep one record per person with a [handle](#identity.people.handle), a name, an avatar, pronouns and an email address, and keep preferences such as time zone and locale as their `user` settings</must>
+<must>keep one record per person with a [handle](#people.people.handle), a name, an avatar, pronouns and an email address, and keep preferences such as time zone and locale as their `user` settings</must>
 </rule>
 
 <rule id="user_entities" refs="system.server">
@@ -19,8 +19,8 @@ change it.
 </rule>
 
 <rule id="one_admin_rule" refs="system.server">
-<must>count a person as an administrator who holds the provider's administrator role or is in Rookery's own administrators group, and say which one applies</must>
-<then>the hub's grants and Rookery agree, since both read the same groups</then>
+<must>count a person as an administrator who is in a group the server's configuration names for administrators, as the hub forwards it, or in Magpie's own administrators group, and say which one applies</must>
+<then>the hub's grants and Magpie agree, since both read the same groups</then>
 </rule>
 
 <rule id="who_am_i" refs="system.server">
