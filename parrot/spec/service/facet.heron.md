@@ -18,5 +18,5 @@ and answers the calls the hub forwards.
 </rule>
 
 <rule id="errors_by_status" refs={[system.service, one_contract]}>
-<must>answer a call that cannot be done with the Sparrow status that says why: `not_found` for a session that isn't there, `invalid_argument` for a folder that doesn't exist or an answer that doesn't fit its request, `failed_precondition` for a provider that isn't ready or a prompt that was already sent, `unimplemented` for a delivery the provider can't make, and `aborted` for a request that was already answered or cancelled</must>
+<must>answer a call that cannot be done with the Sparrow status that says why: `not_found` for a session that isn't there, `invalid_argument` for a folder that doesn't exist or an answer that doesn't fit its request, `failed_precondition` for a provider that isn't ready, a prompt that was already sent or an answer its agent did not take, `unimplemented` for a delivery the provider can't make, and `aborted` for a request that was already answered or cancelled</must>
 </rule>

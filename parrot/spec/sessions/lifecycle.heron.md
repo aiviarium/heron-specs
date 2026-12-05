@@ -34,7 +34,7 @@ title, labels, a state and the sequence number of its last change.
 </rule>
 
 <rule id="remove_forgets" refs={[system.runtime, durable_sessions]}>
-<must>stop a removed session and forget it, and leave the provider's own record of it alone</must>
+<must>stop a removed session and forget it, and leave the provider's own record of it alone, so that nothing still under way, such as a refresh of its checkout, brings it back or announces it</must>
 </rule>
 
 <rule id="configure_live_or_later" refs={[system.runtime, one_contract]}>
