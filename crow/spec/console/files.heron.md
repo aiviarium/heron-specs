@@ -8,7 +8,7 @@ preview them beside their work, and edit code with language-server assistance.
 </rule>
 
 <rule id="file_actions_and_preview" refs={[system.console, quiet_ui]}>
-<must>offer Open, Preview (in a read-only panel with a button to open whole), Download, Copy path, non-overwriting Rename and Delete on each file row, displaying images inline, offering download for other binaries and treating logs or oversized files as read-only</must>
+<must>offer Open, Preview (in a read-only panel with a button to open whole), Download, Copy path, Rename and Delete on each file row, where Rename is the host's atomic, non-overwriting rename and works for folders too, displaying images inline, offering download for other binaries and treating logs or oversized files as read-only</must>
 </rule>
 
 <rule id="code_editor_and_conflicts" refs={[system.console, console.rookery_without_private_api]}>
