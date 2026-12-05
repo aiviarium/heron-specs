@@ -143,11 +143,11 @@ rookery apply dev-1
 A signature says the plugin is the one its author released. Make a key once, keep its file private, and sign the plugin after each change:
 
 ```bash
-rookery plugin key new ~/.config/rookery/plugins.key    # prints the public key, ed25519:...
+rookery plugin key new ~/.config/rookery/plugins.key    # prints the public key, mldsa65-ed25519:...
 rookery plugin sign ./my-plugin --key ~/.config/rookery/plugins.key
 ```
 
-`plugin sign` evaluates the plugin as `plugin check` does and writes `plugin.sig` into its folder: the public key and an Ed25519 signature of the digest. Commit `plugin.sig` with the plugin. The digest covers the evaluated definition, so sign with the same release of Rookery the servers run, and again after an upgrade that changes it.
+`plugin sign` evaluates the plugin as `plugin check` does and writes `plugin.sig` into its folder: the public key and a signature of the digest. New keys are `mldsa65-ed25519`, a post-quantum ML-DSA-65 signature together with an Ed25519 one, valid only when both hold; `plugin key new --type ed25519` makes an Ed25519 key, which sources still accept. The public key of a composite key is long, so a source may trust it by its short form, `mldsa65-ed25519:sha256:` and the SHA-256 of the key, which `plugin key new` prints too. Commit `plugin.sig` with the plugin. The digest covers the evaluated definition, so sign with the same release of Rookery the servers run, and again after an upgrade that changes it.
 
 Publish the public key where the people who install your plugins can check it. They add the source with `--trust KEY`, or set its keys later with `rookery plugin source trust SOURCE KEY...`. A source that trusts keys installs only plugins one of them signed; review says why it refuses any other, and the install checks again. A source with no keys installs any plugin someone reviewed, signed or not. The built-in plugins come with Rookery and aren't signed.
 

@@ -52,7 +52,26 @@ it migrates its features' config values, as Sparrow types and documents.
 
 <rule id="signatures" refs="system.server">
 <while>a source has trusted keys</while>
-<must>install from it only plugins whose digest one of those keys signed with Ed25519</must>
+<must>install from it only plugins whose digest one of those keys signed, with Ed25519 or with Sparrow's composite `mldsa65-ed25519` ([composite signatures](#sparrow.security.composite))</must>
+</rule>
+
+<rule id="signature_file" refs="system.server">
+<must>read `plugin.sig` as one line, the signer's public key, written as a source trusts it, and the base64 of its signature: for an Ed25519 key, of `rookery plugin digest`, a zero byte and the digest; for an `mldsa65-ed25519` key, a composite signature of the digest with the context `rookery plugin digest`</must>
+</rule>
+
+<rule id="key_text" refs="system.server">
+<must>write a public key as `ed25519:` and the base64 of its 32 bytes, or `mldsa65-ed25519:` and the base64 of its 1984 bytes, and take in a source's trusted keys either of those or the short form `mldsa65-ed25519:sha256:` and the lowercase hex SHA-256 of the 1984-byte key</must>
+<then>a trusted key matches only a signer of its own type</then>
+</rule>
+
+<rule id="unknown_key_type" refs="system.server">
+<must>treat a plugin whose `plugin.sig` names a key type it doesn't know as unsigned</must>
+<then>a source that trusts keys refuses it</then>
+</rule>
+
+<rule id="new_signing_keys" refs="system.command_line">
+<should>make new signing keys of type `mldsa65-ed25519`</should>
+<rationale>an author's key lives for years and is published, long enough for a quantum computer to forge an Ed25519 signature while sources still trust it</rationale>
 </rule>
 
 <rule id="sources_pinned" refs="system.server">

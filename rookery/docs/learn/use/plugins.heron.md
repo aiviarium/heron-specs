@@ -16,7 +16,7 @@ Rookery reads a source at one commit and keeps a snapshot of its plugins in its 
 rookery plugin source list
 rookery plugin source add git https://github.com/example/rookery-plugins --ref main
 rookery plugin source add folder /srv/rookery-plugins
-rookery plugin source add git https://github.com/example/signed --trust ed25519:...   # install only plugins this key signed
+rookery plugin source add git https://github.com/example/signed --trust mldsa65-ed25519:sha256:...   # install only plugins this key signed
 rookery plugin source add git https://github.com/example/tools --releases           # follow its published releases
 rookery plugin source add git https://git.example/tools.git --releases --release-url https://mirror.example/tools
 rookery plugin source trust SOURCE KEY...     # change the keys; none to trust any reviewed plugin
