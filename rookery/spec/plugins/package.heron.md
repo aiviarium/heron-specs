@@ -57,7 +57,48 @@ documents.
 </rule>
 
 <rule id="sources_pinned" refs="system.server">
-<must>record a source, a folder or a git repository, by the commit read, and install a newer commit only when someone accepts it</must>
+<must>record a source, a folder or a git repository, by the commit read, and install a newer commit only when someone accepts it, whether the source follows a ref or follows releases</must>
+</rule>
+
+<rule id="sources_follow_releases" refs="system.server">
+<when>a git source is added with `releases` on, through `rookery.plugins`</when>
+<must>read the newest published release that is not a pre-release instead of a ref: for a `https://github.com/OWNER/NAME` repository the latest release of GitHub, and for a source given a release address a mirror that holds a file `latest` with the tag and, for each tag, a folder of that name with the release's files; take the commit of that tag (the commit a peeled annotated tag points at, when it is one), and keep with the candidate the release's version, the tag as `latest` with its `latestVersion` when it is newer than the one accepted, and the release's `SHA256SUMS`</must>
+<then>a newer release is only seen by a check and installed when someone accepts it, as with any other source</then>
+</rule>
+
+<rule id="releases_not_with_ref" refs="system.server">
+<must>refuse a source that sets both `releases` and a ref, and a source that follows releases and is neither a GitHub repository nor given a release address, saying that a source that follows releases needs a GitHub repository or a release address</must>
+</rule>
+
+<rule id="release_complete" refs="system.server">
+<must>report as the source's problem a release that has no `SHA256SUMS` yet, saying so, and keep the commit the source had</must>
+<rationale>GitHub names a release the latest only once its publishing has finished, and a mirror may be ahead of its files</rationale>
+</rule>
+
+<rule id="release_matches_plugin" refs="system.server">
+<must>refuse a commit of a source that follows releases whose plugin manifest `version` is not the tag's version</must>
+<then>the plugin's files and the release's binaries are one version</then>
+</rule>
+
+<rule id="accept_records_release" refs="system.server">
+<must>record with the commit it accepts or installs from a source that follows releases the release's version and sums, show the version in the source's and the plugin's information, and store snapshots by commit as for any source</must>
+</rule>
+
+<rule id="plugin_releases_variables" refs="system.server">
+<must>give the tasks of a plugin installed from a git source three variables besides `rookery_plugin_source_*`: `rookery_plugin_source_version`, the release's version, `rookery_plugin_source_release`, the address of the release's files with a `/` at its end, and `rookery_plugin_source_sha256`, a map from each file's name to its SHA-256 in hex from the recorded sums, and give them as `""` and an empty map for every other source</must>
+</rule>
+
+<rule id="plugin_releases_capability" refs="system.server">
+<must>offer the capability `plugin-releases` for those variables, so that a plugin's manifest can require it</must>
+<then>an older Rookery refuses a plugin that needs a release, with the reason, as it does for any capability it lacks</then>
+</rule>
+
+<rule id="config_names_no_version" refs="system.server">
+<must>decide the commit, the tag and the version of a plugin only through its source, and take none of them from a profile's configuration</must>
+</rule>
+
+<rule id="builtins_follow_binary" refs="system.server">
+<must>keep the built-in plugins following the program that carries them, with no release of their own</must>
 </rule>
 
 <rule id="builtins_trusted" refs="system.server">
