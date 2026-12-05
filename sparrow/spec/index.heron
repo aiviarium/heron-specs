@@ -28,6 +28,8 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
     "./decisions.heron",
     "./hub_admin/",
     "./hub_admin/contract.heron",
+    "./directory/",
+    "./directory/contract.heron",
     "./config_document.heron",
     "./reference_server.heron",
     "./actors.heron",
@@ -37,6 +39,10 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
   @display("Hub Administration")
   @icon("settings")
   hub_admin: feature(hub_admin.run_time_configuration) {}
+
+  @display("Directory")
+  @icon("users")
+  directory: feature(directory.lookups) {}
 
   @display("Self-describing")
   self_describing: goal {{
@@ -88,8 +94,8 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
   | schema can call services it was never compiled against.
   |
   | Version 2.0.0-draft of the Sparrow spec: the core protocol with the Sparrow Web Profile
-  | and the Sparrow Hub Profile, the companion document
-  | [Sparrow Hub Administration](#hub_admin), and the
+  | and the Sparrow Hub Profile, the companion documents
+  | [Sparrow Hub Administration](#hub_admin) and [Sparrow Directory](#directory), and the
   | [design note on the reference server](#reference_server). It defines protocol
   | version 2 and no UI: what modules draw with is the business of each client. It is ported
   | from commit `3028c7b` of the Sparrow repository

@@ -49,7 +49,8 @@ bin/sparrow echo -id notes -listen 127.0.0.1:5533 -credential hub-credential -ke
 cat > doc.json <<'JSON'
 { "nodes": {"echo":  {"link": {"credential": "echo-link"}},
             "notes": {"link": {"dial": {"url": "https://127.0.0.1:5533/sparrow/node", "pin": "<hex>", "credential": "notes-link"}}}},
-  "policy": [["user:alice", "echo", "use"], ["user:alice", "notes", "use"]] }
+  "grants": [{"principal": "user:alice", "target": "echo", "level": "use"},
+             {"principal": "user:alice", "target": "notes", "level": "use"}] }
 JSON
 $A commit -confirm-within 10000 -confirm doc.json
 ```

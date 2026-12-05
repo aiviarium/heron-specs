@@ -19,8 +19,9 @@ Pick the files for what your implementation covers:
 | `schema.json` | Facets and facet hashes, interfaces and their hashes, conformance, schemas, facet references, deltas |
 | `signing.json` | Test-only Ed25519 keys, certificates, revocation lists, web-module entries, acceptance cases |
 | `status.json` | Core status codes and their WebTransport and WebSocket codes |
-| `hub.json` | Forwarding, node calls with a context, node IDs, facet ownership, principals |
-| `admin.json` | The `sparrow.hub.admin` v1 interface and its hash, and its values |
+| `hub.json` | Forwarding, node calls with a context, node IDs, facet ownership, principals, subject encoding, key credentials, grant targets and decisions, acting principals over privileged channels |
+| `admin.json` | The `sparrow.hub.admin` v1 interface and its hash, its values, and the validation of slices and slice documents |
+| `directory.json` | The `sparrow.directory` v1 interface and its hash |
 | `scenarios/` | Scripted message sequences between two peers with expected outcomes |
 </step>
 
