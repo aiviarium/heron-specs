@@ -46,8 +46,8 @@ decisions: section {
     |   capability ([WebTransport binding](#streams.webtransport)).
     | - **Compression:** none. Numeric IDs and positional structs already remove most redundancy;
     |   a later profile may negotiate compression through `caps`.
-    | - **Module isolation:** every accepted module runs in the client's own realm ([module
-    |   signing](#web.signing)). Running untrusted publishers' code in sandboxed iframes or
+    | - **Module isolation:** every accepted module runs in the client's own realm ([loading
+    |   modules](#web.loading)). Running untrusted publishers' code in sandboxed iframes or
     |   workers is a host API matter outside this spec.
     | - **Host API:** its surface and versioning belong to the client product that defines it;
     |   the protocol only carries `hostApi` ranges ([modules and the host API](#web.modules)).

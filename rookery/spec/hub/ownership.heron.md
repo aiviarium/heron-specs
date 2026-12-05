@@ -5,7 +5,7 @@
 </rule>
 
 <rule id="only_writer" refs="system.server">
-<must>compute the hub's whole configuration, nodes, links, policy, interfaces and web root, from its own records, overwrite any commit made by someone else, and group its commits to about one a second</must>
+<must>compute the hub's whole configuration, nodes, links, policy and interfaces, from its own records, overwrite any commit made by someone else, and group its commits to about one a second</must>
 </rule>
 
 <rule id="confirmed_commits" refs="system.server">

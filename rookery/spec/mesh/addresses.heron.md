@@ -37,7 +37,7 @@ or no edge at all for a private server.
 </rule>
 
 <rule id="connect_link" refs="system.command_line">
-<must>print, after an install and in the server's status, a `sparrow://connect` link with the hub's edge URL and the key of its web root</must>
+<must>print, after an install and in the server's status, a `sparrow://connect` link with the hub's edge URL</must>
 </rule>
 
 ## Firewall {#firewall}

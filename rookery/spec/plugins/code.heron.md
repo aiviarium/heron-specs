@@ -16,8 +16,8 @@
 <must>let a plugin register job kinds only under its own id</must>
 </rule>
 
-<rule id="signed_client_modules" refs="system.server">
-<must>publish a plugin's client code as a web module signed by a key of its own, certified for the plugin's prefix under the hub's web root key</must>
+<rule id="client_modules" refs="system.server">
+<must>publish a plugin's client code as a web module of its own, `rookery.p.<plugin>.client`, built from that plugin's code alone</must>
 </rule>
 
 <rule id="without_runtime" refs="system.server">

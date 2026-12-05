@@ -1,6 +1,6 @@
 # The console in the desktop app {#console}
 
-Rookery's console is a web module, `rookery.console.web`, which the hub serves from the facet `rookery.console`. Sparrow's desktop app loads it after you connect to the hub and sign in. The module is signed with the server's web root key, which the app checks before it runs the module.
+Rookery's console is a web module, `rookery.console.web`, which the hub serves from the facet `rookery.console`. Sparrow's desktop app loads it after you connect to the hub and sign in.
 
 ## What it has {#what_it_has}
 
@@ -28,11 +28,9 @@ sudo rookery mesh join TOKEN --system
 
 In the app, connect a hub with its address, `https://hub.mesh.internal:7443`, and the pin `rookery server install` printed. `sudo rookery server status` on the server shows both again. Sign in at Zitadel when the app asks. The console appears once the module is loaded.
 
-The app also needs the server's web root key to trust the console. This version has no command that prints it ([Not in this version](#learn.reference.not_in_this_version)).
-
 ## Plugins in the console {#plugins_in_the_console}
 
-A plugin's client half is a web module of its own, `rookery.p.<plugin>.client`, signed with a key for that plugin under the web root key. It loads beside the console. See [Client halves](#learn.extend.client_halves).
+A plugin's client half is a web module of its own, `rookery.p.<plugin>.client`. It loads beside the console. See [Client halves](#learn.extend.client_halves).
 
 ## Trying it from a checkout {#trying_it_from_a_checkout}
 
