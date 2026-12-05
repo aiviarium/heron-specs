@@ -43,6 +43,12 @@ session: feature(sparrow.self_describing, sparrow.neutral_core) {
       must {{ close the connection with `deadline_exceeded` }}
     }
 
+    welcome_deadline: rule(parts.client) {
+      if {{ `Welcome`, with the schema it offers, has not arrived within a timeout of sending `Hello`, 10 s by default, including after an optimistic start }}
+      must {{ end the session with `deadline_exceeded`, failing its calls as not dispatched }}
+      then {{ a server that accepts the transport and never answers can't hang a connect }}
+    }
+
     no_leases_before_welcome: rule(parts.client) {
       must_not {{ open leased streams before `Welcome` arrives }}
     }
