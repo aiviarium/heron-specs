@@ -8,7 +8,7 @@ facet's name says where it comes from: the machine's node first, then what is in
 | `rookery`                | The domain: `rookery.hosts`, `.profiles`, `.provisioners`, `.machines`, `.mesh`, `.plugins`, `.access`, `.release`, `.console` |
 | `rookery`                | The platform: `rookery.data`, `.spaces`, `.entities`, `.documents`, `.issues`, `.messages`, `.connections`, `.storage`, `.settings`, `.secrets`, `.blobs`, `.jobs`, `.topics`, `.events`, `.notify`, `.schedules`, `.audit`, `.users` |
 | `rookery`                | Plugins' facets, `rookery.p.<plugin>` and below                                                |
-| `host.<id>`              | The host itself, `host.<id>`; one `host.<id>.f.<plugin>.<feature>` per applied feature; one `host.<id>.svc.<plugin>.<feature>.<name>` per feature service facet; one `host.<id>.prov.<plugin>.<type>` per offered provisioner |
+| `host.<id>`              | The host itself, `host.<id>`; one `host.<id>.f2.<plugin>.<feature>` per applied feature; one `host.<id>.svc.<plugin>.<feature>.<name>` per feature service facet; one `host.<id>.prov.<plugin>.<type>` per offered provisioner |
 
 <term id="host_id" aliases={["host id"]}>
 A host's identity: 32 lower-case hexadecimal digits that never change, unlike its name.
