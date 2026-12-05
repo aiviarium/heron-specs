@@ -13,7 +13,8 @@ compat: feature(sparrow.self_describing) {
   | change. The [check](#compat.check) turns a statement and what a peer provides into
   | problems, and the [facet matching](#compat.facets) finds the implementations of an
   | interface in a schema by name and range. The [negotiation points](#compat.negotiation)
-  | say where each is used. Test vectors published with the spec cover every table marked as
+  | say where each is used, and [release signatures](#compat.signatures) say how a client
+  | knows a release's files came from its publisher. Test vectors published with the spec cover every table marked as
   | canonical cases.
 
   @display("Release manifest")
@@ -519,6 +520,51 @@ compat: feature(sparrow.self_describing) {
 
     published_negotiation: rule {
       must {{ publish, as a reference implementation, test vectors for the manifest format (`release_json`) with a valid manifest, one with an unknown `schema`, and ones with a missing field and a malformed value }}
+    }
+  }
+
+  @display("Release signatures")
+  signatures: section {
+    | A release lists the SHA-256 of each of its files in `SHA256SUMS`. A signature of that
+    | file says the release came from its publisher, and it has to hold for as long as the
+    | release is installed: years, long enough for a quantum computer. It is therefore the
+    | composite `mldsa65-ed25519` ([composite signatures](#security.composite)), made with a
+    | key held only by the publisher's build service. A client that installs or upgrades
+    | carries the publisher's public keys, so trusting a release takes nothing from the server
+    | it was downloaded from.
+
+    @display("Release signature")
+    release_signature: term {{
+      The file `SHA256SUMS.sig` of a release: one line, `mldsa65-ed25519 `, then the base64
+      (standard, padded) of a [composite signature](#security.composite.composite_signature)
+      over the exact bytes of the release's `SHA256SUMS`, with the context
+      `aiviarium release SHA256SUMS`.
+    }}
+
+    @display("Release key")
+    release_key: term {{
+      A publisher's key that signs its releases. A verifier names each by its fingerprint, the
+      lowercase hex SHA-256 of the raw [composite public key](#security.composite.composite_public_key).
+    }}
+
+    sign_releases: rule(parts.owner) {
+      should {{ publish a [release signature](#compat.signatures.release_signature) with every release, made by its build service with a [release key](#compat.signatures.release_key) that never leaves that service }}
+    }
+
+    embedded_keys: rule(parts.client) {
+      must {{ take the release keys it trusts from its own build, never from the release or the server it downloads from, and accept a signature by any of them }}
+      then {{ a verifier that embeds the current and the next key keeps working while the key rotates }}
+    }
+
+    bad_signature: rule(parts.client) {
+      when {{ a release has a signature that no key it trusts verifies, or that isn't of the form above }}
+      must {{ refuse to install any file of it }}
+    }
+
+    missing_signature: rule(parts.client) {
+      when {{ a release has no signature, or the verifier at hand has no ML-DSA, such as an `openssl` older than 3.5 in a shell installer }}
+      should {{ warn and go on with the checksums alone }}
+      rationale {{ Releases made before signing have no signature. Light hardening degrades with a warning rather than locking people out. }}
     }
   }
 }
