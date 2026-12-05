@@ -19,6 +19,11 @@ system: section {
     The process beside the server that holds open documents for live collaborative editing.
   }}
 
+  issuer: part {{
+    Magpie's own sign-in, when it runs one: the OpenID Connect provider its people sign in
+    through, with its pages for signing in, invites and devices.
+  }}
+
   command_line: part {{
     The `magpie` command: on a server, the commands that install, run and upgrade it; elsewhere,
     a client of a server's `magpie.server` through the hub.
