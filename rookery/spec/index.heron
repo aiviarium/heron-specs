@@ -33,7 +33,7 @@ rookery: package(version = "0.1.0-draft", sealed = true) {
 
   hosts: feature(hosts.any_machine) {}
 
-  terminals: feature(terminals.terminals_that_last, terminals.screens_agents_read) {}
+  terminals: feature(terminals.terminals_that_last, terminals.programs_report_status) {}
 
   applying: feature(applying.declared_hosts) {}
 

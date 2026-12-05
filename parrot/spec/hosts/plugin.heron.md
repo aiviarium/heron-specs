@@ -29,7 +29,7 @@
 </rule>
 
 <rule id="config_fields" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>offer in the `service` feature three settings: the `ref` to run, the agents in terminals to offer as `ID=COMMAND`, and whether to offer the [fake provider](#providers.fake.fake_provider); and offer no agent in a terminal and no fake provider unless asked</must>
+<must>offer in the `service` feature two settings: whether to offer the [fake provider](#providers.fake.fake_provider) and how many turns to run at once; and offer no fake provider unless asked</must>
 </rule>
 
 <rule id="host_state_is_agents" refs={[system.service, runs_on_rookery_hosts]}>
