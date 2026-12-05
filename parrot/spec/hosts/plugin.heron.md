@@ -14,14 +14,24 @@
 <must>bring the interface document with the plugin, so that the hub accepts the facet's claim for as long as the plugin is installed and enabled</must>
 </rule>
 
-<rule id="pinned_ref" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>run the commit the plugin pins unless a feature's `ref` names another, and fail an apply that asks for a feature the pinned code lacks, saying so</must>
-<then>an apply never starts a service that silently ignores its config</then>
+<rule id="requires_plugin_releases" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
+<must>require the Rookery capability `plugin-releases`, so that Rookery refuses to review or install the plugin on a release that can't give it the version, the release's files address and the recorded SHA-256 sums of the plugin's source</must>
+<then>an older Rookery says what it lacks, and never applies the feature with the variables missing</then>
 </rule>
 
-<rule id="install_without_scripts" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>install packages as root without running their lifecycle scripts, build what needs a build as the agent account, fetch a pinned Bun and check its checksum</must>
-<then>installing never runs a package's code as root</then>
+<rule id="installs_release_binary" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
+<must>install the release's service binary for the host's system, from the files address of the plugin's source, checked against the source's recorded SHA-256, and keep the binary of the version before for one apply</must>
+<then>a host runs exactly the build that was released, the plugin and the binary are one version, and installing needs neither a clone, a package install nor a build</then>
+</rule>
+
+<rule id="release_source_needed" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
+<when>the plugin's source doesn't follow releases</when>
+<must>fail the apply of the feature, saying that the service is installed from a release and that the Parrot repository has to be added as a plugin source that follows releases</must>
+<then>an apply never starts a service from code that was never released</then>
+</rule>
+
+<rule id="no_old_checkout" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
+<must>remove the checkout of an earlier version of the plugin from the host when it installs the binary</must>
 </rule>
 
 <rule id="config_from_rookery" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
@@ -29,7 +39,8 @@
 </rule>
 
 <rule id="config_fields" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>offer in the `service` feature two settings: whether to offer the [fake provider](#providers.fake.fake_provider) and how many turns to run at once; and offer no fake provider unless asked</must>
+<must>offer in the `service` feature two settings, whether to offer the [fake provider](#providers.fake.fake_provider) and how many turns to run at once, offer no fake provider unless asked, and let no setting name a ref, a version or a commit</must>
+<then>the plugin's source decides which release runs, and a profile only chooses how</then>
 </rule>
 
 <rule id="host_state_is_agents" refs={[system.service, runs_on_rookery_hosts]}>
