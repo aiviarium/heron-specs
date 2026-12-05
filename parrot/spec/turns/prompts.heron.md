@@ -41,6 +41,28 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 <must>take a queued prompt out of the queue on request and mark its item `cancelled`, and fail with `failed_precondition` when the prompt was already sent</must>
 </rule>
 
+<rule id="queue_listed" refs={[system.runtime, steerable_turns]}>
+<must>show a session's queued prompts in the order they run, so that a client shows the queue as it is after a move or an interrupt</must>
+</rule>
+
+<rule id="edit_queued" refs={[system.runtime, steerable_turns]}>
+<must>replace the text, attachments and context of a queued prompt on request, keep its place and its item, and fail with `failed_precondition` when the prompt was already sent and with `not_found` when no such item exists</must>
+</rule>
+
+<rule id="move_queued" refs={[system.runtime, steerable_turns]}>
+<must>put a queued prompt before another queued prompt, or at the end, on request, and fail with `invalid_argument` when the other prompt isn't in the queue or is the prompt itself</must>
+<then>a person orders what runs next without sending anything twice</then>
+</rule>
+
+<rule id="promote_queued" refs={[system.runtime, steerable_turns]}>
+<must>send a queued prompt now on request: as a steer of the running turn, or as the next turn, ahead of the rest of the queue, when none runs, and leave the rest of the queue as it was, paused or not</must>
+<then>a person who waited long enough can send what they queued, without interrupting the turn</then>
+</rule>
+
+<rule id="promote_refused" refs={[system.runtime, steerable_turns]}>
+<must>keep a promoted prompt in its place in the queue when the agent does not take it, and fail with `unimplemented` when a turn runs and the provider can't steer</must>
+</rule>
+
 <rule id="prompt_states" refs={[system.runtime, steerable_turns]}>
 <must>mark a prompt's item `queued` while it waits, `sent` once the agent has it, `steered` when it joined a running turn and `cancelled` when it was taken out</must>
 </rule>
