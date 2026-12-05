@@ -26,6 +26,15 @@ database of their own.
 <must>define the slice and the key's grant with a hub administrator's credential when the operator gives one, and otherwise stop with the JSON the hub's administrator adds, then run again</must>
 </rule>
 
+<rule id="sign_in_default" refs="system.command_line">
+<must>turn on Magpie's [own sign-in](#node.accounts) by default with its own hub and off when joining one, let the operator choose either way or name another issuer instead, and with its own hub list Magpie's issuer among the hub's trusted issuers</must>
+</rule>
+
+<rule id="sign_in_on_joined_hub" refs="system.command_line">
+<when>Magpie joins a hub with its own sign-in on</when>
+<must>print the issuer entry the hub's administrator adds, since a hub reads its issuers when it starts</must>
+</rule>
+
 <rule id="live_documents_optional" refs="system.server">
 <while>the runtime the replica needs is missing or the replica has stopped</while>
 <must>serve records and lists as usual, answer the live methods of `magpie.documents` with `unavailable` saying why, restart the replica with a backoff of up to a minute, and warn in the server's status</must>
