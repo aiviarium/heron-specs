@@ -8,7 +8,7 @@ facet it finds.
 </rule>
 
 <rule id="cli_only" refs="system.command_line">
-<must>keep to the command line what needs root on the machine it runs on or a key that stays with a person: the server's status and doctor, installs, joining the mesh or a host, the host daemon, installer media, signing plugins, and signing in and out</must>
+<must>keep to the command line what needs root on the machine it runs on or a key that stays with a person: the server's status and doctor, installs, joining the mesh or a host, the host daemon, signing plugins, and signing in and out</must>
 </rule>
 
 <rule id="forms_from_types" refs="system.server">
