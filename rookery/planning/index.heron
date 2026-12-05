@@ -38,3 +38,33 @@ lighthouse: open(owner = "maintainers") {{
   When does the lighthouse move off the control host, which also holds the online
   certificate authority?
 }}
+
+@display("Uninstalling a server")
+uninstall: open(owner = "maintainers") {{
+  How does an operator take Rookery off a server from a client, its units, data and hub
+  included, without a shell on it, as [installing](#rookery.setup.install) needs none?
+}}
+
+@display("Relay hosts")
+relay_setup: open(owner = "maintainers") {{
+  Should Rookery set up the forward on a relay host that carries the
+  [edge](#rookery.mesh.addresses.edge), which an operator writes by hand today?
+}}
+
+@display("Containers on the mesh")
+container_identity: open(owner = "maintainers") {{
+  Should a Docker container on a host join the mesh with an identity of its own, as an Incus
+  instance does, rather than through the host's?
+}}
+
+@display("Signed commits")
+signed_commits: open(owner = "maintainers") {{
+  Should a git plugin source accept only commits signed by keys it trusts, besides the
+  signatures of the plugins in it?
+}}
+
+@display("Remote desktop in a browser")
+browser_desktop: open(owner = "maintainers") {{
+  Should a client draw a host's [remote desktop](#rookery.hosts.remote_desktop) sessions in a
+  browser, beside the shared desktop it already draws, rather than open a native client?
+}}
