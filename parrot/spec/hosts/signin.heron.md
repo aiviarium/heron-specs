@@ -98,3 +98,13 @@ a client, outside any session and without a terminal of the host, through the sa
 <must>pause the queued prompts of every session on a provider when its account changes hands from one owner to another or goes, but not when a first owner signs in to an account that had none, so that the new owner sends them on</must>
 <then>a prompt queued on one person's subscription is not sent on another's</then>
 </rule>
+
+<rule id="account_bound_to_identity" refs={[system.provider, agents_where_code_is]}>
+<must>bind the recorded owner of an account to a digest of the identity that the CLI's own status command reports when it reports one, such as an email and an organisation, keep only the digest, and count the account as nobody's, and the owner as none, while the status reports another identity</must>
+<then>a person who signs the CLI in again as another account outside the service doesn't inherit the earlier owner's claim, and a manager signs in through the service to take it</then>
+</rule>
+
+<rule id="account_identity_from_status_only" refs={[system.provider, agents_where_code_is]}>
+<must_not>read a CLI's credential file, token or keychain entry to learn who an account is</must_not>
+<instead>read the fields of the CLI's own status output, which carry no credential, and leave the owner as it was when the status reports none</instead>
+</rule>
