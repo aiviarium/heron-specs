@@ -79,11 +79,16 @@ web: feature(sparrow.browser_compatible) {
     | WebSocket, so the ticket has to travel inside the protocol.
 
     ticket: term {{
-      A short-lived signed token (PASETO `v4.public` or a JWT with EdDSA) that `/connect`
-      returns, so edge servers verify it without calling the host. Its claims are `sub`, `sid`
+      A short-lived token that `/connect` returns, which the edge that issued it verifies
+      without calling the host, and which clients treat as opaque. Its claims are `sub`, `sid`
       (the login session), `aud`, `iat`, `exp`, `jti`, `sexp` (when the login session ends),
       and optionally `groups` (a list of group names for the host's authorization).
     }}
+
+    opaque_ticket: rule(parts.web_client) {
+      must_not {{ parse a ticket or depend on its form }}
+      then {{ an edge chooses how it protects its tickets, such as a JWT with HMAC, since only the edge that issued a ticket verifies it }}
+    }
 
     ticket_in_hello: rule(parts.web_client) {
       must {{ send the [ticket](#web.tickets.ticket) in `Hello` as `["bearer", ticket]` }}

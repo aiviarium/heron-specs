@@ -26,7 +26,7 @@ document: section {
   }
 
   valid_mounts: rule(parts.hub) {
-    must {{ count a document valid only when, for every mount, a key mount's `url` is an `https` (WebTransport) or `wss` (WebSocket) URL and its `secret` holds 32 bytes; a login mount's `origin` is an `https` URL with no path, query or fragment and its `source` names a credential source the hub has; a `pin` is 32 bytes; and the node doesn't set `peer` to true }}
+    must {{ count a document valid only when, for every mount, a key mount's `url` is an `https` (WebTransport) or `wss` (WebSocket) URL and its `secret` holds 32 or 64 bytes; a login mount's `origin` is an `https` URL with no path, query or fragment and its `source` names a credential source the hub has; a `pin` is 32 bytes; and the node doesn't set `peer` to true }}
     then {{ a mount is never a peer link, so it carries no principal but its own }}
   }
 

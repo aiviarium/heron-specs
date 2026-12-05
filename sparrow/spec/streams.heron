@@ -226,6 +226,10 @@ streams: feature(sparrow.streaming, sparrow.browser_compatible) {
     trusted_certificates: rule(parts.server) {
       should {{ use a publicly trusted certificate in production }}
     }
+
+    webtransport_key_exchange: rule(parts.peer) {
+      must {{ offer a hybrid post-quantum key exchange in the QUIC handshake ([key exchange](#security.key_exchange)) }}
+    }
   }
 
   @display("WebSocket binding")
@@ -253,6 +257,10 @@ streams: feature(sparrow.streaming, sparrow.browser_compatible) {
 
     origin_check: rule(parts.server) {
       must {{ check the `Origin` header on the upgrade request }}
+    }
+
+    websocket_key_exchange: rule(parts.peer) {
+      must {{ offer a hybrid post-quantum key exchange on `wss://` ([key exchange](#security.key_exchange)) }}
     }
   }
 

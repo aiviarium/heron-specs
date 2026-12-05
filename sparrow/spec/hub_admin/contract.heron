@@ -61,7 +61,8 @@ Mount: union {
 MountKey: type {
   /// The upstream's session endpoint: `https` (WebTransport) or `wss`.
   url: String
-  /// The secret that holds the 32-byte seed of an Ed25519 key.
+  /// The secret that holds the seed of the key: 32 bytes for an Ed25519 key, 64 for an
+  /// `mldsa65-ed25519` key (the ML-DSA seed, then the Ed25519 seed).
   secret: String
   /// SHA-256 of the upstream's SubjectPublicKeyInfo, checked instead of
   /// its certificate chain.
