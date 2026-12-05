@@ -142,12 +142,22 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     compatible_updates: rule(parts.hub) {
-      must {{ verify that a node's replacement within a major version is compatible ([live updates](#schema.canonical_form.live_updates)), and close a node session whose update is not with `GoAway(schema_mismatch)` }}
+      must {{ verify that a node's replacement within a major version is compatible ([live updates](#schema.canonical_form.live_updates)), and quarantine any failing facet rather than closing the session, while keeping the last admitted definition in the facet table }}
     }
 
     verify_implements: rule(parts.hub) {
-      must {{ verify a facet's `implements` claim ([sigils and interfaces](#schema.interfaces)) against the interface document, and treat a failed claim, or a claim to an interface it holds no document for, like an incompatible update }}
+      must {{ verify a facet's `implements` claim ([sigils and interfaces](#schema.interfaces)) against the interface document, and quarantine any facet whose claim fails or names an interface it holds no document for, admitting the node with its valid facets }}
       then {{ how a hub obtains interface documents is its configuration; clients find every implementation of an interface by reading `implements` in their schema }}
+    }
+
+    quarantined_facets: rule(parts.hub) {
+      must {{ keep a quarantined facet out of every session's schema, allocate no facet ID for it, and report its name and reason in `sparrow.hub.admin` node events ([watching](#hub_admin.watching)) while reporting the map from facet name to reason string in the node's own top-level schema annotation `sparrow.quarantined` (omitted when empty), sent in `Welcome` for a dial-in node or in a `SchemaUpdate` when a dialed link attaches, when a node's `SchemaUpdate` changes what is quarantined (before acknowledging that update), or when quarantined facets change }}
+      then {{ one bad or stale facet never takes the node offline, and the node learns immediately why a facet was not admitted; structural violations such as a facet not named after its node ([node links](#hub.node_links)) or a peer re-exporting an imported facet ([federation](#hub.federation)) still close the session }}
+    }
+
+    quarantine_healing: rule(parts.hub) {
+      when {{ the hub gains an interface document }}
+      must {{ re-check quarantined facets of connected nodes, admit any that now pass, relay them to affected sessions, and update `sparrow.quarantined` on the node without requiring a reconnect }}
     }
 
     defaults_annotation: rule(parts.hub) {
@@ -381,7 +391,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
 
     incompatible_return: rule(parts.hub) {
       if {{ a node comes back with a facet that is not a compatible successor of its last known version, such as an older minor release }}
-      must {{ refuse it ([composition](#hub.composition)) until it publishes a compatible one or moves the facet to a new major version }}
+      must {{ quarantine that facet ([composition](#hub.composition)) until it publishes a compatible one or moves the facet to a new major version }}
     }
   }
 

@@ -24,6 +24,10 @@ watching: section {
     must {{ give in an `offline` event's `message` the last connection failure, such as a pin mismatch or a refused facet }}
   }
 
+  quarantined_facets: rule(parts.hub) {
+    must {{ include the node's quarantined facets in every `connected` `NodeEvent` (`quarantined`, omitted when none), and send a new `NodeEvent` for the node whenever its quarantined set changes (quarantine, heal, or a node update) }}
+  }
+
   slow_watch: rule(parts.hub) {
     may {{ end a watch that falls too far behind with `Error(resource_exhausted)` }}
   }
