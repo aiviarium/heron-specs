@@ -30,7 +30,7 @@ interface: section {
     | | 77     | `RevisionState`   | enum   | sigils 64 `RevisionState.pending`, 65 `RevisionState.confirmed`, 66 `RevisionState.rolledBack`                        |
     | | 78     | `NodeEvent`        | struct | 0: node `string`; 1: revision `uint`; 2: state `NodeState`; 3: message `optional string`; 4: quarantined `optional list<QuarantinedFacet>`; 5: slice `optional string` |
     | | 79     | `NodeState`        | enum   | sigils 67 `NodeState.connected`, 68 `NodeState.offline`, 69 `NodeState.disabled`, 70 `NodeState.removed`                                |
-    | | 80     | `QuarantinedFacet` | struct | 0: facet `string`; 1: reason `string`                                                                                                   |
+    | | 80     | `QuarantinedFacet` | struct | 0: facet `string`; 1: reason `string`; 2: implements `optional bytes`                                                                   |
     | | 81     | `Grant`            | struct | 0: principal `string`; 1: target `string`; 2: level `Level`                                                                             |
     | | 82     | `Level`            | enum   | sigils 71 `Level.view`, 72 `Level.use`, 73 `Level.manage`                                                                               |
     | | 83     | `Slice`            | struct | 0: scope `list<string>`                                                                                                                 |

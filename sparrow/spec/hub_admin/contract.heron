@@ -108,6 +108,8 @@ RevisionState: enum("pending", "confirmed", "rolled_back")
 QuarantinedFacet: type {
   facet: String
   reason: String
+  /// The interface hash the facet claims, when it claims one.
+  implements?: Bytes
 }
 
 NodeEvent: type {
