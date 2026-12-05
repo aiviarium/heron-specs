@@ -25,6 +25,10 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | `authoring/spec/`  | The guide to writing a spec, which `heron` adopts                          |
 | `conventions/`     | The house rules for writing the trees here, which ship with none of them  |
 
+Plans for these projects live here, as a planning tree beside a spec while its questions are
+open, or as issues. The implementation repositories keep no plan files, and their CI fails on
+one, as `scripts/ci.sh` does here.
+
 More projects go beside them, each as `<project>/spec/` and, where it has a site,
 `<project>/docs/`. A
 package is sealed: an implementation such as `aiviarium/heron` imports it at a version, as

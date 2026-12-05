@@ -23,6 +23,16 @@ if [ -z "$heron" ]; then
 fi
 echo "heron: $heron"
 
+# Plans are planning trees here, <project>/planning/, or issues; no
+# repository of these projects keeps plan files, this one included.
+step "no plan files"
+plans=$(git ls-files | grep -iE '(^|/)(plans|roadmap)/|(^|/)(plan|roadmap)[^/]*\.md$|(^|/)status\.md$' | grep -v '\.heron\.md$' || true)
+if [ -n "$plans" ]; then
+  echo "plan files: write what they decide into a spec or a planning tree, and open work as an issue" >&2
+  echo "$plans" >&2
+  exit 1
+fi
+
 # Vale, for the prose lints: pinned, from the Go proxy. heron lint fails
 # rather than skipping when it's missing.
 export PATH="$PATH:$(go env GOPATH)/bin"

@@ -9,7 +9,7 @@
 </rule>
 
 <rule id="confirmed_commits" refs="system.server">
-<must>commit with a confirmation window, 10 seconds unless configured, and confirm over a new session only once its own session still reaches the hub's administration</must>
+<must>commit with a confirmation window of at least three times the longest a call may take, 30 seconds unless configured, and confirm over a new session only once its own session still reaches the hub's administration</must>
 <then>a bad commit rolls back by itself</then>
 </rule>
 
