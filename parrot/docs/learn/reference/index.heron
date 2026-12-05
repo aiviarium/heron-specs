@@ -1,0 +1,9 @@
+include(
+  "./api.heron.md",
+  "./service.heron.md",
+  "./agents.heron.md",
+)
+
+| The packages and the `parrot` command. Every method and type of `parrot.agents@1` is in the
+| [interface reference](https://github.com/aiviarium/parrot/blob/main/docs/reference/interface.md),
+| generated from its definition.

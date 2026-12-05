@@ -1,0 +1,79 @@
+# Install Rookery {#install}
+
+Rookery is one program, `rookery`. The install script puts it in place and checks it against the release's `SHA256SUMS`. What it does next depends on what you pass it.
+
+| You want | Run |
+| --- | --- |
+| The command line on your machine | `curl … \| sh` |
+| A Rookery server on this machine | `curl … \| sudo sh -s -- server` |
+| This machine as a host | `curl … \| sudo sh -s -- host INVITE` |
+
+## The client {#the_client}
+
+On Linux and macOS:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aiviarium/rookery/main/install.sh | sh
+```
+
+The script downloads the release asset for this machine from GitHub, such as `rookery-linux-amd64`. It checks the file against the release's `SHA256SUMS` and installs it as `~/.local/bin/rookery` (`/usr/local/bin/rookery` as root). It tells you when that directory is not on your `PATH`. `ROOKERY_INSTALL_DIR` picks another directory, and `ROOKERY_VERSION=v0.7.0` another release.
+
+On Windows:
+
+```powershell
+irm https://raw.githubusercontent.com/aiviarium/rookery/main/install.ps1 | iex
+```
+
+The script installs `rookery.exe`, checked in the same way. On Windows and macOS, `rookery` is a client: it signs in, calls the hub and joins the mesh for tunnels. The server and rookeryd need Linux.
+
+Releases have the program for Linux on amd64 and arm64, macOS on amd64 and arm64, and Windows on amd64. Each is one file named `rookery-<os>-<arch>`, so you can also download one from the [releases](https://github.com/aiviarium/rookery/releases) and check it with `sha256sum -c SHA256SUMS --ignore-missing`.
+
+Check it:
+
+```bash
+rookery version
+rookery help
+```
+
+## A server {#a_server}
+
+On a fresh Ubuntu 24.04 or 26.04 machine, as root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aiviarium/rookery/main/install.sh | sudo sh -s -- server --admin-email you@example.com --single
+```
+
+The script installs the program as `/usr/local/bin/rookery` and runs `rookery server install` with the flags you give it. [The server](#learn.use.server) explains the install, its flags and the choice between `--single` and an offline CA.
+
+To install a server from your own machine instead, over SSH, use the client:
+
+```bash
+rookery server install root@203.0.113.10 --admin-email you@example.com
+```
+
+That keeps the mesh's offline CA on your machine, and ends with you signed in at the hub's public address, with your machine on the mesh for tunnels. Add `--domain DOMAIN` for names of your own instead of sslip.io ones, or `--private` to keep the hub on the mesh only.
+
+## A host {#a_host}
+
+Take an invite from `rookery host invite` to the machine, and run this there as root:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aiviarium/rookery/main/install.sh | sudo sh -s -- host INVITE
+```
+
+The script installs the program and runs `rookery host join INVITE`. The machine needs outbound UDP to the server's Nebula port, 4242. See [Hosts](#learn.use.hosts).
+
+## The client's files {#the_clients_files}
+
+| What | Where |
+| --- | --- |
+| Which hub to use, its pin, and the mesh directory | `~/.config/rookery/config.json` |
+| This machine's Nebula key, certificate and the mesh's CAs | `~/.config/rookery/mesh/` |
+| The sign-in tokens | `~/.config/rookery/tokens.json` |
+| Rookery's SSH key and the host keys it has seen, for `rookery host add` | `~/.config/rookery/ssh/` |
+| The offline CA made by `rookery mesh ca init` | `~/.config/rookery/ca/` |
+| The offline CA of a server installed over SSH | `~/.config/rookery/servers/ADDRESS/` |
+
+These are in the system's config directory for the user: `~/.config/rookery` on Linux, or `$XDG_CONFIG_HOME/rookery` when that is set. macOS and Windows have their own, such as `~/Library/Application Support/rookery`.
+
+On the server itself, the client finds the hub from the server's own files when you have no config of your own. See [On the host](#learn.reference.on_the_host) for the server's and the hosts' files.

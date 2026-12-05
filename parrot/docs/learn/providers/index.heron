@@ -1,0 +1,10 @@
+include(
+  "./overview.heron.md",
+  "./claude_code.heron.md",
+  "./codex.heron.md",
+  "./pi.heron.md",
+  "./opencode.heron.md",
+  "./acp.heron.md",
+)
+
+| What a provider does, and the agent CLIs Parrot drives.

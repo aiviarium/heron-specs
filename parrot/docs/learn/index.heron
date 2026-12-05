@@ -1,3 +1,12 @@
-include("./overview.heron.md")
+include(
+  "./overview.heron.md",
+  "./quick_start.heron.md",
+  "./concepts.heron.md",
+  "./items.heron.md",
+  "./providers/",
+  "./on_rookery.heron.md",
+  "./from_the_prototype.heron.md",
+  "./reference/",
+)
 
-| What Parrot is and how its pieces fit, for people who use it or build clients and providers for it.
+| What Parrot is, how to run it and write a client, and how each agent CLI is driven.
