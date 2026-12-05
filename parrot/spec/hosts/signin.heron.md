@@ -32,6 +32,11 @@ a client, outside any session and without a terminal of the host, through the sa
 <instead>take an API key, or leave the plan sign-in to the person it belongs to, in the CLI's own interface</instead>
 </rule>
 
+<rule id="no_plan_through_harness" refs={[system.provider, agents_where_code_is]}>
+<must_not>run a session on a plan of a subscription, such as a Claude or ChatGPT plan, that a CLI which is not the provider's own holds, however the plan was signed in to, and not even for a plan signed in to in the CLI's own interface</must_not>
+<instead>report the provider as an error that says which plan it is signed in to and asks for an API key, check again when a session starts, refuse the session as a failed precondition, and let a sign-out remove the plan</instead>
+</rule>
+
 <rule id="signin_in_a_terminal_when_needed" refs={[system.provider, runs_on_rookery_hosts]}>
 <must>run a login that refuses to start without a terminal in a terminal of the service's own, wide enough that no link is wrapped, and answer a menu whose first choice is the one to take</must>
 </rule>
