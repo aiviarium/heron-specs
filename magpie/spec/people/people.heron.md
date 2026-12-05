@@ -23,6 +23,11 @@ change it.
 <then>the hub's grants and Magpie agree, since both read the same groups</then>
 </rule>
 
+<rule id="record_before_sign_in" refs="system.server">
+<must>let an administrator make the record of a person who has not signed in yet, by their principal, with a name and an email address, and answer an existing record unchanged</must>
+<then>someone just invited at their identity provider can be put in groups at once, and their first sign-in finds that record by principal instead of making a second</then>
+</rule>
+
 <rule id="who_am_i" refs="system.server">
 <must>tell a client who its caller is, their principal, name, handle and avatar, so a shell can show the person instead of guessing</must>
 </rule>
