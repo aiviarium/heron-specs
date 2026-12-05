@@ -56,7 +56,8 @@ at the site's root. Vale is installed from the Go proxy when it isn't on `PATH`.
 
 GitHub Actions runs the same script on every push and pull request to `main`
 (`.github/workflows/ci.yml`), with heron built from `aiviarium/heron`'s `main` checked out
-beside this repository and Vale required. Every project's docs tree is published from here, at
+beside this repository and Vale required. A pull request's run finishes within 5 minutes of the push, and a
+change to the script or the workflow keeps to that budget. Every project's docs tree is published from here, at
 [aiviarium.helight.dev](https://aiviarium.helight.dev/): Heron's at
 [/heron/](https://aiviarium.helight.dev/heron/), with the versions heron has released under
 `/heron/v/`. `.github/workflows/pages.yml` builds it with `scripts/pages.sh` on every push to
