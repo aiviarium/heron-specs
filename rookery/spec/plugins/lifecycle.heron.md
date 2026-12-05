@@ -26,5 +26,6 @@
 </rule>
 
 <rule id="published_interfaces" refs="system.server">
-<must>publish an installed and enabled plugin's interface documents to the hub so feature services may claim them and clients may look them up, and remove them when the plugin is disabled or uninstalled</must>
+<must>publish an installed and enabled plugin's interface documents to the hub so feature services may claim them and clients may look them up, keep publishing the interface documents of every version an upgrade brought while it remains installed and enabled, and remove them when the plugin is disabled or uninstalled</must>
+<then>hosts still running an earlier feature service stay valid after a plugin upgrade until apply updates them</then>
 </rule>
