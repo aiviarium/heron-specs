@@ -42,7 +42,8 @@ over SSH.
 </rule>
 
 <rule id="upgrade_keeps_before" refs="system.server">
-<must>keep, before it replaces anything, the program, `server.json`, the units and a consistent snapshot of the server's state, and replace nothing when one of them can't be kept</must>
+<must>keep, before it replaces anything, the program, `server.json`, the units and, when the server has a state, a consistent snapshot of it that only the server's account can read, and replace nothing when one of them can't be kept</must>
+<rationale>the new program may migrate the state to a schema the old program refuses, and the state holds sealed values and credentials</rationale>
 </rule>
 
 <rule id="upgrade_healthy" refs="system.server">
@@ -51,7 +52,7 @@ over SSH.
 
 <rule id="upgrade_rolls_back" refs="system.server">
 <when>the new program does not come up healthy</when>
-<must>put back the program, `server.json`, the units and the state snapshot it kept, restart, wait for the server to be healthy on the version before, and end as `rolledBack` with the cause, and when it can't be put back end as `failed`, saying where the kept files are and what to do by hand</must>
+<must>put back the program, `server.json` and the units it kept, stop the server and put back the state snapshot, if it kept one, restart, wait for the server to be healthy on the version before, and end as `rolledBack` with the cause, and when it can't be put back end as `failed`, saying where the kept files are and what to do by hand</must>
 <then>an upgrade leaves a server that runs, and a store migration of the new program can't strand the old one</then>
 </rule>
 
