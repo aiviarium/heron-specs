@@ -30,5 +30,5 @@ widget models.
 </rule>
 
 <rule id="terminal_program_status" refs={[system.console, quiet_ui]}>
-<must>show a terminal's [program status](#rookery.terminals.status.program_status) in the host's session list and in the terminal's page head, in the words `running`, `working`, `needs permission`, `has a question`, `needs sign-in`, `blocked`, `idle`, `done` and `error`, with the app beside it when the program reports one, and the program's message in the page head</must>
+<must>show a terminal's [program status](#rookery.terminals.status.program_status) in the host's session list and in the terminal's page head, in the words `running`, `working`, `needs permission`, `has a question`, `needs sign-in`, `blocked`, `idle`, `done` and `error`, with the word first and the app after it (`needs permission · demo`) when the program reports one, so a line cut short loses the app, never the word; show the program's message in the page head; and show a blocked or failed session's word on its tile in the phone's session list, in the tone of its status</must>
 </rule>
