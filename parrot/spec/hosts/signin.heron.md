@@ -65,7 +65,7 @@ a client, outside any session and without a terminal of the host, through the sa
 </rule>
 
 <rule id="account_is_the_owners" refs={[system.provider, one_contract]}>
-<must>let only the owner start, prompt, resume or promote on a provider whose credential is an account, refuse any other caller with `permission_denied` and a sentence that names the owner and says to use an API key, let everyone with use run on an API key, and treat a call with no principal as the host's own</must>
+<must>let only the owner start, prompt, resume or promote on a provider whose credential is an account, refuse any other caller with `permission_denied` and a sentence that names the owner and says to use an API key, let everyone with use run on an API key, treat a credential of a kind it can't tell as an account when the provider signs in and is ready, since an unknown credential of a CLI that signs in is a plan, and not hold a provider that has no sign-in to an owner, and treat a call with no principal as the host's own</must>
 <then>one person's subscription is never used for another person's requests, and a host that several people share runs on API keys</then>
 </rule>
 
@@ -80,6 +80,6 @@ a client, outside any session and without a terminal of the host, through the sa
 </rule>
 
 <rule id="account_change_pauses_queues" refs={[system.provider, runs_on_rookery_hosts]}>
-<must>pause the queued prompts of every session on a provider when its account changes hands or goes, so that the new owner sends them on</must>
+<must>pause the queued prompts of every session on a provider when its account changes hands from one owner to another or goes, but not when a first owner signs in to an account that had none, so that the new owner sends them on</must>
 <then>a prompt queued on one person's subscription is not sent on another's</then>
 </rule>
