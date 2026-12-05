@@ -24,3 +24,9 @@
 <while>the plugin runtime can't run</while>
 <must>run without plugins' code and live documents, and say so</must>
 </rule>
+
+<rule id="server_code_restarts" refs="system.plugin_runtime">
+<when>a plugin's server code ends by itself</when>
+<must>start it again after a wait that grows with each end, count the ends of the last ten minutes in the plugin's `restarts` that `rookery.plugins` answers, and fail the plugin, with the cause, when it ends a sixth time within them</must>
+<then>a plugin that crashes now and then keeps working, one that keeps crashing stops and says why, and a client sees which plugins are unsteady</then>
+</rule>

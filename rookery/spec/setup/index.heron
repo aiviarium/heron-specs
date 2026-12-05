@@ -2,6 +2,7 @@ include(
   "./install.heron.md",
   "./upgrade.heron.md",
   "./break_glass.heron.md",
+  "./health.heron.md",
 )
 
 | Installing and upgrading a server, and the ways in when something fails.
