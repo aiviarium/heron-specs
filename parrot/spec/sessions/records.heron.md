@@ -14,7 +14,7 @@ provider with the `attach` feature can read them.
 <rule id="follow_while_unowned" refs={[system.provider, durable_sessions]}>
 <while>no CLI of the service runs an attached session and its provider has the `follow` feature</while>
 <must>follow the record as it grows and report what it gains as the session's items and turns</must>
-<then>a CLI running in a terminal shows up as it works</then>
+<then>a CLI running in a terminal of the host shows up as it works</then>
 </rule>
 
 <rule id="prompt_takes_over" refs={[system.provider, durable_sessions]}>

@@ -28,3 +28,7 @@ widget models.
 <rule id="schema_driven_plugin_ui" refs={[system.console, console.rookery_without_private_api]}>
 <must>draw forms for host features, provisioners, service specs and plugin actions directly from their Sparrow schema definitions and `ui.*` annotations without hard-coding plugin-specific fields</must>
 </rule>
+
+<rule id="terminal_program_status" refs={[system.console, quiet_ui]}>
+<must>show a terminal's [program status](#rookery.terminals.status.program_status) in the host's session list and in the terminal's page head, in the words `running`, `working`, `needs permission`, `has a question`, `needs sign-in`, `blocked`, `idle`, `done` and `error`, with the app beside it when the program reports one, and the program's message in the page head</must>
+</rule>

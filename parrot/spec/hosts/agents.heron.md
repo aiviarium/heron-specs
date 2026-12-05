@@ -28,11 +28,6 @@ other.
 <then>a CLI a person installed by hand stays where it is</then>
 </rule>
 
-<rule id="agents_terminal_profiles" refs={[system.rookery_plugin, runs_on_rookery_hosts]}>
-<must>bring [terminal profiles](#rookery.terminals.trees.profile) for the CLIs the host has no profile for</must>
-<then>such a CLI can be offered as an [agent in a terminal](#terminals)</then>
-</rule>
-
 <rule id="agents_hold_no_credentials" refs={[system.rookery_plugin, agents_where_code_is]}>
 <must_not>take a CLI's credentials in a field of the feature's config that Rookery does not mark secret, which a host's records and its clients can read</must_not>
 <instead>take a key only in a field marked secret, which the hub seals, never returns, and hands to the feature's tasks only at apply, or leave signing in to [the service](#signin), which runs the CLI's own login</instead>

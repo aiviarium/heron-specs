@@ -43,7 +43,7 @@ programs and their emulators, keeping its binary version until it holds no termi
 </rule>
 
 <rule id="replies_tagged" refs="system.host_daemon">
-<must>carry an attached viewer's emulator replies on the control stream apart from typed input so they do not count as typing, let interactive viewers answer the program's terminal queries while any is attached, and answer queries from the host's own emulator when none is attached</must>
+<must>carry an attached viewer's emulator replies on the control stream apart from typed input so they do not count as typing, let interactive viewers answer the program's terminal queries while any is attached, and answer queries from the host's own emulator when none is attached, except OSC 7501 queries, which the holder always answers</must>
 </rule>
 
 <rule id="terminals_survive" refs="system.host_daemon">
@@ -60,7 +60,7 @@ programs and their emulators, keeping its binary version until it holds no termi
 </rule>
 
 <rule id="programmatic_terminals" refs="system.host_daemon">
-<must>let callers start lasting terminals directly or from host templates, send text once a typing person pauses (refusing while a foreground coding agent is blocked unless forced), press named keys encoded for the terminal's keyboard modes, wait for quiet, text or exit, interrupt with a single stop key without escalating, place temporary files beside a terminal that are removed with it, and read a foreground coding agent's state (`working`, `idle` or `blocked` on permission, question or sign-in)</must>
+<must>let callers start lasting terminals directly or from host templates, send text once a typing person pauses (refusing while the terminal's [program status](#terminals.status.program_status) is blocked unless forced), press named keys encoded for the terminal's keyboard modes, wait for quiet, text or exit, interrupt with a single stop key, Esc for a program that reports its status and Ctrl+C otherwise unless the caller names one, without escalating, place temporary files beside a terminal that are removed with it, and read the terminal's program status</must>
 </rule>
 
 <rule id="close_and_kill_session" refs="system.host_daemon">

@@ -8,7 +8,8 @@ says what it is.
 </rule>
 
 <rule id="item_source" refs={[system.runtime, one_contract]}>
-<must>mark each item with where its content came from, `native` for the CLI's own protocol, `transcript` for its record, `terminal` for its screen and `runtime` for the service, and not with which CLI made it</must>
+<must>mark each item with where its content came from, `native` for the CLI's own protocol, `transcript` for its record and `runtime` for the service, and not with which CLI made it</must>
+<then>the value `terminal`, once for a CLI's screen, is unused: no provider sets it</then>
 </rule>
 
 <rule id="streaming_items" refs={[system.runtime, one_contract]}>
