@@ -13,6 +13,11 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 <must>treat a prompt by its delivery: `auto` steers when the provider has the `steer` feature and queues otherwise, `queue` waits until the turn ends, `steer` joins the running turn and fails with `unimplemented` when the provider can't, and `interrupt` interrupts the turn and runs the prompt next</must>
 </rule>
 
+<rule id="change_after_accept" refs={[system.runtime, one_contract]}>
+<must>change a session for a prompt, a steer, an interrupt or new settings only once its agent has taken it, and leave the session as it was, with the error, when the agent refuses</must>
+<then>no item, queue entry, setting or request shows what the agent never got</then>
+</rule>
+
 <rule id="runtime_owns_queue" refs={[system.runtime, one_contract]}>
 <must>keep the queue of prompts itself, and never leave queueing to a provider</must>
 <then>a prompt behaves the same whichever agent runs the session</then>
