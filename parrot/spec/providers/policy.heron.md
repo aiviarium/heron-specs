@@ -117,6 +117,11 @@ account, and the question stays open until the provider says.
 <instead>end the turn with the CLI's error, and leave the next step to a person</instead>
 </rule>
 
+<rule id="credential_reads_checked" refs={[system.provider, agents_where_code_is]}>
+<must>fail a build of the service when code reads a provider's credential file, token variable or keychain entry, unless an entry of a list kept beside the check names the file and the reason, and fail it when an entry no longer matches anything</must>
+<then>rule 2 of the policy is held by a check, and an exception is a reviewed line with its reason</then>
+</rule>
+
 <rule id="honest_identity" refs={[system.provider, any_agent_cli]}>
 <must_not>fake a user agent, a client id or a header, or pass itself off as an official client</must_not>
 <instead>start the CLI as it is, so that every request carries the CLI's own identity</instead>
