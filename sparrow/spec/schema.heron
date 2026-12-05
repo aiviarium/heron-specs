@@ -55,7 +55,7 @@ schema: feature(sparrow.self_describing) {
     }
 
     facet_name_grammar: rule(parts.owner) {
-      must {{ name facets and node IDs by `[a-z0-9-]+(\.[a-z0-9-]+)*`, ASCII only, except that a hub may prefix imported facet names with `<peer-id>/` ([federation](#hub.federation)) }}
+      must {{ name facets and node IDs by `[a-z0-9-]+(\.[a-z0-9-]+)*`, ASCII only, except that a hub may prefix imported facet names with `<link-id>/` ([federation](#hub.federation), [mounts](#hub.mounts)) }}
     }
 
     ascii_names: rule(parts.owner) {
@@ -118,7 +118,7 @@ schema: feature(sparrow.self_describing) {
     }
 
     reserved_annotations: rule {
-      must {{ keep annotation keys starting with `sparrow.` reserved for this spec: `sparrow.defaults`, `sparrow.interfaces` and `sparrow.quarantined` ([composition](#hub.composition)) and the hint `sparrow.level` ([authorization](#hub.authorization)) }}
+      must {{ keep annotation keys starting with `sparrow.` reserved for this spec: `sparrow.defaults`, `sparrow.interfaces` and `sparrow.quarantined` ([composition](#hub.composition)), `sparrow.interfaceDocuments` ([interface documents](#hub.interface_documents)) and the hint `sparrow.level` ([authorization](#hub.authorization)) }}
     }
   }
 

@@ -6,15 +6,13 @@ slices: section {
   | [document](#hub_admin.document) by its [scope](#hub_admin.slices.scope), and the hub
   | publishes a [slice facet](#hub_admin.slices.slice_facet) for it. A slice facet implements
   | the same interface as `sparrow.hub.admin`, over a [slice document](#hub_admin.slices.slice_document)
-  | that holds only nodes and grants inside the scope and the interface documents its nodes
-  | need, with revisions, confirmation, rollback,
+  | that holds only nodes and grants inside the scope, with revisions, confirmation, rollback,
   | secrets and a watch of its own. Who controls a slice is an ordinary grant: `manage` on its
   | facet ([authorization](#hub.authorization)).
   |
   | The hub applies its document and every slice document together. The configured nodes are
-  | the nodes of all of them, and the effective grants and interface documents are the unions
-  | of theirs. A
-  | controller never touches what lies outside its slice, so controllers can't overwrite
+  | the nodes of all of them, and the effective grants are the union of theirs. A controller
+  | never touches what lies outside its slice, so controllers can't overwrite
   | each other, and the hub administrator keeps everything else, `*` included.
 
   scope: term {{
@@ -32,12 +30,11 @@ slices: section {
 
   @display("Slice document")
   slice_document: term {{
-    The document a slice facet holds: a `Config` with only `nodes`, `grants` and
-    `interfaces`.
+    The document a slice facet holds: a `Config` with only `nodes` and `grants`.
   }}
 
   slice_facets: rule(parts.hub) {
-    must {{ publish a [slice facet](#hub_admin.slices.slice_facet), version `1.2.0`, that implements the [interface](#hub_admin.interface), for each slice of its applied document, with every method annotated `"sparrow.level": "manage"`, and a facet ID that stays stable while the slice exists ([composition](#hub.composition)) }}
+    must {{ publish a [slice facet](#hub_admin.slices.slice_facet), version `1.3.0`, that implements the [interface](#hub_admin.interface), for each slice of its applied document, with every method annotated `"sparrow.level": "manage"`, and a facet ID that stays stable while the slice exists ([composition](#hub.composition)) }}
   }
 
   slice_methods: rule(parts.hub) {
@@ -166,7 +163,8 @@ slices: section {
     | | A grant `["user:ada@login.example.com", "magpie.data", "use"]` | `["grants", "0", "target"]` |
     | | A grant `["user:ada@login.example.com", "rookery.office/*", "use"]` | none                   |
     | | A grant `["user:ada@login.example.com", "office/*", "use"]` | `["grants", "0", "target"]`   |
-    | | `interfaces` with one valid interface document           | none                            |
+    | | A key mount `office`                                      | `["nodes", "office"]`           |
+    | | A key mount `rookery.office`                              | none                            |
     | | `defaults` with one entry                                 | `["defaults"]`                  |
     | | `extensions` with one entry                               | `["extensions"]`                |
     | | `slices` with one entry                                   | `["slices"]`                    |
