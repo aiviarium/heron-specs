@@ -1,6 +1,7 @@
 include(
   "./contract.heron.md",
   "./agents.heron.md",
+  "./policy.heron.md",
   "./fake.heron.md",
 )
 
