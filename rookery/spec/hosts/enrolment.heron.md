@@ -8,12 +8,26 @@ server registers the host's node in the hub.
 | --------------------------- | ------------------------------------------------------------------------------------------------- |
 | A machine on a nest         | The nest's daemon pushes its own program and an invite through the engine's API, without SSH      |
 | An existing server          | SSH from the server or the command line, with a key or a password used once                       |
-| A laptop behind NAT         | The install script with an invite; needs only outbound UDP to the lighthouse                      |
-| A cloud machine             | A cloud-init seed holding an invite                                                               |
-| Bare metal                  | The installer media ([installer media](#setup.media))                                             |
+| Any Linux machine           | The [join line](#hosts.enrolment.join_line) run in its shell; needs only outbound UDP to the lighthouse |
+| A cloud or blank machine    | The [first-boot document](#hosts.enrolment.first_boot_document) as its cloud-init user data, after a stock install |
+
+<term id="join_line" aliases={["join line"]}>
+One shell line, run as root on a Linux machine, that installs Rookery's program, checked
+against the release's checksums, and joins with an invite.
+</term>
+
+<term id="first_boot_document" aliases={["first-boot document"]}>
+A cloud-init user-data document that runs the [join line](#hosts.enrolment.join_line) on a
+machine's first boot and sets its host name to the host's name.
+</term>
 
 <rule id="invite_once" refs="system.server">
-<must>make host invites that work once, for an hour over SSH and for a day in a seed or on media</must>
+<must>make host invites that work once, for an hour over SSH and for a day in a seed</must>
+</rule>
+
+<rule id="invite_prints_join" refs="system.server">
+<must>answer a host invite with its [join line](#hosts.enrolment.join_line) and its [first-boot document](#hosts.enrolment.first_boot_document) beside the invite, so every client shows the same ways to join</must>
+<then>a machine joins from a stock install of a Linux distribution, with no installer of Rookery's own</then>
 </rule>
 
 <rule id="ssh_secret_handling" refs="system.server">
