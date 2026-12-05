@@ -49,7 +49,7 @@ other.
 </rule>
 
 <rule id="service_hands_keys_at_start" refs={[system.provider, agents_where_code_is]}>
-<must>add the keys of the agent account's key file to the environment of each CLI it starts, reading the file at each start, ignoring a file that others can read, and letting the service's own environment win</must>
+<must>add to the environment of each CLI it starts the keys of the agent account's key file that the CLI's provider takes, each under the provider's own variable such as `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `OPENROUTER_API_KEY`, and no other, reading the file at each start, ignoring a file that others can read, and letting the service's own environment win</must>
 <then>a key given by an apply reaches the next session with no restart, and the service holds none between starts</then>
 </rule>
 
