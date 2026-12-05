@@ -505,8 +505,16 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | trusts the same issuers, which is what lets a peer hub pass them on
     | ([federation](#hub.federation)).
     |
-    | The [`sparrow_key_credential`](#sparrow_key_credential) format states a key credential:
-    | its five fields, their types and sizes, and the bytes its signature covers.
+    | The [`sparrow_key_credential`](#sparrow_key_credential) format states a key credential of
+    | an Ed25519 key: its five fields, their types and sizes, and the bytes its signature
+    | covers. The [`sparrow_key_credential_v2`](#sparrow_key_credential_v2) format states one
+    | of any other key type, which names its type first; today that is the composite
+    | `mldsa65-ed25519` ([composite signatures](#security.composite)). A hub tells the two
+    | apart by the length of the array.
+    |
+    | A key of a new type is a new principal. Moving a program from an Ed25519 key to a
+    | composite one works as with SSH's `authorized_keys`: grant the new principal, then remove
+    | the old one.
 
     principal: term {{
       A string of the form `kind:id`, where `kind` is `user` (a person), `group`, `node`, `key`
@@ -565,6 +573,15 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       may {{ trust several issuers, giving each a distinct issuer ID }}
     }
 
+    issuer_algorithms: rule(parts.hub) {
+      should {{ let each trusted issuer be limited to a list of signature algorithms, and refuse a token signed with any other, with `GoAway(unauthenticated)` or `401` at the [connect endpoint](#web.connect) }}
+      then {{ an issuer that signs with ML-DSA (RFC 9964) can be held to it, so a forged classical signature gains nothing }}
+    }
+
+    mldsa_tokens: rule(parts.hub) {
+      may {{ verify issuer tokens signed with `ML-DSA-44`, `ML-DSA-65` or `ML-DSA-87` as RFC 9964 defines them for JOSE, with keys of type `AKP` }}
+    }
+
     issuer_id_choice: rule(parts.hub) {
       should {{ use the host name of the issuer URL as its issuer ID }}
     }
@@ -575,7 +592,26 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     key_principal: rule {
-      must {{ name a program that signs in with an Ed25519 key `key:<fingerprint>`, where the fingerprint is the SHA-256 of the raw 32-byte public key in lowercase hex }}
+      must {{ name a program that signs in with a key `key:<fingerprint>`, where the fingerprint is the SHA-256 of the raw public key of its type in lowercase hex: the 32-byte Ed25519 key, or the 1984-byte [composite public key](#security.composite.composite_public_key) }}
+      then {{ keys of two types never share a fingerprint, since their raw keys differ in length }}
+    }
+
+    key_types: rule(parts.hub) {
+      must {{ accept key credentials of the Ed25519 key type and of `mldsa65-ed25519`, and reject one of a key type it doesn't know with `GoAway(unauthenticated)` }}
+    }
+
+    new_key_type: rule(parts.client) {
+      should {{ make a new key of type `mldsa65-ed25519` once the hubs it signs in to accept it }}
+      rationale {{ Program keys live for years, long enough for a quantum computer to forge an Ed25519 signature while the key is still trusted. }}
+    }
+
+    classical_keys: rule(parts.hub) {
+      may {{ refuse key credentials of the Ed25519 key type by configuration, with `GoAway(unauthenticated)` and a message that tells the program to upgrade its key }}
+      then {{ a hub accepts them by default while programs move to composite keys }}
+    }
+
+    key_rotation: rule(parts.hub) {
+      must_not {{ carry grants over from one key principal to another, such as from a program's Ed25519 key to its composite successor }}
     }
 
     programs_use_keys: rule(parts.client) {
@@ -583,11 +619,15 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     key_credential: rule(parts.client) {
-      must {{ present a key in `Hello` or `AuthRefresh` as `["key", credential]`, with the credentials in the `sparrow_key_credential` format }}
+      must {{ present a key in `Hello` or `AuthRefresh` as `["key", credential]`, with the credentials in the `sparrow_key_credential` format for an Ed25519 key and in the `sparrow_key_credential_v2` format for any other key type }}
     }
 
     key_signature: rule {
-      must {{ sign, for a key credential, the bytes of `"sparrow-key-v1"`, a zero byte, the audience in UTF-8, a zero byte, the signing time as 8 bytes big-endian Unix seconds, the nonce and the public key }}
+      must {{ sign, for a key credential of an Ed25519 key, the bytes of `"sparrow-key-v1"`, a zero byte, the audience in UTF-8, a zero byte, the signing time as 8 bytes big-endian Unix seconds, the nonce and the public key }}
+    }
+
+    key_signature_v2: rule {
+      must {{ sign, for a key credential of type `mldsa65-ed25519`, the audience in UTF-8, a zero byte, the signing time as 8 bytes big-endian Unix seconds, the nonce and the public key, as a [composite signature](#security.composite.composite_signature) with the context `sparrow-key-v2` }}
     }
 
     key_audience: rule(parts.client) {
@@ -920,7 +960,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }}
 
     key_mount: rule(parts.hub) {
-      must {{ open a key mount's session at its `url`, a WebTransport (`https`) or WebSocket (`wss`) session endpoint, presenting a key credential ([identity](#hub.identity)) made with the Ed25519 key whose 32-byte seed its secret holds }}
+      must {{ open a key mount's session at its `url`, a WebTransport (`https`) or WebSocket (`wss`) session endpoint, presenting a key credential ([identity](#hub.identity)) made with the key whose seed its secret holds: an Ed25519 key for a 32-byte seed, an `mldsa65-ed25519` key for a 64-byte one (the ML-DSA seed, then the Ed25519 seed) }}
     }
 
     login_mount: rule(parts.hub) {
@@ -1062,6 +1102,31 @@ sparrow_key_credential: format(cbor.codec, KeyCredential) {
     /// The Ed25519 signature, 64 bytes, over `sparrow-key-v1`, a zero byte, the audience
     /// in UTF-8, a zero byte, `signed_at` as 8 bytes big-endian, the nonce and the public
     /// key.
+    signature: Bytes
+  }
+}
+
+/// The credentials of the `key` scheme for a key type other than Ed25519
+/// ([identity](#hub.identity)), presented as `["key", credentials]` in `Hello` and
+/// `AuthRefresh`. Its six elements tell it apart from the five of
+/// [`sparrow_key_credential`](#sparrow_key_credential).
+sparrow_key_credential_v2: format(cbor.codec, KeyCredentialV2) {
+  @cbor.array
+  KeyCredentialV2: type {
+    /// The key type: `mldsa65-ed25519`.
+    key_type: String
+    /// The raw public key of the type: for `mldsa65-ed25519`, 1984 bytes, the ML-DSA-65
+    /// public key and then the Ed25519 one.
+    public_key: Bytes
+    /// When it was signed, in Unix seconds, an unsigned integer.
+    signed_at: u64
+    /// The hub's origin as the client dialed it, such as `https://hub.example.com:7443`.
+    audience: String
+    /// 16 random bytes.
+    nonce: Bytes
+    /// The signature of the type over the audience in UTF-8, a zero byte, `signed_at` as
+    /// 8 bytes big-endian, the nonce and the public key: for `mldsa65-ed25519`, a
+    /// composite signature of 3373 bytes with the context `sparrow-key-v2`.
     signature: Bytes
   }
 }
