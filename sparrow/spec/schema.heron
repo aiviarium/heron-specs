@@ -374,13 +374,12 @@ schema: feature(sparrow.self_describing) {
       }
 
       ack_timeout: rule(parts.owner) {
-        if {{ the `SchemaAck` for an epoch has not arrived within 10 s }}
-        must {{ close the session with `GoAway(schema_mismatch)` }}
+        may {{ close the session with `GoAway(schema_mismatch)` if the `SchemaAck` for an epoch has not arrived within 10 s; a hub instead keeps downstream sessions open and gates only changed facets ([composition](#hub.composition)) }}
       }
 
       ack_promptly: rule(parts.peer) {
         must {{ send `SchemaAck` as soon as it has applied the delta and checked the hash, with downloading modules, writing snapshots and other follow-up work afterwards }}
-        then {{ a hub relaying a node's facets acks as [composition](#hub.composition) describes }}
+        then {{ a hub acknowledges a node's update once its own validation and composition finish ([composition](#hub.composition)) }}
       }
 
       compatible_replacement: rule(parts.owner) {

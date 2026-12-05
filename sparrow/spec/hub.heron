@@ -81,7 +81,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
 
     new_sessions: rule(parts.hub) {
       when {{ a new node session starts, dialed or dial-in }}
-      must {{ compare its facets with those it lists before routing calls to it, and if they differ, first relay the change as [composition](#hub.composition) describes and wait until every session that sees it has acknowledged it; until then keep sending calls to the old session if there is one, or let them wait as for an [offline node](#hub.offline) }}
+      must {{ validate its facets and update the listed facets before routing calls to it, and if what other sessions see changed, send them `SchemaUpdate` as [composition](#hub.composition) describes without waiting for them to acknowledge it; until those checks finish keep sending calls to the old session if there is one, or let them wait as for an [offline node](#hub.offline) }}
     }
 
     switch_sessions: rule(parts.hub) {
@@ -176,17 +176,28 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     relaying_updates: rule(parts.hub) {
-      when {{ a node's `SchemaUpdate` changes what other sessions see }}
-      must {{ send each of them a `SchemaUpdate`, and ack the node only once each has acked or been closed }}
+      when {{ a node's `SchemaUpdate`, a new node session, or a configuration or policy change alters what another session sees }}
+      must {{ send each affected session a `SchemaUpdate` and acknowledge a node's `SchemaUpdate` without waiting for downstream sessions to acknowledge theirs }}
+      then {{ a slow viewer never stalls a node update or other sessions }}
     }
 
-    relay_ack_limits: rule(parts.hub) {
-      must {{ give each downstream session 5 s to ack an update from a node, and 2 s to ack one it relays from a peer hub, before closing it with `GoAway(schema_mismatch)`, and apply the same limits to the change a new node session brings ([node links](#hub.node_links)) }}
+    no_slow_ack_close: rule(parts.hub) {
+      must_not {{ close a downstream session for being slow to acknowledge a `SchemaUpdate` }}
+    }
+
+    unacked_unchanged_facets: rule(parts.hub) {
+      while {{ a session has an unacknowledged `SchemaUpdate` }}
+      must {{ keep handling its calls and relaying messages on facets that did not change since its last acknowledged schema without waiting for `SchemaAck` }}
+    }
+
+    unacked_changed_facets: rule(parts.hub) {
+      when {{ a session has not yet acknowledged a `SchemaUpdate` that added or changed a facet }}
+      must {{ wait for `SchemaAck` covering that facet under the call's deadline and cancellation before handling calls or relaying callee messages on it, failing with `Error(deadline_exceeded)` when the deadline passes (or `Error(unimplemented)` or `Error(permission_denied)` if the facet is removed or access is withdrawn) }}
     }
 
     node_ack_limit: rule(parts.node) {
       must {{ give its hub at least 10 s to ack }}
-      then {{ a hub's limit runs out before its node's, and an update crossing a peer link still finishes within it; until the node receives the ack it uses no new IDs, so no session ever receives an ID it cannot decode }}
+      then {{ until the node receives the ack it uses no new IDs, and the hub acknowledges as soon as it has validated and committed the node's facets and dispatched downstream updates }}
     }
   }
 
