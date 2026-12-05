@@ -2,7 +2,7 @@
 
 A plugin's definition declares features and provisioners, and nothing that Rookery would keep for it. Rookery runs no database for plugins, so a definition that declares any of these is refused: collections, settings, kinds of space or `migrateData`.
 
-A review shows the refusal, and an install fails with the reason `plugins.platform_parts`. The built-in plugins and Parrot's declare none of them.
+A review shows such a plugin refused with the reason `plugins.platform_parts`, and its install fails; the other plugins of its source review and install as usual. The SDK has no builders for them. The built-in plugins and Parrot's declare none of them.
 
 ## Values a client keeps {#values_a_client_keeps}
 
