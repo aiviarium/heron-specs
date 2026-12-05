@@ -29,7 +29,7 @@ default up; with another provider only that setup step is left out.
 </rule>
 
 <rule id="directory" refs="system.server">
-<must>offer administrators the provider's accounts through `rookery.users`: list, invite with a one-time link, deactivate, reactivate, remove and start a password reset</must>
+<must>offer administrators the provider's accounts through `rookery.accounts`: list, invite with a one-time link, deactivate, reactivate, remove and start a password reset</must>
 <while>the provider is one Rookery can manage</while>
 </rule>
 
