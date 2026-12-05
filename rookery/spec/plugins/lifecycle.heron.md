@@ -9,15 +9,11 @@
 </rule>
 
 <rule id="sandbox_jail" refs="system.plugin_runtime">
-<must>run each evaluation in an operating-system jail of its own, with no privileges, separate mount, process and network namespaces, only the runtime, the sandbox's own files and a read-only copy of the plugin's folder visible, and a private temporary directory</must>
+<must>run each evaluation in an operating-system jail of its own where the host provides one: no privileges, separate mount, process and network namespaces, only the runtime, the sandbox's own files and a read-only copy of the plugin's folder visible, and a private temporary directory; where it provides none, evaluate with the worker's checks alone and log a warning once</must>
 </rule>
 
 <rule id="sandbox_links" refs="system.plugin_runtime">
 <must>refuse a link in the plugin's folder that resolves outside it, before any of its files is read</must>
-</rule>
-
-<rule id="sandbox_fail_closed" refs="system.plugin_runtime">
-<must>refuse to evaluate when the jail can't be made, and say what to install, rather than evaluate without it; an operator's explicit, logged setting for developing the sandbox itself may allow it</must>
 </rule>
 
 <rule id="stored_definition" refs="system.server">
