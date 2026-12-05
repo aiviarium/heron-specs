@@ -58,3 +58,28 @@ a client, outside any session and without a terminal of the host, through the sa
 <must>give the [fake provider](#providers.fake.fake_provider) a scripted sign-in, started with an option, that shows a link and a code to enter and then asks for a code to paste back, and fails any other code</must>
 <then>a client's tests cover every step of a sign-in with no vendor</then>
 </rule>
+
+<rule id="account_has_an_owner" refs={[system.provider, agents_where_code_is]}>
+<must>record the principal that finished a sign-in with an account as the owner of the account the provider's CLI is signed in with, keep the record across restarts, forget it when the provider is signed out or signed in with an API key, and show it as the provider's owner while the credential is an account</must>
+<then>a client shows whose subscription a session runs on</then>
+</rule>
+
+<rule id="account_is_the_owners" refs={[system.provider, one_contract]}>
+<must>let only the owner start, prompt, resume or promote on a provider whose credential is an account, refuse any other caller with `permission_denied` and a sentence that names the owner and says to use an API key, let everyone with use run on an API key, and treat a call with no principal as the host's own</must>
+<then>one person's subscription is never used for another person's requests, and a host that several people share runs on API keys</then>
+</rule>
+
+<rule id="account_unowned_is_closed" refs={[system.provider, runs_on_rookery_hosts]}>
+<must_not>let a caller with a principal run on an account that nobody signed in to through the service, since the service can't tell whose it is</must_not>
+<instead>refuse with `permission_denied` and say that a manager signs out and signs in again, or sets up an API key</instead>
+</rule>
+
+<rule id="account_not_overwritten" refs={[system.provider, one_contract]}>
+<must_not>let a sign-in replace the account of another person, with an account or with an API key</must_not>
+<instead>fail with a failed precondition that names the owner, unless the owner signed out first or the sign-in says replace, which only a caller with manage can say because signing in needs manage</instead>
+</rule>
+
+<rule id="account_change_pauses_queues" refs={[system.provider, runs_on_rookery_hosts]}>
+<must>pause the queued prompts of every session on a provider when its account changes hands or goes, so that the new owner sends them on</must>
+<then>a prompt queued on one person's subscription is not sent on another's</then>
+</rule>
