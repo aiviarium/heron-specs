@@ -1,6 +1,7 @@
 include(
   "./install.heron.md",
   "./media.heron.md",
+  "./upgrade.heron.md",
   "./break_glass.heron.md",
 )
 
