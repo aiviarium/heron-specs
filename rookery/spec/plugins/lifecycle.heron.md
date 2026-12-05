@@ -8,6 +8,14 @@
 <must>evaluate a definition with no network, files, processes or environment, importing only the SDK and the plugin's own files, within 10 seconds and 512 MB, and stop it when either runs out</must>
 </rule>
 
+<rule id="sandbox_jail" refs="system.plugin_runtime">
+<must>run each evaluation in an operating-system jail of its own where the host provides one: no privileges, separate mount, process and network namespaces, only the runtime, the sandbox's own files and a read-only copy of the plugin's folder visible, and a private temporary directory; where it provides none, evaluate with the worker's checks alone and log a warning once</must>
+</rule>
+
+<rule id="sandbox_links" refs="system.plugin_runtime">
+<must>refuse a link in the plugin's folder that resolves outside it, before any of its files is read</must>
+</rule>
+
 <rule id="stored_definition" refs="system.server">
 <must>keep the exact definition installed, with its version, source and commit, and read that stored definition for profiles, catalogues, clients and every apply</must>
 </rule>
