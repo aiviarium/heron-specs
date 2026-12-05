@@ -215,8 +215,9 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     |
     | A document is addressed by its hash. The hub computes the hash of every document it
     | receives and keeps a document only for a hash a facet claims, so whoever sends one needn't
-    | be trusted: a document with another hash is another document. Clients go on choosing
-    | implementations by hash, never by an interface's name, which anyone can claim. The
+    | be trusted: a document with another hash is another document. Clients choose
+    | implementations by hash, or by the name and version the hub verified for a hash
+    | ([facets by name and range](#compat.facets)), never by a name a node merely states. The
     | documents travel inside a node's schema, under the limits a hub sets on the schemas of its
     | nodes ([node links](#hub.node_links)), or one in each `get` answer, under `maxMessageSize`.
 

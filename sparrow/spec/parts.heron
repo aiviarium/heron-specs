@@ -66,4 +66,10 @@ parts: section {
   web_module: part {{
     An ES module a facet ships to web clients, declared in its `web.modules` annotation.
   }}
+
+  component: part {{
+    A released piece of software, such as a server, a client or an extension, that has a name
+    and a semver version and states in a [release manifest](#compat.manifest.release_manifest)
+    which contracts it provides and which it requires.
+  }}
 }
