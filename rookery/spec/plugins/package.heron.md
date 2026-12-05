@@ -24,7 +24,12 @@ documents.
 | `people:view`  | Listing people                                             |
 
 <rule id="manifest_checked" refs="system.server">
-<must>refuse a manifest with unknown fields or a required Rookery range this release is outside of</must>
+<must>refuse a manifest with unknown or malformed fields, and let `requires` name a `rookery` plugin API range and Rookery capabilities such as `plugin-sources` for `rookery_plugin_source_*`</must>
+</rule>
+
+<rule id="requires_supported_rookery" refs="system.server">
+<when>a plugin's manifest requires a Rookery plugin API range this release is outside of or a capability this release lacks</when>
+<must>still list the plugin when checking sources, mark its review as refused with the unmet version or capability and fail any install or upgrade with that reason</must>
 </rule>
 
 <rule id="definition_within_permissions" refs="system.server">
