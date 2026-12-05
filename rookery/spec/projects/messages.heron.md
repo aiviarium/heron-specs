@@ -69,7 +69,11 @@ Replies attached to one top-level message of a conversation, one level deep.
 </rule>
 
 <rule id="message_watch" refs="system.server">
-<must>stream message posts, edits, deletes, reactions, retention removals, conversation updates and the caller's own read-state changes for up to 50 conversations, resuming from an optional change version so nothing posted after a page read is missed, and end the watch as soon as the caller loses access to any watched conversation</must>
+<must>stream message posts, edits, deletes, reactions, retention removals, conversation updates and the caller's own read-state changes for up to 50 conversations, resuming from an optional change version so nothing posted after a page read is missed, and, for a watched conversation that is deleted or that the caller may no longer read, stop following only that conversation and report it with a `dropped` event while the others keep streaming</must>
+</rule>
+
+<rule id="message_watch_end" refs="system.server">
+<must>end the watch normally, without an error, once no watched conversation is left, including when every conversation was missing or unreadable at the start: a watch opened on a missing conversation reports it as `dropped` and ends, where earlier versions refused it with `not_found`</must>
 </rule>
 
 <rule id="retention" refs="system.server">
