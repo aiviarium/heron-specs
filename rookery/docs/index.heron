@@ -45,7 +45,6 @@ site {
     }
     area(rookery.platform)
     area(rookery.identity)
-    area(rookery.projects)
     area(rookery.mesh)
     area(rookery.hosts)
     area(rookery.terminals)

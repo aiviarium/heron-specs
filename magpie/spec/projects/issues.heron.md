@@ -1,7 +1,7 @@
 # Issues {#issues}
 
 Any space with a key, such as a [project](#projects.spaces.project) or a [team](#projects.spaces.team),
-holds issues on `rookery.issues`.
+holds issues on `magpie.issues`.
 
 <term id="issue">
 A tracked piece of work in a keyed space, numbered from 1 by the space's key, such as `KITE-12`,
@@ -44,7 +44,7 @@ personal to its owner or shared with everyone who may view the space.
 </rule>
 
 <rule id="workflow_states" refs="system.server">
-<must>resolve a space's ordered [workflow states](#projects.issues.workflow_state) from the space setting `rookery.issues.states`, inheriting from its team or the installation's default, give a new issue the first state when none is named, and treat a state no longer in the workflow as `unstarted`</must>
+<must>resolve a space's ordered [workflow states](#projects.issues.workflow_state) from the space setting `magpie.issues.states`, inheriting from its team or the installation's default, give a new issue the first state when none is named, and treat a state no longer in the workflow as `unstarted`</must>
 </rule>
 
 <rule id="lifecycle_timestamps" refs="system.server">
@@ -85,7 +85,7 @@ personal to its owner or shared with everyone who may view the space.
 </rule>
 
 <rule id="subscriptions_and_notifications" refs="system.server">
-<must>subscribe an issue's creator, assignees, commenters and people mentioned in its comments automatically, let people subscribe or unsubscribe themselves, and send notifications through `rookery.notify` for new assignments, state changes, comments and newly added comment mentions, never notifying someone of their own action or of an issue they cannot view</must>
+<must>subscribe an issue's creator, assignees, commenters and people mentioned in its comments automatically, let people subscribe or unsubscribe themselves, and send notifications through `magpie.notify` for new assignments, state changes, comments and newly added comment mentions, never notifying someone of their own action or of an issue they cannot view</must>
 </rule>
 
 <rule id="issue_history" refs="system.server">

@@ -1,16 +1,13 @@
 include(
-  "./leadership.heron.md",
   "./access.heron.md",
   "./secrets.heron.md",
   "./services.heron.md",
-  "./documents.heron.md",
-  "./notifications.heron.md",
 )
 
-| The platform: the shared services Rookery's features, its plugins and other applications
-| build on, and how the server keeps them consistent and safe.
+| The services Rookery keeps for its own resources, its features and its plugins: grants, jobs,
+| secrets and the audit log.
 
-shared_services: goal(measure = "A plugin stores, searches, schedules and notifies without a service of its own.") {{
-  Features and plugins get data, documents, jobs, settings, secrets, files and notifications
-  from one platform with one access model, instead of each bringing its own.
+shared_services: goal(measure = "A plugin acts on hosts, runs jobs and keeps secrets without a service of its own.") {{
+  Features and plugins get grants, jobs, secrets and an audit log from one set of services with
+  one access model, instead of each bringing its own.
 }}

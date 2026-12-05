@@ -1,6 +1,6 @@
 # Channels and conversations {#conversations}
 
-Messaging draws `rookery.messages`: channels belonging to spaces alongside direct and
+Messaging draws `magpie.messages`: channels belonging to spaces alongside direct and
 group conversations between people.
 
 <rule id="conversation_kinds" refs={[system.console, messaging.team_conversations]}>

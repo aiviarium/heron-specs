@@ -1,7 +1,7 @@
 # Issues and boards {#boards}
 
 Projects and teams with a space key hold issues numbered by that key (such as `ACME-14`)
-through `rookery.issues`. Crow draws them as live lists and boards using its shared board
+through `magpie.issues`. Crow draws them as live lists and boards using its shared board
 interaction model.
 
 <rule id="keyed_spaces_only" refs={[system.console, issues.work_tracking]}>
@@ -9,7 +9,7 @@ interaction model.
 </rule>
 
 <rule id="workflow_driven_lanes" refs={[system.console, issues.work_tracking]}>
-<must>derive board lanes and state semantics from the space's configured workflow states (`rookery.issues.states`) and their categories (`backlog`, `unstarted`, `started`, `completed`, `canceled`), showing each lane's colour mark, name and non-zero count</must>
+<must>derive board lanes and state semantics from the space's configured workflow states (`magpie.issues.states`) and their categories (`backlog`, `unstarted`, `started`, `completed`, `canceled`), showing each lane's colour mark, name and non-zero count</must>
 </rule>
 
 <rule id="board_card_movement" refs={[system.kit, issues.work_tracking]}>

@@ -10,12 +10,11 @@ ones before it.
 
 <term id="grant">
 A [level](#platform.access.level) a principal or a group holds on a resource, such as
-`use` on a host or `manage` on a space.
+`use` on a host or `manage` on a service.
 </term>
 
 <rule id="record_grants" refs="system.server">
 <must>check every call on a record against the grants of the call's acting principal and its groups, on the record and on its parents up to 16 levels</must>
-<then>a grant on a space covers what is in it</then>
 </rule>
 
 <rule id="hub_policy" refs="system.server">
