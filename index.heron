@@ -9,5 +9,6 @@ import(
   "./crow/docs/",
   "./parrot/spec/",
   "./parrot/docs/",
+  "./magpie/spec/",
   "./authoring/spec/",
 )
