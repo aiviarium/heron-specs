@@ -20,8 +20,8 @@ Config: type {
 Grant: type {
   /// A principal, or `*` for every principal.
   principal: String
-  /// `*`, a facet name, `<name>.*`, `<peer-id>/*`, or a facet name or
-  /// `<name>.*` after `<peer-id>/`.
+  /// `*`, a facet name, `<name>.*`, `<link-id>/*`, or a facet name or
+  /// `<name>.*` after `<link-id>/`.
   target: String
   level: Level
 }

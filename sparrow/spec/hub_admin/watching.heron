@@ -12,7 +12,7 @@ watching: section {
 
   node_event_document: rule(parts.hub) {
     must {{ name in a `NodeEvent`'s `slice` the slice whose document configures the node, or whose revision removed it, and leave `slice` out for its own document }}
-    then {{ `slice` and `revision` together name the revision a `NodeEvent` reflects }}
+    then {{ `slice` and `revision` together name the revision a `NodeEvent` reflects, so for a node of a slice document `revision` is the slice's revision }}
   }
 
   watch_order: rule(parts.hub) {

@@ -238,9 +238,10 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     target: term {{
       What a grant applies to, matched against a facet's listed name: `*` for every facet; a
       facet name, such as `acme.notes`; a prefix pattern `<name>.*`, for the facet named
-      `<name>` and every facet whose name starts with `<name>.`; `<peer-id>/*` for every facet
-      imported from that peer; or `<peer-id>/` followed by a facet name or a prefix pattern,
-      for imported facets ([federation](#hub.federation)).
+      `<name>` and every facet whose name starts with `<name>.`; `<link-id>/*` for every facet
+      imported over the link `<link-id>`; or `<link-id>/` followed by a facet name or a prefix
+      pattern, for facets imported over that link, such as from a peer hub
+      ([federation](#hub.federation)).
     }}
 
     level: term {{
@@ -292,7 +293,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     imported_targets: rule(parts.hub) {
-      must {{ match `*` against every listed name, local or imported, and a target without a `<peer-id>/` prefix against local names only }}
+      must {{ match `*` against every listed name, local or imported, and a target without a `<link-id>/` prefix against local names only }}
     }
 
     additive_levels: rule(parts.hub) {
@@ -303,6 +304,10 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     fixed_grants: rule(parts.hub) {
       must {{ count, besides the grants it holds, `use` for every principal on facet 1 `sparrow.web` ([modules](#web.modules)), and `manage` for each [bootstrap administrator](#hub_admin.facet.bootstrap_administrator) on `sparrow.hub.admin` and on every [slice facet](#hub_admin.slices.slice_facet) }}
       then {{ no document can lock the bootstrap administrators out of administration }}
+    }
+
+    own_fixed_grants: rule(parts.hub) {
+      may {{ count fixed grants it states for facets of its own that no standard defines, such as an enrollment facet, on those facets only }}
     }
 
     visible_level: rule(parts.hub) {
@@ -400,6 +405,8 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       | | `user:eve@other.example.com`   | `group:ops@other.example.com`                                    | `node:hub-b`; `peer:hub-b/user:eve@other.example.com` with no groups                     |
       | | `key:<fp>`                     | none                                                             | `node:hub-b`; `key:<fp>`                                                                |
       | | `anon:public`                  | none                                                             | `node:hub-b`; `peer:hub-b/anon:public`                                                  |
+      | | `node:x`                       | none                                                             | `node:hub-b`; `peer:hub-b/node:x`                                                       |
+      | | `user:local`                   | none                                                             | `node:hub-b`; `peer:hub-b/user:local`                                                   |
       | | `peer:hub-c/user:x`            | none                                                             | refused with `Error(permission_denied)`                                                 |
     }
 
@@ -415,13 +422,17 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | in with a key and is named by it. Principals therefore mean the same on every hub that
     | trusts the same issuers, which is what lets a peer hub pass them on
     | ([federation](#hub.federation)).
+    |
+    | The [`sparrow_key_credential`](#sparrow_key_credential) format states a key credential:
+    | its five fields, their types and sizes, and the bytes its signature covers.
 
     principal: term {{
       A string of the form `kind:id`, where `kind` is `user` (a person), `group`, `node`, `key`
       (a program that signed in with a key) or `anon` (a caller without a credential, where the
-      hub accepts them), and `id` uses ASCII letters, digits and `.`, `_`, `-`, `@`, `%`. A peer
-      principal is `peer:<hub-id>/` followed by a principal that isn't one, where `<hub-id>`
-      follows the node-ID grammar.
+      hub accepts them), and `id` uses ASCII letters, digits and `.`, `_`, `-`, `@`, `%`, holds
+      `@` at most once, and follows every `%` with two uppercase hex digits. A peer principal
+      is `peer:<hub-id>/` followed by a principal that isn't one, where `<hub-id>` follows the
+      node-ID grammar.
     }}
 
     @display("Trusted issuer")
@@ -463,6 +474,11 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       must {{ reject it with `GoAway(unauthenticated)`, or `401` at the [connect endpoint](#web.connect) }}
     }
 
+    static_principals: rule(parts.hub) {
+      must {{ refuse a principal its own configuration names, such as a bootstrap administrator or a static token, whose `@` suffix is the issuer ID of a trusted issuer }}
+      then {{ only an issuer vouches for its people }}
+    }
+
     several_issuers: rule(parts.hub) {
       may {{ trust several issuers, giving each a distinct issuer ID }}
     }
@@ -485,7 +501,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     key_credential: rule(parts.client) {
-      must {{ present a key in `Hello` or `AuthRefresh` as `["key", credential]`, with the credential in the [`key_credential`](#key_credential) format }}
+      must {{ present a key in `Hello` or `AuthRefresh` as `["key", credential]`, with the credentials in the `sparrow_key_credential` format }}
     }
 
     key_signature: rule {
@@ -515,6 +531,9 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       | | `user:a\|b@login.example.com`                   | no    |
       | | `user:jürgen@login.example.com`                 | no    |
       | | `admin:root`                                    | no    |
+      | | `user:a%2@login.example.com`                    | no    |
+      | | `user:a%2f@login.example.com`                   | no    |
+      | | `user:a@b@login.example.com`                    | no    |
       |
       | Subjects and group names of the issuer ID `login.example.com`:
       |
@@ -690,7 +709,13 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | `node:<peer-id>` is the ceiling of every call it carries.
 
     exports: rule(parts.hub) {
-      must {{ export to a peer the facets [visible](#hub.authorization.visible) to `node:<peer-id>` }}
+      must {{ export to a peer the facets [visible](#hub.authorization.visible) to `node:<peer-id>`, except its own `sparrow.hub.*` facets }}
+      then {{ no peer administers another hub through its link }}
+    }
+
+    narrow_peer_grants: rule(parts.controller) {
+      should {{ grant a peer's `node:<peer-id>` only the facets the callers it carries need }}
+      rationale {{ The peer's grants are the ceiling of every call it makes. }}
     }
 
     imported_names: rule(parts.hub) {
@@ -757,5 +782,25 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       must_not {{ install, start or supervise nodes }}
       then {{ a separate system (an orchestrator, a service manager, a person) provisions and runs them, and registers each with the hub: for a node that dials in, the credential it handed the node; for a node the hub dials, its URL and pin and the credential the hub will present to it }}
     }
+  }
+}
+
+/// The credentials of the `key` scheme ([identity](#hub.identity)), presented as
+/// `["key", credentials]` in `Hello` and `AuthRefresh`.
+sparrow_key_credential: format(cbor.codec, KeyCredential) {
+  @cbor.array
+  KeyCredential: type {
+    /// The raw Ed25519 public key, 32 bytes.
+    public_key: Bytes
+    /// When it was signed, in Unix seconds, an unsigned integer.
+    signed_at: u64
+    /// The hub's origin as the client dialed it, such as `https://hub.example.com:7443`.
+    audience: String
+    /// 16 random bytes.
+    nonce: Bytes
+    /// The Ed25519 signature, 64 bytes, over `sparrow-key-v1`, a zero byte, the audience
+    /// in UTF-8, a zero byte, `signed_at` as 8 bytes big-endian, the nonce and the public
+    /// key.
+    signature: Bytes
   }
 }

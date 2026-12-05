@@ -25,7 +25,7 @@ facet: section {
   }
 
   grants_in_documents: rule(parts.hub) {
-    must {{ decide by the grants of its document and of its slice documents, and by no other policy }}
+    must {{ decide by the grants of its documents, its own and its slices', and by the fixed grants ([authorization](#hub.authorization)) }}
     then {{ any controller reads and writes a hub's grants the same way }}
   }
 }
