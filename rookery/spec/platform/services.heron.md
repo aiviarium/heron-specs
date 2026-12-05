@@ -4,7 +4,7 @@ The platform's services, each one facet of the node `rookery` with an interface 
 
 | Facet                 | Offers                                                                                                  |
 | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| `rookery.data`        | Collections of typed rows, a structured filter, live queries and a change feed as streams, references, history, search, and raw SQL for plugins allowed it |
+| `rookery.data`        | Collections of typed rows, a structured filter, live queries and a change feed as streams, references, history and search |
 | `rookery.entities`    | Entities by URI scheme, resolved and searched across every collection and service that registers a scheme |
 | `rookery.documents`   | Rich-text documents and pages with live collaborative editing, versions and search ([documents](#platform.documents)) |
 | `rookery.issues`      | Issues of keyed spaces, workflow states, boards, saved views, comments and history ([issues](#projects.issues)) |

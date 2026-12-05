@@ -15,7 +15,6 @@ documents.
 | -------------- | ---------------------------------------------------------- |
 | `machines:apply` | Features that are applied to hosts                       |
 | `data`         | Collections and the data service                           |
-| `sql`, `sql:direct` | Raw SQL on its own collections                        |
 | `storage`      | The storage service                                        |
 | `jobs`         | Jobs and job handlers                                      |
 | `webhooks`     | Inbound webhooks                                           |
