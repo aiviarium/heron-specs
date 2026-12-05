@@ -16,7 +16,8 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | | Client | Calls facets. Any facets it publishes belong to its own session ([composition](#hub.composition)).              |
     |
     | Every link is an ordinary Sparrow session. The profile defines no new message kinds, only
-    | what a hub does with the messages it receives.
+    | what a hub does with the messages it receives. A hub can also be an ordinary client of
+    | another hub and list what that hub shows it ([mounts](#hub.mounts)).
   }
 
   @display("Node links")
@@ -28,6 +29,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | | ------------------------------------------- | ------------------------- | -------------- | ------------------------ |
     | | The node dials in                           | WebTransport or WebSocket | node           | `Hello.client_schema`    |
     | | The hub dials a configured node at its URL  | WebTransport or WebSocket | hub            | `Welcome.server_schema`  |
+    | | The hub [mounts](#hub.mounts) another hub   | WebTransport or WebSocket | hub            | `Welcome.server_schema`  |
     |
     | Which nodes exist, with their credentials, URLs and pins, is the hub's configuration
     | ([administration](#hub.administration)).
@@ -38,7 +40,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }}
 
     link_identity: rule(parts.peer) {
-      must {{ take identity from the link, never from message content: the side that opens a link presents `["link", credential]` in `Hello`, and the accepting side maps the credential to the configured node or hub it belongs to }}
+      must {{ take identity from the link, never from message content: the side that opens a link presents `["link", credential]` in `Hello`, and the accepting side maps the credential to the configured node or hub it belongs to, except on a [mount](#hub.mounts.mount), where the hub signs in to its upstream as a client }}
     }
 
     one_direction: rule(parts.hub) {
@@ -46,7 +48,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     dialed_pin: rule(parts.hub) {
-      when {{ the hub dials a node }}
+      when {{ the hub dials a node whose link is `dial` }}
       must {{ check that the SHA-256 of the node's SubjectPublicKeyInfo equals the configured pin, which replaces certificate-chain validation, and always send `Hello.client_schema`, empty if the node may call nothing yet }}
     }
 
@@ -147,11 +149,11 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
 
     verify_implements: rule(parts.hub) {
       must {{ verify a facet's `implements` claim ([sigils and interfaces](#schema.interfaces)) against the interface document, and quarantine any facet whose claim fails or names an interface it holds no document for, admitting the node with its valid facets }}
-      then {{ a hub holds the interface documents of its administration ([the document](#hub_admin.document), [slices](#hub_admin.slices)) and any others its configuration gives it; clients find every implementation of an interface by reading `implements` in their schema }}
+      then {{ a hub checks claims against its [held documents](#hub.interface_documents.held_document), which nodes and upstreams bring on their links ([interface documents](#hub.interface_documents)); clients find every implementation of an interface by reading `implements` in their schema }}
     }
 
     quarantined_facets: rule(parts.hub) {
-      must {{ keep a quarantined facet out of every session's schema, allocate no facet ID for it, and report its name and reason in `sparrow.hub.admin` node events ([watching](#hub_admin.watching)) while reporting the map from facet name to reason string in the node's own top-level schema annotation `sparrow.quarantined` (omitted when empty), sent in `Welcome` for a dial-in node or in a `SchemaUpdate` when a dialed link attaches, when a node's `SchemaUpdate` changes what is quarantined (before acknowledging that update), or when quarantined facets change }}
+      must {{ keep a quarantined facet out of every session's schema, allocate no facet ID for it, and report its name and reason in `sparrow.hub.admin` node events ([watching](#hub_admin.watching)) while reporting, to any node but a mount's upstream ([mounts](#hub.mounts)), the map from facet name to reason string in the node's own top-level schema annotation `sparrow.quarantined` (omitted when empty), sent in `Welcome` for a dial-in node or in a `SchemaUpdate` when a dialed link attaches, when a node's `SchemaUpdate` changes what is quarantined (before acknowledging that update), or when quarantined facets change }}
       then {{ one bad or stale facet never takes the node offline, and the node learns immediately why a facet was not admitted; structural violations such as a facet not named after its node ([node links](#hub.node_links)) or a peer re-exporting an imported facet ([federation](#hub.federation)) still close the session }}
     }
 
@@ -201,6 +203,83 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
   }
 
+  @display("Interface documents")
+  interface_documents: section {
+    | A facet claims an interface by its hash ([sigils and interfaces](#schema.interfaces)), and
+    | the hub needs the document with that hash to check the claim. Nodes bring the documents of
+    | the interfaces their facets implement on their link, and every hub serves the documents it
+    | holds through its `sparrow.interfaces` facet ([interface documents](#hub_facets.interfaces)),
+    | which a hub that mounts it asks. No hub is given an interface in advance, and a document
+    | leaves once no facet claims it, so what a hub holds follows the facets it lists rather
+    | than every version of an interface ever released.
+    |
+    | A document is addressed by its hash. The hub computes the hash of every document it
+    | receives and keeps a document only for a hash a facet claims, so whoever sends one needn't
+    | be trusted: a document with another hash is another document. Clients go on choosing
+    | implementations by hash, never by an interface's name, which anyone can claim. The
+    | documents travel inside a node's schema, under the limits a hub sets on the schemas of its
+    | nodes ([node links](#hub.node_links)), or one in each `get` answer, under `maxMessageSize`.
+
+    @display("Held document")
+    held_document: term {{
+      An interface document the hub verifies `implements` claims against: the interface of one
+      of its own facets, one its static configuration gives it, or a
+      [gained document](#hub.interface_documents.gained_document).
+    }}
+
+    @display("Gained document")
+    gained_document: term {{
+      An interface document that a node supplied on its link, or that an upstream served over
+      a [mount](#hub.mounts.mount), whose interface hash a facet of that link claims.
+    }}
+
+    supplied_documents: rule(parts.node) {
+      should {{ list in the top-level annotation `sparrow.interfaceDocuments` of the schema it publishes on its link, as a list of byte strings, the canonical encoding of the document of each interface its facets claim, and no other document }}
+      then {{ a peer hub lists the documents its exported facets claim, and a hub that never saw an interface can still verify a claim to it }}
+    }
+
+    annotation_documents: rule(parts.hub) {
+      when {{ a schema arrives on a node's link, in `Hello`, in `Welcome` or in a `SchemaUpdate` }}
+      must {{ compute the interface hash of each entry of the schema's `sparrow.interfaceDocuments` and gain the entry when a facet of that schema claims that hash, before it checks the schema's facets ([composition](#hub.composition)), ignoring every other entry and every entry that isn't a valid interface document }}
+    }
+
+    upstream_documents: rule(parts.hub) {
+      when {{ a facet an upstream lists on a mount's session claims a hash for which the hub holds no document }}
+      must {{ call `get` of the upstream's `sparrow.interfaces` with that hash, at most once for each hash in a session and before it checks the facet, wait for the answer at most the connect timeout ([offline nodes](#hub.offline)), and gain the answer when its interface hash is the one it asked with }}
+      then {{ a facet whose document doesn't come is quarantined, and heals once the hub gains the document ([composition](#hub.composition)) }}
+    }
+
+    keep_while_claimed: rule(parts.hub) {
+      must {{ keep a gained document while a facet it lists claims its hash, the last known facets of offline nodes included, persist it with those facets, and drop it once no listed facet claims it }}
+      then {{ a node that comes back finds its documents held, and the earlier versions of an interface leave with the last facet that claims them }}
+    }
+
+    @display("Canonical cases")
+    cases: section {
+      | The published test vectors cover these cases at least. In every row the node `acme`
+      | publishes one facet, `acme.charts`; `<A>` is the canonical encoding of an interface
+      | document that the facet conforms to, `H(A)` its interface hash, and `<B>` the encoding
+      | of another valid interface document.
+      |
+      | | `acme.charts` claims | `sparrow.interfaceDocuments` | Held before | `acme.charts`                       | Held after |
+      | | -------------------- | ---------------------------- | ----------- | ----------------------------------- | ---------- |
+      | | `H(A)`               | `[<A>]`                      | nothing     | admitted                            | `<A>`      |
+      | | `H(A)`               | `[<A>, <B>]`                 | nothing     | admitted                            | `<A>`      |
+      | | `H(A)`               | left out                     | `<A>`       | admitted                            | `<A>`      |
+      | | `H(A)`               | left out                     | nothing     | quarantined, `implements` is `H(A)` | nothing    |
+      | | `H(A)`               | `[<B>]`                      | nothing     | quarantined, `implements` is `H(A)` | nothing    |
+      | | `H(A)`               | `[h'00']`                    | nothing     | quarantined, `implements` is `H(A)` | nothing    |
+      | | nothing              | `[<A>]`                      | nothing     | admitted                            | nothing    |
+      |
+      | A facet that claims `H(A)` but doesn't conform to `<A>` is quarantined however the
+      | document arrives, and the hub doesn't keep `<A>` for it.
+    }
+
+    published_cases: rule {
+      must {{ publish, as a reference implementation, test vectors for gaining interface documents from `sparrow.interfaceDocuments`, covering at least the [canonical cases](#hub.interface_documents.cases) }}
+    }
+  }
+
   authorization: section {
     | The hub decides every call by grants. A [grant](#hub.authorization.grant) gives a
     | principal a level on the facets its target names. Levels only add up: a grant can raise
@@ -224,7 +303,9 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     | allowed. A node acting for an administrator does no more than the node may do itself,
     | and a person acting through a peer hub does no more than that peer may. A program that
     | serves many callers over one link, such as a gateway, is configured as a peer hub that
-    | lists no facets of its own.
+    | lists no facets of its own. A [mount](#hub.mounts) is no privileged channel: the hub that
+    | mounts another checks its own callers first, and the upstream sees an ordinary client
+    | session and decides by the mount's principal alone.
     |
     | Nothing here depends on where a hub runs. A hub on a laptop, a hub on a server and two
     | peered hubs decide by the same grants, so an app that runs alone on a local hub behaves
@@ -240,8 +321,8 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       facet name, such as `acme.notes`; a prefix pattern `<name>.*`, for the facet named
       `<name>` and every facet whose name starts with `<name>.`; `<link-id>/*` for every facet
       imported over the link `<link-id>`; or `<link-id>/` followed by a facet name or a prefix
-      pattern, for facets imported over that link, such as from a peer hub
-      ([federation](#hub.federation)).
+      pattern, for facets imported over that link, from a peer hub
+      ([federation](#hub.federation)) or over a [mount](#hub.mounts).
     }}
 
     level: term {{
@@ -302,7 +383,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     fixed_grants: rule(parts.hub) {
-      must {{ count, besides the grants it holds, `use` for every principal on facet 1 `sparrow.web` ([modules](#web.modules)), and `manage` for each [bootstrap administrator](#hub_admin.facet.bootstrap_administrator) on `sparrow.hub.admin` and on every [slice facet](#hub_admin.slices.slice_facet) }}
+      must {{ count, besides the grants it holds, `use` for every principal on facet 1 `sparrow.web` ([modules](#web.modules)) and on its facets `sparrow.interfaces` and `sparrow.nodes` ([hub facets](#hub_facets)), and `manage` for each [bootstrap administrator](#hub_admin.facet.bootstrap_administrator) on `sparrow.hub.admin` and on every [slice facet](#hub_admin.slices.slice_facet) }}
       then {{ no document can lock the bootstrap administrators out of administration }}
     }
 
@@ -558,7 +639,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     forwarded_metadata: rule(parts.hub) {
-      must {{ set `context` (towards a node that is not a peer hub), `principal` and `groups` ([call context](#hub.context)) on a forwarded call, replacing any values the caller sent, and leave `groups` out when it holds none }}
+      must {{ set `context` (towards a node that is not a peer hub), `principal` and `groups` ([call context](#hub.context)) on a call it forwards to a node, a mount's upstream excepted ([mounts](#hub.mounts)), replacing any values the caller sent, and leave `groups` out when it holds none }}
     }
 
     forwarded_deadline: rule(parts.hub) {
@@ -603,7 +684,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     forwarded_notifications: rule(parts.hub) {
-      must {{ relay notifications best-effort, with call ID 0 on both hops and no `context`, since no call stays open to bind one to, still setting `principal` and `groups` }}
+      must {{ relay notifications best-effort, with call ID 0 on both hops and no `context`, since no call stays open to bind one to, still setting `principal` and `groups` except towards a mount's upstream }}
       then {{ a node handling a notification calls the hub as itself }}
     }
   }
@@ -611,7 +692,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
   @display("Call context")
   context: section {
     context_key: rule(parts.hub) {
-      must {{ issue `context` (metadata sigil 36), opaque bytes of at least 128 random bits mapped on the hub to the call and its principal, for every call it forwards to a node, and name that principal in `principal` (sigil 37) }}
+      must {{ issue `context` (metadata sigil 36), opaque bytes of at least 128 random bits mapped on the hub to the call and its principal, for every call it forwards to a node other than a mount's upstream, and name that principal in `principal` (sigil 37) }}
       then {{ the node can make its own finer decisions, such as access to single records }}
     }
 
@@ -654,6 +735,12 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
 
   @display("Offline nodes")
   offline: section {
+    | A session's schema lists the last known facets of nodes that aren't connected, so the
+    | schema alone doesn't say whether a call would be served now. The hub's `sparrow.nodes`
+    | facet ([node status](#hub_facets.nodes)) tells every session which of its facets are
+    | [offline](#hub.offline.offline_facet), without administration and without changing the
+    | schema each time a node comes or goes.
+
     @display("Last known facets")
     last_known: term {{
       The facets an enabled configured node last published, which the hub lists whether or not
@@ -698,15 +785,53 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
       if {{ a node comes back with a facet that is not a compatible successor of its last known version, such as an older minor release }}
       must {{ quarantine that facet ([composition](#hub.composition)) until it publishes a compatible one or moves the facet to a new major version }}
     }
+
+    @display("Offline facet")
+    offline_facet: term {{
+      A facet listed in a session's schema whose calls would wait for its node: a facet of a
+      configured node with no ready session, or a facet imported over a link, from a peer or
+      over a [mount](#hub.mounts), while the link has no ready session or while the hub at its
+      other end reports the facet offline.
+    }}
+
+    imported_status: rule(parts.hub) {
+      while {{ a peer link or a mount has a ready session and the hub at its other end lists `sparrow.nodes` there }}
+      must {{ watch that facet ([node status](#hub_facets.nodes)) and count the facets it imported over the link offline when the other hub reports them offline, and online once a watch ends until the next one reports }}
+      then {{ a facet's status crosses one link, as calls do, and a client of a hub that mounts a server hub sees which of the server's nodes are offline }}
+    }
+
+    @display("Canonical cases")
+    cases: section {
+      | The published test vectors cover these cases at least. The node `acme` and the peer
+      | `hub-b` are configured and enabled, `office` is a mount, and the session sees every
+      | facet named below.
+      |
+      | | Facet               | Situation                                                         | Offline |
+      | | ------------------- | ----------------------------------------------------------------- | ------- |
+      | | `sparrow.hub.admin` | any                                                               | no      |
+      | | `acme.notes`        | `acme` has a ready session                                        | no      |
+      | | `acme.notes`        | `acme` has none, and its last known facets are listed             | yes     |
+      | | `hub-b/acme.notes`  | the peer link has no ready session                                | yes     |
+      | | `hub-b/acme.notes`  | the link is ready, and `hub-b` reports `acme.notes` offline       | yes     |
+      | | `hub-b/acme.notes`  | the link is ready, and `hub-b` lists no `sparrow.nodes` on it     | no      |
+      | | `office/acme.notes` | the mount has no ready session                                    | yes     |
+      | | `office/acme.notes` | the mount is ready, and the upstream reports `acme.notes` offline | yes     |
+      | | `office/acme.notes` | the mount is ready, and the upstream reports it online            | no      |
+    }
+
+    published_cases: rule {
+      must {{ publish, as a reference implementation, test vectors for offline facets, covering at least the [canonical cases](#hub.offline.cases) }}
+    }
   }
 
   federation: section {
     | A peer hub is a node of another hub. As for every node, exactly one side opens the link
     | ([node links](#hub.node_links)), and each side publishes the facets it exports in the
     | schema it owns. On top of the node rules, the rules below apply. With the rule against
-    | re-export, every call crosses at most one peer link, so routing loops and identity chains
-    | cannot occur. A peer link is a [privileged channel](#hub.authorization.privileged_channel):
-    | `node:<peer-id>` is the ceiling of every call it carries.
+    | re-export, every call crosses at most one hub-to-hub link, a peer link or a
+    | [mount](#hub.mounts), so routing loops and identity chains cannot occur. A peer link is a
+    | [privileged channel](#hub.authorization.privileged_channel): `node:<peer-id>` is the
+    | ceiling of every call it carries.
 
     exports: rule(parts.hub) {
       must {{ export to a peer the facets [visible](#hub.authorization.visible) to `node:<peer-id>`, except its own `sparrow.hub.*` facets }}
@@ -719,7 +844,7 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     imported_names: rule(parts.hub) {
-      must {{ list each imported facet as `<peer-id>/<name>`, instead of requiring the node-ID prefix }}
+      must {{ list each facet it imports over a link, from a peer or over a [mount](#hub.mounts), as `<link-id>/<name>`, where `<link-id>` is the link's node ID, instead of requiring the node-ID prefix }}
       then {{ `/` cannot occur in node IDs, so imported names never collide with local ones; names are not hashed, so facet hashes stay the same, and an imported facet can be sent as a facet reference to a local facet with the same definition, or the other way round }}
     }
 
@@ -738,16 +863,151 @@ hub: feature(sparrow.self_describing, sparrow.neutral_core) {
     }
 
     no_peer_chains: rule(parts.hub) {
-      must_not {{ forward to a peer a call that arrived from a peer, or that a node makes with the context of such a call; such a call fails with `Error(permission_denied)` }}
+      must_not {{ forward to a peer or over a [mount](#hub.mounts) a call that arrived from a peer, or that a node makes with the context of such a call; such a call fails with `Error(permission_denied)` }}
       rationale {{ The rule follows where a call came from, since a recognized identity carries no `peer:` prefix. }}
     }
 
     no_reexport: rule(parts.hub) {
-      must_not {{ export a facet it imported from a peer }}
+      must_not {{ export a facet it imported over a link, from a peer or over a [mount](#hub.mounts) }}
+    }
+
+    other_hubs_facets: rule(parts.hub) {
+      must_not {{ list a facet named `sparrow` or starting with `sparrow.` that a peer or an upstream publishes on its link }}
+      then {{ no hub's own facets, such as its administration or its web facet, appear on another hub, and a hub calls the `sparrow.nodes` and `sparrow.interfaces` of the hub at the other end of a link itself ([offline nodes](#hub.offline), [interface documents](#hub.interface_documents)) }}
     }
 
     failed_peer_link: rule(parts.hub) {
       must {{ treat a failed peer link like an offline node }}
+    }
+  }
+
+  mounts: section {
+    | A [mount](#hub.mounts.mount) is a link on which a hub is an ordinary client of another
+    | hub, its [upstream](#hub.mounts.upstream). The hub signs in as one principal of the
+    | upstream, with a key or with a person's sign-in, and lists the facets the upstream shows
+    | that principal under `<link-id>/`, as it lists a peer's ([federation](#hub.federation)).
+    | Unlike a peer link, which both hubs' administrators configure, a mount needs nothing from
+    | the upstream beyond the grants its principal already has: a person's desktop hub mounts a
+    | server hub as that person, and a server hub mounts another with a key the other grants.
+    |
+    | A mount goes one way. The hub publishes nothing to the upstream, so the upstream never
+    | calls through it, and the upstream decides every call by the mount's principal alone, as
+    | it decides any client's. The mounting hub decides first, by its own grants on the
+    | `<link-id>/` names ([authorization](#hub.authorization)), so a call through a mount
+    | succeeds only where both the local caller and the mount's principal are allowed. What a
+    | hub imports it never passes on, so no call crosses two hub-to-hub links.
+
+    mount: term {{
+      A configured node whose link is `mount` ([the document](#hub_admin.document)): the hub
+      dials an upstream hub as a client and lists the facets it shows the mount's principal.
+    }}
+
+    upstream: term {{
+      The hub a mount dials.
+    }}
+
+    @display("Mount principal")
+    mount_principal: term {{
+      The principal the upstream gives a mount's session: `key:<fingerprint>` for a key mount,
+      or the person a login mount signs in as.
+    }}
+
+    @display("Credential source")
+    credential_source: term {{
+      A source of bearer tokens that the hub's static configuration names, such as the sign-in
+      of the application that runs the hub, for a login mount to present at its upstream.
+    }}
+
+    key_mount: rule(parts.hub) {
+      must {{ open a key mount's session at its `url`, a WebTransport (`https`) or WebSocket (`wss`) session endpoint, presenting a key credential ([identity](#hub.identity)) made with the Ed25519 key whose 32-byte seed its secret holds }}
+    }
+
+    login_mount: rule(parts.hub) {
+      must {{ open a login mount's session as a web client does ([connect endpoint](#web.connect), [tickets](#web.tickets)): post to `/sparrow/connect` at its `origin`, with no `client` and with `Authorization: Bearer` and a token from its credential source, present the ticket in `Hello` as `["bearer", ticket]`, and refresh it before `sexp` with a token from the same source }}
+    }
+
+    refused_token: rule(parts.hub) {
+      when {{ the upstream refuses a login mount's token, with `401` at `/sparrow/connect` or with `GoAway(unauthenticated)` }}
+      must {{ ask its credential source for a new token once and try again at once, and after that wait as after any failed attempt ([offline nodes](#hub.offline)) }}
+    }
+
+    mount_certificates: rule(parts.hub) {
+      must {{ check the upstream's certificate chain as any client does or, when the mount has a `pin`, check instead that the SHA-256 of the upstream's SubjectPublicKeyInfo equals it, both at its session endpoints and at `/sparrow/connect` }}
+    }
+
+    no_client_schema: rule(parts.hub) {
+      must {{ send no client schema on a mount's session }}
+      then {{ the upstream has nothing to call, so a mount goes one way }}
+    }
+
+    mount_imports: rule(parts.hub) {
+      must {{ list every facet of the upstream's schema on a mount's session as `<link-id>/<name>` ([federation](#hub.federation)), except a facet whose name holds `/` }}
+      then {{ a facet the upstream imported itself, over a peer link or a mount, never reaches a third hub }}
+    }
+
+    mount_forwarding: rule(parts.hub) {
+      must {{ forward a call to a mounted facet as to a node's facet ([forwarding](#hub.forwarding)), with the upstream's facet ID and without `context`, `principal` and `groups` }}
+      then {{ the upstream acts for the mount principal alone }}
+    }
+
+    mount_updates: rule(parts.hub) {
+      when {{ the upstream's schema on a mount's session changes }}
+      must {{ acknowledge the change as a client does ([live updates](#schema.canonical_form.live_updates)), and keep listing the mounted facets as they were until it has checked the new ones ([composition](#hub.composition), [interface documents](#hub.interface_documents)) }}
+    }
+
+    mount_is_dialed: rule(parts.hub) {
+      must {{ treat a mount as a node it dials: list its last known facets, keep its session open, and let calls wait for it, as [offline nodes](#hub.offline) describe }}
+    }
+
+    mounted_modules: rule(parts.host) {
+      when {{ a client asks for a module or an asset that the `web.modules` of a mounted facet names ([schema and module resources](#web.resources)) }}
+      must {{ fetch it from the upstream's resource with the same hash, with `Authorization: Bearer` and a token from a login mount's credential source or with no credential for a key mount, and serve it only when its bytes have that hash }}
+      then {{ a web client loads a mounted facet's modules from the hub it is connected to, as it loads any other's }}
+    }
+
+    narrow_mount_grants: rule(parts.controller) {
+      should {{ grant a mount's facets only to the principals who may act as its mount principal at the upstream }}
+      rationale {{ Every call through a mount acts as the mount principal at the upstream. }}
+    }
+
+    desktop_mount: scenario(hub.mounts.login_mount) {
+      given {{ a desktop hub with the login mount `office`, whose `origin` is `https://hub.example.com` and whose credential source is the desktop's sign-in as `user:ada@login.example.com`, and a grant of `use` on `office/*` to the desktop's own user }}
+      when {{ the desktop's user calls `office/acme.notes` }}
+      then {{ the desktop hub forwards the call over the mount, and the upstream answers it as a call of `user:ada@login.example.com` }}
+    }
+
+    @display("Canonical cases")
+    cases: section {
+      | The published test vectors cover these cases at least. The mount `office` signs in to
+      | its upstream as `user:ada@login.example.com`, whom the upstream grants `use` on
+      | `acme.*`.
+      |
+      | Facets the upstream lists on the mount's session:
+      |
+      | | Upstream lists       | Listed as           |
+      | | -------------------- | ------------------- |
+      | | `acme.notes`         | `office/acme.notes` |
+      | | `acme`               | `office/acme`       |
+      | | `hub-c/acme.notes`   | not listed          |
+      | | `sparrow.hub.admin`  | not listed          |
+      | | `sparrow.interfaces` | not listed          |
+      | | `sparrow`            | not listed          |
+      |
+      | Calls to `office/acme.notes`, where the mounting hub holds the grants
+      | `["user:bo@login.example.com", "office/*", "use"]` and
+      | `["user:cy@login.example.com", "office/acme.*", "manage"]`:
+      |
+      | | Caller                                              | Method needs | Outcome                                             |
+      | | --------------------------------------------------- | ------------ | --------------------------------------------------- |
+      | | `user:bo@login.example.com`                         | `use`        | forwarded, and answered by the upstream             |
+      | | `user:bo@login.example.com`                         | `manage`     | `Error(permission_denied)` from the mounting hub    |
+      | | `user:cy@login.example.com`                         | `manage`     | forwarded, and `Error(permission_denied)` from the upstream |
+      | | `user:dee@login.example.com`                        | `use`        | `Error(permission_denied)` from the mounting hub    |
+      | | a node, with the context of a call from `hub-b`     | `use`        | `Error(permission_denied)` from the mounting hub    |
+    }
+
+    published_cases: rule {
+      must {{ publish, as a reference implementation, test vectors for the facets a mount lists and the outcomes of calls through a mount, covering at least the [canonical cases](#hub.mounts.cases) }}
     }
   }
 

@@ -65,6 +65,10 @@ web: feature(sparrow.browser_compatible) {
       must {{ answer a refresh request with only `ticket` }}
     }
 
+    no_client_info: rule(parts.host) {
+      must {{ serve a connect request without `client`, which a program that loads no modules sends, such as a hub opening a [mount](#hub.mounts), without applying its minimum `hostApi` to it }}
+    }
+
     resources_authenticated: rule(parts.host) {
       must {{ require the same HTTP authentication as `/connect` for the [schema and module resources](#web.resources), except `public` modules }}
     }
@@ -216,7 +220,7 @@ web: feature(sparrow.browser_compatible) {
     }
 
     module_ids: rule(parts.owner) {
-      must {{ make every module `id` in a facet's `web.modules` equal the facet's name or start with it followed by a dot, ignoring any `<peer-id>/` prefix a hub added ([federation](#hub.federation)), and follow the ASCII grammar of facet names }}
+      must {{ make every module `id` in a facet's `web.modules` equal the facet's name or start with it followed by a dot, ignoring any `<link-id>/` prefix a hub added ([federation](#hub.federation), [mounts](#hub.mounts)), and follow the ASCII grammar of facet names }}
     }
 
     other_web_keys: rule(parts.web_client) {

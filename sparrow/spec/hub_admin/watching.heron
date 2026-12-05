@@ -30,7 +30,7 @@ watching: section {
   }
 
   offline_message: rule(parts.hub) {
-    must {{ give in an `offline` event's `message` the last connection failure, such as a pin mismatch or a refused facet }}
+    must {{ give in an `offline` event's `message` the last connection failure, such as a pin mismatch, a refused facet or an upstream refusing a mount's sign-in }}
   }
 
   quarantined_facets: rule(parts.hub) {
@@ -38,7 +38,7 @@ watching: section {
   }
 
   quarantined_implements: rule(parts.hub) {
-    must {{ give in a quarantined facet's `implements` the interface hash it claims, when it claims one, so a controller can add the interface document that lets the hub verify it, without reading `reason` }}
+    must {{ give in a quarantined facet's `implements` the interface hash it claims, when it claims one, so a controller sees which interface the hub couldn't verify without reading `reason` }}
   }
 
   slow_watch: rule(parts.hub) {
