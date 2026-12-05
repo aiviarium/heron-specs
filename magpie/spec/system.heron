@@ -1,0 +1,23 @@
+@lens(contributor)
+@icon("blocks")
+system: section {
+  | The parts of Magpie this spec talks about, each named by the role it plays as seen from
+  | outside. A rule references the part whose behaviour it states; how the parts are built and
+  | divided into programs is the implementation's business.
+
+  server: part {{
+    Magpie itself: the Sparrow node that serves the primitives to apps, checks every call
+    against the caller, and runs jobs, schedules and upkeep.
+  }}
+
+  backend: part {{
+    The database that holds every record of the primitives: Postgres for a server that many
+    people share, or SQLite for light mode, local development and a single machine. An
+    operator chooses it when installing Magpie.
+  }}
+
+  blob_store: part {{
+    Where the bytes of blobs are kept: a directory on the server's filesystem, or an
+    S3-compatible store. An operator chooses it when installing Magpie.
+  }}
+}

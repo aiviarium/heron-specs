@@ -21,6 +21,7 @@ Specs authored and versioned apart from any implementation, and the docs built f
 | `crow/planning/`   | Open questions about Crow's spec, a planning tree that imports it         |
 | `parrot/spec/`     | Parrot: the agent service, sessions, turns, providers and Rookery hosts   |
 | `parrot/docs/`     | Parrot's site                                                             |
+| `magpie/spec/`     | Magpie: the storage contract of its primitives, for every backend         |
 | `authoring/spec/`  | The guide to writing a spec, which `heron` adopts                          |
 | `conventions/`     | The house rules for writing the trees here, which ship with none of them  |
 
