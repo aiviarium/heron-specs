@@ -43,3 +43,13 @@ another, or a workstation's apply names one.
 <rule id="older_hosts_link" refs="system.server">
 <must>keep publishing the earlier, compatible documents of the interfaces hosts implement, so a host whose daemon predates an additive change still links, and fail only the methods it lacks</must>
 </rule>
+
+<rule id="quarantined_facets_daemon" refs="system.host_daemon">
+<when>the hub quarantines one or more of the host's facets</when>
+<must>keep the host's link active, continue serving its remaining facets and log and report the quarantined facets with their reasons</must>
+</rule>
+
+<rule id="quarantined_facets" refs="system.server">
+<when>the hub's watch reports quarantined facets for a host</when>
+<must>keep the host's state online and carry each quarantined facet with its reason in `rookery.hosts` (`Hosts.list`, `Hosts.get`, `Hosts.getByName`, `Hosts.watch`)</must>
+</rule>

@@ -19,3 +19,8 @@
 <rule id="host_side_linux" refs="system.command_line">
 <must>run on Linux, macOS and Windows, with the commands that set up or run on a host itself on Linux only</must>
 </rule>
+
+<rule id="host_quarantined" refs="system.command_line">
+<when>a host has quarantined facets</when>
+<must>show each quarantined facet and its reason in `rookery host list` and `rookery host status`, including `--json`</must>
+</rule>
