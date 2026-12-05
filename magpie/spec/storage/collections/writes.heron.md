@@ -15,13 +15,12 @@ is set, until it is restored or purged.
 </term>
 
 <term id="writer">
-Whom a write records as `createdBy` or `updatedBy`: the person a plugin acts for, else the
-plugin as `plugin:<id>`, else the acting principal.
+Whom a write records as `createdBy` or `updatedBy`: its acting principal.
 </term>
 
 <term id="idempotency_key" aliases={["idempotency key"]}>
 A key of at most 200 bytes that a caller gives a write so that sending it again does it once,
-kept per acting principal and plugin for 24 hours.
+kept per acting principal for 24 hours.
 </term>
 
 <term id="field_op" aliases={["field op", "field ops"]}>
@@ -40,11 +39,11 @@ to a list, `removeValue` from a list, or `unset`.
 </rule>
 
 <rule id="row_resource" refs="system.backend">
-<must>check a row of a space-scoped collection against its space, a row of a user-scoped collection as the person's alone, and a row of a global collection against both `plugin://<namespace>` and its own `row://<namespace>/<collection>/<id>`, taking the higher level</must>
+<must>check a row of a space-scoped collection against its space, a row of a user-scoped collection as the person's alone, and a row of a global collection against its own `row://<namespace>/<collection>/<id>`, leaving who may insert one to the app whose namespace it is</must>
 </rule>
 
-<rule id="own_namespace_only" refs="system.backend">
-<must>let a plugin reach only its own namespace's collections, let only administrators and the namespace itself reach a collection marked `admin`, and let only Magpie's own work write the namespace `magpie`</must>
+<rule id="own_namespace_only" refs="system.server">
+<must>let an app reach only its own namespace's collections, let only administrators and the namespace's app reach a collection marked `admin`, and let only Magpie's own work write the namespace `magpie`</must>
 </rule>
 
 ## Inserts {#inserts}
@@ -155,7 +154,7 @@ to a list, `removeValue` from a list, or `unset`.
 </rule>
 
 <rule id="batch_enqueues" refs="system.backend">
-<must>let a plugin or Magpie's own work enqueue jobs in a batch, each with one attempt, and refuse it to anyone else as [denied](#storage.backend.outcomes.denied)</must>
+<must>let the namespace's app or Magpie's own work enqueue jobs in a batch, each with one attempt, and refuse it to anyone else as [denied](#storage.backend.outcomes.denied)</must>
 </rule>
 
 <rule id="import_each_row" refs="system.backend">

@@ -4,7 +4,7 @@ actors: section {
 
   @display("App author")
   app_author: actor {{
-    Someone who builds an app or a plugin on Magpie's primitives: its collections, entities,
+    Someone who builds an app on Magpie's primitives: its collections, entities,
     jobs and the rest.
   }}
 

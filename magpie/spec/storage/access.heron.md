@@ -6,13 +6,11 @@ asks for the rows the caller may read.
 
 <term id="resource">
 Something grants are held on, named by a URI `scheme://id` of at most 500 bytes, whose scheme is
-lower-case letters, digits, `-` and `.`: a space `space://<id>`, a namespace's global rows
-`plugin://<namespace>`, one global row `row://<namespace>/<collection>/<id>`, or an entity.
+lower-case letters, digits, `-` and `.`: a space `space://<id>`, one global row `row://<namespace>/<collection>/<id>`, or an entity.
 </term>
 
 <term id="principal">
-Who a grant is for: a person `user:<sub>`, a group `group:<name>`, a node `node:<id>`, a plugin
-acting on its own `plugin:<id>`, a guest from a peer hub `peer:<hub>/user:<sub>`, or `*` for
+Who a grant is for: a person `user:<sub>`, a group `group:<name>`, a node `node:<id>`, a guest from a peer hub `peer:<hub>/user:<sub>`, or `*` for
 everyone signed in.
 </term>
 

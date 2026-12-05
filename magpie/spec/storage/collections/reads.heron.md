@@ -17,7 +17,7 @@ What a page gives to ask for the next page of the same query: opaque to the call
 ## Who reads what {#visibility}
 
 <rule id="readable_rows" refs="system.backend">
-<must>limit every read to the rows the caller may read at the collection's read level: of a space-scoped collection, the rows of the spaces it may read, among those the query names; of a user-scoped collection, the person's own; of a global collection, every row when it may read `plugin://<namespace>`, else the rows whose own resource it may read</must>
+<must>limit every read to the rows the caller may read at the collection's read level: of a space-scoped collection, the rows of the spaces it may read, among those the query names; of a user-scoped collection, the person's own; of a global collection, the rows whose own resource it may read</must>
 </rule>
 
 <rule id="trash_apart" refs="system.backend">

@@ -8,9 +8,6 @@ include(
   "./blobs.heron.md",
   "./settings.heron.md",
   "./sealing.heron.md",
-  "./schedules.heron.md",
-  "./hooks.heron.md",
-  "./connections.heron.md",
   "./across.heron.md",
   "./conformance.heron.md",
 )
@@ -33,4 +30,10 @@ other_facilities: nongoal {{
   Leases, durable topics, a store of revisioned values by key, a namespace's secrets, an audit
   record, notifications and people. None of them is a primitive, and this contract doesn't
   cover them.
+}}
+
+@display("Removed facilities")
+removed_facilities: nongoal {{
+  Schedules, webhooks, and accounts at outside services with their secrets. No app uses them,
+  so they leave Magpie, and this contract doesn't cover them.
 }}

@@ -70,7 +70,7 @@ The fields every row has besides its declared ones: `id`, `spaceId` or `userId` 
 </rule>
 
 <rule id="schemes_unique" refs="system.backend">
-<must>refuse as [exists](#storage.backend.outcomes.exists) an entity collection whose scheme another namespace's collection has, and as [invalid](#storage.backend.outcomes.invalid) one whose scheme is `space`, `user`, `group`, `plugin`, `row`, `job`, `doc`, `blob`, `node` or `magpie`</must>
+<must>refuse as [exists](#storage.backend.outcomes.exists) an entity collection whose scheme another namespace's collection has, and as [invalid](#storage.backend.outcomes.invalid) one whose scheme is `space`, `user`, `group`, `row`, `job`, `doc`, `blob`, `node` or `magpie`</must>
 </rule>
 
 <rule id="definition_grows" refs="system.backend">
@@ -102,10 +102,4 @@ The fields every row has besides its declared ones: `id`, `spaceId` or `userId` 
 <rule id="purge_removes" refs="system.backend">
 <when>a namespace is uninstalled with its data</when>
 <must>remove its collections with every row, their history, their changes on the feed and their sequences, in one write</must>
-</rule>
-
-<rule id="first_global_grant" refs="system.backend">
-<when>a namespace that had no collections declares a global collection</when>
-<must>grant `*` the level `use` on its resource `plugin://<namespace>`</must>
-<then>everyone signed in may use its global rows until an administrator narrows that</then>
 </rule>

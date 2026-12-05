@@ -7,7 +7,7 @@ system: section {
 
   server: part {{
     Magpie itself: the Sparrow node that serves the primitives to apps, checks every call
-    against the caller, and runs jobs, schedules and upkeep.
+    against the caller, and runs jobs and upkeep.
   }}
 
   backend: part {{

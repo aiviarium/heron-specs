@@ -25,7 +25,3 @@ everyone.
 <rule id="events_after_commit" refs="system.server">
 <must>send an event about a write only once the write has committed</must>
 </rule>
-
-<rule id="events_every_process" refs="system.server">
-<must>deliver an event to the subscribers of every server process that serves the same Magpie</must>
-</rule>

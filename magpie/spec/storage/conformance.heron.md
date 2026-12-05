@@ -17,7 +17,11 @@ store. A backend conforms when it passes all of it; nothing else counts as proof
 </rule>
 
 <rule id="concurrent_checks" refs="actors.implementer">
-<must>check the rules about writes at the same time with writers that really run at the same time, and, on a backend that several processes may share, with a second handle opened on the same database as a second process would</must>
+<must>check the rules about writes at the same time with writers in one process that really run at the same time</must>
+</rule>
+
+<rule id="restart_checks" refs="actors.implementer">
+<must>check what must hold across a restart, such as recovering interrupted jobs, a schema newer than the server and a second process refused, by closing the backend and opening the same database again, or opening it a second time while the first is open</must>
 </rule>
 
 <rule id="fresh_backend" refs="actors.implementer">
@@ -72,10 +76,4 @@ store. A backend conforms when it passes all of it; nothing else counts as proof
 <given>rows whose `title` is `alpha`, `Delta` and `Ägypten`</given>
 <when>a query orders them by `title`</when>
 <then>they come as `Delta`, `alpha`, `Ägypten`</then>
-</scenario>
-
-<scenario id="duplicate_delivery" refs="storage.hooks.replay_once">
-<given>a webhook whose signature covers no time</given>
-<when>an outside service sends the same signed body twice at the same time</when>
-<then>one delivery is accepted and starts one job, and the other is answered as a duplicate</then>
 </scenario>

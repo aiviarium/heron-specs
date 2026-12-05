@@ -16,15 +16,15 @@ magpie: package(version = "0.1.0-draft", sealed = true) {
 
   @display("Primitives, not features")
   primitives_not_features: goal(measure = "Every app on Magpie keeps its data through the primitives, with no table, query or migration of its own.") {{
-    Magpie offers primitives that apps are built from: collections, entities, jobs, schedules,
-    hooks, connections, blobs, events, settings and sealing. An app's own concepts, such as a
+    Magpie offers primitives that apps are built from: collections, entities, jobs, blobs,
+    events, settings and sealing. An app's own concepts, such as a
     document, an issue or a message, are rows, entities and jobs, never a special case in the
     store.
   }}
 
   @display("No database for apps")
   no_database_for_apps: nongoal {{
-    Access to the database for apps and plugins: raw SQL, a schema or role of their own, or a
+    Access to the database for apps: raw SQL, a schema or role of their own, or a
     type of one backend. They reach their data through the primitives alone.
   }}
 

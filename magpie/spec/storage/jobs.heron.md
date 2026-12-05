@@ -44,7 +44,7 @@ A number of a job that goes up by one each time a worker claims it.
 
 <rule id="enqueue_idempotent" refs="system.backend">
 <must>answer an enqueue whose kind and idempotency key a job has with that job, whatever its state, and enqueue nothing</must>
-<then>a schedule's firing or a webhook's delivery enqueued twice runs once</then>
+<then>an enqueue sent again after its answer was lost runs once</then>
 </rule>
 
 <rule id="jobs_listed" refs="system.backend">
@@ -62,7 +62,7 @@ A number of a job that goes up by one each time a worker claims it.
 </rule>
 
 <rule id="claim_once" refs="system.backend">
-<must>give a queued job to at most one worker, also when several workers in several processes claim at the same time</must>
+<must>give a queued job to at most one worker, also when several workers claim at the same time</must>
 </rule>
 
 <rule id="fenced_changes" refs="system.backend">
@@ -97,7 +97,7 @@ A number of a job that goes up by one each time a worker claims it.
 </rule>
 
 <rule id="recover_interrupted" refs="system.backend">
-<must>end, when the [runner](#storage.backend.runner) starts working jobs of some kinds, every attempt of those kinds that another worker left running: as `failed`, interrupted, for a kind that runs once or a job without attempts left, else as `queued` again at once</must>
+<must>end, when the server starts working jobs of some kinds, every attempt of those kinds that another worker left running: as `failed`, interrupted, for a kind that runs once or a job without attempts left, else as `queued` again at once</must>
 </rule>
 
 <rule id="reclaim_lapsed" refs="system.backend">

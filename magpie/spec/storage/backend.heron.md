@@ -14,8 +14,7 @@ have changed. It carries nothing else: whoever hears it reads the new state itse
 </term>
 
 <term id="namespace">
-The app or plugin that a collection, a schedule, a webhook, a setting or a type of connection
-belongs to, named by its id: lower-case letters, digits and `-`, starting with a letter, at most
+The app that a collection, a kind of job or a setting belongs to, named by its id: lower-case letters, digits and `-`, starting with a letter, at most
 40 characters. Magpie's own records are in the namespace `magpie`.
 </term>
 
@@ -23,11 +22,6 @@ belongs to, named by its id: lower-case letters, digits and `-`, starting with a
 A value whose type is known only at run time: null, a boolean, a 64-bit integer, a 64-bit
 floating-point number, text, bytes, a time, a UUID, a list of structured values, or a map of
 them by name.
-</term>
-
-<term id="runner">
-The one server process that recovers interrupted jobs, works jobs, fires schedules and does the
-upkeep of every primitive, such as trimming the change feed.
 </term>
 
 ## Transactions and visibility {#transactions}
@@ -38,7 +32,7 @@ upkeep of every primitive, such as trimming the change feed.
 </rule>
 
 <rule id="visible_after_commit" refs="system.backend">
-<must>show a [write](#storage.backend.write) to every read that starts after it commits, in every server process that shares the backend, and to no read before</must>
+<must>show a [write](#storage.backend.write) to every read that starts after it commits, and to no read before</must>
 </rule>
 
 <rule id="own_writes" refs="system.backend">
@@ -60,17 +54,13 @@ upkeep of every primitive, such as trimming the change feed.
 <must>send a [signal](#storage.backend.signal) for a change only once the change has committed</must>
 </rule>
 
-<rule id="signal_every_process" refs="system.backend">
-<must>deliver every [signal](#storage.backend.signal) to its subscribers in every server process that shares the backend</must>
-</rule>
-
 <rule id="signal_coalesced" refs="system.backend">
 <must>coalesce [signals](#storage.backend.signal) per subscriber and key, and never make a writer wait for a subscriber</must>
 <then>a slow subscriber gets one notice for many changes, and misses nothing it can't read back</then>
 </rule>
 
 <rule id="signal_after_gap" refs="system.backend">
-<when>the backend may have missed [signals](#storage.backend.signal), such as when its connection for them broke</when>
+<when>the backend may have missed [signals](#storage.backend.signal), such as when the database's own notices broke off</when>
 <must>signal every subscriber of every key once</must>
 </rule>
 
@@ -125,20 +115,12 @@ change to a collection that needs a step first.
 The caller may see the record but may not do this with it.
 </term>
 
-## Processes and the runner {#processes}
+## Processes {#processes}
 
-<rule id="many_processes_on_postgres" refs="system.backend">
-<while>the backend is Postgres</while>
-<must>keep every guarantee of the contract when several server processes share the database</must>
-</rule>
-
-<rule id="one_process_on_sqlite" refs="system.backend">
-<while>the backend is SQLite</while>
-<must>let one server process at a time open the database file, and refuse a second with a message that names the file</must>
-</rule>
-
-<rule id="one_runner" refs="system.server">
-<must>let at most one process that shares the backend be the [runner](#storage.backend.runner) at a time, and let another take over once the runner's process ends or loses the backend</must>
+<rule id="one_process" refs={[system.backend, storage.any_backend]}>
+<must>let one server process at a time use a database, on Postgres as on SQLite, holding a lock on it for as long as the process runs, and refuse a second with a message that names the database</must>
+<then>a server that starts again after the first one ended, or lost the database, opens it</then>
+<rationale>Claims, the feed's positions, signals and events then need no coordination between processes, so both backends meet the contract the same way.</rationale>
 </rule>
 
 <rule id="migrations_in_order" refs="system.backend">

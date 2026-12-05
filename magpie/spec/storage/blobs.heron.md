@@ -6,7 +6,7 @@ share them.
 
 <term id="blob">
 A file: its UUIDv7 id, its name of 1 to 255 bytes without `/` or NUL, its content type, its
-size, the SHA-256 of its bytes, who put it, the plugin that put it, if any, and when.
+size, the SHA-256 of its bytes, who put it, the app that put it, if any, and when.
 </term>
 
 <rule id="blob_size_limit" refs="system.server">
@@ -39,5 +39,5 @@ size, the SHA-256 of its bytes, who put it, the plugin that put it, if any, and 
 </rule>
 
 <rule id="blob_reads_checked" refs="system.server">
-<must>answer a blob the caller may not read as [not found](#storage.backend.outcomes.not_found): it may read the blobs it put, a plugin those it put, the administrators any, and others as the app the blob is attached to allows</must>
+<must>answer a blob the caller may not read as [not found](#storage.backend.outcomes.not_found): it may read the blobs it put, an app those it put, the administrators any, and others as the app the blob is attached to allows</must>
 </rule>

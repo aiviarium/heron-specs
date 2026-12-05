@@ -5,8 +5,8 @@ Some writes change records of more than one primitive. Each is still one
 others half done. Besides the writes below, the concerns of each primitive name theirs: an
 entity with its grants ([entities](#storage.entities)), a space with its owner and parent
 ([grants on resources](#storage.access)), a global row with its owner and, when it goes, its
-grants ([deletes](#storage.collections.writes.deletes)), a schedule's firing with its jobs
-([schedules](#storage.schedules)), and a blob's bytes before its record ([blobs](#storage.blobs)).
+grants ([deletes](#storage.collections.writes.deletes)), and a blob's bytes before its record
+([blobs](#storage.blobs)).
 
 <rule id="one_transaction_for_all" refs={[system.backend, storage.any_backend]}>
 <must>let a write of any primitive enqueue jobs, set grants, owners and parents, register entities and their references, and write rows, in its own transaction</must>
