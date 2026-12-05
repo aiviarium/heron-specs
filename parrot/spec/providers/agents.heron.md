@@ -12,11 +12,11 @@ Protocol.
 </rule>
 
 <rule id="pi_provider" refs={[system.provider, any_agent_cli]}>
-<must>run Pi in its RPC mode, one Pi for each session, so that its text, thinking, commands, edits and extensions' questions become items and requests; send a prompt during a turn as a steer; change the model and thinking level live; read its session files to discover, attach and follow sessions; and need version 1.5 or later with a model provider signed in</must>
+<must>run Pi in its RPC mode, one Pi for each session, so that its text, thinking, commands, edits and extensions' questions become items and requests; send a prompt during a turn as a steer; change the model and thinking level live; read its session files to discover, attach and follow sessions; read whether a model provider is ready from `pi auth check` and never from Pi's auth file, and need version 1.5 or later with a model provider signed in</must>
 </rule>
 
 <rule id="opencode_provider" refs={[system.provider, any_agent_cli]}>
-<must>run opencode's server on a loopback port with a random password only the service knows, one server for each session, so that its text, reasoning, commands, edits, searches, to-dos, child sessions and permission requests become items and requests; change the model and mode live, and take the effort as the model's variant; report `signedOut` when it stores no credential; list and read the sessions it keeps through a short-lived server; and need version 1.19 or later</must>
+<must>run opencode's server on a loopback port with a random password only the service knows, one server for each session, so that its text, reasoning, commands, edits, searches, to-dos, child sessions and permission requests become items and requests; change the model and mode live, and take the effort as the model's variant; report `signedOut` when it stores no credential; sign in through the service only with an API key; list and read the sessions it keeps through a short-lived server; and need version 1.19 or later</must>
 <then>an attached opencode session shows what it held when it was attached, and a prompt resumes it</then>
 </rule>
 

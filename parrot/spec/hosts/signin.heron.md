@@ -19,7 +19,17 @@ a client, outside any session and without a terminal of the host, through the sa
 
 <rule id="signin_codes_never_leak" refs={[system.provider, agents_where_code_is]}>
 <must_not>put a pasted code, or anything the CLI's login reads, in a command line, a log or an error message</must_not>
-<instead>write it to the login's standard input, or to its terminal when the CLI refuses to sign in without one, and replace every code answered during a sign-in with `[code]` in what a failed sign-in says; refuse an empty code as an invalid argument</instead>
+<instead>write it to the login's standard input, or to its terminal when the CLI refuses to sign in without one, replace every code answered during a sign-in with `[code]` in what a failed sign-in says, and replace the value of any parameter or field that looks like a secret, such as `code`, `state`, `token`, `access_token` or `refresh_token`, with `[redacted]`, whether or not it was pasted; refuse an empty code as an invalid argument</instead>
+</rule>
+
+<rule id="signin_key_kept_until_account" refs={[system.provider, agents_where_code_is]}>
+<must>remove an API key kept for a provider when a sign-in with an account has succeeded, and not before</must>
+<then>a cancelled or failed sign-in leaves the provider as it was</then>
+</rule>
+
+<rule id="signin_no_plan_tokens" refs={[system.provider, agents_where_code_is]}>
+<must_not>sign in through the service to a plan of a Claude or ChatGPT subscription with a CLI that is not the provider's own, or hand a CLI a subscription token that a person made for their own scripts, such as `CLAUDE_CODE_OAUTH_TOKEN`</must_not>
+<instead>take an API key, or leave the plan sign-in to the person it belongs to, in the CLI's own interface</instead>
 </rule>
 
 <rule id="signin_in_a_terminal_when_needed" refs={[system.provider, runs_on_rookery_hosts]}>
@@ -46,7 +56,7 @@ a client, outside any session and without a terminal of the host, through the sa
 </rule>
 
 <rule id="signin_sign_out" refs={[system.provider, runs_on_rookery_hosts]}>
-<must>sign out of everything the provider signs in to through the service, with the CLI's own logout, learning what to sign out of from names the CLI keeps and never from what they hold</must>
+<must>sign out of everything the provider signs in to through the service, with the CLI's own logout, learning what to sign out of from the CLI's own status command or the names it lists, and never by reading the file where it keeps credentials</must>
 </rule>
 
 <rule id="signin_undrivable_says_so" refs={[system.provider, runs_on_rookery_hosts]}>
