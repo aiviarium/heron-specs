@@ -183,6 +183,21 @@ web: feature(sparrow.browser_compatible) {
       must {{ skip any module whose `hostApi` range does not include its own host API version, and report it with the `moduleRejected` notification of facet 1, [`sparrow.web`](#web.modules.web_facet) }}
     }
 
+    ready_after_schema: rule(parts.web_client) {
+      must {{ report a session as connected, and hand it to modules, only once it has applied that session's schema; until then a module sees no session }}
+      then {{ no module calls into a schema that is not current yet, and no view shows an error for a link that is still coming up }}
+    }
+
+    wait_for_ready: rule(parts.web_client) {
+      must {{ let a module wait for a connected session under a deadline or an abort signal, failing the wait with `unavailable` and saying what it waited for, and never retry a call on the module's behalf }}
+      rationale {{ Only the caller knows which of its calls are safe to repeat. }}
+    }
+
+    reconnect_backoff: rule(parts.web_client) {
+      should {{ space reconnect attempts by a delay that doubles up to a maximum, each with random jitter, follow a `GoAway` retry delay within that maximum, and start over once a connection is ready }}
+      then {{ the clients of a hub that restarts don't come back all at once, and a hub that is down isn't asked every second }}
+    }
+
     host_api_semver: rule(parts.web_client) {
       must {{ version its `hostApi`, the client's real compatibility contract, by semver: removing or changing anything in `HostApi` is a major version }}
     }
