@@ -70,7 +70,7 @@ A manifest with a field Rookery doesn't know is refused. `rookery/plugindef/plug
 
 Rookery checks them twice:
 
-- A review refuses a definition that brings something its permissions don't cover. Features need `machines:apply`. Evaluating a definition that declares collections, settings, kinds of space or `migrateData` fails, whatever its permissions: Rookery keeps none of them for plugins (`plugins.platform_parts`).
+- A review refuses a definition that brings something its permissions don't cover. Features need `machines:apply`. A review also refuses a definition that declares collections, settings, kinds of space or `migrateData`, whatever its permissions: Rookery keeps none of them for plugins (`plugins.platform_parts`).
 - Each call of the server half has a token Rookery gave it. Rookery answers `permission_denied` to a call of a facet the permissions don't grant.
 
 These facets keep the plugin's own values, or the people it serves, and don't need a permission:

@@ -31,7 +31,7 @@ it migrates its features' config values, as Sparrow types and documents.
 </rule>
 
 <rule id="no_platform_parts" refs="system.server">
-<must>refuse, while evaluating it, a definition that declares collections, settings or kinds of space, or a `plugin.ts` that exports `migrateData`, whatever the plugin's permissions, with the reason `plugins.platform_parts`</must>
+<must>refuse a plugin whose definition declares collections, settings or kinds of space, or whose `plugin.ts` exports `migrateData`, whatever its permissions, and only that plugin: its review is marked refused with a message naming those parts and `plugins.platform_parts`, its install fails as `plugins.invalid` with that message, and the other plugins of its source review and install as usual</must>
 </rule>
 
 <rule id="permissions_in_words" refs="system.server">
