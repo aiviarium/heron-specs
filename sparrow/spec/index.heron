@@ -32,6 +32,7 @@ sparrow: package(version = "2.0.0-draft", sealed = true) {
     "./directory/contract.heron",
     "./hub_facets/",
     "./hub_facets/contract.heron",
+    "./compat.heron",
     "./config_document.heron",
     "./reference_server.heron",
     "./actors.heron",
