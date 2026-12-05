@@ -9,7 +9,7 @@ and answers the calls the hub forwards.
 </rule>
 
 <rule id="three_services" refs={[system.service, one_facet_per_machine]}>
-<must>group the facet's methods in three services: `Providers`, which lists the providers; `Sessions`, which starts, lists, prompts, configures, stops, removes, watches and attaches sessions and pages their history; and `Requests`, which lists and answers what agents ask</must>
+<must>group the facet's methods in three services: `Providers`, which lists the providers; `Sessions`, which starts, lists, prompts, configures, stops, removes, watches, attaches and sends on the queue of sessions and pages their history; and `Requests`, which lists and answers what agents ask</must>
 </rule>
 
 <rule id="principal_recorded" refs={[system.service, one_facet_per_machine]}>

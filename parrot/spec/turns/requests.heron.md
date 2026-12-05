@@ -23,6 +23,11 @@ When an agent asks a person something, the turn waits, and the session's state i
 <must>cancel the requests still open when the turn is interrupted or ends</must>
 </rule>
 
+<rule id="requests_cancelled_on_restart" refs={[system.runtime, steerable_turns]}>
+<must>close the requests that were open when the service stopped as cancelled when it starts again</must>
+<then>a request belongs to the CLI that asked it, and that CLI ended with the service</then>
+</rule>
+
 <rule id="open_requests_listed" refs={[system.runtime, steerable_turns]}>
 <must>list the open requests of every session, or of one, and show them to every watcher of the session</must>
 <then>a client that joins late can still answer</then>
