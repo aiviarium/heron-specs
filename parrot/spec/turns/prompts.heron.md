@@ -28,6 +28,15 @@ A [turn](#principles.turn) runs from a prompt until the agent stops, and ends `c
 <then>an interrupted person's pending messages don't start on their own</then>
 </rule>
 
+<rule id="queue_paused_by_stop" refs={[system.runtime, steerable_turns]}>
+<must>pause the queue when the session stops and when a restart of the service finds it waiting, and pause it behind a prompt its agent did not take, failing that prompt's turn and showing the reason as the session's error</must>
+<then>prompts behind one that fails don't fail the same way one after another, and none starts without a person looking</then>
+</rule>
+
+<rule id="resume_queue" refs={[system.runtime, steerable_turns]}>
+<must>run a paused queue on request: start the CLI again when it doesn't run, send the first prompt, and fail with `failed_precondition` when no prompt waits and with the reason when the agent does not take the prompt</must>
+</rule>
+
 <rule id="unqueue" refs={[system.runtime, steerable_turns]}>
 <must>take a queued prompt out of the queue on request and mark its item `cancelled`, and fail with `failed_precondition` when the prompt was already sent</must>
 </rule>

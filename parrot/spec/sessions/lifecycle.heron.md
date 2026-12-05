@@ -33,6 +33,11 @@ title, labels, a state and the sequence number of its last change.
 <must>end a stopped session's CLI and keep the session with its history, and start the CLI again when a prompt comes, resuming the provider's record where the provider can</must>
 </rule>
 
+<rule id="clis_end_with_service" refs={[system.runtime, durable_sessions]}>
+<must>start each CLI in a process group of its own, and where the system has a signal that ends a process when its parent does, ask for it</must>
+<then>a service that crashes doesn't leave agents running, and stopping a CLI also stops what it started</then>
+</rule>
+
 <rule id="remove_forgets" refs={[system.runtime, durable_sessions]}>
 <must>stop a removed session and forget it, and leave the provider's own record of it alone, so that nothing still under way, such as a refresh of its checkout, brings it back or announces it</must>
 </rule>
