@@ -18,7 +18,6 @@
 ## Clients {#clients}
 
 - **No public web edge.** A browser gets to the hub only through the Sparrow desktop app on a machine on the mesh.
-- **No command prints the web root key**, or a link for the desktop app with it. The desktop app needs that key to trust the console.
 - **No `rookery host remove`** command. `Hosts.remove` exists, and `rookery machine delete` removes a machine and its host.
 - **No detach key** in `rookery session attach`. End the `rookery` process, and the session keeps running.
 

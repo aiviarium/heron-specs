@@ -120,10 +120,10 @@ Load the file at boot, for example by including it from `/etc/nftables.conf`. If
 The install's result and `rookery server status` show a link for the desktop app:
 
 ```text
-sparrow://connect?auth=oidc&name=hub.cloud.example.com&rk=WEB-ROOT-KEY&url=https%3A%2F%2Fhub.cloud.example.com%3A7443
+sparrow://connect?auth=oidc&name=hub.cloud.example.com&url=https%3A%2F%2Fhub.cloud.example.com%3A7443
 ```
 
-Open it, or paste it into the app's connect dialog. The app reads the hub's sign-in from the hub, signs in at Zitadel with a loopback redirect on any free port, and trusts Rookery's web modules by the web root's key in the link. With an edge on Rookery's CA, the computer must trust `/etc/rookery/ca.pem` first.
+Open it, or paste it into the app's connect dialog. The app reads the hub's sign-in from the hub, and signs in at Zitadel with a loopback redirect on any free port. With an edge on Rookery's CA, the computer must trust `/etc/rookery/ca.pem` first.
 
 ## The offline CA {#the_offline_ca}
 
@@ -166,7 +166,7 @@ sudo rookery server status
 sudo rookery server doctor
 ```
 
-`status` shows each part of the server. That is the units and the containers, the hub with its address and pin, the edge with its certificate, the web root's key and the desktop link, and `rookery serve` with its version and the hub document's revision. The mesh certificate and the identity provider follow. `--json` prints the same as JSON. `doctor` checks the same and prints, for each problem, the command that fixes it. Both need root or the `rookery` account.
+`status` shows each part of the server. That is the units and the containers, the hub with its address and pin, the edge with its certificate and the desktop link, and `rookery serve` with its version and the hub document's revision. The mesh certificate and the identity provider follow. `--json` prints the same as JSON. `doctor` checks the same and prints, for each problem, the command that fixes it. Both need root or the `rookery` account.
 
 ## The units {#the_units}
 

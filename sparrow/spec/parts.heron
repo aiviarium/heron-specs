@@ -50,7 +50,7 @@ parts: section {
 
   web_client: part {{
     A client that implements the Sparrow Web Profile, such as the browser client: it trades a
-    login for a ticket, loads web modules and keeps an offline snapshot.
+    login for a ticket and loads web modules.
   }}
 
   edge: part {{
